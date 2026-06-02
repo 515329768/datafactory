@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="23" viewBox="0 0 24 23">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2px;
+        fill-rule: evenodd;
+      }
+    </style>
+  </defs>
+  <path id="多边形_1801_拷贝_2" data-name="多边形 1801 拷贝 2" class="cls-1" d="M42,186l-6-3v-6l5.993-3.006L48,177v6Zm-6,9-5.008-2.967L31,186l5-3,6,3v6Zm12,0-6-3v-6l6-3,5,3v6Z" transform="translate(-30 -173)"/>
+</svg>

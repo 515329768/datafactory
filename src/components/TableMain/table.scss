@@ -1,0 +1,63 @@
+.my-table {
+    /deep/ .orange {
+        color: #ff5959 !important;
+    }
+    /deep/ .task-state {
+        padding: 5px 0;
+        .task-state-p {
+        margin: 0;
+        padding: 0;
+        line-height: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .icon-state {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 3px;
+        }
+        .icon-state-warning {
+            background-color: #f3bd7c;
+            &.icon-state-acceptor {
+                background-color: #da841b;
+            }
+        }
+        .icon-state-success {
+            background-color: #caf982;
+            &.icon-state-acceptor {
+                background-color: #70b603;
+            }
+        }
+        .icon-state-error {
+            background-color: #ff5959;
+            &.icon-state-acceptor {
+                background-color: red;
+            }
+        }
+      }
+    }
+    /deep/ .cell {
+        white-space: normal;
+        font-size: 14px;
+        .row-item-primary {
+            color: #00B8D3;
+         }
+        .row-item-info {
+           color: #818590;
+         }
+         .row-item-warn {
+            color: #da841b;
+         }
+        .row-item-success {
+            color: #70b603;
+         }
+         .row-item-error {
+            color: #ff5959;
+         }
+         .pointer {
+            cursor: pointer;
+         }
+    }
+}

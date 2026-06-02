@@ -1,0 +1,9 @@
+@font-face {
+  font-family: 'ZhengKuChaoJiHei';
+  src: url('./ZhengKuChaoJiHei.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'PangMenZhengDao';
+  src: url("./PangMenZhengDao.TTF") format('truetype');
+}

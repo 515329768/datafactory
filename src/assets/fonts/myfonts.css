@@ -1,0 +1,28 @@
+@font-face {
+    font-family: 'My-Font-FZZYJW';
+    src: url('./FZZYJW.eot');
+    src: url('./FZZYJW.woff') format('woff'),
+        url('./FZZYJW.TTF') format('truetype'),
+        url('./FZZYJW.svg') format('svg');
+}
+
+@font-face {
+    font-family: 'My-Font-DINPro';
+    src: url('./DINPro-Regular.eot');
+    src: url('./DINPro-Regular.woff') format('woff'),
+    url('./DINPro-Regular.ttf') format('truetype'),
+    url('./DINPro-Regular.svg') format('svg');
+}
+
+@font-face {
+    font-family: 'LetsgoDigitalRegular';
+    src: url('./LetsgoDigitalRegular.eot');
+    src: url('./LetsgoDigitalRegular.woff') format('woff'),
+    url('./LetsgoDigitalRegular.ttf') format('truetype'),
+    url('./LetsgoDigitalRegular.svg') format('svg');
+}
+
+@font-face {
+    font-family: 'FZLTZH-GBK';
+    src: url('./FZLTZH-GBK.TTF') format('truetype'),
+}

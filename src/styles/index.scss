@@ -1,0 +1,620 @@
+@import './variables.scss';
+@import './mixin.scss';
+@import './transition.scss';
+@import './element-ui.scss';
+@import './sidebar.scss';
+@import "./items/page.scss";
+// @import '../styles/items/customTable.scss';
+@import '../styles/items/customDialog.scss';
+@import './sidebar.scss';
+@import './topbar.scss';
+
+
+.mb-s {
+    margin-bottom: 8px;
+}
+
+.mb-m {
+    margin-bottom: 12px;
+}
+
+.mb-b {
+    margin-bottom: 20px;
+}
+
+.mb-l {
+    margin-bottom: 32px;
+}
+
+.ml-s {
+    margin-left: 8px;
+}
+
+.mr-s {
+    margin-right: 8px;
+}
+
+.mr-m {
+    margin-right: 12px;
+}
+
+body {
+    height: 100%;
+    line-height: 1.15;
+    overflow: hidden;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    font-family: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+}
+
+label {
+    font-weight: 400;
+    font-size: 14px !important;
+}
+
+html {
+    height: 100%;
+    box-sizing: border-box;
+}
+
+#app {
+    height: 100%;
+    overflow: auto;
+}
+
+*,
+*:before,
+*:after {
+    box-sizing: inherit;
+}
+
+a,
+a:focus,
+a:hover {
+    cursor: pointer;
+    color: inherit;
+    outline: none;
+    text-decoration: none;
+}
+
+div:focus {
+    outline: none;
+}
+
+a:focus,
+a:active {
+    outline: none;
+}
+
+a,
+a:focus,
+a:hover {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
+
+.clearfix {
+    &:after {
+        visibility: hidden;
+        display: block;
+        font-size: 0;
+        content: " ";
+        clear: both;
+        height: 0;
+    }
+}
+
+.app-container {
+    padding: 20px;
+}
+
+// scrollbar全局样式
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(50, 50, 50, 0.25);
+}
+
+::-webkit-scrollbar-track-piece,
+::-webkit-scrollbar-thumb:vertical,
+::-webkit-scrollbar-thumb:horizontal {
+    height: 8px;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(50, 50, 50, 0.4);
+}
+
+// 解决顶部进度条 转圈位置
+#nprogress .spinner {
+    top: 5px !important;
+}
+
+// 全局提示框样式
+.el-tooltip__popper.is-light {
+    border: 1px solid #ddd;
+    color: #666;
+    padding: 5px 10px;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.el-tooltip__popper.is-light[x-placement^="bottom"] .popper__arrow,
+.el-tooltip__popper.is-light[x-placement^="top"] .popper__arrow {
+    border-bottom-color: #ddd;
+    border-top-color: #ddd;
+}
+
+.modelTitle {
+    font-size: 16px;
+    color: #333;
+    border-left: 4px solid $mainColor;
+    padding-left: 10px;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+.header-title {
+    height: 44px;
+    line-height: 24px;
+    color: #141736;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #eeeded;
+    padding: 10px 0px;
+    margin-bottom: 20px;
+
+    &::before {
+        content: '';
+        width: 2px;
+        height: 24px;
+        background-color: #00c2de;
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0 20px 0px 0px;
+    }
+}
+
+
+.el-checkbox__input.is-checked+.el-checkbox__label {
+    color: #00c2de;
+}
+
+.color1 {
+    color: #49d3a4;
+}
+
+.color2 {
+    color: #f47171;
+}
+
+.color3 {
+    color: #40beff;
+}
+
+.color4 {
+    color: #fab149;
+}
+
+.bge7effe {
+    background-color: #f8f9fc !important;
+}
+
+.bgWhite {
+    background-color: #ffffff !important;
+}
+
+.SJXTitleClass {
+    //background-color:#e9ecf2!important;
+    background-color: #edf4f7 !important;
+    font-weight: bold;
+    font-size: 12px;
+    //color:#303133;
+    border-bottom: 1px solid #d0d3d9 !important;
+    border-right: 0px solid #d0d3d9 !important;
+}
+
+.SJXCellClass {
+    border-bottom: 1px solid #d0d3d9 !important;
+    border-right: 0px solid #d0d3d9 !important;
+    height: 30px;
+    color: #606266;
+    font-size: 12px;
+}
+
+.headerCellStyle {
+    height: 38px;
+    padding: 0px 0;
+}
+
+// .my-dialog .el-dialog__wrapper .el-dialog {
+//     position: absolute;
+//     margin: 0 !important;
+//     top: 50%;
+//     left: 50%;
+//     transform: translate(-50%, -50%);
+// }
+
+// transform 会导致字体模糊！！！
+.my-dialog .el-dialog__wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+//  《设计规范》线框式表格 （使用时 只需在el-table 上加上 border属性 和 my-table类名）
+.my-table.el-table.el-table--border {
+    border-bottom: 1px solid #c3c8d3;
+
+    td,
+    th {
+        height: 36px !important;
+        padding: 0 !important;
+        font-size: 14px;
+    }
+}
+
+// 表格操作列图表样式
+.el-table .my-icon {
+    color: #333 !important;
+    cursor: pointer;
+
+    &+.my-icon {
+        margin-left: 10px;
+    }
+
+    &:hover {
+        color: #00c2de;
+    }
+}
+
+// ui规范中树结构样式
+.custom-tree {
+    overflow: scroll;
+
+    .el-tree-node__content {
+        height: 36px;
+    }
+
+    .el-tree-node__expand-icon {
+        position: absolute;
+        right: 15px;
+    }
+
+    .el-icon-caret-right:before {
+        content: "\E6E0";
+    }
+
+    &.el-tree.el-tree--highlight-current>.el-tree-node.is-current>.el-tree-node__content {
+        background: #fff url(~@/assets/image/icon-root-bg.png) no-repeat bottom left;
+    }
+
+    &.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
+        color: #818590;
+        background-color: #f1f1fb;
+    }
+
+    .tree-content {
+        padding-left: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .img-icon {
+        margin-right: 10px;
+        vertical-align: middle
+    }
+
+    .tree-text {
+        vertical-align: middle
+    }
+
+    .second-text {
+        padding-left: 7px;
+    }
+}
+
+.customBtn.el-button {
+    background-color: transparent;
+    border-color: #00C2DE;
+    color: #00C2DE;
+
+    &:hover,
+    &:active {
+        background-color: #32cde4;
+        border-color: #32cde4;
+        color: #FFF;
+    }
+
+    &:focus {
+        background: #00b8d3;
+        border-color: #00b8d3;
+        color: #FFF;
+    }
+}
+
+
+.el-button--primary {
+    background-color: #00C2DE;
+    border-color: #00C2DE;
+    color: #FFF;
+
+    &:hover,
+    &:active {
+        background-color: #32cde4;
+        border-color: #32cde4;
+    }
+
+    &:focus {
+        background: #00b8d3;
+        border-color: #00b8d3;
+    }
+}
+
+.el-button--success {
+    background: #00de7d;
+    border-color: #00de7d;
+    color: #fff;
+
+    &:hover,
+    &:active {
+        background-color: #32e496;
+        border-color: #32e496;
+    }
+
+    &:focus {
+        background: #00cc73;
+        border-color: #00cc73;
+    }
+}
+
+
+.el-button--error {
+    background: #FF5959;
+    border-color: #FF5959;
+    color: #fff;
+
+    &:hover,
+    &:active {
+        background-color: #f58989;
+        border-color: #f58989;
+    }
+
+    &:focus {
+        background: #fa6b6b;
+        border-color: #fa6b6b;
+    }
+}
+
+
+.el-button--warning {
+    background: #f2ab46;
+    border-color: #f2ab46;
+    color: #fff;
+
+    &:active,
+    &:hover {
+        background-color: #f2b55e;
+        border-color: #f2b55e;
+    }
+
+    &:focus {
+        background: #d9993f;
+        border-color: #d9993f;
+    }
+}
+
+
+
+
+// 数据处理模块通用样式
+.page-dealwrapper {
+    overflow-x: hidden;
+    height: 100%;
+    overflow-y: auto;
+
+    .page-title {
+        padding: 12px 10px 12px 34px;
+        border-bottom: 1px solid #dfe1e5;
+        position: relative;
+        font-size: 16px;
+        color: #303133;
+
+        div {
+            &:before {
+                content: "";
+                display: inline-block;
+                position: absolute;
+                left: 20px;
+                margin-top: 2px;
+                width: 4px;
+                height: 15px;
+                background-color: $mainColor;
+            }
+        }
+    }
+
+    .page-back {
+        border-bottom: 1px solid #e4e7ed;
+        padding: 10px 16px;
+        font-size: 12px;
+
+        span {
+            color: $mainColor;
+            cursor: pointer;
+
+            span {
+                font-weight: bold;
+                display: inline;
+                margin-right: 4px;
+            }
+        }
+    }
+}
+
+// 数据下发对账监控 tooltip样式
+.update-result-reason {
+    max-width: 150px !important;
+}
+
+.el-table__fixed-right-patch {
+    background-color: #DCDFE6;
+}
+
+.full-width {
+    width: 100%;
+}
+
+// 表格字体颜色
+.row-item-primary {
+    color: #00C2DE;
+}
+
+.row-item-info {
+    color: #818590;
+}
+
+.row-item-warn {
+    color: #da841b;
+}
+
+.row-item-success {
+    color: #70b603;
+}
+
+.row-item-error {
+    color: #ff5959;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.multiple-table thead.is-group th {
+    background-color: rgb(245, 245, 247);
+    text-align: center;
+}
+
+.multiple.el-table.el-table--border {
+    border: none;
+}
+
+.multiple-table.el-table--border td,
+.multiple-table.el-table--border th {
+    border-top: 1px solid #ddd;
+}
+
+.multiple-table .cell {
+    white-space: normal !important;
+}
+
+.table-font-red {
+    color: red !important;
+}
+
+.cursor-not-allow {
+    cursor: not-allowed !important;
+    color: rgba(89, 89, 89, 0.3) !important;
+}
+
+.cursor-pointer {
+    cursor: pointer !important;
+}
+
+.my-icon {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 14px;
+    margin-top: -3px;
+    cursor: pointer;
+
+    &:hover {
+        color: $mainColor;
+    }
+
+    &+.my-icon {
+        margin-left: 8px;
+    }
+}
+
+.content-right {
+    width: calc(100% - 230px);
+    overflow: auto;
+    padding: 0 10px;
+    background-color: #ebeef7;
+}
+
+.el-button.is-plain {
+    background: #fff;
+    border-color: #ccc;
+
+    &:focus,
+    &:hover {
+        border-color: #06c3df;
+        color: #06c3df;
+    }
+}
+
+
+.my-rule {
+    .my-rule-title {
+        height: 36px;
+        line-height: 36px;
+        padding: 0px 10px;
+        box-sizing: border-box;
+        color: #fff;
+        background-color: #00c2de;
+        margin-bottom: 10px;
+    }
+
+    .my-rule-table {
+        margin-bottom: 20px;
+    }
+}
+
+.el-table--border td {
+    color: #484848;
+}
+
+.el-table--border th {
+    border-top: 1px solid #ddd;
+    color: #333;
+    background-color: #edf4f7 !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+    border-color: #06c3df;
+    background-color: #00c2de;
+}
+
+.el-tabs__item.is-active,
+.el-tabs__item:hover {
+    color: #00c2de;
+}
+
+.el-tabs__active-bar {
+    background-color: #00c2de;
+}
+
+
+.el-table--small{
+    th,td{
+        font-size: 14px;
+    }
+}

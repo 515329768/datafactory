@@ -1,0 +1,214 @@
+ //to reset element-ui default css
+ .el-upload {
+     input[type="file"] {
+         display: none !important;
+     }
+ }
+
+ .el-upload__input {
+     display: none;
+ }
+
+ // **************** S 新增ui设计规范(20230425) ************** //
+
+ // small-button 字号改为14px,高度32px
+ .el-button--small {
+     padding: 8px 10px;
+     font-size: 14px;
+     min-width: 84px;
+     box-sizing: border-box;
+ }
+
+ .el-pagination__total {
+     color: #333333;
+     font-weight: bold;
+ }
+
+ // 二次确认弹框
+ .el-message-box {
+     .el-message-box__header {
+         height: 40px;
+         padding: 10px 15px;
+         background-color: #f3f5f7;
+         border-bottom: 1px solid #e9e9ee;
+
+         .el-message-box__title {
+             line-height: 20px;
+             font-size: 14px;
+             color: #141736;
+             font-weight: 700;
+         }
+
+         .el-message-box__title:before {
+             content: "";
+             display: inline-block;
+             height: 16px;
+             width: 4px;
+             background-color: #00c2de;
+             vertical-align: sub;
+             margin-right: 8px;
+         }
+
+         .el-message-box__headerbtn {
+             top: 12px;
+         }
+     }
+
+     .el-message-box__content {
+         padding: 20px 20px 30px;
+     }
+
+     .el-message-box__btns {
+         padding-bottom: 5px;
+
+         .el-button {
+             width: 80px;
+             height: 32px;
+             padding: 0;
+             border-radius: 4px;
+         }
+     }
+ }
+
+ // message通知提示框
+ .el-message {
+     justify-content: center;
+
+     .el-message__icon {
+         width: 24px;
+         height: 24px;
+         font-size: 24px;
+     }
+
+     .el-message__content {
+         font-size: 14px;
+         line-height: 21px;
+         color: #818590;
+         text-align: justify;
+     }
+ }
+
+ .el-message--success,
+ .el-message--error,
+ .el-message--warning,
+ .el-message--info {
+     background-color: #ffffff;
+     border: 1px solid #DCDFE6;
+ }
+
+ // **************** E 新增ui设计规范(20230425) ************** //
+
+ .el-dialog {
+     min-width: 500px;
+
+     .el-dialog__body {
+         color: #595959;
+     }
+
+     .el-form-item__label {
+         color: #595959;
+     }
+ }
+
+ .el-dialog__header {
+     background-color: #f3f5f7;
+     border-bottom: 1px solid #e9e9ee;
+     border-radius: 4px 4px 0 0;
+
+     .el-dialog__title {
+         font-size: 14px;
+     }
+
+     .el-dialog__title::before {
+         height: 16px;
+     }
+
+     .el-dialog__headerbtn {
+         height: 40px;
+     }
+ }
+
+ .el-dialog__body {
+     padding: 20px;
+     background-color: #ffffff !important;
+     border-radius: 0 0 4px 4px;
+
+     .el-button {
+         width: 80px;
+         height: 32px;
+         padding: 0;
+         border-radius: 4px;
+     }
+
+     .el-form-item__label {
+         width: 140px
+     }
+ }
+
+ .el-dialog__footer {
+     background-color: #ffffff;
+     border-radius: 0 0 4px 4px
+ }
+
+ .dialog-footer {
+     text-align: right;
+
+     .el-button {
+         width: 80px;
+         height: 32px;
+         padding: 0;
+         border-radius: 4px;
+         border-color: #00c2de;
+     }
+
+     .el-button--default {
+         color: #00c2de;
+     }
+ }
+
+ /*左侧树形菜单*/
+ .el-tree {
+     background: transparent;
+ }
+
+ .el-tabs__header {
+     margin: 0;
+     padding: 0 15px;
+ }
+
+ .el-tabs__nav {
+     height: 32px;
+ }
+
+ .el-tabs__item {
+     height: 32px;
+     line-height: 32px;
+ }
+
+ .el-tabs__content {
+     overflow-x: hidden;
+ }
+
+ //  表单上下的间距
+
+ .el-form-item {
+     margin-bottom: 12px !important;
+ }
+
+ .el-cascader-panel .el-radio {
+     width: 132px;
+     height: 34px;
+     line-height: 34px;
+     padding: 0 10px;
+     z-index: 10;
+     position: absolute;
+ }
+
+ .el-cascader-panel .el-radio__input {
+     visibility: hidden;
+ }
+
+ .el-cascader-panel .el-cascader-node__postfix {
+     top: 10px;
+ }
+

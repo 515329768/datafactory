@@ -1,0 +1,19 @@
+/*
+Write your variables here. All available variables can be
+found in element-ui/packages/theme-chalk/src/common/var.scss.
+For example, to overwrite the theme color:
+*/
+$--color-primary: #00c2de;
+// 按钮样式调整
+$--button-small-font-size: 14px !default;
+$--button-small-border-radius: 2px !default;
+$--button-small-padding-vertical: 6px !default;
+$--button-small-padding-horizontal: 16px !default;
+// 表格字体颜色 表头背景颜色
+$--table-text-color: #484848 !default;
+$--table-header-color: #333333 !default;
+$--table-header-background: #edf4f7 !default;
+/* icon font path, required */
+$--font-path: '~element-ui/lib/theme-chalk/fonts';
+
+@import "~element-ui/packages/theme-chalk/src/index";

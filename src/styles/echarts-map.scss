@@ -1,0 +1,32 @@
+.map-hover-box {
+  position: relative;
+  width: 2.0625rem;
+  height: 1.6rem;
+  margin-top: -2.58rem;
+  padding: 0.075rem 0.088rem;
+  word-wrap: break-word;
+  background: url(~@/assets/assetsbigscreen_images/alert.png) no-repeat;
+  background-size: contain;
+}
+
+.map-hover-box span {
+  font-family: MicrosoftYaHei;
+  font-size: 0.175rem;
+  line-height: 0.3rem;
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  word-break: break-all;
+}
+
+.map-hover-box i {
+  display: block;
+  position: absolute;
+  bottom: -0.9rem;
+  left: -0.8rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: url(~@/assets/assetsbigscreen_images/mark.png) no-repeat;
+  background-size: 100% 100%;
+}

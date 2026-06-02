@@ -1,0 +1,42 @@
+.page-style {
+  width: 100%;
+  height: 44px;
+  padding-top: 8px;
+  text-align: center;
+  .el-pager {
+    li {
+      background: none;
+    }
+    .number {
+      border: 1px solid #bbb;
+      margin: 0 2px;
+      min-width: 28px;
+      font-weight: initial;
+      color: #989898;
+      border-radius: 3px;
+    }
+    .active {
+      color: #fff;
+      background-color: #3696d2;
+      border-color: #3696d2;
+    }
+  }
+  .el-pagination .btn-prev,
+  .el-pagination .btn-next {
+    background: none;
+    border: 1px solid #bbb;
+  }
+  .el-pagination span:not([class*="suffix"]),
+  .el-pagination button {
+    min-width: 28px;
+    padding: 0 6px;
+    border-radius: 3px;
+  }
+  .el-pagination .btn-prev,
+  .el-pagination .btn-next {
+    background: none;
+  }   
+  //  /deep/ .el-input__inner {
+  //   background-color: transparent;
+  // }
+}

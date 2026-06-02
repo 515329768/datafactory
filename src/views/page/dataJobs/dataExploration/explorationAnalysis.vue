@@ -4374,11 +4374,11 @@ export default {
   padding: 15px;
   background-color: #ffffff;
   border-radius: 2px;
-  /deep/ .el-form-item__label {
+  :deep(.el-form-item__label){
     color: #818590;
   }
-  /deep/ .el-input__inner,
-  /deep/ .el-textarea__inner {
+  :deep(.el-input__inner),
+  :deep(.el-textarea__inner){
     border-radius: 4px;
     color: #595959;
   }

@@ -1936,7 +1936,7 @@ export default {
 
 <style lang="scss" scoped>
 .output-target {
-  /deep/ .el-form-item {
+  :deep(.el-form-item){
     line-height: 32px !important;
     // height: 32px;
   }
@@ -1988,7 +1988,7 @@ export default {
     margin-right: 10px;
   }
 }
-/deep/ .el-tabs__header {
+:deep(.el-tabs__header){
   padding: 0;
   margin-right: 350px;
 }
@@ -2010,7 +2010,7 @@ export default {
   right: -55px;
 }
 .select-tree {
-  /deep/ .el-tree-node__content {
+  :deep(.el-tree-node__content){
     height: 32px;
   }
 }

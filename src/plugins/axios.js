@@ -1,6 +1,5 @@
 'use strict'
 
-import Vue from 'vue'
 import axios from 'axios'
 import qs from 'qs'
 import { ElMessage as Message } from 'element-plus'
@@ -54,6 +53,12 @@ _axios.interceptors.request.use(
 _axios.interceptors.response.use(
   function (response) {
     const res = response.data
+    const reqUrl = response.config.url || ''
+
+    // dev 模式下放行 factorygateway 接口（绕过登录鉴权拦截）
+    if (process.env.NODE_ENV === 'development' && reqUrl.indexOf('factorygateway') !== -1) {
+      return response
+    }
 
     if (response.config.responseType === 'arraybufferTwo') {
       return response
@@ -240,24 +245,11 @@ _http.put = (url, param, type) => {
   })
 }
 
-Plugin.install = function (Vue) {
-  Vue.axios = _axios
+export function setupAxios(app) {
   window.axios = _axios
-  Object.defineProperties(Vue.prototype, {
-    $axios: {
-      get() {
-        return _axios
-      },
-    },
-    $http: {
-      get() {
-        return _http
-      },
-    },
-  })
+  app.config.globalProperties.$axios = _axios
+  app.config.globalProperties.$http = _http
 }
-
-Vue.use(Plugin)
 
 export default {
   $axios: _axios,

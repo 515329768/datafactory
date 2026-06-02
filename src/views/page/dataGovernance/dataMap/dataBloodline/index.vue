@@ -3584,7 +3584,7 @@ export default {
   box-shadow: 0 1px 1px #ccc;
   position: relative;
 }
-/deep/ .el-tree > .el-tree-node {
+:deep(.el-tree > .el-tree-node){
   display: inline-block !important;
   min-width: 100%;
 }

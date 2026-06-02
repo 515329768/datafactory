@@ -523,10 +523,10 @@ export default {
     font-size: 25px;
   }
 }
-/deep/ .el-table__body tr.current-row > td {
+:deep(.el-table__body tr.current-row > td){
   background-color: #edf7ff !important;
 }
-/deep/ tr.el-table__row:hover > td {
+:deep(tr.el-table__row:hover > td){
   background-color: rgb(238, 238, 238) !important;
 }
 </style>

@@ -133,7 +133,7 @@ export default {
 .rule-upload {
   float: left;
   margin-right: 10px;
-  /deep/ .el-upload--text {
+  :deep(.el-upload--text){
     border: none;
     display: inline-block;
     width: auto;
@@ -141,7 +141,7 @@ export default {
     border-radius: 0;
   }
 }
-// /deep/ .el-form-item__error {
+// :deep(.el-form-item__error){
 //   top: 22px;
 // }
 

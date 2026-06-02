@@ -6,8 +6,7 @@
  * @Description: 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
  * @FilePath: \governance\src\plugins\element.js
  */
-import Vue from 'vue'
-import Element from 'element-plus'
+import ElementPlus from 'element-plus'
 import '../element-variables.scss'
 
 import { ElMessage as Message } from 'element-plus'
@@ -33,4 +32,6 @@ function isObject(val) {
   }
 })
 
-Vue.use(Element)
+export function setupElement(app) {
+  app.use(ElementPlus)
+}

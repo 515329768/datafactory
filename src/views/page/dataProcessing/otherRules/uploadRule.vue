@@ -611,7 +611,7 @@ export default {
   -ms-flex-pack: justify;
   justify-content: space-between;
 }
-/deep/ .el-form-item__label {
+:deep(.el-form-item__label){
   min-width: 120px;
   text-align: right;
 }

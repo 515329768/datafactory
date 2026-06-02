@@ -237,10 +237,10 @@ export default {
 
 <style lang="scss" scoped>
 .my-table {
-  /deep/ .orange {
+  :deep(.orange){
     color: #ff5959 !important;
   }
-  /deep/ .task-state {
+  :deep(.task-state){
     padding: 5px 0;
     .task-state-p {
       margin: 0;
@@ -276,7 +276,7 @@ export default {
       }
     }
   }
-  /deep/ .cell {
+  :deep(.cell){
     white-space: normal;
     font-size: 14px;
     .row-item-primary {

@@ -571,14 +571,14 @@ export default {
     border-radius: 2px;
     padding-right: 20px;
     padding-top: 20px;
-    /deep/ .el-card__header {
+    :deep(.el-card__header){
       background-color: $mainColor;
       color: white;
       font-size: 16px;
       padding: 10px 10px 10px 15px;
       height: 40px;
     }
-    /deep/ .el-card__body {
+    :deep(.el-card__body){
       padding: 15px;
     }
     .icon-title {

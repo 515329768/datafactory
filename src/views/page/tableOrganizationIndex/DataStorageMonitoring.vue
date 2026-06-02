@@ -3531,7 +3531,7 @@ div.oneDataQualitySummary:hover {
   margin-top: 5px;
   margin-right: -5px;
 }
-/deep/ .el-form-item--mini.el-form-item {
+:deep(.el-form-item--mini.el-form-item){
   margin-bottom: 0px;
   margin-top: 3px;
 }

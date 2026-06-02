@@ -206,7 +206,7 @@ export default {
     margin-right: 8px;
   }
 }
-/deep/ .el-tabs__nav-scroll {
+:deep(.el-tabs__nav-scroll){
   height: 40px;
   line-height: 40px;
   .el-tabs__item {
@@ -225,7 +225,7 @@ export default {
     padding: 0 20px;
   }
 }
-/deep/ .el-tabs__content {
+:deep(.el-tabs__content){
   height: calc(100% - 35px);
   overflow-y: auto;
   .el-tab-pane {
@@ -233,7 +233,7 @@ export default {
   }
 }
 
-/deep/ .el-tabs__header {
+:deep(.el-tabs__header){
   padding: 0 15px;
 }
 </style>

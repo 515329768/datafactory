@@ -75,15 +75,15 @@ export default {
   .content-box {
     padding: 15px 20px;
     height: 100%;
-    /deep/ .el-tabs {
+    :deep(.el-tabs){
       height: 100%;
     }
   }
 }
-/deep/ .el-tabs__nav-wrap::after {
+:deep(.el-tabs__nav-wrap::after){
   background-color: #e0e0e9;
 }
-/deep/ .el-tabs__header {
+:deep(.el-tabs__header){
   padding: 0;
 }
 </style>

@@ -267,7 +267,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.regForm /deep/ .el-form-item__error {
+.regForm :deep(.el-form-item__error){
   left: 107px !important;
 }
 </style>

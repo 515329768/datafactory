@@ -701,8 +701,8 @@ export default {
   display: inline-block;
   padding: 0 10px;
 }
-/deep/ .el-tabs__item,
-/deep/ .el-tabs__item:last-child {
+:deep(.el-tabs__item),
+:deep(.el-tabs__item:last-child){
   padding: 0px !important;
   height: 38px;
   line-height: 38px;
@@ -711,12 +711,12 @@ export default {
   display: flex;
   justify-content: space-between;
   margin: 12px 0 15px 0;
-  /deep/ .el-input-group__prepend {
+  :deep(.el-input-group__prepend){
     background-color: #fff;
     border-right: none;
   }
 }
-/deep/ .el-dialog {
+:deep(.el-dialog){
   max-width: 1000px;
   min-width: 600px;
   width: auto;

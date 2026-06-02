@@ -350,7 +350,7 @@ export default {
     top: 8px;
     right: 30px;
   }
-  /deep/ .el-tabs__nav-wrap::after {
+  :deep(.el-tabs__nav-wrap::after){
     background-color: #e0e0e9;
   }
 }

@@ -488,7 +488,7 @@ export default {
 //       color: #141736;
 //       font-weight: bold;
 //     }
-//     /deep/ .el-step__description.is-finish {
+//     :deep(.el-step__description.is-finish){
 //       padding-top: 10px;
 //       color: #818590;
 //       div + div {

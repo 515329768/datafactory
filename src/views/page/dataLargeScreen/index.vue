@@ -48,7 +48,7 @@
 
 <script>
 import dashboardFlexible from "@/utils/myLibFlexible";
-import { Message } from "element-ui";
+import { ElMessage as Message } from 'element-plus'
 import { getRefreshInterval } from "@/api/dataBigscreen";
 import DataAccess from "./DataAccess";
 import DataProcessing from "./DataProcessing";
@@ -146,7 +146,7 @@ export default {
     },
   },
 };
-</>
+</script>
 <style lang="scss" scoped>
 .home-index-container {
   width: 100%;
@@ -298,4 +298,3 @@ export default {
   border-radius: 0.5rem;
 }
 </style>
-</script>

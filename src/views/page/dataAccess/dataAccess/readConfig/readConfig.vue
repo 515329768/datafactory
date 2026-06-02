@@ -1195,12 +1195,12 @@ export default {
   position: absolute;
   right: -20px;
 }
-/deep/ .el-form-item {
+:deep(.el-form-item){
   line-height: 32px !important;
   height: 32px;
 }
 
-/deep/ .sqlForm .el-form-item__content {
+:deep(.sqlForm .el-form-item__content){
   border: 1px solid #aaa;
   border-radius: 4px;
 }

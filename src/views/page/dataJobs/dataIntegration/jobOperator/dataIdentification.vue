@@ -908,17 +908,17 @@ export default {
 .collapse-content {
   padding: 10px 20px 10px 15px;
 }
-.el-table /deep/ .selectText .cell .el-checkbox__inner {
+.el-table :deep(.selectText .cell .el-checkbox__inner){
   margin-left: -30px;
   position: relative;
 }
-.el-table /deep/ .selectText .cell:before {
+.el-table :deep(.selectText .cell:before){
   content: '输出';
   position: absolute;
   right: 10px;
 }
 
-/deep/ .el-collapse {
+:deep(.el-collapse){
   border: none;
   .el-collapse-item {
     margin-bottom: 8px;

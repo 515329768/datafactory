@@ -118,12 +118,12 @@ export default {
 .base-dialog {
   display: flex;
   flex-direction: column;
-  /deep/ .el-dialog__header {
+  :deep(.el-dialog__header){
     .base-dialog-title {
       font-size: 16px;
     }
   }
-  /deep/ .el-dialog__body {
+  :deep(.el-dialog__body){
     padding: 10px 15px;
   }
   .dialog-content {

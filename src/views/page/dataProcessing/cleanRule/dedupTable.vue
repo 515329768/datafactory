@@ -255,7 +255,6 @@ import {
   deleteMidApi,
   saveOrUpdateMidApi,
 } from '@/api/dataProcessing/cleanRule'
-import Vue from 'vue'
 import isEqual from 'lodash/isEqual'
 
 export default {
@@ -377,7 +376,9 @@ export default {
     },
     async addVueDirective() {
       let data = await this.getObjectFieldList()
-      Vue.directive('hover', function (el, binding) {
+      const app = window.__vue_app__
+      if (app) {
+        app.directive('hover', function (el, binding) {
         console.log(data)
         let bindName
         data.map((item) => {
@@ -387,6 +388,7 @@ export default {
         })
         el.title = bindName || ''
       })
+      }
     },
     // 查询过滤规则表格数据
     getMidInfo() {
@@ -543,7 +545,7 @@ export default {
 
 <style lang="scss" scoped>
 .dedupDialog {
-  /deep/ .el-dialog {
+  :deep(.el-dialog){
     width: 880px !important;
     .el-dialog__footer {
       padding-right: 38px;

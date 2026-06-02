@@ -2,8 +2,8 @@
 import html2Canvas from 'html2canvas'
 import JsPDF from 'jspdf'
 export default {
-  install(Vue, options) {
-    Vue.prototype.getPdf = function (dom, pdfTitle) {
+  install(app, options) {
+    app.config.globalProperties.getPdf = function (dom, pdfTitle) {
       // 导出之前先将滚动条置顶,不然会出现数据不全的现象
       window.pageYOffset = 0
       document.documentElement.scrollTop = 0

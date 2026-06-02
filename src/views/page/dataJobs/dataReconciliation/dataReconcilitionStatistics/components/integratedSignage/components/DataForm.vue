@@ -196,10 +196,10 @@ export default {
   .w-260 {
     width: 260px;
   }
-  /deep/ .from-date-picker {
+  :deep(.from-date-picker){
     width: 260px;
   }
-  /deep/ .el-range-separator {
+  :deep(.el-range-separator){
     color: #818590;
   }
   .right {

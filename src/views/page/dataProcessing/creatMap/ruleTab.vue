@@ -645,7 +645,7 @@ export default {
 }
 .rule-upload {
   margin-right: 12px;
-  /deep/ .el-upload--text {
+  :deep(.el-upload--text){
     border: none;
     display: inline-block;
     width: auto;
@@ -670,10 +670,10 @@ export default {
 }
 
 .adapCityFormSec {
-  /deep/ .el-form-item {
+  :deep(.el-form-item){
     margin-bottom: 0px !important;
   }
-  /deep/ .el-form-item__error {
+  :deep(.el-form-item__error){
     top: 40px;
     left: 38px;
   }

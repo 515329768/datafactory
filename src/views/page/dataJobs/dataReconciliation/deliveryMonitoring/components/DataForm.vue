@@ -309,13 +309,13 @@ export default {
   .w-300 {
     width: 300px;
   }
-  /deep/ .from-date-picker {
+  :deep(.from-date-picker){
     width: 230px;
   }
-  /deep/ .form-search {
+  :deep(.form-search){
     width: 150px;
   }
-  /deep/ .el-range-separator {
+  :deep(.el-range-separator){
     color: #818590;
   }
   .right {

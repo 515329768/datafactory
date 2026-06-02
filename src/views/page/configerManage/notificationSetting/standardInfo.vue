@@ -871,11 +871,11 @@ export default {
   .el-tag {
     margin: 5px 0 5px 10px;
   }
-  .el-table /deep/ .selectText .cell .el-checkbox__inner {
+  .el-table :deep(.selectText .cell .el-checkbox__inner){
     margin-left: -30px;
     position: relative;
   }
-  .el-table /deep/ .selectText .cell:before {
+  .el-table :deep(.selectText .cell:before){
     content: '输出';
     position: absolute;
     right: 10px;

@@ -99,7 +99,7 @@ export default {
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';
 .simple-search {
-  /deep/ .el-input input {
+  :deep(.el-input input){
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
@@ -116,7 +116,7 @@ export default {
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
   padding: 5px 12px !important;
-  /deep/ .el-icon-search:before {
+  :deep(.el-icon-search:before){
     font-size: 20px;
   }
 }

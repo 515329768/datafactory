@@ -579,11 +579,11 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-/deep/ .el-form-item__label {
+:deep(.el-form-item__label){
   min-width: 120px;
   text-align: right;
 }
-.gridform /deep/.el-form-item__error {
+.gridform :deep(.el-form-item__error){
   left: 125px !important;
 }
 .title-grop {

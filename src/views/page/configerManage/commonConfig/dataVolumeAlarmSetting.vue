@@ -268,7 +268,7 @@ export default {
       padding: 10px;
     }
 
-    /deep/ .el-form-item__error {
+    :deep(.el-form-item__error){
       top: 90%;
       padding-top: 0px;
       white-space: nowrap;

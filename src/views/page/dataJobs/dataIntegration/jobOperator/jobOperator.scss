@@ -1,10 +1,10 @@
-// el-drawer
-/deep/ .v-modal {
+/* el-drawer */
+:deep(.v-modal) {
     position: absolute;
     margin-left: calc(100% - 760px);
 }
 
-/deep/ .el-drawer__wrapper {
+:deep(.el-drawer__wrapper) {
     position: absolute;
     bottom: 42px;
     margin-left: calc(100% - 760px);
@@ -65,7 +65,7 @@
     text-align: center;
     border-top: 1px solid #cccccc;
 
-    /deep/ .el-button--small {
+    :deep(.el-button--small) {
         padding: 7px 16px;
     }
 }
@@ -91,8 +91,8 @@
     }
 }
 
-// el-tabs
-/deep/ .el-tabs.el-tabs--top:not(.el-tabs--card) {
+/* el-tabs */
+:deep(.el-tabs.el-tabs--top):not(.el-tabs--card) {
     height: 100%;
 
     .el-tabs__header {
@@ -132,8 +132,8 @@
     }
 }
 
-// el-form
-/deep/ .el-form-item {
+/* el-form */
+:deep(.el-form-item) {
     margin-bottom: 12px !important;
     .el-form-item__label {
         color: #595959;
@@ -152,12 +152,12 @@
     }
 }
 
-// checkbox 和 input类 同行时的表单布局
-/deep/ .checkboxAndInputCol .el-checkbox {
+/* checkbox 和 input类 同行时的表单布局 */
+:deep(.checkboxAndInputCol .el-checkbox) {
     margin-bottom: 12px !important;
 }
 
-// el-table
+/* el-table */
 .elTable {
     width: 100%;
     border-color: #dfdee4;
@@ -170,35 +170,35 @@
     background-color: #c3c8d3;
 }
 
-/deep/ .el-table__body-wrapper.is-scrolling-none {
+:deep(.el-table__body-wrapper.is-scrolling-none) {
     background-color: #f0f4f7;
 }
 
-/deep/ .el-table__empty-block {
+:deep(.el-table__empty-block) {
     background-color: #f0f4f7;
     border-top: 1px solid #dfdee4;
 }
 
-/deep/ .el-table .header-cell {
+:deep(.el-table .header-cell) {
     background: #e7e9ea;
     color: #333333;
     border-color: #dfdee4;
 }
 
-/deep/ .el-table .cellClassName {
+:deep(.el-table .cellClassName) {
     background: #f0f4f7;
     color: #aaaaaa;
     border-color: #dfdee4;
     padding: 3px 0;
 }
 
-/deep/ .el-table__body-wrapper {
+:deep(.el-table__body-wrapper) {
     background-color: #f0f4f7;
 }
 
-// el-dialog
-/deep/ .el-dialog__body {
-    /deep/ .el-table__body-wrapper.is-scrolling-none {
+/* el-dialog */
+:deep(.el-dialog__body) {
+    :deep(.el-table__body-wrapper.is-scrolling-none) {
         background-color: #ffffff;
     }
 }

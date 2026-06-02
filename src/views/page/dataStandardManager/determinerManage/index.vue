@@ -892,7 +892,7 @@ export default {
     }
   }
 }
-/deep/ .determiner-switch.el-switch.is-disabled {
+:deep(.determiner-switch.el-switch.is-disabled){
   margin-left: 10px;
   opacity: 1;
   .el-switch__core {

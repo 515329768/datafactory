@@ -1,4 +1,4 @@
-import Vue from 'vue'
-let eventBus = new Vue()
+import mitt from 'mitt'
+const eventBus = mitt()
 
 export default eventBus

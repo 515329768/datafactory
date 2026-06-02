@@ -809,7 +809,7 @@ export default {
 }
 .search-input {
   width: 180px;
-  /deep/ .el-input {
+  :deep(.el-input){
     input {
       height: 32px;
       line-height: 32px;

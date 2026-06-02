@@ -278,7 +278,7 @@ export default {
     padding: 0 50px 0 60px;
   }
 }
-/deep/ .el-table {
+:deep(.el-table){
   img {
     cursor: pointer;
     margin-left: 5px;

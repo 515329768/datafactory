@@ -3109,22 +3109,22 @@ export default {
   }
 }
 
-/deep/ .el-dropdown-menu__item {
+:deep(.el-dropdown-menu__item){
   text-align: center;
   .el-button--small {
     font-size: 14px;
   }
 }
-/deep/ .el-upload.el-upload--text {
+:deep(.el-upload.el-upload--text){
   position: absolute;
   top: 0;
   right: 60px;
 }
-/deep/ .el-upload-list.el-upload-list--text {
+:deep(.el-upload-list.el-upload-list--text){
   max-height: 160px;
   overflow: auto;
 }
-/deep/ .el-upload-list__item-name {
+:deep(.el-upload-list__item-name){
   width: 340px;
 }
 </style>

@@ -646,7 +646,7 @@ export default {
       margin-bottom: 15px;
     }
   }
-  /deep/ .el-form-item {
+  :deep(.el-form-item){
     .el-form-item__label {
       color: #333333;
     }

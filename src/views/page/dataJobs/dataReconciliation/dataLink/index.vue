@@ -180,7 +180,6 @@
               <template slot-scope="scope">
                 <el-icon style="font-size: 18px"><el-icon-loading /></el-icon>
                 <i
-                  v-else
                   @click="accessRefreshRow(scope.row)"
                   class="refresh-bill"
                 ></i>
@@ -298,7 +297,6 @@
               <template slot-scope="scope">
                 <el-icon><el-icon-loading /></el-icon>
                 <i
-                  v-else
                   @click="standardizationRefreshRow(scope.row)"
                   class="refresh-bill"
                 ></i>
@@ -424,7 +422,6 @@
               <template slot-scope="scope">
                 <el-icon style="font-size: 18px"><el-icon-loading /></el-icon>
                 <i
-                  v-else
                   @click="storageRefreshRow(scope.row)"
                   class="refresh-bill"
                 ></i>
@@ -571,7 +568,6 @@
               <template slot-scope="scope">
                 <el-icon style="font-size: 18px"><el-icon-loading /></el-icon>
                 <i
-                  v-else
                   @click="standardizationRefreshRow(scope.row)"
                   class="refresh-bill"
                 ></i>

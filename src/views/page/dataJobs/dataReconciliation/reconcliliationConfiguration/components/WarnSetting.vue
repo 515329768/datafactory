@@ -388,7 +388,7 @@ export default {
   .w-140 {
     width: 140px;
   }
-  /deep/ .data-resource-item .el-input {
+  :deep(.data-resource-item .el-input){
     width: 90%;
   }
   .ml-5 {

@@ -420,7 +420,7 @@ export default {
       background-size: cover;
     }
     .up {
-      background-image: url('~/dataProcessing/up.png');
+      background-image: url('~@/assets/image/dataProcessing/up.png');
       margin-right: 5px;
     }
     .down {
@@ -498,7 +498,7 @@ export default {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/deep/ .el-table__body-wrapper::-webkit-scrollbar {
+:deep(.el-table__body-wrapper::-webkit-scrollbar){
   width: 8px;
   height: 10px;
 }

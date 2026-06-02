@@ -1,5 +1,4 @@
-﻿import Vue from 'vue'
-import Router from 'vue-router'
+﻿import { createRouter, createWebHistory } from 'vue-router'
 import { stringifyQuery, parseQuery } from './utils/query'
 /* Layout */
 const _import = require('./_import_' + process.env.NODE_ENV) //获取组件的方法
@@ -10,7 +9,7 @@ import { getLoginInfo } from '@/api/login.js'
 import store from '@/store/index'
 import { routeArr } from './config'
 
-Vue.use(Router)
+// Router 4 uses createRouter(), no Vue.use() needed
 let fakeRouter = []
 var constantRouterMap = []
 
@@ -35,20 +34,18 @@ function _getLoginInfo() {
   })
 }
 
-const createRouter = () =>
-  new Router({
-    mode: 'history', // histroy、hash
-    base: '/governance/',
+const createNewRouter = () =>
+  createRouter({
+    history: createWebHistory('/governance/'),
     stringifyQuery: stringifyQuery, // 序列化query参数
     parseQuery: parseQuery, // 反序列化query参数
     scrollBehavior: () => ({
       y: 0,
     }),
-    fallback: true,
     routes: constantRouterMap,
   })
 
-const router = createRouter()
+const router = createNewRouter()
 
 function _getNewNavBarData() {
   return new Promise((resolve, reject) => {
@@ -125,7 +122,7 @@ function filterAsyncRouter(asyncRouterMap) {
 }
 
 export function resetRouter() {
-  const newRouter = createRouter()
+  const newRouter = createNewRouter()
   router.matcher = newRouter.matcher // reset router
 }
 export default router

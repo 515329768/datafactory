@@ -1873,7 +1873,7 @@ export default {
     }
   }
 }
-/deep/ .tableBuilding-switch.el-switch.is-disabled {
+:deep(.tableBuilding-switch.el-switch.is-disabled){
   margin-left: 10px;
   opacity: 1;
   .el-switch__core {

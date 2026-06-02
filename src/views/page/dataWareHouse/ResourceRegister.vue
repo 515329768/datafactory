@@ -2385,10 +2385,10 @@ export default {
   color: red !important;
 }
 
-/deep/ .el-tabs__nav-wrap::after {
+:deep(.el-tabs__nav-wrap::after){
   background-color: #e0e0e9;
 }
-/deep/ .el-tabs__item:not(.is-active) {
+:deep(.el-tabs__item:not(.is-active)){
   color: #818590;
 }
 </style>

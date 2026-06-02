@@ -330,7 +330,7 @@ export default {
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';
-/deep/ .el-tabs__nav-wrap::after {
+:deep(.el-tabs__nav-wrap::after){
   background-color: #e0e0e9;
 }
 .content-wrap {

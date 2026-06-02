@@ -694,7 +694,7 @@ export default {
     color: #00c2de;
   }
 }
-/deep/ .el-dropdown-menu__item {
+:deep(.el-dropdown-menu__item){
   text-align: center;
   .el-button--small {
     font-size: 14px;

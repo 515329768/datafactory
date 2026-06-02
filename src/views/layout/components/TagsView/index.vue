@@ -397,7 +397,7 @@ export default {
   }
 }
 // el-tab样式修改
-/deep/ .el-tabs.el-tabs--top {
+:deep(.el-tabs.el-tabs--top){
   .el-tabs__nav-scroll {
     height: 30px;
   }

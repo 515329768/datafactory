@@ -137,7 +137,7 @@ export default {
 .base-info {
   padding-top: 10px;
 }
-/deep/ .el-form-item {
+:deep(.el-form-item){
   .el-form-item__label,
   .el-form-item__content {
     line-height: 24px;

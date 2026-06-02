@@ -1026,7 +1026,7 @@ export default {
       .el-input {
         width: 232px;
       }
-      /deep/ .el-icon-search {
+      :deep(.el-icon-search){
         width: 46px;
         height: 32px;
         padding: 0;
@@ -1181,10 +1181,10 @@ export default {
   }
 }
 
-/deep/ .warehouse-box .warehouse-box-card:hover {
+:deep(.warehouse-box .warehouse-box-card:hover){
   transform: scale(1.03);
 }
-/deep/ .detail-dialog .el-dialog {
+:deep(.detail-dialog .el-dialog){
   width: 600px;
   min-width: 600px;
   height: 620px;

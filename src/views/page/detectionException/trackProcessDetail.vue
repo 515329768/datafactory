@@ -151,11 +151,13 @@
                         </div>
 
                         <div class="process-center">
-                          <el-icon style="color: #49d3a4"
+                          <el-icon
+                            v-if="subitem.status == 'FINISHED'"
+                            style="color: #49d3a4"
                             ><el-icon-success
                           /></el-icon>
                           <i v-else-if="subitem.status == 'ING'">
-                            <img src="~assets/image/wait.png" alt />
+                            <img src="~@/assets/image/wait.png" alt />
                           </i>
                           <p
                             style="color: #606266"
@@ -232,19 +234,19 @@
                                 <span v-else>未知</span>
                               </div>
                               <img
-                                src="~assets/image/exception.png"
+                                src="~@/assets/image/exception.png"
                                 alt
                                 v-if="subitem.result == 'PASS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~assets/image/unexception.png"
+                                src="~@/assets/image/unexception.png"
                                 alt
                                 v-else-if="subitem.result == 'MISS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~assets/image/unkown.png"
+                                src="~@/assets/image/unkown.png"
                                 alt
                                 v-else
                                 class="exception-icon"
@@ -259,7 +261,7 @@
                               "
                             >
                               <div class="wait-icon">
-                                <img src="~assets/image/wait.gif" alt />
+                                <img src="~@/assets/image/wait.gif" alt />
                               </div>
                             </el-card>
                             <el-card shadow="never" v-else>
@@ -312,19 +314,19 @@
                                 <span v-else>未知</span>
                               </div>
                               <img
-                                src="~assets/image/exception.png"
+                                src="~@/assets/image/exception.png"
                                 alt
                                 v-if="subitem.result == 'PASS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~assets/image/unexception.png"
+                                src="~@/assets/image/unexception.png"
                                 alt
                                 v-if="subitem.result == 'MISS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~assets/image/unkown.png"
+                                src="~@/assets/image/unkown.png"
                                 alt
                                 v-else
                                 class="exception-icon"
@@ -1017,7 +1019,7 @@ h3.title {
         .arrow {
           width: 61px;
           height: 13px;
-          background: url(~assets/image/arrow.png);
+          background: url(~@/assets/image/arrow.png);
           display: inline-block;
         }
       }

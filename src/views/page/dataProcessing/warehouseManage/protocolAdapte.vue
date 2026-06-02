@@ -280,7 +280,7 @@ export default {
   text-align: right;
   margin-right: 5px;
 }
-/deep/ .el-table .cell {
+:deep(.el-table .cell){
   .el-form-item.el-form-item--mini {
     margin-top: 0px !important;
     margin-bottom: 0px !important;

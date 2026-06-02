@@ -415,11 +415,11 @@ export default {
     border-radius: 4px;
     overflow: scroll;
   }
-  /deep/ .el-tabs__nav-wrap::after {
+  :deep(.el-tabs__nav-wrap::after){
     background-color: #e0e0e9;
   }
 
-  /deep/ .el-tabs.el-tabs--top {
+  :deep(.el-tabs.el-tabs--top){
     height: calc(100% - 15px);
     .el-tabs__content {
       height: calc(100% - 32px);

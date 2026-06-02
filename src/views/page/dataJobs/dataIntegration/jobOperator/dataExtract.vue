@@ -2109,13 +2109,13 @@ export default {
   .active-map {
     color: #00c2de !important;
   }
-  /deep/ .indexLabel {
+  :deep(.indexLabel){
     color: #00c2de !important;
   }
-  /deep/ .jtk-endpoint {
+  :deep(.jtk-endpoint){
     cursor: pointer !important;
   }
-  /deep/ .jtk-connector.jtk-hover {
+  :deep(.jtk-connector.jtk-hover){
     cursor: pointer !important;
   }
 }
@@ -2154,7 +2154,7 @@ export default {
   }
 }
 
-/deep/ .el-tabs.el-tabs--card.el-tabs--top {
+:deep(.el-tabs.el-tabs--card.el-tabs--top){
   height: 32px;
   & > .el-tabs__header {
     background-color: #e2e6ed;
@@ -2211,7 +2211,7 @@ export default {
     padding: 0;
   }
 }
-/deep/ .type-tabs.el-tabs.el-tabs--top {
+:deep(.type-tabs.el-tabs.el-tabs--top){
   height: 42px;
   .el-tabs__header {
     padding-left: 0;
@@ -2229,14 +2229,14 @@ export default {
     padding: 0;
   }
 }
-/deep/ .el-select__tags-text {
+:deep(.el-select__tags-text){
   max-width: 88px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   display: inline-block;
 }
-/deep/ .el-tag__close.el-icon-close {
+:deep(.el-tag__close.el-icon-close){
   top: -6px;
 }
 </style>

@@ -423,7 +423,7 @@ export default {
   color: #00c2de;
 }
 
-/deep/ .el-table .cell {
+:deep(.el-table .cell){
   white-space: nowrap;
 }
 </style>

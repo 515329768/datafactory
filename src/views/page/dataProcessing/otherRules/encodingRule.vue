@@ -801,13 +801,13 @@ export default {
   -ms-flex-pack: justify;
   justify-content: space-between;
 }
-/deep/ .el-form-item__label {
+:deep(.el-form-item__label){
   text-align: right;
 }
-/deep/ .el-select__tags-text {
+:deep(.el-select__tags-text){
   white-space: pre-wrap;
 }
-/deep/ .el-tag--mini {
+:deep(.el-tag--mini){
   height: auto;
   padding: 0 5px;
   line-height: 19px;

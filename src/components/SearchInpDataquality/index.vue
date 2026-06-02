@@ -91,7 +91,7 @@ export default {
 </style>
 
 <style lang="scss" scoped>
-/deep/ .search-input {
+:deep(.search-input){
   width: 200px;
   .el-input {
     input {

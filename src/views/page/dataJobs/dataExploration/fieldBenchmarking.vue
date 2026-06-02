@@ -535,10 +535,10 @@ export default {
     .target_table .not-match-class {
       color: #00c2de;
     }
-    /deep/ .endpoint_dotStyle {
+    :deep(.endpoint_dotStyle){
       cursor: pointer !important;
     }
-    /deep/ .jtk-connector.jtk-hover {
+    :deep(.jtk-connector.jtk-hover){
       cursor: pointer !important;
     }
   }

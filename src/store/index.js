@@ -6,8 +6,7 @@
  * @Description:
  * @FilePath: \governance\src\store\index.js
  */
-import Vue from 'vue'
-import Vuex from 'vuex'
+import { createStore } from 'vuex'
 import user from './modules/user'
 import common from './modules/common'
 import getters from './getters'
@@ -18,8 +17,7 @@ import tagsView from './modules/tagsView'
 import dataAccess from './modules/dataAccess'
 import dataStandardDefinition from './modules/dataStandardDefinition'
 
-Vue.use(Vuex)
-const store = new Vuex.Store({
+const store = createStore({
   modules: {
     app,
     settings,

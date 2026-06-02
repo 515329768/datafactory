@@ -259,7 +259,7 @@ export default {
   }
 }
 
-/deep/ .el-collapse {
+:deep(.el-collapse){
   border: none;
   .el-collapse-item {
     margin-bottom: 5px;

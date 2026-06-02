@@ -329,18 +329,18 @@ export default {
   border-bottom: 1px solid #e4e7ed;
   padding: 10px 20px 5px 20px;
   background-color: #fafbfc;
-  /deep/ .el-checkbox__input {
+  :deep(.el-checkbox__input){
     display: none;
   }
-  /deep/ .el-checkbox__label {
+  :deep(.el-checkbox__label){
     padding-left: 4px;
     padding-top: 4px;
   }
-  /deep/ .el-checkbox.is-bordered + .el-checkbox.is-bordered {
+  :deep(.el-checkbox.is-bordered + .el-checkbox.is-bordered){
     margin-left: 0px;
     margin-bottom: 15px;
   }
-  /deep/ .el-checkbox.is-bordered.el-checkbox--mini {
+  :deep(.el-checkbox.is-bordered.el-checkbox--mini){
     border-radius: 0px;
   }
 }

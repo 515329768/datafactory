@@ -980,20 +980,20 @@ export default {
       min-height: 32px;
     }
   }
-  /deep/ .el-checkbox-group > .el-checkbox {
+  :deep(.el-checkbox-group > .el-checkbox){
     padding: 6px 20px;
   }
-  /deep/ .el-checkbox.is-checked .el-checkbox__label {
+  :deep(.el-checkbox.is-checked .el-checkbox__label){
     color: #00c2de;
   }
-  /deep/ .el-checkbox__label {
+  :deep(.el-checkbox__label){
     font-size: 14px;
     color: #595959;
     &:hover {
       color: #00c2de;
     }
   }
-  /deep/ .el-tabs--border-card {
+  :deep(.el-tabs--border-card){
     box-shadow: none;
     -webkit-box-shadow: none;
     border: none;
@@ -1031,7 +1031,7 @@ export default {
       }
     }
   }
-  /deep/ .openTab .el-tabs__header {
+  :deep(.openTab .el-tabs__header){
     border-bottom: 1px solid #00c2de;
   }
   .search-bar {

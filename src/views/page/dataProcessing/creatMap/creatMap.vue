@@ -863,14 +863,14 @@ export default {
 .rule-upload {
   display: flex;
   justify-content: flex-start;
-  /deep/ .el-input--small .el-input__inner {
+  :deep(.el-input--small .el-input__inner){
     border-radius: 4px 0 0 4px;
   }
-  /deep/ .el-button--small {
+  :deep(.el-button--small){
     width: 100px;
     border-radius: 0 3px 3px 0;
   }
-  /deep/ .el-upload--text {
+  :deep(.el-upload--text){
     border: none;
     display: inline-block;
     width: auto;

@@ -1330,7 +1330,7 @@ export default {
     margin-bottom: 0px !important;
   }
 }
-/deep/ .fieldProcessRule .el-tabs__header {
+:deep(.fieldProcessRule .el-tabs__header){
   padding: 0;
   margin-right: 0px;
 }

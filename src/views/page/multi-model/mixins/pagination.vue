@@ -143,7 +143,7 @@ export default {
   color: #303133;
   cursor: pointer;
 }
-/deep/ .el-input--small .el-input__inner {
+:deep(.el-input--small .el-input__inner){
   width: 46px;
   height: 22px;
   line-height: 22px;

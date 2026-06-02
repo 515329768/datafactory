@@ -654,13 +654,13 @@ export default {
   // background-color: #9fa6b8;
   background-color: #c6ccdd;
 }
-/deep/ .el-collapse {
+:deep(.el-collapse){
   height: calc(100% - 87px);
   border-top: none;
   border-bottom: none;
   overflow: auto;
 }
-/deep/ .el-collapse-item__header {
+:deep(.el-collapse-item__header){
   position: relative;
   border-bottom: none;
   background-color: #f1f2f6 !important;
@@ -670,7 +670,7 @@ export default {
     display: none;
   }
 }
-/deep/ .el-collapse-item__wrap {
+:deep(.el-collapse-item__wrap){
   border-bottom: none;
   .el-collapse-item__content {
     margin: 0 90px 0 50px;
@@ -678,7 +678,7 @@ export default {
     background-color: #e9ecf2;
   }
 }
-/deep/ .el-tabs__nav-wrap::after {
+:deep(.el-tabs__nav-wrap::after){
   background-color: #e0e0e9;
 }
 </style>

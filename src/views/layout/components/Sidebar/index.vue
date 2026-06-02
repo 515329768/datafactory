@@ -75,7 +75,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-/deep/ .scrollbar-wrapper.el-scrollbar__wrap {
+:deep(.scrollbar-wrapper.el-scrollbar__wrap){
   height: calc(100% - 30px) !important;
 }
 .fold-btn {

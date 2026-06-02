@@ -1218,17 +1218,17 @@ export default {
   .checkbox-line {
     margin: 0 0 15px 120px;
   }
-  /deep/ .el-tabs__nav-wrap::after {
+  :deep(.el-tabs__nav-wrap::after){
     background-color: #e0e0e9;
   }
-  /deep/ .cluster-switch.el-switch.is-disabled {
+  :deep(.cluster-switch.el-switch.is-disabled){
     margin-left: 10px;
     opacity: 1;
     .el-switch__core {
       cursor: pointer;
     }
   }
-  /deep/ .el-input-number.is-controls-right .el-input__inner {
+  :deep(.el-input-number.is-controls-right .el-input__inner){
     text-align: left;
   }
 }

@@ -6,8 +6,9 @@
  * @Description:
  * @FilePath: \governance\src\main.js
  */
-import Vue from 'vue'
-import './plugins/element.js'
+import { createApp } from 'vue'
+import { setupElement } from './plugins/element.js'
+import { setupAxios } from './plugins/axios.js'
 //  reset CSS
 import 'normalize.css/normalize.css'
 import './assets/iconfont/iconfont.css'
@@ -18,7 +19,6 @@ import App from './App.vue'
 import '@/utils/global' //全局
 import router from './router'
 import store from './store'
-import './plugins/axios'
 import deepcopy from 'deepcopy/dist/deepcopy.min.js' // 深拷贝工具
 import eventBus from './utils/eventBus'
 import scrollSelect from './utils/scrollSelect'
@@ -31,7 +31,6 @@ import components from '@/components/index.js'
 import VueQuillEditor from 'vue-quill-editor'
 
 import VueClipboard from 'vue-clipboard2'
-Vue.use(VueClipboard)
 
 // ------------------------------------------------------------------
 // 之前vue2的相关依赖
@@ -39,46 +38,52 @@ import Echarts from 'echarts'
 import swiper from 'vue-awesome-swiper'
 import 'swiper/dist/css/swiper.css'
 
-Vue.use(swiper)
-Vue.prototype.$echarts = Echarts
 import 'echarts-liquidfill'
 import '@/styles/echarts-map.scss'
 
 // jsPlumb
 import jsPlumb from 'jsplumb'
-Vue.prototype.$jsPlumb = jsPlumb.jsPlumb
 // form-create
 import formCreate from '@form-create/element-ui'
-Vue.use(formCreate)
 // htmlToPdf
 import htmlToPdf from '@/utils/htmlToPdf'
-Vue.use(htmlToPdf)
+import { setupIcons } from '@/icons' // icon
 
-const install = function (Vue) {
-  Vue.directive('scroll-select', scrollSelect)
-}
+const app = createApp(App)
 
-window['scroll-select'] = scrollSelect
-Vue.use(install)
+// Element Plus
+setupElement(app)
 
-scrollSelect.install = install
-export default scrollSelect
+// Axios
+setupAxios(app)
 
-Vue.config.productionTip = false
-Vue.prototype.$deepcopy = deepcopy
-Vue.prototype.$bus = eventBus
-Vue.use(webWorker)
-Vue.use(components)
-Vue.use(VueQuillEditor /* { default global options } */)
-Vue.config.devtools = true
+// Icons
+setupIcons(app)
 
-import '@/icons' // icon
-//function stop() {
-//  return false;
-//}
-//document.oncontextmenu = stop;
-new Vue({
-  router,
-  store,
-  render: (h) => h(App),
-}).$mount('#app')
+// Directives
+app.directive('scroll-select', scrollSelect)
+
+// Global properties
+app.config.globalProperties.$echarts = Echarts
+app.config.globalProperties.$jsPlumb = jsPlumb.jsPlumb
+app.config.globalProperties.$deepcopy = deepcopy
+app.config.globalProperties.$bus = eventBus
+app.config.devtools = true
+
+// Router & Store
+app.use(router)
+app.use(store)
+
+// Plugins (try app.use; some Vue2 plugins may need fallback)
+try { app.use(VueClipboard) } catch (e) { console.warn('VueClipboard:', e) }
+try { app.use(swiper) } catch (e) { console.warn('swiper:', e) }
+try { app.use(formCreate) } catch (e) { console.warn('formCreate:', e) }
+app.use(htmlToPdf)
+try { app.use(webWorker) } catch (e) { console.warn('webWorker:', e) }
+app.use(components)
+try { app.use(VueQuillEditor) } catch (e) { console.warn('VueQuillEditor:', e) }
+
+// Store app reference for legacy Vue 2 compat code
+window.__vue_app__ = app
+
+app.mount('#app')

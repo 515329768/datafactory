@@ -1505,20 +1505,20 @@ export default {
 
 <style lang="scss" scoped>
 @import './jobOperator.scss';
-.el-table /deep/ .selectText .cell .el-checkbox__inner {
+.el-table :deep(.selectText .cell .el-checkbox__inner){
   margin-left: -30px;
   position: relative;
 }
-.el-table /deep/ .selectText .cell:before {
+.el-table :deep(.selectText .cell:before){
   content: '输出';
   position: absolute;
   right: 10px;
 }
-.el-table /deep/ .selectText2 .cell .el-checkbox__inner {
+.el-table :deep(.selectText2 .cell .el-checkbox__inner){
   margin-left: -55px;
   position: relative;
 }
-.el-table /deep/ .selectText2 .cell:before {
+.el-table :deep(.selectText2 .cell:before){
   content: '是否选择';
   position: absolute;
   right: 8px;

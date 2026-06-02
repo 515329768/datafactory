@@ -863,13 +863,13 @@ export default {
     }
   }
   .input-wrap {
-    /deep/ .el-input__suffix {
+    :deep(.el-input__suffix){
       right: 10px;
     }
   }
 }
 .input-tree {
-  /deep/ .el-tree-node__content {
+  :deep(.el-tree-node__content){
     height: 32px;
   }
 }

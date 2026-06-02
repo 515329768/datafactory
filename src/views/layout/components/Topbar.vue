@@ -365,7 +365,7 @@ export default {
 
 <style lang="scss" scoped>
 .set-avator .downloadBtn {
-  background: url(~assets/image/nav/download.png) no-repeat;
+  background: url(~@/assets/image/nav/download.png) no-repeat;
   width: 23px;
   height: 18px;
 }
@@ -379,13 +379,13 @@ export default {
   text-align: center;
   font-size: 18px;
 }
-/deep/ .el-dropdown-menu__item {
+:deep(.el-dropdown-menu__item){
   border: 1px solid transparent;
 }
-/deep/ .el-dropdown-menu__item:not(.is-disabled):hover {
+:deep(.el-dropdown-menu__item:not(.is-disabled):hover){
   border: 1px solid #00c2de;
 }
-/deep/ .el-dialog {
+:deep(.el-dialog){
   min-width: 400px !important;
 }
 </style>

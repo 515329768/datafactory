@@ -216,13 +216,13 @@ export default {
   .w-200 {
     width: 200px;
   }
-  /deep/ .from-date-picker {
+  :deep(.from-date-picker){
     width: 230px;
   }
-  /deep/ .form-search {
+  :deep(.form-search){
     width: 150px;
   }
-  /deep/ .el-range-separator {
+  :deep(.el-range-separator){
     color: #818590;
   }
   .right {

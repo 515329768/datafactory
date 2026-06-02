@@ -295,9 +295,10 @@
 
 <script>
 import { Close as ElIconClose, Plus as ElIconPlus } from '@element-plus/icons'
-import Vue from 'vue'
 import { Split } from 'iview'
-Vue.component('Split', Split)
+if (window.__vue_app__) {
+  window.__vue_app__.component('Split', Split)
+}
 import 'iview/dist/styles/iview.css'
 import isEqual from 'lodash/isEqual'
 import cloneDeep from 'lodash/cloneDeep'
@@ -2708,7 +2709,7 @@ export default {
   .slot-label {
     user-select: none;
   }
-  /deep/ .headTab {
+  :deep(.headTab){
     position: relative;
     height: 100%;
     .el-tabs__header.is-top {
@@ -2792,7 +2793,7 @@ export default {
     .el-input {
       width: 220px;
     }
-    .el-input /deep/ {
+    .el-input  {
       .el-input-group__append,
       .el-input-group__prepend {
         padding: 0 6px;
@@ -2805,7 +2806,7 @@ export default {
       }
     }
   }
-  /deep/ .node-right-menu {
+  :deep(.node-right-menu){
     border: 1px solid #e2e2e2;
     border-radius: 4px;
     color: #545454;
@@ -2841,22 +2842,22 @@ export default {
     z-index: 11;
   }
   // split
-  /deep/ .bottom-pane.ivu-split-pane {
+  :deep(.bottom-pane.ivu-split-pane){
     margin-left: 6px;
     z-index: 9;
   }
-  /deep/ .ivu-split-trigger.ivu-split-trigger-horizontal {
+  :deep(.ivu-split-trigger.ivu-split-trigger-horizontal){
     background-color: #f0f2f8;
     border: 1px solid #f0f2f8;
     margin-left: 6px;
   }
-  /deep/ .ivu-split-trigger-bar-con.horizontal {
+  :deep(.ivu-split-trigger-bar-con.horizontal){
     background-color: #f0f2f8;
     .ivu-split-trigger-bar {
       background-color: #f0f2f8;
     }
   }
-  /deep/ .top-pane.ivu-split-pane {
+  :deep(.top-pane.ivu-split-pane){
     background-color: #f0f2f8;
   }
 }

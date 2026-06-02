@@ -2469,7 +2469,7 @@ export default {
   .el-icon-view {
     margin-left: 10px;
   }
-  /deep/ .el-table .cell {
+  :deep(.el-table .cell){
     padding-top: 4px;
     padding-bottom: 4px;
   }
@@ -2485,7 +2485,7 @@ export default {
   .el-input-number.el-input-number--small.is-without-controls {
     margin: 0 5px;
   }
-  /deep/ .el-tabs .el-tabs__content {
+  :deep(.el-tabs .el-tabs__content){
     padding-top: 15px;
   }
 }

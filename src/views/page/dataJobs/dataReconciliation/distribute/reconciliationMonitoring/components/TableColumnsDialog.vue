@@ -145,7 +145,7 @@ export default {
 
 <style lang="scss" scoped>
 .table-columns-dialog {
-  /deep/ .el-dialog__body {
+  :deep(.el-dialog__body){
     padding: 5px 15px;
   }
   .tip {
@@ -158,7 +158,7 @@ export default {
   .draggable-item {
     margin: 2px 0;
   }
-  /deep/ .el-checkbox__input.is-disabled + span.el-checkbox__label {
+  :deep(.el-checkbox__input.is-disabled + span.el-checkbox__label){
     color: #00c2de;
     cursor: pointer;
   }

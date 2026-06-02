@@ -725,12 +725,12 @@ export default {
   width: 20px;
   left: 20px;
   height: 20px;
-  background-image: url(~assets/image/fix.png);
+  background-image: url(~@/assets/image/fix.png);
   background-size: 100%;
   cursor: pointer;
 }
 .fixed-btn.fixd {
-  background-image: url(~assets/image/fixed.png);
+  background-image: url(~@/assets/image/fixed.png);
 }
 .dataNameClass {
   color: $mainColor;

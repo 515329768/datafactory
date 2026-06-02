@@ -444,7 +444,7 @@ export default {
   .w-100 {
     width: 100px;
   }
-  /deep/ .data-resource-item .el-input {
+  :deep(.data-resource-item .el-input){
     width: 90%;
   }
   .ml-5 {
@@ -454,20 +454,20 @@ export default {
   .custom-radio-group {
     display: block;
     width: 100%;
-    /deep/ .el-radio {
+    :deep(.el-radio){
       display: flex;
       align-items: center;
       flex-direction: row;
       justify-content: flex-start;
     }
-    /deep/ .el-radio__label {
+    :deep(.el-radio__label){
       display: flex;
       align-items: center;
       flex-direction: row;
       justify-content: flex-start;
     }
 
-    /deep/ .el-radio__input {
+    :deep(.el-radio__input){
       margin-bottom: 12px;
     }
   }

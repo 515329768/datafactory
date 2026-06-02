@@ -585,7 +585,7 @@ export default {
 
 <style lang="scss" scoped>
 .dialog-quote {
-  /deep/ .el-form-item {
+  :deep(.el-form-item){
     margin-bottom: 20px !important;
   }
 }

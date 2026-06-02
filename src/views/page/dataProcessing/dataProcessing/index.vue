@@ -1057,7 +1057,7 @@ export default {
   margin-top: 20px;
 }
 
-/deep/ .el-card__header {
+:deep(.el-card__header){
   padding: 4px 0;
   text-align: center;
   background-color: #f0f1f2;
@@ -1119,7 +1119,7 @@ export default {
   }
 }
 
-.card-style /deep/ .el-card__body {
+.card-style :deep(.el-card__body){
   padding: 10px;
 }
 </style>

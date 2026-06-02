@@ -226,7 +226,7 @@ export default {
       cursor: pointer;
     }
   }
-  /deep/ .el-tabs__header {
+  :deep(.el-tabs__header){
     padding: 0 15px;
   }
 }
@@ -242,7 +242,7 @@ export default {
   justify-content: center;
   align-items: center;
 }
-/deep/ .el-tabs__nav-wrap::after {
+:deep(.el-tabs__nav-wrap::after){
   background-color: #e0e0e9;
 }
 </style>

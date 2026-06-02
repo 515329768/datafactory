@@ -671,7 +671,7 @@ export default {
   padding-right: 5px;
   overflow-y: auto;
 
-  /deep/ .el-form-item {
+  :deep(.el-form-item){
     .el-form-item__label {
       color: #333;
     }

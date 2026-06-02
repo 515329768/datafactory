@@ -167,7 +167,7 @@ export default {
     }
   }
   // tabs 样式
-  /deep/ .el-tabs__header {
+  :deep(.el-tabs__header){
     padding: 0 !important;
   }
   .basic-configuration-submit {

@@ -902,7 +902,7 @@ export default {
   color: #00c2de;
   cursor: pointer;
 }
-/deep/ .el-button.el-button--default.el-button--small.is-plain {
+:deep(.el-button.el-button--default.el-button--small.is-plain){
   width: 80px;
 }
 

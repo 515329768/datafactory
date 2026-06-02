@@ -2250,20 +2250,20 @@ export default {
     align-items: center;
     justify-content: space-between;
   }
-  /deep/ .source-table .el-table__empty-block {
+  :deep(.source-table .el-table__empty-block){
     min-height: 40px;
     .el-table__empty-text {
       line-height: 40px;
     }
   }
 }
-/deep/ .el-dropdown-menu__item {
+:deep(.el-dropdown-menu__item){
   text-align: center;
   .el-button--small {
     font-size: 14px;
   }
 }
-/deep/ .el-table .warning-row {
+:deep(.el-table .warning-row){
   background: oldlace;
 }
 </style>

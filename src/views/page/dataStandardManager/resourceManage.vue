@@ -2613,11 +2613,11 @@ export default {
     }
     .data-info-list {
       padding: 0 8px;
-      /deep/ .el-form-item__label {
+      :deep(.el-form-item__label){
         color: #818590;
       }
-      /deep/ .el-input__inner,
-      /deep/ .el-textarea__inner {
+      :deep(.el-input__inner),
+      :deep(.el-textarea__inner){
         border-radius: 4px;
         color: #595959;
       }
@@ -2666,11 +2666,11 @@ export default {
   background-color: #fff;
 }
 
-/deep/ .el-tabs__nav-wrap::after {
+:deep(.el-tabs__nav-wrap::after){
   background-color: #e0e0e9;
 }
 .data-table-wrap {
-  /deep/ .el-tabs__header {
+  :deep(.el-tabs__header){
     padding: 0;
   }
 }

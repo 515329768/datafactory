@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import { Message } from "element-ui";
+import { ElMessage as Message } from 'element-plus'
 import { getDataAccessWeekIncrease } from "@/api/dataBigscreen";
 export default {
   name: "AccessWeekIncrease",
@@ -265,7 +265,7 @@ export default {
     },
   },
 };
-</>
+</script>
 <style lang="scss" scoped>
 .detail-box {
   height: 3rem;
@@ -275,4 +275,3 @@ export default {
   }
 }
 </style>
-</script>

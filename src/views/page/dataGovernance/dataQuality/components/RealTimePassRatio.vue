@@ -504,7 +504,7 @@ export default {
       color: #00de7d;
     }
   }
-  /deep/ .el-table__empty-text {
+  :deep(.el-table__empty-text){
     width: 100%;
   }
 }

@@ -629,11 +629,11 @@ export default {
     padding: 0 50px 0 60px;
   }
 
-  /deep/ .el-input__inner {
+  :deep(.el-input__inner){
     background-color: #ebeef7;
     border-color: #aaaaaa;
   }
-  /deep/ .el-pagination {
+  :deep(.el-pagination){
     .el-input__inner {
       border-color: #cccccc;
     }

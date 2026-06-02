@@ -14,6 +14,7 @@ module.exports = defineConfig({
     },
   },
   configureWebpack: {
+    devtool: 'eval',
     resolve: {
       alias: {
         '@element-plus/icons': '@element-plus/icons-vue',

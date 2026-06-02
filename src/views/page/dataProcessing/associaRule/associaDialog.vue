@@ -811,7 +811,7 @@ export default {
     border-bottom: 1px solid #e4e7ed;
   }
 }
-/deep/ .el-form {
+:deep(.el-form){
   // border: 1px solid red;
 }
 
@@ -821,7 +821,7 @@ export default {
   width: 16px;
   height: 16px;
   margin-left: 12px;
-  /deep/ .el-select {
+  :deep(.el-select){
     width: 220px;
     display: flex;
     flex: 0 0 200;
@@ -845,7 +845,7 @@ export default {
     background-repeat: no-repeat;
   }
 }
-/deep/ .el-form-item {
+:deep(.el-form-item){
   margin-bottom: 8px;
 }
 

@@ -534,17 +534,17 @@ export default {
 
 <style lang="scss" scoped>
 @import './jobOperator.scss';
-.el-table /deep/ .selectText .cell .el-checkbox__inner {
+.el-table :deep(.selectText .cell .el-checkbox__inner){
   margin-left: -30px;
   position: relative;
 }
-.el-table /deep/ .selectText .cell:before {
+.el-table :deep(.selectText .cell:before){
   content: '输出';
   position: absolute;
   right: 10px;
 }
 // 多选文字超出隐藏
-/deep/ .el-select .el-select__tags > span {
+:deep(.el-select .el-select__tags > span){
   width: 100%;
   .el-tag.el-tag--info {
     width: 100%;

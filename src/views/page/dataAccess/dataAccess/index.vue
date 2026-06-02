@@ -1305,7 +1305,7 @@ export default {
     background-color: #f2ab46;
   }
 
-  /deep/ .el-dropdown-menu__item {
+  :deep(.el-dropdown-menu__item){
     text-align: center;
   }
   .cursor-not-allow + .cursor-not-allow {
@@ -1339,7 +1339,7 @@ export default {
   padding: 20px 40px 20px 20px;
 }
 
-/deep/ .zlz-dialog .el-dialog {
+:deep(.zlz-dialog .el-dialog){
   width: 600px;
   min-width: 600px;
   height: 620px;

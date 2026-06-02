@@ -626,23 +626,23 @@ export default {
   padding-top: 10px;
 }
 
-/deep/ .el-collapse-item__header {
+:deep(.el-collapse-item__header){
   border: none;
   height: 0;
 }
-/deep/ .el-collapse-item__arrow {
+:deep(.el-collapse-item__arrow){
   display: none;
 }
-/deep/ .el-collapse {
+:deep(.el-collapse){
   border: none;
 }
-/deep/ .el-collapse-item__wrap {
+:deep(.el-collapse-item__wrap){
   border: none;
 }
-/deep/ .el-collapse-item {
+:deep(.el-collapse-item){
   border: none;
 }
-/deep/ .el-collapse-item__content {
+:deep(.el-collapse-item__content){
   padding-bottom: 10px;
 }
 </style>

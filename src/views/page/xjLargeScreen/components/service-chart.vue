@@ -242,7 +242,7 @@ export default {
       flex-direction: column;
     }
 
-    /deep/ .el-carousel__indicators {
+    :deep(.el-carousel__indicators){
       display: none;
     }
   }

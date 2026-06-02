@@ -1505,7 +1505,7 @@ export default {
       margin-right: 5px;
     }
   }
-  /deep/ .el-table .cell {
+  :deep(.el-table .cell){
     padding-top: 4px;
     padding-bottom: 4px;
   }
@@ -1521,13 +1521,13 @@ export default {
     background-color: #dbdce1;
     margin: 5px -15px;
   }
-  /deep/ .data-set .el-dialog {
+  :deep(.data-set .el-dialog){
     min-width: 400px !important;
     .el-row {
       margin: 10px 0;
     }
   }
-  /deep/ .el-radio-button:focus:not(.is-focus):not(:active):not(.is-disabled) {
+  :deep(.el-radio-button:focus:not(.is-focus):not(:active):not(.is-disabled)){
     box-shadow: none;
   }
 }

@@ -374,14 +374,14 @@ export default {
     }
   }
 }
-/deep/ .el-table {
+:deep(.el-table){
   img {
     cursor: pointer;
     margin-left: 5px;
     vertical-align: middle;
   }
 }
-/deep/ .el-table__empty-text {
+:deep(.el-table__empty-text){
   width: 100%;
 }
 </style>

@@ -1258,19 +1258,19 @@ export default {
   .active-map {
     color: #00c2de !important;
   }
-  /deep/ .endpoint_dotStyle {
+  :deep(.endpoint_dotStyle){
     cursor: pointer !important;
   }
-  /deep/ .jtk-connector.jtk-hover {
+  :deep(.jtk-connector.jtk-hover){
     cursor: pointer !important;
   }
 }
 
-.el-table /deep/ .selectText .cell .el-checkbox__inner {
+.el-table :deep(.selectText .cell .el-checkbox__inner){
   margin-left: -30px;
   position: relative;
 }
-.el-table /deep/ .selectText .cell:before {
+.el-table :deep(.selectText .cell:before){
   content: '输出';
   position: absolute;
   right: 10px;

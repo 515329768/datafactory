@@ -239,11 +239,11 @@ export default {
   line-height: 14px;
 }
 // el-tree
-/deep/ .el-tree {
+:deep(.el-tree){
   height: 100%;
   overflow: scroll;
 }
-/deep/ .el-tree-node__content {
+:deep(.el-tree-node__content){
   height: 32px;
   color: #333333;
   margin-bottom: 1px;
@@ -252,32 +252,32 @@ export default {
     color: #ffffff;
   }
 }
-/deep/
+
   .el-tree--highlight-current
   .el-tree-node.is-current
   > .el-tree-node__content {
   background-color: #7fe0ee;
   color: #ffffff;
 }
-/deep/ .expanded.el-tree-node__expand-icon.el-icon-caret-right {
+:deep(.expanded.el-tree-node__expand-icon.el-icon-caret-right){
   color: #ffffff;
 }
-/deep/ .el-tree-node__expand-icon.el-icon-caret-right:not(.is-leaf) {
+:deep(.el-tree-node__expand-icon.el-icon-caret-right:not(.is-leaf)){
   color: #ffffff;
 }
-/deep/.el-tree.tree > .el-tree-node > .el-tree-node__content {
+:deep(.el-tree.tree > .el-tree-node > .el-tree-node__content){
   height: 45px;
   background-color: #00c2de;
   color: #ffffff;
 }
-/deep/ .el-tree-node__expand-icon {
+:deep(.el-tree-node__expand-icon){
   position: absolute;
   right: 4%;
 }
-/deep/ .el-icon-caret-right:before {
+:deep(.el-icon-caret-right:before){
   content: '\E6E0';
 }
-/deep/ .custom-tree-node {
+:deep(.custom-tree-node){
   padding-left: 20px;
 }
 

@@ -1196,18 +1196,18 @@ export default {
   justify-content: space-between;
   margin: 15px 0;
 }
-/deep/ .el-list-enter-active,
-/deep/ .el-list-leave-active {
+:deep(.el-list-enter-active),
+:deep(.el-list-leave-active){
   transition: none;
 }
-/deep/ .el-list-enter,
-/deep/ .el-list-leave-active {
+:deep(.el-list-enter),
+:deep(.el-list-leave-active){
   opacity: 0;
 }
-/deep/ .el-upload-list {
+:deep(.el-upload-list){
   height: 40px;
 }
-.fileimport /deep/.el-upload--text {
+.fileimport :deep(.el-upload--text){
   width: auto;
   height: auto;
   border: 0;
@@ -1221,7 +1221,7 @@ export default {
   font-size: 16px;
   font-weight: 700;
 }
-.formattable /deep/.el-form-item__error {
+.formattable :deep(.el-form-item__error){
   line-height: 0.5px;
 }
 .rule-upload {
@@ -1230,7 +1230,7 @@ export default {
   float: right;
   margin-left: 5px;
 }
-/deep/ .el-table__empty-block {
+:deep(.el-table__empty-block){
   border-top: 1px solid #dbdce1;
 }
 </style>

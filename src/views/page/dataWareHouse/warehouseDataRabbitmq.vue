@@ -2161,7 +2161,7 @@ export default {
       .el-input {
         vertical-align: top;
       }
-      /deep/ .el-input input {
+      :deep(.el-input input){
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
       }
@@ -2170,7 +2170,7 @@ export default {
         border-top-left-radius: 0;
         border-bottom-left-radius: 0;
         padding: 5px 12px;
-        /deep/ .el-icon-search:before {
+        :deep(.el-icon-search:before){
           font-size: 20px;
         }
       }

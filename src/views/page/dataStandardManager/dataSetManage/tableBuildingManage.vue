@@ -1126,7 +1126,7 @@ export default {
     cursor: pointer;
   }
 }
-/deep/ .tableBuilding-switch.el-switch.is-disabled {
+:deep(.tableBuilding-switch.el-switch.is-disabled){
   margin-left: 10px;
   opacity: 1;
   .el-switch__core {
@@ -1134,7 +1134,7 @@ export default {
   }
 }
 
-/deep/ tr.el-table__row.bgf8f9fc {
+:deep(tr.el-table__row.bgf8f9fc){
   color: red;
 }
 

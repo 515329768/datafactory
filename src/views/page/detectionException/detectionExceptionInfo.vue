@@ -131,7 +131,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.recordCompletion"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -143,7 +143,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.inceptRealTime"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -155,7 +155,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.attributeCompleteness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -167,7 +167,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.rangeValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -180,7 +180,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.formatValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -193,7 +193,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.logicValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -304,7 +304,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.fieldUniqueness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -316,7 +316,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.primaykeyUniqueness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -329,7 +329,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.attributeCompleteness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -342,7 +342,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.rangeValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -355,7 +355,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.formatValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -368,7 +368,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.logicValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>
@@ -381,7 +381,7 @@
               show-overflow-tooltip
             >
               <template slot-scope="scope">
-                <el-icon><el-icon-check /></el-icon>
+                <el-icon v-if="scope.row.businessRationality"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
             </el-table-column>

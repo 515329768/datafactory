@@ -528,12 +528,12 @@ h1 img:hover {
   width: 49px;
   height: 49px;
   margin-top: 2px;
-  background: url(~assets/navicon/avator.png) no-repeat;
+  background: url(~@/assets/navicon/avator.png) no-repeat;
   border: none;
 }
 .set-avator .avator:hover {
   cursor: pointer;
-  background: url(~assets/navicon/avator-active.png) no-repeat;
+  background: url(~@/assets/navicon/avator-active.png) no-repeat;
   border: none;
 }
 .username {

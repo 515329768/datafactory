@@ -837,7 +837,6 @@ import {
   searchPublicDataByGroupName,
 } from '@/api/dataStandardManager/dataSetManagement'
 import uuidv1 from 'uuid/v1'
-import { Promise } from 'q'
 export default {
   components: {
     'simple-search': SimpleSearch,

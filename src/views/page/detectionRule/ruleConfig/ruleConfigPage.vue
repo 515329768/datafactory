@@ -384,7 +384,7 @@
 <script>
 import { Edit as ElIconEdit, Delete as ElIconDelete } from '@element-plus/icons'
 import simpleToolTip from '@/components/commons/tooltip'
-import SearchInp from 'components/SearchInp'
+import SearchInp from '@/components/SearchInp'
 import BaseUrl from '@/utils/baseUrl'
 import SimpleButton from '@/components/commons/simplebutton'
 import SimpleSearch from '@/components/commons/simplesearch'

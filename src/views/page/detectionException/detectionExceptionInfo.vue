@@ -469,7 +469,7 @@
 <script>
 import { Check as ElIconCheck, View as ElIconView } from '@element-plus/icons'
 import NavSearch from '../components/searchMenuDataquality/treeData'
-import SearchInput from 'components/SearchInpDataquality'
+import SearchInput from '@/components/SearchInpDataquality'
 import InceptTree from '../components/searchMenuDataquality/inceptTree'
 import { parseTime } from '@/utils/index'
 import SimpleButton from '@/components/commons/simplebutton'

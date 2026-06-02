@@ -1,8 +1,5 @@
 <script>
-import {
-  addResizeListener,
-  removeResizeListener,
-} from 'element-ui/src/utils/resize-event'
+import { h } from 'vue'
 
 export default {
   props: {
@@ -16,6 +13,7 @@ export default {
     return {
       scrollable: false,
       navOffset: 0,
+      height: 0,
     }
   },
 
@@ -77,7 +75,6 @@ export default {
       const containerSize = this.$refs.navScroll.offsetWidth
       const currentOffset = this.navOffset
       if (containerSize < navSize) {
-        const currentOffset = this.navOffset
         this.scrollable = this.scrollable || {}
         this.scrollable.prev = currentOffset
         this.scrollable.next = currentOffset + containerSize < navSize
@@ -104,45 +101,40 @@ export default {
     }
     const scrollBtn = scrollable
       ? [
-          <span
-            class={[
-              'scrollView__nav-prev',
-              scrollable.prev ? '' : 'is-disabled',
-            ]}
-            on-click={scrollPrev}
-          >
-            <i style={lineHeight} class="el-icon-arrow-left"></i>        
-          </span>,
-          <span
-            class={[
-              'scrollView__nav-next',
-              scrollable.next ? '' : 'is-disabled',
-            ]}
-            on-click={scrollNext}
-          >
-            <i style={lineHeight} class="el-icon-arrow-right"></i>         
-          </span>,
+          h('span', {
+            class: ['scrollView__nav-prev', scrollable.prev ? '' : 'is-disabled'],
+            onClick: scrollPrev,
+          }, [
+            h('i', { style: lineHeight, class: 'el-icon-arrow-left' }),
+          ]),
+          h('span', {
+            class: ['scrollView__nav-next', scrollable.next ? '' : 'is-disabled'],
+            onClick: scrollNext,
+          }, [
+            h('i', { style: lineHeight, class: 'el-icon-arrow-right' }),
+          ]),
         ]
       : null
-    return (
-      <div
-        class={['scrollView__nav-wrap', scrollable ? 'is-scrollable' : '']}
-        style={{ width }}
-      >
-        {scrollBtn}
-        <div class="scrollView__nav-scroll" ref="navScroll">
-          <div class="scrollView__nav" ref="nav" style={navStyle}>
-            {this.$slots.default}
-          </div>
-        </div>
-      </div>
-    )
+    return h('div', {
+      class: ['scrollView__nav-wrap', scrollable ? 'is-scrollable' : ''],
+      style: { width },
+    }, [
+      scrollBtn,
+      h('div', { class: 'scrollView__nav-scroll', ref: 'navScroll' }, [
+        h('div', { class: 'scrollView__nav', ref: 'nav', style: navStyle }, [
+          this.$slots.default && this.$slots.default(),
+        ]),
+      ]),
+    ])
   },
   mounted() {
-    addResizeListener(this.$el, this.update)
+    this._resizeObserver = new ResizeObserver(() => this.update())
+    this._resizeObserver.observe(this.$el)
   },
-  beforeDestroy() {
-    if (this.$el && this.update) removeResizeListener(this.$el, this.update)
+  beforeUnmount() {
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect()
+    }
   },
 }
 </script>

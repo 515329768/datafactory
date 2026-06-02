@@ -25,10 +25,7 @@
         <el-button
           type="primary"
           size="small"
-          @click="
-            dialogFormVisible = true
-            publicForm.update = false
-          "
+          @click="dialogFormVisible = true; publicForm.update = false"
           style="float: right"
           >新增</el-button
         >

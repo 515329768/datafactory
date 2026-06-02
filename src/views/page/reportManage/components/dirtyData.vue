@@ -58,6 +58,7 @@ import { parseTime } from '@/utils/index'
 import XLSX from 'xlsx'
 
 import { getDirtyData } from '@/api/reporter'
+import { h } from 'vue'
 
 export default {
   name: 'dirtyData',
@@ -153,16 +154,11 @@ export default {
       content += range ? '值域有效性错误\r\n' : ''
 
       if (errorCol) {
-        return (
-          <el-tooltip placement="top">
-            <div slot="content">
-              <span class="text-wrapper">{content}</span>
-            </div>
-            <span class="red-box"> {cellValue} </span>
-          </el-tooltip>
-        )
+        return h('el-tooltip', { placement: 'top', content: content }, [
+          h('span', { class: 'red-box' }, cellValue)
+        ])
       }
-      return <span> {cellValue} </span>
+      return h('span', cellValue)
     },
     //true表示能匹配上，表示错误数据;false表示不能匹配上，表示正确数据
     matcherErrorCol(srcStr, aimStr) {

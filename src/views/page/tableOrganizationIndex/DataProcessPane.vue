@@ -127,23 +127,23 @@
               </div>
               <div class="con-bottom">
                 <span>
-                  <img src="~assets/image/process-icon-1.png" alt />人员单位：
+                  <img src="@/assets/image/process-icon-1.png" alt />人员单位：
                   <b>{{ item.dept }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-2.png" alt />操作模块：
+                  <img src="@/assets/image/process-icon-2.png" alt />操作模块：
                   <b>{{ item.logTypeName }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-3.png" alt />任务类型：
+                  <img src="@/assets/image/process-icon-3.png" alt />任务类型：
                   <b>{{ item.accessType }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-4.png" alt />任务名：
+                  <img src="@/assets/image/process-icon-4.png" alt />任务名：
                   <b>{{ item.taskName }}</b>
                 </span>
                 <span style="width: 100%">
-                  <img src="~assets/image/process-icon-5.png" alt />详情：
+                  <img src="@/assets/image/process-icon-5.png" alt />详情：
                   <b class="detail-box">{{ item.digest }}</b>
                 </span>
               </div>
@@ -178,23 +178,23 @@
               </div>
               <div class="con-bottom">
                 <span>
-                  <img src="~assets/image/process-icon-1.png" alt />人员单位：
+                  <img src="@/assets/image/process-icon-1.png" alt />人员单位：
                   <b>{{ item.dept }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-2.png" alt />操作模块：
+                  <img src="@/assets/image/process-icon-2.png" alt />操作模块：
                   <b>{{ item.logTypeName }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-3.png" alt />任务类型：
+                  <img src="@/assets/image/process-icon-3.png" alt />任务类型：
                   <b>{{ item.accessType }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-4.png" alt />任务名：
+                  <img src="@/assets/image/process-icon-4.png" alt />任务名：
                   <b>{{ item.taskName }}</b>
                 </span>
                 <span style="width: 100%">
-                  <img src="~assets/image/process-icon-5.png" alt />详情：
+                  <img src="@/assets/image/process-icon-5.png" alt />详情：
                   <b class="detail-box">{{ item.digest }}</b>
                 </span>
               </div>
@@ -229,23 +229,23 @@
               </div>
               <div class="con-bottom">
                 <span>
-                  <img src="~assets/image/process-icon-1.png" alt />人员单位：
+                  <img src="@/assets/image/process-icon-1.png" alt />人员单位：
                   <b>{{ item.dept }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-2.png" alt />操作模块：
+                  <img src="@/assets/image/process-icon-2.png" alt />操作模块：
                   <b>{{ item.logTypeName }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-3.png" alt />任务类型：
+                  <img src="@/assets/image/process-icon-3.png" alt />任务类型：
                   <b>{{ item.accessType }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-4.png" alt />任务名：
+                  <img src="@/assets/image/process-icon-4.png" alt />任务名：
                   <b>{{ item.taskName }}</b>
                 </span>
                 <span style="width: 100%">
-                  <img src="~assets/image/process-icon-5.png" alt />详情：
+                  <img src="@/assets/image/process-icon-5.png" alt />详情：
                   <b class="detail-box">{{ item.digest }}</b>
                 </span>
               </div>
@@ -280,23 +280,23 @@
               </div>
               <div class="con-bottom">
                 <span>
-                  <img src="~assets/image/process-icon-1.png" alt />人员单位：
+                  <img src="@/assets/image/process-icon-1.png" alt />人员单位：
                   <b>{{ item.dept }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-2.png" alt />操作模块：
+                  <img src="@/assets/image/process-icon-2.png" alt />操作模块：
                   <b>{{ item.logTypeName }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-3.png" alt />任务类型：
+                  <img src="@/assets/image/process-icon-3.png" alt />任务类型：
                   <b>{{ item.accessType }}</b>
                 </span>
                 <span>
-                  <img src="~assets/image/process-icon-4.png" alt />任务名：
+                  <img src="@/assets/image/process-icon-4.png" alt />任务名：
                   <b>{{ item.taskName }}</b>
                 </span>
                 <span style="width: 100%">
-                  <img src="~assets/image/process-icon-5.png" alt />详情：
+                  <img src="@/assets/image/process-icon-5.png" alt />详情：
                   <b class="detail-box">{{ item.digest }}</b>
                 </span>
               </div>
@@ -726,7 +726,7 @@ export default {
               width: 28px;
               height: 36px;
               content: '';
-              background: url(~assets/image/process-bg.png) center right
+              background: url(@/assets/image/process-bg.png) center right
                 no-repeat;
               position: absolute;
               right: -28px;
@@ -780,7 +780,7 @@ export default {
           .con-top {
             background: #dcdfe6;
             &::after {
-              background: url(~assets/image/process-graybg.png) center right
+              background: url(@/assets/image/process-graybg.png) center right
                 no-repeat;
             }
           }

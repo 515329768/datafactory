@@ -173,10 +173,7 @@
       @getCreateInfo="getCreateInfo"
       :jobDetail="jobDetail"
       :quoteId="quoteId"
-      @hideDialog="
-        createDialogShow = false
-        quoteId = ''
-      "
+      @hideDialog="createDialogShow = false; quoteId = ''"
     ></createJob>
     <setTemplate
       :dialogVisible="templateDialogShow"

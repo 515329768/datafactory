@@ -11,7 +11,6 @@ import sourceimageUrl from '@/assets/image/dataProcessing/source.png'
 import targetimageUrl from '@/assets/image/dataProcessing/target.png'
 import { debounce } from '../common/debounce'
 import { getInputObjectRelateNodeListApi } from '@/api/dataProcessing/dataProcessing'
-import { Promise } from 'q'
 export default {
   name: 'echartIndex',
   props: ['tabWhich', 'sourceId', 'resourceId'],

@@ -457,10 +457,7 @@
       </el-row>
       <span slot="footer" class="dialog-footer">
         <el-button
-          @click="
-            organizationDialogVisible = false
-            classItemList = []
-          "
+          @click="organizationDialogVisible = false; classItemList = []"
           class="organizationButton"
           >取 消</el-button
         >

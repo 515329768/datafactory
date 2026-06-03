@@ -60,4 +60,23 @@ export default defineConfig({
     },
   },
   base: '/governance/',
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/.pnpm')) id = id.replace(/\/node_modules\/\.pnpm\/[^\/]+\/node_modules\//g, '/node_modules/')
+          if (id.includes('node_modules/vue')) return 'vue'
+          if (id.includes('node_modules/element-plus')) return 'element-plus'
+          if (id.includes('node_modules/echarts')) return 'echarts'
+          if (id.includes('node_modules/@antv')) return 'antv'
+          if (id.includes('node_modules/monaco-editor')) return 'monaco'
+          if (id.includes('node_modules/highcharts')) return 'highcharts'
+          if (id.includes('node_modules/@form-create')) return 'form-create'
+          if (id.includes('node_modules/iview')) return 'iview'
+          if (id.includes('node_modules')) return 'vendor'
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+  },
 })

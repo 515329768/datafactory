@@ -82,11 +82,11 @@
 import {
   CaretBottom as ElIconCaretBottom,
   Download as ElIconDownload,
-  WarningOutline as ElIconWarningOutline,
+  WarningFilled as ElIconWarningOutline,
   SwitchButton as ElIconSwitchButton,
 } from '@element-plus/icons'
 import AppLink from './Sidebar/Link'
-import variables from '@/styles/variables.scss'
+import variables from '@/styles/variables.js'
 import { isExternal } from '@/utils/validate'
 import scrollView from './ScrollView'
 import { downloadPDF } from '@/api/navAllData'

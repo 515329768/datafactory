@@ -60,6 +60,9 @@ export default defineConfig({
     },
   },
   base: '/governance/',
+  optimizeDeps: {
+    exclude: ['@antv/matrix-util'],
+  },
   build: {
     rollupOptions: {
       onwarn(warning, warn) {

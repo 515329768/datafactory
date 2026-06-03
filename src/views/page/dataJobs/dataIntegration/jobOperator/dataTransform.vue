@@ -553,7 +553,7 @@ import {
   getPageDataByDictionaryCondition,
   exportDictionary,
   downloadDictionaryMouldFile,
-  importDictionaryTxt,
+  // importDictionaryTxt,
 } from '@/api/dataIntegration/jobCanvas'
 import outputParametersTable from './components/outputParametersTable'
 import SimpleSearch from '@/components/commons/simplesearch'

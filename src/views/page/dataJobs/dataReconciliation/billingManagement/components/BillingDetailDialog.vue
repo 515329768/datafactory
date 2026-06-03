@@ -37,8 +37,8 @@ import {
   AccTypeOptions,
   AccMethodOptions,
   AccFromOptions,
-  DateOptions,
-  TimeOptions,
+  // DateOptions,
+  // TimeOptions,
 } from '../config'
 import { BaseDialog } from '@/components/BaseDialog'
 import cloneDeep from 'lodash/cloneDeep'

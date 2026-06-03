@@ -1,7 +1,7 @@
 /* eslint-disable */
-require('script-loader!file-saver')
+import 'file-saver'
 require('./Blob')
-require('script-loader!xlsx/dist/xlsx.core.min')
+import 'xlsx'
 function generateArray(table) {
   var out = []
   var rows = table.querySelectorAll('tr')

@@ -42,6 +42,14 @@ export default defineConfig({
       },
     },
   ],
+  server: {
+    proxy: {
+      '/factorygateway': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

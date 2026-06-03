@@ -182,7 +182,7 @@
 
 <script>
 import {
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
   Search as ElIconSearch,
 } from '@element-plus/icons'
 import { getDataSumMonitor } from '@/api/dataUpdate/dataUpdate'

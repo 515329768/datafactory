@@ -788,9 +788,9 @@
 <script>
 import {
   RefreshLeft as ElIconRefreshLeft,
-  Question as ElIconQuestion,
-  RowAdd as ElIconRowAdd,
-  RowDelete as ElIconRowDelete,
+  QuestionFilled as ElIconQuestion,
+  Plus as ElIconRowAdd,
+  Delete as ElIconRowDelete,
   Search as ElIconSearch,
   Plus as ElIconPlus,
 } from '@element-plus/icons'

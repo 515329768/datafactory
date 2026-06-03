@@ -212,7 +212,7 @@
 </template>
 
 <script>
-import { Question as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import echarts from 'echarts'
 import commonChart from '@/components/commonChart/index.vue'
 import SimpleSearch from '@/components/commons/simplesearch'

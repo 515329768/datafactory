@@ -1,10 +1,10 @@
 // 按需引入 CryptoJS 需要的组件
-const CryptoJS = require('crypto-js/core')
-const Latin1 = require('crypto-js/enc-latin1')
-const AES = require('crypto-js/aes')
-const ZeroPadding = require('crypto-js/pad-zeropadding')
-const Utf8 = require('crypto-js/enc-utf8')
-const Base64 = require('crypto-js/enc-base64')
+import CryptoJS from 'crypto-js/core'
+import Latin1 from 'crypto-js/enc-latin1'
+import AES from 'crypto-js/aes'
+import ZeroPadding from 'crypto-js/pad-zeropadding'
+import Utf8 from 'crypto-js/enc-utf8'
+import Base64 from 'crypto-js/enc-base64'
 /*
  * 加密 解密
  */

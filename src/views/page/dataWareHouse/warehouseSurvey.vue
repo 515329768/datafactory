@@ -224,8 +224,8 @@
 <script>
 import {
   Loading as ElIconLoading,
-  StatusNormal as ElIconStatusNormal,
-  StatusAbnormal as ElIconStatusAbnormal,
+  CircleCheckFilled as ElIconStatusNormal,
+  WarningFilled as ElIconStatusAbnormal,
   Edit as ElIconEdit,
   Refresh as ElIconRefresh,
 } from '@element-plus/icons'

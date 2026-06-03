@@ -156,7 +156,7 @@
 
 <script>
 import {
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
   Check as ElIconCheck,
   Close as ElIconClose,
 } from '@element-plus/icons'

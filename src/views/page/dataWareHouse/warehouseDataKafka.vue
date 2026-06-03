@@ -947,10 +947,10 @@
 <script>
 import {
   RefreshLeft as ElIconRefreshLeft,
-  Info as ElIconInfo,
-  Question as ElIconQuestion,
-  RowAdd as ElIconRowAdd,
-  RowDelete as ElIconRowDelete,
+  InfoFilled as ElIconInfo,
+  QuestionFilled as ElIconQuestion,
+  Plus as ElIconRowAdd,
+  Delete as ElIconRowDelete,
   Search as ElIconSearch,
   Plus as ElIconPlus,
 } from '@element-plus/icons'

@@ -1,7 +1,9 @@
 ﻿import { createRouter, createWebHistory } from 'vue-router'
 import { stringifyQuery, parseQuery } from './utils/query'
 /* Layout */
-const _import = require('./_import_' + process.env.NODE_ENV) //获取组件的方法
+// Vite: dynamic route loading via import.meta.glob
+const viewModules = import.meta.glob('@/views/**/*.vue')
+const _import = (file) => viewModules["/src/views/" + file + ".vue"] //获取组件的方法
 import Layout from '@/views/layout'
 import { getNewNavBarData } from '@/api/navAllData'
 
@@ -53,7 +55,7 @@ function _getNewNavBarData() {
 
     // constantRouterMap = filterAsyncRouter(routeArr);
     // router.options.routes = constantRouterMap;
-    // router.addRoutes(constantRouterMap);
+    // constantRouterMap.forEach((route) => router.addRoute(route));
     // global.antRouter = constantRouterMap;
     // resolve(routeArr);
 

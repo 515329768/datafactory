@@ -62,6 +62,11 @@ export default defineConfig({
   base: '/governance/',
   build: {
     rollupOptions: {
+      onwarn(warning, warn) {
+        if (warning.code === 'CIRCULAR_DEPENDENCY') return
+        if (warning.message && warning.message.includes("didn't resolve at build time")) return
+        warn(warning)
+      },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/.pnpm')) id = id.replace(/\/node_modules\/\.pnpm\/[^\/]+\/node_modules\//g, '/node_modules/')
@@ -77,6 +82,6 @@ export default defineConfig({
         },
       },
     },
-    chunkSizeWarningLimit: 1000,
+    chunkSizeWarningLimit: 2000,
   },
 })

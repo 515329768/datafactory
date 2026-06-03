@@ -271,7 +271,7 @@
 </template>
 
 <script>
-import { Question as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import SimpleButton from '@/components/commons/simplebutton'
 import SimpleSearch from '@/components/commons/simplesearch'
 import baseTable from '@/components/baseTable/index'

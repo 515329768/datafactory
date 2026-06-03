@@ -144,7 +144,7 @@ import {
   Edit as ElIconEdit,
   Delete as ElIconDelete,
   DocumentCopy as ElIconDocumentCopy,
-  SPromotion as ElIconSPromotion,
+  Promotion as ElIconSPromotion,
   More as ElIconMore,
   Search as ElIconSearch,
 } from '@element-plus/icons'

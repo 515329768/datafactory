@@ -602,7 +602,7 @@
 
 <script>
 import {
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
   Plus as ElIconPlus,
   Edit as ElIconEdit,
   CopyDocument as ElIconCopyDocument,

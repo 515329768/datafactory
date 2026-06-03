@@ -41,7 +41,7 @@
 <script>
 import commonChart from '@/components/commonChart/index.vue'
 import * as echarts from 'echarts'
-const dotImg = require('@/assets/xj/bar_dot.png')
+import dotImg from '@/assets/xj/bar_dot.png'
 export default {
   components: {
     commonChart,

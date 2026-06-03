@@ -755,8 +755,8 @@
 <script>
 import {
   View as ElIconView,
-  RowAdd as ElIconRowAdd,
-  RowDelete as ElIconRowDelete,
+  Plus as ElIconRowAdd,
+  Delete as ElIconRowDelete,
   Search as ElIconSearch,
   Plus as ElIconPlus,
 } from '@element-plus/icons'

@@ -443,10 +443,10 @@
 
 <script>
 import {
-  Success as ElIconSuccess,
+  CircleCheck as ElIconSuccess,
   Top as ElIconTop,
   Bottom as ElIconBottom,
-  EditOutline as ElIconEditOutline,
+  Edit as ElIconEditOutline,
   Delete as ElIconDelete,
 } from '@element-plus/icons'
 import { pushStandardizeMetaInfo } from '@/api/dataAccess/dataAccess'

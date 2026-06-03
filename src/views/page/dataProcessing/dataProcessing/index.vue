@@ -544,7 +544,7 @@
 <script>
 import {
   Search as ElIconSearch,
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
 } from '@element-plus/icons'
 import enableDialog from './enableDialog.vue'
 import echartIndex from './echartIndex.vue'

@@ -388,7 +388,7 @@
 </template>
 
 <script>
-import { Question as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import {
   getUniqueHistoryPassRatio,
   getUpdateRealTimeHistoryPassRatio,

@@ -221,7 +221,7 @@
 import {
   Edit as ElIconEdit,
   Delete as ElIconDelete,
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
 } from '@element-plus/icons'
 import {
   fileUploadInfoListApi,

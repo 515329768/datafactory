@@ -126,7 +126,7 @@
 import {
   Top as ElIconTop,
   Bottom as ElIconBottom,
-  EditOutline as ElIconEditOutline,
+  Edit as ElIconEditOutline,
 } from '@element-plus/icons'
 import {
   queryWaitInfoPageByTaskName,

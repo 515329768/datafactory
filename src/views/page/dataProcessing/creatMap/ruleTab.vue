@@ -190,7 +190,7 @@
 
 <script>
 import {
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
   Edit as ElIconEdit,
   Tickets as ElIconTickets,
   Delete as ElIconDelete,

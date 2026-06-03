@@ -1125,7 +1125,7 @@
 
 <script>
 import {
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
   View as ElIconView,
   Plus as ElIconPlus,
   Delete as ElIconDelete,

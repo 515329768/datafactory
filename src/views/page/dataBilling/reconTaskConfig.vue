@@ -252,7 +252,7 @@ import {
   VideoPlay as ElIconVideoPlay,
   Delete as ElIconDelete,
   Search as ElIconSearch,
-  Add as ElIconAdd,
+  Plus as ElIconAdd,
 } from '@element-plus/icons'
 import {
   getReconTaskPage,

@@ -151,7 +151,7 @@ import {
   Plus as ElIconPlus,
   Delete as ElIconDelete,
   Edit as ElIconEdit,
-  Question as ElIconQuestion,
+  QuestionFilled as ElIconQuestion,
   Warning as ElIconWarning,
 } from '@element-plus/icons'
 import 'quill/dist/quill.core.css'

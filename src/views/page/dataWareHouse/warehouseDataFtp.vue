@@ -899,9 +899,9 @@ import {
   RefreshLeft as ElIconRefreshLeft,
   Document as ElIconDocument,
   View as ElIconView,
-  Question as ElIconQuestion,
-  RowAdd as ElIconRowAdd,
-  RowDelete as ElIconRowDelete,
+  QuestionFilled as ElIconQuestion,
+  Plus as ElIconRowAdd,
+  Delete as ElIconRowDelete,
   Search as ElIconSearch,
   Plus as ElIconPlus,
 } from '@element-plus/icons'

@@ -197,7 +197,7 @@
 </template>
 
 <script>
-import { Question as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import SimpleSearch from '@/components/commons/simplesearch'
 import SimpleButton from '@/components/commons/simplebutton'
 import {

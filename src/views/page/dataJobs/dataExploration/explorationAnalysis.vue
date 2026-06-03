@@ -1999,9 +1999,9 @@
 
 <script>
 import {
-  StatusNormal as ElIconStatusNormal,
-  StatusAbnormal as ElIconStatusAbnormal,
-  Question as ElIconQuestion,
+  CircleCheckFilled as ElIconStatusNormal,
+  WarningFilled as ElIconStatusAbnormal,
+  QuestionFilled as ElIconQuestion,
   ArrowDown as ElIconArrowDown,
   View as ElIconView,
   Download as ElIconDownload,

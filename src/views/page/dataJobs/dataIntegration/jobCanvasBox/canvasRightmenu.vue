@@ -35,13 +35,13 @@
 
 <script>
 import {
-  EditOutline as ElIconEditOutline,
+  Edit as ElIconEditOutline,
   Collection as ElIconCollection,
   CircleCheck as ElIconCircleCheck,
   CopyDocument as ElIconCopyDocument,
   Crop as ElIconCrop,
   Delete as ElIconDelete,
-  PictureOutline as ElIconPictureOutline,
+  Picture as ElIconPictureOutline,
   Edit as ElIconEdit,
 } from '@element-plus/icons'
 export default {

@@ -323,7 +323,7 @@
 </template>
 
 <script>
-import { Close as ElIconClose, Info as ElIconInfo } from '@element-plus/icons'
+import { Close as ElIconClose, InfoFilled as ElIconInfo } from '@element-plus/icons'
 import {
   saveOperatorConfig,
   getOperatorBackFill,

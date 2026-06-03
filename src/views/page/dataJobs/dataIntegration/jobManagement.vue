@@ -236,8 +236,8 @@
 <script>
 import {
   ArrowDown as ElIconArrowDown,
-  Question as ElIconQuestion,
-  Date as ElIconDate,
+  QuestionFilled as ElIconQuestion,
+  Calendar as ElIconDate,
   Edit as ElIconEdit,
   DocumentCopy as ElIconDocumentCopy,
   Printer as ElIconPrinter,

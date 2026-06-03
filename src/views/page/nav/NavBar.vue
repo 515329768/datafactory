@@ -197,7 +197,7 @@
 </template>
 
 <script>
-import { Question as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import { getNavBarData, getSetData } from '@/api/navAllData'
 import { ElMessage as Message } from 'element-plus'
 import { Decrypt } from '@/plugins/crypopjs'

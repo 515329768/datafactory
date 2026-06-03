@@ -171,7 +171,7 @@
 import {
   Close as ElIconClose,
   Setting as ElIconSetting,
-  EditOutline as ElIconEditOutline,
+  Edit as ElIconEditOutline,
 } from '@element-plus/icons'
 import {
   saveOperatorConfig,

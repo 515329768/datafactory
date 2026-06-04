@@ -46,6 +46,7 @@ export default defineConfig(({ mode }) => {
       },
     ],
     server: {
+    host: true,
       proxy: {
         '/factorygateway': {
           target: backendUrl,

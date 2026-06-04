@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <Split v-model="splitWidth" min="50px">
+    <SplitPane v-model="splitWidth" min="50px">
       <div slot="left" class="leftCon" v-loading="navLoading">
         <div class="topNav">
           <div
@@ -47,7 +47,7 @@
       </div>
       <div slot="right" style="height: 100%" v-loading="fullscreenLoading">
         <div class="rightCon" v-if="tabList.length > 0">
-          <Split
+          <SplitPane 
             v-model="splitHeight"
             min="0"
             mode="vertical"
@@ -138,7 +138,7 @@
                 :splitHeight.sync="splitHeight"
               ></infoWrap>
             </div>
-          </Split>
+          </SplitPane>
           <!-- 画布的右键菜单内容 -->
           <div
             v-show="canvasMenuShow"
@@ -167,7 +167,7 @@
           </el-empty>
         </div>
       </div>
-    </Split>
+    </SplitPane>
     <createJob
       :dialogVisible="createDialogShow"
       @getCreateInfo="getCreateInfo"
@@ -360,6 +360,7 @@ import { testRule } from './jobOperator/rule.js'
 
 export default {
   components: {
+    SplitPane,
     myJob,
     operatorLib,
     templateJob,

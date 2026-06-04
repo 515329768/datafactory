@@ -38,7 +38,7 @@ function _getLoginInfo() {
 
 const createNewRouter = () =>
   createRouter({
-    history: createWebHistory('/governance/'),
+    history: createWebHistory('/governance'),
     stringifyQuery: stringifyQuery, // 序列化query参数
     parseQuery: parseQuery, // 反序列化query参数
     scrollBehavior: () => ({

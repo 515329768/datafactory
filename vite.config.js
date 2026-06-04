@@ -60,6 +60,7 @@ export default defineConfig(({ mode }) => {
         '@': path.resolve(__dirname, 'src'),
         '@element-plus/icons': '@element-plus/icons-vue',
         'vue-search-highlight': 'vue-search-highlight/dist/vue-search-highlight.common.js',
+      'vue': path.resolve(__dirname, 'src/vue-shim.cjs'),
       },
       extensions: ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json', '.vue'],
     },

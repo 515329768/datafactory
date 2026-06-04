@@ -25,18 +25,13 @@ import scrollSelect from './utils/scrollSelect'
 
 import '@/permission' // permission control
 // 多进程插件
-import webWorker from 'vue-worker'
 import components from '@/components/index.js'
 
 import VueQuillEditor from 'vue-quill-editor'
 
-import VueClipboard from 'vue-clipboard2'
-
 // ------------------------------------------------------------------
 // 之前vue2的相关依赖
 import Echarts from 'echarts'
-import swiper from 'vue-awesome-swiper'
-import 'swiper/dist/css/swiper.css'
 
 import 'echarts-liquidfill'
 import '@/styles/echarts-map.scss'
@@ -44,6 +39,7 @@ import '@/styles/echarts-map.scss'
 // jsPlumb
 import jsPlumb from 'jsplumb'
 // form-create
+// @form-create/element-ui 3.x supports Vue 3
 import formCreate from '@form-create/element-ui'
 // htmlToPdf
 import htmlToPdf from '@/utils/htmlToPdf'
@@ -75,11 +71,8 @@ app.use(router)
 app.use(store)
 
 // Plugins (try app.use; some Vue2 plugins may need fallback)
-try { app.use(VueClipboard) } catch (e) { console.warn('VueClipboard:', e) }
-try { app.use(swiper) } catch (e) { console.warn('swiper:', e) }
 try { app.use(formCreate) } catch (e) { console.warn('formCreate:', e) }
 app.use(htmlToPdf)
-try { app.use(webWorker) } catch (e) { console.warn('webWorker:', e) }
 app.use(components)
 try { app.use(VueQuillEditor) } catch (e) { console.warn('VueQuillEditor:', e) }
 

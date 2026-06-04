@@ -76,6 +76,7 @@ function _getNewNavBarData() {
 
 async function getNavAllData() {
   try {
+    
     const res = await _getLoginInfo()
     const { userId, userName, isAdmin } = (res && res.data) || {
       userId: '',

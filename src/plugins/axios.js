@@ -55,11 +55,6 @@ _axios.interceptors.response.use(
     const res = response.data
     const reqUrl = response.config.url || ''
 
-    // dev 模式下放行 factorygateway 接口（绕过登录鉴权拦截）
-    if (process.env.NODE_ENV === 'development' && reqUrl.indexOf('factorygateway') !== -1) {
-      return response
-    }
-
     if (response.config.responseType === 'arraybufferTwo') {
       return response
     }

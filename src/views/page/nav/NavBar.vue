@@ -391,11 +391,13 @@ export default {
       document.getElementById('myFrameId').height = window.innerHeight - 112
     },
     getNavAllData() {
+      console.log('getNavAllData');
       return new Promise((resolve, reject) => {
         getNavBarData()
           .then((response) => {
             resolve(response)
-            this.navdata = response.data.diretory
+            this.navdata = response.data.diretory;
+            console.log('this.navdata' + this.navdata);
           })
           .catch((error) => {
             console.log(error)

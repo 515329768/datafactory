@@ -60,14 +60,15 @@ function _getNewNavBarData() {
     // constantRouterMap.forEach((route) => router.addRoute(route));
     // global.antRouter = constantRouterMap;
     // resolve(routeArr);
-
+    console.info("getNewNavBarData");
     getNewNavBarData({})
       .then((res) => {
         fakeRouter = res.data
         constantRouterMap = filterAsyncRouter(fakeRouter)
         router.options.routes = constantRouterMap
         router.addRoutes(constantRouterMap)
-        global.antRouter = constantRouterMap
+        global.antRouter = constantRouterMap;
+        console.info("getNewNavBarData:" + global.antRouter);
         resolve(res)
       })
       .catch((err) => {

@@ -66,6 +66,7 @@ function _getNewNavBarData() {
         router.options.routes = constantRouterMap
         router.addRoutes(constantRouterMap)
         global.antRouter = constantRouterMap
+        console.info("getNewNavBarData:" + global.antRouter);
         resolve(res)
       })
       .catch((err) => {
@@ -87,6 +88,7 @@ async function getNavAllData() {
     sessionStorage.setItem('userName', userName)
     sessionStorage.setItem('userId', userId)
     sessionStorage.setItem('isAdmin', isAdmin)
+    console.info("await getNavAllData:" + global.antRouter);
     await _getNewNavBarData()
   } catch (error) {
     console.log(error)

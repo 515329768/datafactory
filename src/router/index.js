@@ -13,7 +13,7 @@ import { routeArr } from './config'
 
 // Router 4 uses createRouter(), no Vue.use() needed
 let fakeRouter = []
-var constantRouterMap = []
+var constantRouterMap = [{ path: '/', name: 'Loading', component: { template: '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#999">加载中...</div>' } }, { path: '/:pathMatch(.*)*', redirect: '/' }]
 
 getNavAllData()
 
@@ -51,22 +51,14 @@ const router = createNewRouter()
 
 function _getNewNavBarData() {
   return new Promise((resolve, reject) => {
-    // fakeRouter = routeArr;
-
-    // constantRouterMap = filterAsyncRouter(routeArr);
-    // router.options.routes = constantRouterMap;
-    // constantRouterMap.forEach((route) => router.addRoute(route));
-    // global.antRouter = constantRouterMap;
-    // resolve(routeArr);
-
     getNewNavBarData({})
       .then((res) => {
         fakeRouter = res.data
         constantRouterMap = filterAsyncRouter(fakeRouter)
         router.options.routes = constantRouterMap
-        router.addRoutes(constantRouterMap)
+        constantRouterMap.forEach((route) => router.addRoute(route))
         global.antRouter = constantRouterMap
-        console.info("getNewNavBarData:" + global.antRouter);
+        console.info("getNewNavBarData:" + constantRouterMap);
         resolve(res)
       })
       .catch((err) => {

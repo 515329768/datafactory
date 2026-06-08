@@ -57,7 +57,7 @@ export default {
   width: 100%;
   .bloodline-content {
     //margin-top: 1rem;
-    background: url('~@/assets/dataAssetScreen/images/bloodline.webp') no-repeat;
+    background: url('@/assets/dataAssetScreen/images/bloodline.webp') no-repeat;
     background-size: 100% 100%;
     width: 27rem;
     height: 12.5rem;

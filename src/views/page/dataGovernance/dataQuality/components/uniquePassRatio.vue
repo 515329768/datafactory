@@ -68,7 +68,7 @@
           align="center"
           min-width="140px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span class="table-font-red" v-if="`${scope.row.passRatio}` === '0'"
               >0</span
             >
@@ -81,7 +81,7 @@
           align="center"
           min-width="140px"
         >
-          <template slot="header" slot-scope="scope">
+          <template #header="scope">
             <span>指标状态(%)</span>
             <el-popover placement="right" trigger="hover">
               <span>以当前字段指标合格率与前一天对比展示状态</span>
@@ -90,7 +90,7 @@
               /></el-icon>
             </el-popover>
           </template>
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               class="text"
               :class="
@@ -125,7 +125,7 @@
     <el-empty
       v-if="Object.keys(optionData).length == 0"
       :image-size="300"
-      :image="require(`@/assets/image/nodata.png`)"
+      :image="getImageUrl('@/assets/image/nodata.png')"
     ></el-empty>
 
     <div class="sub-title cur-pointer" @click="dataUpdateFn">
@@ -209,14 +209,14 @@
         <el-empty
           v-if="Object.keys(timelinessObj).length == 0"
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </div>
 
     <el-dialog
       title="主键唯一性和数据唯一性"
-      :visible.sync="visible"
+      v-model="visible"
       :append-to-body="true"
       width="58%"
       class="my-rule"
@@ -262,11 +262,11 @@
               align="center"
               min-width="130px"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <div style="width: inherit; height: 100%; margin: 0px auto">
                 <el-empty
                   :image-size="300"
-                  :image="require(`@/assets/image/nodata.png`)"
+                  :image="getImageUrl('@/assets/image/nodata.png')"
                 ></el-empty>
               </div>
             </template>
@@ -313,11 +313,11 @@
               align="center"
               min-width="130px"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <div style="width: inherit; height: 100%; margin: 0px auto">
                 <el-empty
                   :image-size="300"
-                  :image="require(`@/assets/image/nodata.png`)"
+                  :image="getImageUrl('@/assets/image/nodata.png')"
                 ></el-empty>
               </div>
             </template>
@@ -328,7 +328,7 @@
 
     <el-dialog
       title="数据更新及时性指标信息表"
-      :visible.sync="updateVisible"
+      v-model="updateVisible"
       :append-to-body="true"
       width="58%"
       class="my-rule"
@@ -373,11 +373,11 @@
             align="center"
             min-width="130px"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <div style="width: inherit; height: 100%; margin: 0px auto">
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </div>
           </template>
@@ -388,6 +388,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import {
   getUniqueHistoryPassRatio,
@@ -451,6 +452,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     dataUpdateFn() {
       this.updateVisible = true
     },

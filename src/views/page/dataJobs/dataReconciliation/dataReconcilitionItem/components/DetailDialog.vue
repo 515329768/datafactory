@@ -29,6 +29,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation'
 import { BaseDialog } from '@/components/BaseDialog'
 import { DetailList } from '@/components/DetailList'
@@ -75,7 +76,7 @@ export default {
       dialogVisible: false,
       accessData: [],
       providerData: [],
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
     }
   },
   methods: {

@@ -17,14 +17,13 @@
         <div class="popover-text">
           对于更新的内容数据资源目录需重新分级分类，数据权限需重新授权，数据推送和比对订阅任务需重新发起，查询字段和返回字段控制需重新设置。
         </div>
-        <el-button
-          :disabled="isShow"
-          type="primary"
-          slot="reference"
-          @click="submitForm('ruleForm')"
-          size="small"
-          >{{ queryValue.sjzybsf ? '更 新' : '注 册' }}
-        </el-button>
+        <template #reference><el-button
+ :disabled="isShow"
+ type="primary"
+ @click="submitForm('ruleForm')"
+ size="small"
+>{{ queryValue.sjzybsf ? '更 新' : '注 册' }}
+        </el-button></template>
       </el-popover>
     </div>
 
@@ -580,7 +579,7 @@
           show-overflow-tooltip
           label="已注册字段名"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               class="red-text"
               v-if="scope.row.yzczdYwmc && scope.row.zdzc === 0"
@@ -616,7 +615,7 @@
           label="标识符"
         ></el-table-column>
         <el-table-column prop="sfcxtj" show-overflow-tooltip label="可查询">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.sfcxtj"
               :true-label="1"
@@ -627,7 +626,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="sfdytj" show-overflow-tooltip label="可布控">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.sfdytj"
               :true-label="1"
@@ -643,7 +642,7 @@
           label="字段分类"
           min-width="150px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <!-- <el-cascader
                 :ref="'zdfl'"
                 :key="scope.row.zdfl"
@@ -676,7 +675,7 @@
           show-overflow-tooltip
           label="安全级别"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               v-model="scope.row.zdmgdfldm"
               size="mini"
@@ -703,7 +702,7 @@
           label="数据项类型"
           style="min-width: 100px !important"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               v-model="scope.row.sjxlx"
               size="mini"
@@ -729,7 +728,7 @@
           label="字段注册"
           min-width="90"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.zdzc"
               :true-label="1"
@@ -739,10 +738,10 @@
             >
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -762,7 +761,7 @@
     <el-dialog
       class="registerTemplateDialog"
       title="保存注册模板"
-      :visible.sync="visibleSaveTemplate"
+      v-model="visibleSaveTemplate"
       @close="closeSaveTemplate"
       width="560px"
     >
@@ -785,19 +784,19 @@
           </el-col>
         </el-row>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeSaveTemplate">取 消</el-button>
         <el-button type="primary" @click="saveTemplate('saveTemplateForm')"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!--引用模板对话框-->
     <el-dialog
       class="registerTemplateDialog"
       title="选择模板"
-      :visible.sync="visibleQuoteTemplate"
+      v-model="visibleQuoteTemplate"
       @close="closeQuoteTemplate"
       width="560px"
     >
@@ -829,19 +828,20 @@
           </template>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeQuoteTemplate">取 消</el-button>
         <el-button
           type="primary"
           @click="quoteTemplate(quoteTemplateForm.templateName)"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import isEqual from 'lodash/isEqual'
 import SimpleButton from '@/components/commons/simplebutton'
 import SimpleSearch from '@/components/commons/simplesearch'
@@ -1287,6 +1287,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {
@@ -1498,7 +1499,7 @@ export default {
           let fieldClassArr = this.getParentsById(this.zdfl, item.zdfl) || []
 
           console.log(fieldClassArr, 'fieldClassArr===fieldClassArr')
-          this.$set(item, 'fieldClassArr', fieldClassArr)
+          item.fieldClassArr = fieldClassArr
         })
         _this.registerTableData = _this.registerTableDataAll.slice(
           (_this.page.currentpage - 1) * _this.page.pagesize,
@@ -1547,7 +1548,7 @@ export default {
       if (this.ruleForm.sjfl === '01') {
         this.aqjb.forEach((item) => {
           let flag = item.valValue == '01' ? false : true
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (this.ruleForm.sjfl === '02') {
@@ -1558,19 +1559,19 @@ export default {
             item.valValue == '03'
               ? false
               : true
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (this.ruleForm.sjfl === '03') {
         this.aqjb.forEach((item) => {
           let flag =
             item.valValue == '07' || item.valValue == '08' ? true : false
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (this.ruleForm.sjfl === '04') {
         this.aqjb.forEach((item) => {
-          this.$set(item, 'disabled', false)
+          item.disabled = false
         })
       }
     },
@@ -1581,12 +1582,12 @@ export default {
     },
     // 字段分类选择
     zdflChange(val, row) {
-      this.$set(row, 'fieldClassArr', val)
+      row.fieldClassArr = val
 
       if (!this.checkIsNull(val) && val.length >= 2) {
-        this.$set(row, 'zdfl', val[1])
+        row.zdfl = val[1]
       } else {
-        this.$set(row, 'zdfl', '90')
+        row.zdfl = '90'
       }
     },
     disabledZDFL(row) {
@@ -1603,18 +1604,18 @@ export default {
     aqjbChange(val, row) {
       if (val) {
         let arr = this.aqjb.filter((item) => item.valValue == val)[0]
-        this.$set(row, 'zdmgdfldm', arr.valValue)
+        row.zdmgdfldm = arr.valValue
       } else {
-        this.$set(row, 'zdmgdfldm', '')
+        row.zdmgdfldm = ''
       }
     },
     // 数据项类型选择
     sjxlxChange(val, row) {
       if (val || val === 0) {
         let arr = this.sjxlxOpt.filter((item) => item.valValue == val)[0]
-        this.$set(row, 'sjxlx', arr.valValue)
+        row.sjxlx = arr.valValue
       } else {
-        this.$set(row, 'sjxlx', '')
+        row.sjxlx = ''
       }
     },
     disabledAQJB(row) {
@@ -1715,8 +1716,8 @@ export default {
 
       console.log(sjzyccfzxStr, 'sjzyccfzxStr')
 
-      this.$set(this.ruleForm, 'owningDataCenterSet', value)
-      this.$set(this.ruleForm, 'sjzyccfzx', sjzyccfzxStr)
+      this.ruleForm.owningDataCenterSet = value
+      this.ruleForm.sjzyccfzx = sjzyccfzxStr
 
       this.$forceUpdate()
       // this.ruleForm.owningDataCenterSet = value;
@@ -1765,7 +1766,7 @@ export default {
     getLabelTypeList() {
       getLabelTypeList().then((response) => {
         response.data.forEach((element, index) => {
-          this.$set(this.labelLevelOptions[index], 'id', element.id)
+          this.labelLevelOptions[index].id = element.id
           // 获取下拉标签
           this.getLabelSelectByClassId(element.id, index)
         })
@@ -1778,11 +1779,7 @@ export default {
         labelLevel: labelLevel,
       }
       getLabelSelectByClassId(params).then((response) => {
-        this.$set(
-          this.labelLevelOptions[index],
-          'labelCodeOption',
-          response.data.list || []
-        )
+        this.labelLevelOptions[index].labelCodeOption = response.data.list || []
       })
     },
 
@@ -2162,12 +2159,12 @@ export default {
     saveTemplateSubmit() {
       let ruleFormTemp = Object.assign({}, this.ruleForm)
 
-      this.$delete(ruleFormTemp, 'sjxjzwmc')
-      this.$delete(ruleFormTemp, 'tableName')
-      this.$delete(ruleFormTemp, 'sjxjbm')
-      this.$delete(ruleFormTemp, 'detectId')
-      this.$delete(ruleFormTemp, 'projectName')
-      this.$delete(ruleFormTemp, 'tableType')
+      delete ruleFormTemp.sjxjzwmc
+      delete ruleFormTemp.tableName
+      delete ruleFormTemp.sjxjbm
+      delete ruleFormTemp.detectId
+      delete ruleFormTemp.projectName
+      delete ruleFormTemp.tableType
       let params = {
         parentId: 'resourceRegisterTemplate',
         name: this.saveTemplateForm.templateName,
@@ -2266,7 +2263,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

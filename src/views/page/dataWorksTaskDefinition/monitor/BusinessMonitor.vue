@@ -266,7 +266,7 @@
           sortable="custom"
           min-width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.status === '失败'" style="color: red"
               >失败</span
             >
@@ -298,14 +298,14 @@
         </el-table-column>
         <!-- <el-table-column prop="" align="center" show-overflow-tooltip label="节点执行状态"
                                   min-width="115">
-                      <template slot-scope="scope">
+                      <template #default="scope">
                           <i @click="viewTask(scope.row)" title="详情" class="el-icon-view viewFormButton"></i>
                       </template>
                   </el-table-column> -->
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -326,6 +326,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   DArrowLeft as ElIconDArrowLeft,
   DArrowRight as ElIconDArrowRight,
@@ -411,6 +412,7 @@ export default {
     this.searchTask()
   },
   methods: {
+    getImageUrl,
     formatDate(row, column) {
       let data = row[column.property]
       if (data == null) {

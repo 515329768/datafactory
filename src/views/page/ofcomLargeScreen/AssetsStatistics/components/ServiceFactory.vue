@@ -73,17 +73,17 @@ export default {
       margin: 0 auto;
     }
     .icon-dz-1 {
-      background: url(~@/assets/assetsbigscreen_images/share-icon-1.png)
+      background: url(@/assets/assetsbigscreen_images/share-icon-1.png)
         no-repeat center;
       background-size: 100% 100%;
     }
     .icon-dz-2 {
-      background: url(~@/assets/assetsbigscreen_images/share-icon-2.png)
+      background: url(@/assets/assetsbigscreen_images/share-icon-2.png)
         no-repeat center;
       background-size: 100% 100%;
     }
     .icon-dz-3 {
-      background: url(~@/assets/assetsbigscreen_images/share-icon-3.png)
+      background: url(@/assets/assetsbigscreen_images/share-icon-3.png)
         no-repeat center;
       background-size: 100% 100%;
     }
@@ -119,7 +119,7 @@ export default {
   .title-row {
     padding-left: 0.125rem;
     margin: 0.045rem 0rem;
-    background: url(~@/assets/assetsbigscreen_images/split.png) no-repeat center
+    background: url(@/assets/assetsbigscreen_images/split.png) no-repeat center
       left;
     .title {
       font-family: MicrosoftYaHei;

@@ -5,7 +5,7 @@
         <div class="top-card">
           <div :class="['card-sec', item.key]">
             <div class="img-wrap">
-              <img :src="require(`@/assets/quality-home/${item.key}.png`)" />
+              <img :src="getImageUrl('@/assets/quality-home/' + item.key + '.png')" />
             </div>
 
             <div class="right">
@@ -20,6 +20,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { queryStaticsTotal } from '@/api/qualityHome'
 
 export default {
@@ -40,6 +41,7 @@ export default {
   },
 
   methods: {
+    getImageUrl,
     queryStaticsTotalFn() {
       queryStaticsTotal().then((res) => {
         const topArr = res.data || []
@@ -98,16 +100,16 @@ export default {
     }
   }
   .dqcNum {
-    background-image: url(~@/assets/quality-home/dqcNum.png);
+    background-image: url(@/assets/quality-home/dqcNum.png);
   }
   .reportNum {
-    background-image: url(~@/assets/quality-home/reportNum.png);
+    background-image: url(@/assets/quality-home/reportNum.png);
   }
   .alarmNum {
-    background-image: url(~@/assets/quality-home/alarmNum.png);
+    background-image: url(@/assets/quality-home/alarmNum.png);
   }
   .importantAlarmNum {
-    background-image: url(~@/assets/quality-home/importantAlarmNum.png);
+    background-image: url(@/assets/quality-home/importantAlarmNum.png);
   }
 }
 </style>

@@ -2,7 +2,7 @@
   <el-dialog
     class="table-columns-dialog"
     title="列表配置"
-    :visible.sync="dialogVisible"
+    v-model="dialogVisible"
     width="30%"
     @closed="toggleDialog(false)"
   >
@@ -31,12 +31,12 @@
         </draggable>
       </div>
     </div>
-    <div slot="footer" class="dialog-footer">
+    <template #footer><div class="dialog-footer">
       <el-button @click="toggleDialog(false)" size="small">取 消</el-button>
       <el-button type="primary" @click="handleSubmit" size="small"
         >确 定</el-button
       >
-    </div>
+    </div></template>
   </el-dialog>
 </template>
 

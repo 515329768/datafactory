@@ -84,7 +84,7 @@
             show-overflow-tooltip
           ></el-table-column>
           <el-table-column prop="serviceStatus" label="运行状态" width="160">
-            <template slot-scope="scope">
+            <template #default="scope">
               <span class="icon-radio-wrap"
                 ><i
                   class="icon-radio"
@@ -97,10 +97,10 @@
             </template>
           </el-table-column>
 
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -122,12 +122,12 @@
     <!-- 确认删除dialog 本地数据表格和接入数据表格可以复用 -->
     <el-dialog
       title="确认删除"
-      :visible.sync="deleteDialogVisible"
+      v-model="deleteDialogVisible"
       :close-on-click-modal="false"
       width="30%"
     >
       <span>确定删除</span>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="deleteDialogVisible = false">取 消</el-button>
         <el-button
           type="primary"
@@ -135,7 +135,7 @@
           :loading="deleteLoading"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <distribution-sec
@@ -148,6 +148,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import {
   getModuleTypeEnum,
@@ -196,6 +197,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     getModuleTypeEnumFn() {
       getModuleTypeEnum({})
         .then((res) => {

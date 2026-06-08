@@ -69,10 +69,10 @@
           <span v-else>{{ scope.row.isPartitionField }}</span>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -92,6 +92,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { getTableStructure } from '@/api/tableOrganization/organizationDetail'
 import SearchInput from '@/components/SearchInp'
 export default {
@@ -125,6 +126,7 @@ export default {
     this.getTableStructureList()
   },
   methods: {
+    getImageUrl,
     // 获取字段信息
     getTableStructureList() {
       let _this = this

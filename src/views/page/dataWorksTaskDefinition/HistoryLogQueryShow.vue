@@ -1,7 +1,7 @@
 <template>
   <div class="content">
     <el-card class="box-card">
-      <div slot="header" class="clearfix">
+      <template #header><div class="clearfix">
         <!-- <div class="currentPage" >
                       <el-breadcrumb separator=">">
                           <el-breadcrumb-item :to="{ path: '/dataSynchronizationReport' }">数据同步报表</el-breadcrumb-item>
@@ -9,14 +9,13 @@
                       </el-breadcrumb>
                   </div> -->
         <el-button
-          slot="append"
           size="small"
           class="search-btn"
           @click="openExportSetting()"
         >
           导出
         </el-button>
-      </div>
+      </div></template>
       <div class="cont-menu">
         <div class="cont-table">
           <el-table
@@ -178,7 +177,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="form.title"
-        :visible.sync="exportDialogFormVisible"
+        v-model="exportDialogFormVisible"
         :close-on-click-modal="false"
         style="width: 700px; margin: 0px auto"
       >
@@ -193,12 +192,12 @@
             </el-radio-group>
           </el-form-item>
         </el-form>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button size="small" type="primary" @click="exportList"
             >导 出</el-button
           >
           <el-button size="small" @click="cancelDialog">取 消</el-button>
-        </div>
+        </div></template>
       </el-dialog>
     </div>
   </div>

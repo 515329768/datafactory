@@ -616,27 +616,19 @@ export default {
       const accBoolean = e.selected['数据接入']
       const prdBoolean = e.selected['数据提供']
 
-      this.$set(this.legendSelect, '数据接入-top', accBoolean)
-      this.$set(this.legendSelect, '数据接入', accBoolean)
-      this.$set(this.legendSelect, '数据接入-btm', accBoolean)
+      this.legendSelect['数据接入-top'] = accBoolean
+      this.legendSelect['数据接入'] = accBoolean
+      this.legendSelect['数据接入-btm'] = accBoolean
 
-      this.$set(this.legendSelect, '补报成功', rereportBoolean)
-      this.$set(this.legendSelect, '补报成功-top', rereportBoolean)
-      this.$set(
-        this.legendSelect,
-        '补报成功-btm',
-        !accBoolean && rereportBoolean
-      )
+      this.legendSelect['补报成功'] = rereportBoolean
+      this.legendSelect['补报成功-top'] = rereportBoolean
+      this.legendSelect['补报成功-btm'] = !accBoolean && rereportBoolean
 
-      this.$set(this.legendSelect, '数据提供', prdBoolean)
-      this.$set(this.legendSelect, '数据提供-top', prdBoolean)
-      this.$set(this.legendSelect, '数据提供-all', prdBoolean)
+      this.legendSelect['数据提供'] = prdBoolean
+      this.legendSelect['数据提供-top'] = prdBoolean
+      this.legendSelect['数据提供-all'] = prdBoolean
 
-      this.$set(
-        this.legendSelect,
-        '数据提供-btm',
-        !accBoolean && !rereportBoolean && prdBoolean
-      )
+      this.legendSelect['数据提供-btm'] = !accBoolean && !rereportBoolean && prdBoolean
     },
   },
 }

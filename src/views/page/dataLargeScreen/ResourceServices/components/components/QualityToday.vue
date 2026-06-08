@@ -3,14 +3,14 @@
     <h3>今日质检概况</h3>
     <div class="item-con">
       <div class="item-detail">
-        <img src="~@/assets/bigscreen_images/t1.png" />
+        <img src="@/assets/bigscreen_images/t1.png" />
         <div class="right">
           <h5>检测任务</h5>
           <h6 v-if="listData.Task">{{ TaskCount }}</h6>
         </div>
       </div>
       <div class="item-detail">
-        <img src="~@/assets/bigscreen_images/t2.png" />
+        <img src="@/assets/bigscreen_images/t2.png" />
         <div class="right">
           <h5>执行成功</h5>
           <h6 style="color: rgb(35, 180, 93)" v-if="listData.Task">
@@ -19,7 +19,7 @@
         </div>
       </div>
       <div class="item-detail">
-        <img src="~@/assets/bigscreen_images/t3.png" />
+        <img src="@/assets/bigscreen_images/t3.png" />
         <div class="right">
           <h5>异常告警</h5>
           <h6 style="color: #f2b31c">{{ listData.ExceptionAlarm }}</h6>
@@ -27,7 +27,7 @@
       </div>
       <div class="item-detail">
         <img
-          src="~@/assets/bigscreen_images/t4.png"
+          src="@/assets/bigscreen_images/t4.png"
           style="width: 0.325rem; margin: 0.083333rem 0.120833rem"
         />
         <div class="right">
@@ -120,7 +120,7 @@ export default {
     text-align: center;
     margin: 0;
     padding: 0 0 0.083333rem 0;
-    background: url(~@/assets/bigscreen_images/third-title.png) no-repeat center
+    background: url(@/assets/bigscreen_images/third-title.png) no-repeat center
       bottom;
     font-weight: normal;
   }

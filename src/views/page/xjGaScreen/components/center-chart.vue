@@ -333,7 +333,7 @@ export default {
       // height: 12.36vw;
       width: 30.6vw;
       height: 11vw;
-      background: url('~@/assets/xj_ga/ring_bg.png') center no-repeat;
+      background: url('@/assets/xj_ga/ring_bg.png') center no-repeat;
       background-size: 100% 100%;
       border-radius: 50%;
     }
@@ -342,7 +342,7 @@ export default {
     position: absolute;
     width: 20px;
     height: 18px;
-    background: url('~@/assets/xj_ga/cor.png') no-repeat;
+    background: url('@/assets/xj_ga/cor.png') no-repeat;
     z-index: 3;
     left: 50%;
     bottom: 6%;

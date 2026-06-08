@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     title="数据治理进程"
-    :visible.sync="visible"
+    v-model="visible"
     width="60vw"
     @close="closeFn"
     :close-on-click-modal="false"

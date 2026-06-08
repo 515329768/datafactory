@@ -25,7 +25,7 @@
         <el-table-column align="center" prop="alarmSet" label="异常告警设置" />
 
         <el-table-column align="center" prop="operate" label="操作">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon class="my-icon"><el-icon-edit /></el-icon>
             <el-icon class="my-icon"><el-icon-delete /></el-icon>
           </template>
@@ -47,7 +47,7 @@
     <el-dialog
       :title="dialogTitle"
       @close="cancelBusinessConfigFormSubmit('businessConfigForm')"
-      :visible.sync="businessConfigVisible"
+      v-model="businessConfigVisible"
       :close-on-click-modal="false"
       style="width: 700px; margin: 0px auto"
     >
@@ -70,14 +70,14 @@
           />
         </el-form-item>
         <el-form-item :label-width="formLabelWidth" prop="alarmSet">
-          <span slot="label" style="font-size: 14px; color: #606266">
+          <template #label><span style="font-size: 14px; color: #606266">
             <el-checkbox
               v-model="businessConfigForm.alarmCheck"
               name="alarmCheck"
               style="font-size: 14px; color: #606266"
               >问题记录数据</el-checkbox
             >
-          </span>
+          </span></template>
           <el-input
             v-model="businessConfigForm.alarmSet"
             style="width: 100px; margin-right: 10px"
@@ -98,7 +98,7 @@
           />
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button
           class="footer-btn-submit"
           type="primary"
@@ -110,7 +110,7 @@
           @click="cancelBusinessConfigFormSubmit('businessConfigForm')"
           >取 消</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

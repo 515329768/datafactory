@@ -82,13 +82,12 @@
         :disabled-edit="disabledEdit"
         :disabled-query="disabledQuery"
       >
-        <el-table-column
-          slot="table_oper"
-          width="95"
-          align="center"
-          label="关联数据元"
-        >
-          <template slot-scope="scope">
+        <template #table_oper><el-table-column
+ width="95"
+ align="center"
+ label="关联数据元"
+>
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-view',
@@ -102,7 +101,7 @@
               @click="viewElement(scope.row)"
             />
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
     <div class="my-dialog">
@@ -110,7 +109,7 @@
         width="700px"
         :title="dialogTitle"
         @close="cancelNewSemantic('semanticForm')"
-        :visible.sync="newAddDialogVisible"
+        v-model="newAddDialogVisible"
         :close-on-click-modal="false"
       >
         <el-form
@@ -157,20 +156,20 @@
             </el-form-item>
           </div>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="cancelNewSemantic('semanticForm')"
             >取 消</el-button
           >
           <el-button type="primary" @click="saveNewSemantic('semanticForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
     <div class="my-dialog">
       <el-dialog
         :title="elementDialogTitle"
-        :visible.sync="elementDialogVisible"
+        v-model="elementDialogVisible"
         :close-on-click-modal="false"
         width="60%"
       >

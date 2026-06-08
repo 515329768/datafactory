@@ -6,7 +6,7 @@
       header-align="center"
       label="告警名称"
     >
-      <template slot-scope="scope">
+      <template #default="scope">
         <span class="text-blue">{{ scope.row.warnName }}</span>
       </template>
     </el-table-column>
@@ -16,7 +16,7 @@
       header-align="center"
       label="告警内容"
     >
-      <template slot-scope="scope">
+      <template #default="scope">
         <span class="text-content">{{ scope.row.warnContent }}</span>
       </template>
     </el-table-column>
@@ -26,7 +26,7 @@
       header-align="center"
       label="时间"
     >
-      <template slot-scope="scope">
+      <template #default="scope">
         <span class="text-content">{{ scope.row.warnTime }}</span>
       </template>
     </el-table-column>
@@ -60,7 +60,7 @@ export default {
   }
   th {
     width: 33.3%;
-    background: url('~@/assets/xj/th_bg.png') right bottom no-repeat;
+    background: url('@/assets/xj/th_bg.png') right bottom no-repeat;
     background-size: 100% 100%;
     border-top: #1a4262 1px solid;
     height: 34px;

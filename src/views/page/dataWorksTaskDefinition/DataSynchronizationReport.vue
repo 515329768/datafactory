@@ -1,7 +1,7 @@
 <template>
   <div class="content" :style="{ height: scrollerHeight - 40 }">
     <el-card class="box-card cardClass" shadow="never">
-      <div slot="header" class="clearfix">
+      <template #header><div class="clearfix">
         <!--                <div class="currentPage" >-->
         <!--                    <el-breadcrumb separator=">">-->
         <!--                        <el-breadcrumb-item :to="{ path: '/dataSynchronizationReport' }">数据同步报表</el-breadcrumb-item>-->
@@ -50,7 +50,6 @@
           >
           </el-date-picker>
           <el-button
-            slot="append"
             size="small"
             type="primary"
             class="search-btn"
@@ -60,7 +59,6 @@
           </el-button>
         </div>
         <el-button
-          slot="append"
           size="small"
           type="primary"
           style="float: left"
@@ -69,7 +67,7 @@
         >
           导出
         </el-button>
-      </div>
+      </div></template>
       <div class="cont-menu">
         <div class="cont-table">
           <el-table
@@ -153,7 +151,7 @@
               :filter-multiple="true"
               filter-placement="bottom-end"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <p
                   v-if="scope.row.synchronizationStatus === 6"
                   class="cell-style"
@@ -353,12 +351,12 @@
             </el-table-column>
 
             <el-table-column align="center" label="日志详细" width="80">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon class="lookLogImg"><el-icon-view /></el-icon>
               </template>
             </el-table-column>
             <el-table-column align="center" label="同步历史日志" width="100">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="lookHistoryLog(scope.row)"
                   title="同步历史日志"
@@ -385,7 +383,7 @@
       <div class="my-dialog">
         <el-dialog
           title="同步日志详情"
-          :visible.sync="dialogFormVisible"
+          v-model="dialogFormVisible"
           width="70%"
         >
           <div
@@ -411,7 +409,7 @@
       <div class="my-dialog">
         <el-dialog
           title="历史日志查询设置"
-          :visible.sync="historyLogVisible"
+          v-model="historyLogVisible"
           width="20%"
         >
           <div style="margin-left: 50px">
@@ -448,11 +446,10 @@
           </div>
           <div style="margin: 0 auto; width: 80px">
             <el-button
-              slot="append"
-              size="small"
-              type="primary"
-              @click="queryHistoryLog"
-            >
+ size="small"
+ type="primary"
+ @click="queryHistoryLog"
+>
               查询
             </el-button>
           </div>
@@ -462,7 +459,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="form.title"
-        :visible.sync="exportDialogFormVisible"
+        v-model="exportDialogFormVisible"
         :close-on-click-modal="false"
         style="width: 700px; margin: 0px auto"
       >
@@ -477,14 +474,14 @@
             </el-radio-group>
           </el-form-item>
         </el-form>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button size="small" type="primary" @click="exportList"
             >导 出</el-button
           >
           <el-button size="small" type="primary" @click="cancelDialog"
             >取 消</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
     </div>
   </div>

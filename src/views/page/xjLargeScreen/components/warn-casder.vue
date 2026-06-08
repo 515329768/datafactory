@@ -14,7 +14,7 @@
         @mouseenter.native="mouseEnter"
         @mouseleave.native="mouseLeave"
       >
-        <swiper-slide v-for="(warn, key) in warnData" :key="key">
+        <SwiperSlide v-for="(warn, key) in warnData" :key="key">
           <div class="warn-line">
             <div class="warn-item text-blue warn-name">{{ warn.warnName }}</div>
             <div class="warn-item text-content warn-content">
@@ -24,14 +24,20 @@
               {{ warn.warnTime }}
             </div>
           </div>
-        </swiper-slide>
+        </SwiperSlide>
       </swiper>
     </div>
   </div>
 </template>
 
 <script>
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 export default {
+  components: {
+    Swiper,
+    SwiperSlide,
+  },
   props: {
     warnData: {
       type: Array,
@@ -101,7 +107,7 @@ export default {
     display: flex;
     .warn-header-item {
       //width: 33.3%;
-      background: url('~@/assets/xj/th_bg.png') right bottom no-repeat;
+      background: url('@/assets/xj/th_bg.png') right bottom no-repeat;
       background-size: 100% 100%;
       border-top: #1a4262 1px solid;
       height: 34px;

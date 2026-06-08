@@ -44,10 +44,10 @@
             label="二级分类"
             show-overflow-tooltip
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -68,6 +68,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import mixinPage from '../mixins/pagination.vue'
 import { mixin } from '../mixins/pagination.js'
 import { getDistributeDataApi } from '@/api/dataProcessing/distributeData'
@@ -104,6 +105,7 @@ export default {
   mounted() {},
   computed: {},
   methods: {
+    getImageUrl,
     // 获取映射关系列表数据
     getDistributeData() {
       let params = {

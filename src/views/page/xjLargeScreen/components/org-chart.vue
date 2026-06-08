@@ -106,13 +106,13 @@ export default {
             background-color: #0b2642;
             .blue {
               height: 6px;
-              background: url('~@/assets/xj/blue_bar.png');
+              background: url('@/assets/xj/blue_bar.png');
               background-size: 100% 100%;
               border: #0299a3 1px solid;
             }
             .yellow {
               height: 6px;
-              background: url('~@/assets/xj/yellow_bar.png');
+              background: url('@/assets/xj/yellow_bar.png');
               background-size: 100% 100%;
               border: #929e0a 1px solid;
             }

@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     title="重点关注数据"
-    :visible.sync="visible"
+    v-model="visible"
     width="60vw"
     @close="closeDialog"
     :close-on-click-modal="false"
@@ -60,7 +60,7 @@
               align="center"
               fixed="right"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   :class="['el-icon-view my-icon']"
                   title="治理跟踪"

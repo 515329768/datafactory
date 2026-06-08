@@ -3,7 +3,7 @@
     <el-dialog
       class="tableRegisterDialog"
       :title="dialogTitle"
-      :visible.sync="$store.state.common.dialogSetVisible"
+      v-model="$store.state.common.dialogSetVisible"
       @close="closeDialog"
       :close-on-click-modal="true"
       width="80%"

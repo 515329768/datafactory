@@ -277,10 +277,9 @@
               <a
                 id="extendClick"
                 style="transform: perspective(2em) rotateX(10deg)"
-                class="el-icon-arrow-down"
                 @click="extendClickShow($event.target)"
               >
-                更多
+                <el-icon><el-icon-arrow-down /></el-icon>更多
               </a>
             </div>
           </el-col>
@@ -314,7 +313,7 @@
               buttonValue="搜索"
               buttonType="defaultBut"
               @handleClick="searchTask"
-              class="el-icon-search"
+              iconClass="el-icon-search"
             >
             </simple-button>
             <simple-button
@@ -329,7 +328,7 @@
 
       <el-dialog
         :title="inoutTableTitle"
-        :visible.sync="inoutTableVisible"
+        v-model="inoutTableVisible"
         :close-on-click-modal="false"
         width="900px"
         class="high-dialog"
@@ -478,7 +477,7 @@
             width="110px"
             sortable
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span class="my-pointer" @click="viewInoutTable(scope.row)">{{
                 scope.row.outTableNum
               }}</span>
@@ -504,7 +503,7 @@
             sortable
             min-width="110"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span v-if="scope.row.status === '运行失败'" style="color: red"
                 >运行失败</span
               >
@@ -540,7 +539,7 @@
             label="执行日志"
             width="80px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-icon class="viewFormButton"><el-icon-view /></el-icon>
             </template>
           </el-table-column>
@@ -938,24 +937,24 @@ export default {
   padding-top: 10px;
 }
 
-div >>> .el-collapse-item__header {
+:deep(.el-collapse-item__header) {
   border: none;
   height: 0;
 }
 
-div >>> .el-collapse-item__arrow {
+:deep(.el-collapse-item__arrow) {
   display: none;
 }
 
-div >>> .el-collapse {
+:deep(.el-collapse) {
   border: none;
 }
 
-div >>> .el-collapse-item__wrap {
+:deep(.el-collapse-item__wrap) {
   border: none;
 }
 
-div >>> .el-collapse-item {
+:deep(.el-collapse-item) {
   border: none;
 }
 </style>

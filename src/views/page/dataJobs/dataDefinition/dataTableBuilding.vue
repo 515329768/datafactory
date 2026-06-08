@@ -148,7 +148,7 @@
           <!-- ads配置-->
           <el-col :span="8" v-if="isAds || isAdb">
             <el-form-item prop="partitionFirst">
-              <template slot="label">
+              <template #label>
                 一级分区字段：
                 <el-popover
                   placement="top-start"
@@ -187,7 +187,7 @@
           </el-col>
           <el-col :span="8" v-if="isAds || isAdb">
             <el-form-item>
-              <template slot="label">
+              <template #label>
                 二级分区字段：
                 <el-popover
                   placement="top-start"
@@ -264,28 +264,25 @@
           </el-col>
           <el-col :span="8" v-if="isHbase">
             <el-form-item>
-              <template slot="label" v-if="createdTableInfo.regionType == -1">
+              <template #label v-if="createdTableInfo.regionType == -1">
                 无效分区：</template
               >
-              <template
-                slot="label"
+              <template #label
                 v-else-if="createdTableInfo.regionType == 0"
               >
                 每天一个分区：</template
               >
-              <template
-                slot="label"
+              <template #label
                 v-else-if="createdTableInfo.regionType == 2"
               >
                 HBASE分区个数：</template
               >
-              <template
-                slot="label"
+              <template #label
                 v-else-if="createdTableInfo.regionType == 1"
               >
                 HBASE总分区个数：</template
               >
-              <template slot="label" v-else> HBASE分区天数:</template>
+              <template #label v-else> HBASE分区天数:</template>
               <el-input
                 v-model.number="createdTableInfo.regionCount"
                 style="width: 100%"
@@ -298,7 +295,7 @@
           </el-col>
           <el-col :span="8" v-if="isHbase">
             <el-form-item prop="geoRedundant">
-              <template slot="label">Geohash是否冗余:</template>
+              <template #label>Geohash是否冗余:</template>
               <el-select
                 v-model="createdTableInfo.geoRedundant"
                 value-key="geoRedundant"
@@ -353,7 +350,7 @@
 
           <!--                    <el-col :span="8" v-if="isDatahub">-->
           <!--                      <el-form-item prop="topicName">-->
-          <!--                        <template slot="label">topicName :</template>-->
+          <!--                        <template #label>topicName :</template>-->
           <!--                        <el-input-->
           <!--                          v-model.number="createdTableInfo.topicName"-->
           <!--                          style="width: 100%"-->
@@ -363,7 +360,7 @@
           <!--                    </el-col>-->
           <el-col :span="8" v-if="isDatahub">
             <el-form-item prop="shardCount">
-              <template slot="label">通道数 :</template>
+              <template #label>通道数 :</template>
               <el-input
                 onkeyup="value=value.replace(/^(0+)|[^\d]+/g,'')"
                 v-model.number="createdTableInfo.shardCount"
@@ -373,7 +370,7 @@
           </el-col>
           <el-col :span="8" v-if="isDatahub">
             <el-form-item prop="dataHublifeCycle">
-              <template slot="label">生命周期 :</template>
+              <template #label>生命周期 :</template>
               <el-input
                 onkeyup="value=value.replace(/^(0+)|[^\d]+/g,'')"
                 v-model.number="createdTableInfo.dataHublifeCycle"
@@ -427,7 +424,7 @@
           label="建表字段名"
           min-width="120px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-input
               type="text"
               v-model="scope.row.columnName"
@@ -441,7 +438,7 @@
           align="center"
           min-width="130px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               v-model="scope.row.fieldType"
               size="mini"
@@ -465,7 +462,7 @@
           align="center"
           min-width="120px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-input
               type="text"
               v-model="scope.row.fieldLen"
@@ -481,7 +478,7 @@
           align="center"
           min-width="120px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-input
               type="text"
               v-model="scope.row.defaultValue"
@@ -495,7 +492,7 @@
           align="center"
           width="100px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.needValue"
               :true-label="1"
@@ -522,7 +519,7 @@
           align="center"
           width="100px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-switch
               class="tableBuilding-switch"
               v-model="scope.row.isIndex"
@@ -541,7 +538,7 @@
           align="center"
           min-width="130px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               v-model="scope.row.indexType"
               :disabled="scope.row.isIndex == 0"
@@ -566,7 +563,7 @@
         <!--                label="分区列"-->
         <!--                align="center"-->
         <!--                min-width="120px">-->
-        <!--                 <template slot-scope="scope">-->
+        <!--                 <template #default="scope">-->
         <!--                    <el-select-->
         <!--                      v-model="scope.row.partitionRecno"-->
         <!--                      size="mini"-->
@@ -591,7 +588,7 @@
           width="100px"
           v-if="isCk"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.isCkPartition"
               @change="isCkPartitionChange($event, scope.row)"
@@ -608,7 +605,7 @@
           align="center"
           min-width="140px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-cascader
               v-model="scope.row.isCkPartitionType"
               :disabled="!scope.row.isCkPartition"
@@ -626,7 +623,7 @@
           width="100px"
           v-if="isCk"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.idCkOrder"
               @change="idCkOrderChange($event, scope.row)"
@@ -643,7 +640,7 @@
           align="center"
           min-width="140px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-cascader
               v-model="scope.row.idCkOrderType"
               :disabled="!scope.row.idCkOrder"
@@ -669,7 +666,7 @@
     </div>
 
     <!-- SQL生成结果 -->
-    <el-dialog title="SQL生成结果" :visible.sync="dialogVisible" width="520px">
+    <el-dialog title="SQL生成结果" v-model="dialogVisible" width="520px">
       <el-input
         type="textarea"
         v-model="createSqlTextarea"
@@ -1361,12 +1358,12 @@ export default {
     },
     idCkOrderChange(val, row) {
       if (!val) {
-        this.$set(row, 'idCkOrderType', [])
+        row.idCkOrderType = []
       }
     },
     isCkPartitionChange(val, row) {
       if (!val) {
-        this.$set(row, 'isCkPartitionType', [])
+        row.isCkPartitionType = []
       }
     },
     // 更新索引字段状态
@@ -1387,7 +1384,7 @@ export default {
         type: 'warning',
       })
         .then(() => {
-          this.$set(row, 'isIndex', row.isIndex == 1 ? 0 : 1)
+          row.isIndex = row.isIndex == 1 ? 0 : 1
         })
         .catch(() => {})
     },
@@ -1620,7 +1617,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

@@ -3,7 +3,7 @@
     <div class="box">
       <div class="icon-dz-1" v-if="version == 'dz'"></div>
       <div class="icon" v-else>
-        <img src="~@/assets/assetsbigscreen_images/share-data-type.png" />
+        <img src="@/assets/assetsbigscreen_images/share-data-type.png" />
       </div>
       <h5 title="共享数据种类">共享数据种类</h5>
       <h6 v-bind:title="publishInfo.publishDataTypes">
@@ -15,7 +15,7 @@
       <div class="icon-dz-2" v-if="version == 'dz'"></div>
       <div class="icon" v-else>
         <img
-          src="~@/assets/assetsbigscreen_images/share-service-interface.png"
+          src="@/assets/assetsbigscreen_images/share-service-interface.png"
         />
       </div>
       <h5 title="共享服务接口数">共享服务接口数</h5>
@@ -27,7 +27,7 @@
     <div class="box">
       <div class="icon-dz-3" v-if="version == 'dz'"></div>
       <div class="icon" v-else>
-        <img src="~@/assets/assetsbigscreen_images/share-data-count.png" />
+        <img src="@/assets/assetsbigscreen_images/share-data-count.png" />
       </div>
       <h5 title="共享数据量">共享数据量</h5>
       <h6 v-bind:title="publishInfo.publishDataInfoCountStr">
@@ -38,7 +38,7 @@
     <div class="box">
       <div class="icon-dz-4" v-if="version == 'dz'"></div>
       <div class="icon" v-else>
-        <img src="~@/assets/assetsbigscreen_images/interface-used-times.png" />
+        <img src="@/assets/assetsbigscreen_images/interface-used-times.png" />
       </div>
       <h5 title="接口调用次数">接口调用次数</h5>
       <h6 v-bind:title="publishInfo.publishServiceInfoCountStr">
@@ -163,7 +163,7 @@ export default {
       height: 0.538rem;
       margin: 0 auto;
       position: relative;
-      background-image: url(~@/assets/assetsbigscreen_images/circle-bg.png);
+      background-image: url(@/assets/assetsbigscreen_images/circle-bg.png);
       background-position: center;
       background-repeat: no-repeat;
       background-size: 100% 100%;
@@ -180,7 +180,7 @@ export default {
       width: 1rem;
       height: 0.875rem;
       margin: 0 auto;
-      background: url(~@/assets/assetsbigscreen_images/share-data-type-dz.png)
+      background: url(@/assets/assetsbigscreen_images/share-data-type-dz.png)
         no-repeat center;
       background-size: 100% 100%;
     }
@@ -188,7 +188,7 @@ export default {
       width: 1rem;
       height: 0.875rem;
       margin: 0 auto;
-      background: url(~@/assets/assetsbigscreen_images/share-service-interface-dz.png)
+      background: url(@/assets/assetsbigscreen_images/share-service-interface-dz.png)
         no-repeat center;
       background-size: 100% 100%;
     }
@@ -196,7 +196,7 @@ export default {
       width: 1rem;
       height: 0.875rem;
       margin: 0 auto;
-      background: url(~@/assets/assetsbigscreen_images/share-data-count-dz.png)
+      background: url(@/assets/assetsbigscreen_images/share-data-count-dz.png)
         no-repeat center;
       background-size: 100% 100%;
     }
@@ -204,7 +204,7 @@ export default {
       width: 1rem;
       height: 0.875rem;
       margin: 0 auto;
-      background: url(~@/assets/assetsbigscreen_images/interface-used-times-dz.png)
+      background: url(@/assets/assetsbigscreen_images/interface-used-times-dz.png)
         no-repeat center;
       background-size: 100% 100%;
     }
@@ -245,13 +245,13 @@ export default {
     left: 1.512rem;
     padding: 0.125rem 0.263rem 0.25rem 0.263rem;
     z-index: 999;
-    background: url(~@/assets/assetsbigscreen_images/two-column.png) no-repeat
+    background: url(@/assets/assetsbigscreen_images/two-column.png) no-repeat
       center;
     background-size: 108% 104.5%;
     .dialog-title {
       height: 0.513rem;
       margin-bottom: 0.2rem;
-      background: url(~@/assets/assetsbigscreen_images/two-column-title.png)
+      background: url(@/assets/assetsbigscreen_images/two-column-title.png)
         no-repeat center left;
       background-position-x: -0.1rem;
       padding-left: 0.338rem;

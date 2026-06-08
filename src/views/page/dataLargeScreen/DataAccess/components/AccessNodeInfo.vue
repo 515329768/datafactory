@@ -160,7 +160,7 @@ export default {
   height: 2.333333rem;
   color: #c7cedf;
   font-size: 0.21rem;
-  background: url(~@/assets/bigscreen_images/bottom.png) no-repeat bottom center;
+  background: url(@/assets/bigscreen_images/bottom.png) no-repeat bottom center;
   background-size: 100%;
   table {
     width: 100%;
@@ -179,7 +179,7 @@ export default {
     }
     &.table-header {
       color: #3978b8;
-      background: url(~@/assets/bigscreen_images/top.png) no-repeat bottom
+      background: url(@/assets/bigscreen_images/top.png) no-repeat bottom
         center;
       background-size: 100%;
       padding-bottom: 0.033333rem;

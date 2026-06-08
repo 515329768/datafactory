@@ -24,7 +24,7 @@
             align="center"
           ></el-table-column>
           <el-table-column label="操作" align="center" width="300px">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div class="column-cus">
                 <div>
                   <el-button
@@ -54,7 +54,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="status" label="状态" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-button
                 @click.native.stop="deleteRow(scope.row)"
                 type="text"
@@ -274,10 +274,10 @@ export default {
 }
 
 .delete {
-  /*background-image: url("~@/assets/image/dataProcessing/delelte.png");*/
-  background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+  /*background-image: url("@/assets/image/dataProcessing/delelte.png");*/
+  background-image: url('@/assets/image/dataProcessing/delelteactive.png');
   /*&:hover {*/
-  /*  background-image: url("~@/assets/image/dataProcessing/delelteactive.png");*/
+  /*  background-image: url("@/assets/image/dataProcessing/delelteactive.png");*/
   /*}*/
 }
 
@@ -307,8 +307,8 @@ export default {
     border-right: 1px solid #ccc;
     span {
       i {
-        /*background-image: url("~@/assets/image/dataProcessing/card.png");*/
-        background-image: url('~@/assets/image/dataProcessing/cardactive.png');
+        /*background-image: url("@/assets/image/dataProcessing/card.png");*/
+        background-image: url('@/assets/image/dataProcessing/cardactive.png');
         color: #409eff;
       }
     }
@@ -316,7 +316,7 @@ export default {
     /*  color: #409eff;*/
     /*  span {*/
     /*    i {*/
-    /*      background-image: url("~@/assets/image/dataProcessing/cardactive.png");*/
+    /*      background-image: url("@/assets/image/dataProcessing/cardactive.png");*/
     /*    }*/
     /*  }*/
     /*}*/
@@ -324,8 +324,8 @@ export default {
   div:last-child {
     span {
       i {
-        /*background-image: url("~@/assets/image/dataProcessing/register.png");*/
-        background-image: url('~@/assets/image/dataProcessing/registeractive.png');
+        /*background-image: url("@/assets/image/dataProcessing/register.png");*/
+        background-image: url('@/assets/image/dataProcessing/registeractive.png');
         color: #409eff;
       }
     }
@@ -333,7 +333,7 @@ export default {
     /*  color: #409eff;*/
     /*  span {*/
     /*    i {*/
-    /*      background-image: url("~@/assets/image/dataProcessing/registeractive.png");*/
+    /*      background-image: url("@/assets/image/dataProcessing/registeractive.png");*/
     /*    }*/
     /*  }*/
     /*}*/

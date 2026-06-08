@@ -3,7 +3,7 @@
     <div class="wrap">
       <header>
         <img
-          src="~@/assets/assetsbigscreen_images/data-assets-largescreen.png"
+          src="@/assets/assetsbigscreen_images/data-assets-largescreen.png"
         />
       </header>
       <section class="main-box">
@@ -129,7 +129,7 @@ export default {
     width: 100%;
     height: 13.5rem;
     overflow: hidden;
-    background: url(~@/assets/assetsbigscreen_images/bg.png) no-repeat;
+    background: url(@/assets/assetsbigscreen_images/bg.png) no-repeat;
     background-size: 100% 100%;
     header {
       position: fixed;
@@ -137,7 +137,7 @@ export default {
       width: 100%;
       height: 1.038rem;
       text-align: center;
-      background: url(~@/assets/assetsbigscreen_images/head.png) no-repeat top
+      background: url(@/assets/assetsbigscreen_images/head.png) no-repeat top
         center;
       background-size: 100% 100%;
       img {

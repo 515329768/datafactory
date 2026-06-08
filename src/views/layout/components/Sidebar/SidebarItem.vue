@@ -28,9 +28,9 @@
       v-else
       ref="subMenu"
       :index="resolvePath(item.path, item.query)"
-      popper-append-to-body
+      teleported
     >
-      <template slot="title">
+      <template #title>
         <item
           v-if="item.meta"
           :icon="item.meta && item.meta.icon"

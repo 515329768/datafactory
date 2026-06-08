@@ -89,7 +89,7 @@ export default {
   .heat-box {
     width: 26rem;
     height: 15.8125rem;
-    background: url('~@/assets/dataAssetScreen/images/heat.png') no-repeat;
+    background: url('@/assets/dataAssetScreen/images/heat.png') no-repeat;
     background-size: 100% 100%;
     position: relative;
     margin-top: -0.3125rem;

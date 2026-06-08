@@ -32,7 +32,7 @@
                     :name="item.value"
                     :lazy="true"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :indeterminate="organizationIndeterminate[index]"
                         style="margin-right: 5px"
@@ -42,22 +42,20 @@
                         "
                       ></el-checkbox>
                       {{ item.label }}
-                      <i
-                        v-show="allOrganizationClassify[index].length !== 0"
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
+                      <el-icon v-show="allOrganizationClassify[index].length !== 0"
+                        
                         @click="
                           tabOrganizationShow(
                             $event,
                             index,
                             dataOrganizationPrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
 
                     <!-- 含三级 -->
                     <el-tabs
@@ -86,7 +84,7 @@
                         :lazy="true"
                         style
                       >
-                        <span slot="label">
+                        <template #label><span>
                           <el-checkbox
                             :indeterminate="secondItem.indeterminate"
                             v-model="secondItem.selected"
@@ -101,24 +99,22 @@
                             style="margin-right: 5px"
                           ></el-checkbox>
                           {{ secondItem.label }}
-                          <i
-                            v-show="secondItem.children.length !== 0"
-                            :class="[
-                              activeSecondTab != secondItem.value ||
-                              (activeSecondTab == secondItem.value &&
-                                !threeLevelShow)
-                                ? 'el-icon-arrow-down'
-                                : 'el-icon-arrow-up',
-                            ]"
+                          <el-icon v-show="secondItem.children.length !== 0"
+                            
                             @click="
                               tabSecondOrganizationShow(
                                 $event,
                                 secondItem,
                                 dataOrganizationSecondaryClassifyList
                               )
-                            "
-                          ></i>
-                        </span>
+                            "><component :is="[
+                              activeSecondTab != secondItem.value ||
+                              (activeSecondTab == secondItem.value &&
+                                !threeLevelShow)
+                                ? 'el-icon-arrow-down'
+                                : 'el-icon-arrow-up',
+                            ]" /></el-icon>
+                        </span></template>
                         <transition name="fade" appear>
                           <el-checkbox-group
                             v-model="secondItem.checkList"
@@ -209,7 +205,7 @@
                     :key="item.value"
                     :name="item.value"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :indeterminate="sourceIndeterminate[index]"
                         style="margin-right: 5px"
@@ -217,22 +213,20 @@
                         @change="sourceAllChange($event, index, item.label)"
                       ></el-checkbox>
                       {{ item.label }}
-                      <i
-                        v-show="allSourceClassify[index].length !== 0"
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
+                      <el-icon v-show="allSourceClassify[index].length !== 0"
+                        
                         @click="
                           tabSourceShow(
                             $event,
                             index,
                             dataSourcePrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
                     <transition name="fade" appear>
                       <el-checkbox-group
                         v-model="sourceClassify[index]"
@@ -296,7 +290,7 @@
                     :name="item.value"
                     :lazy="true"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :indeterminate="labelIndeterminate[index]"
                         style="margin-right: 5px"
@@ -304,22 +298,20 @@
                         @change="labelAllChange($event, index, item.label)"
                       ></el-checkbox>
                       {{ item.label }}
-                      <i
-                        v-show="item.children.length !== 0"
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
+                      <el-icon v-show="item.children.length !== 0"
+                        
                         @click="
                           tabLabelShow(
                             $event,
                             index,
                             labelsOrganizationPrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
                     <transition name="fade" appear>
                       <el-checkbox-group
                         v-model="labelClassify[index]"
@@ -383,7 +375,7 @@
                     :name="item.value"
                     :lazy="true"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :indeterminate="elementIndeterminate[index]"
                         style="margin-right: 5px"
@@ -398,22 +390,20 @@
                         "
                       ></el-checkbox>
                       {{ item.label }}
-                      <i
-                        v-show="item.children.length !== 0"
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
+                      <el-icon v-show="item.children.length !== 0"
+                        
                         @click="
                           tabElementShow(
                             $event,
                             index,
                             labelsOrganizationPrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
                     <transition name="fade" appear>
                       <el-checkbox-group
                         v-model="elementClassify[index]"
@@ -641,7 +631,7 @@
               批量操作
               <el-icon class="el-icon--right"><el-icon-arrow-down /></el-icon>
             </el-button>
-            <el-dropdown-menu slot="dropdown">
+            <template #dropdown><el-dropdown-menu>
               <el-dropdown-item>
                 <el-button
                   size="small"
@@ -665,7 +655,7 @@
                   >更新已建表</el-button
                 >
               </el-dropdown-item>
-            </el-dropdown-menu>
+            </el-dropdown-menu></template>
           </el-dropdown>
         </div>
       </div>
@@ -688,36 +678,32 @@
         @textClickHandle="textClickHandle"
         @handleSelectionChange="handleSelectionChange"
       >
-        <el-table-column
-          slot="special_oper"
-          fixed="right"
-          align="center"
-          label="操作"
-          min-width="120"
-        >
-          <template slot-scope="scope">
+        <template #special_oper><el-table-column
+ fixed="right"
+ align="center"
+ label="操作"
+ min-width="120"
+>
+          <template #default="scope">
             <div class="blue-box">
-              <i
-                :class="[
-                  'el-icon el-icon-edit',
-                  {
-                    'pointer-box': !disabledEdit,
-                    'cursor-not-allow': disabledEdit,
-                  },
-                ]"
+              <el-icon
+                :class="{
+                  'pointer-box': !disabledEdit,
+                  'cursor-not-allow': disabledEdit,
+                }"
                 title="编辑"
                 @click="goToStandard(scope.row)"
-              />
+              ><el-icon-edit /></el-icon>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
     <div class="my-dialog">
       <el-dialog
         title="分类定义"
         @close="closeDataKindForm"
-        :visible.sync="newAddDialogVisible"
+        v-model="newAddDialogVisible"
         :close-on-click-modal="false"
         width="50%"
       >
@@ -778,18 +764,18 @@
             </el-col>
           </el-row>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button type="primary" @click="saveObjectClassifyEdit"
             >确 定</el-button
           >
           <el-button @click="closeDataKindForm">取 消</el-button>
-        </span>
+        </span></template>
       </el-dialog>
 
       <!-- 导出 -->
       <el-dialog
         title="数据标准导出"
-        :visible.sync="exportVisible"
+        v-model="exportVisible"
         :close-on-click-modal="false"
         width="500px"
       >
@@ -802,7 +788,7 @@
             <el-radio label="SQL">生成SQL脚本</el-radio>
           </el-radio-group>
         </div>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button class="footer-btn" @click="cancelExportDialog"
             >取 消</el-button
           >
@@ -812,12 +798,12 @@
             @click="exportConfirm"
             >确 定</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
       <!-- 导入 -->
       <el-dialog
         title="导入设置"
-        :visible.sync="importDialogVisible"
+        v-model="importDialogVisible"
         :close-on-click-modal="false"
         :before-close="cancelImportDialog"
         width="580px"
@@ -916,7 +902,7 @@
             </el-select>
           </el-form-item>
         </el-form>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button class="footer-btn" @click="cancelImportDialog"
             >取 消</el-button
           >
@@ -926,7 +912,7 @@
             @click="handleImport"
             >确 定</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
     </div>
   </div>
@@ -970,7 +956,7 @@ import {
 } from '@/api/resourceTagManage'
 import { formatDate } from '@/utils/index'
 import { setTimeout } from 'timers'
-var XLSX = require('xlsx')
+import XLSX from 'xlsx'
 export default {
   data() {
     return {
@@ -2076,7 +2062,7 @@ export default {
       ) {
         this.dataAllOrganizationSecondaryClassifyList[index].forEach(
           (secondItem) => {
-            this.$set(secondItem, 'selected', val)
+            secondItem.selected = val
             this.twoOrganizationAllChange(val, secondItem, firstItem, index)
           }
         )
@@ -2392,8 +2378,8 @@ export default {
             }
           })
         }
-        this.$set(secondItem, 'indeterminate', false)
-        this.$set(secondItem, 'selected', true)
+        secondItem.indeterminate = false
+        secondItem.selected = true
       } else {
         this.classifyTags = this.classifyTags.filter((tagItem) => {
           console.log('secondItem.children', secondItem.children)
@@ -2550,7 +2536,7 @@ export default {
                 v.indeterminate = false
               })
               this.dataOrganizationThreeClassifyList = response.data
-              this.$set(arr, 'children', response.data || [])
+              arr.children = response.data || []
             })
             .catch((error) => {
               reject(error)
@@ -2573,16 +2559,16 @@ export default {
               allSecList[i] = response.data
               response.data.forEach((v) => {
                 classify[i].push(v.label)
-                //this.$set(classify,i,v.label );
+                //classify[i] = v.label;
                 if (
                   value == 'JZCODEGASJZZFL01' ||
                   value == 'JZCODEGASJZZFL03' ||
                   value == 'JZCODEJZSJZZFL01' ||
                   value == 'JZCODEJZSJZZFL03'
                 ) {
-                  this.$set(v, 'indeterminate', false)
-                  this.$set(v, 'selected', false)
-                  this.$set(v, 'checkList', []) // 所选的三级数据
+                  v.indeterminate = false
+                  v.selected = false
+                  v.checkList = [] // 所选的三级数据
                 }
               })
               allSecList[i] = response.data

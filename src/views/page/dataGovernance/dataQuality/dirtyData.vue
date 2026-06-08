@@ -67,10 +67,10 @@
             align="center"
             min-width="120px"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -92,7 +92,7 @@
       >
         <el-empty
           :image-size="500"
-          :image="require(`@/assets/image/nocard.png`)"
+          :image="getImageUrl('@/assets/image/nocard.png')"
         ></el-empty>
       </div>
     </div>
@@ -100,6 +100,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import isEqual from 'lodash/isEqual'
 import SimpleSearch from '@/components/commons/simplesearch'
 import SimpleButton from '@/components/commons/simplebutton'
@@ -175,6 +176,7 @@ export default {
     }
   },
   methods: {
+    getImageUrl,
     searchHandle(val) {
       this.searchVal = val
       this.getSearchQuotaList()

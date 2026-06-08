@@ -35,7 +35,7 @@
               {{ !refreshStatus ? '刷新' : '刷新中' }}
               <el-icon class="el-icon--right"><el-icon-arrow-down /></el-icon>
             </el-button>
-            <el-dropdown-menu slot="dropdown">
+            <template #dropdown><el-dropdown-menu>
               <el-dropdown-item command="start">
                 <el-button
                   size="small"
@@ -51,7 +51,7 @@
                   >刷新数据库</el-button
                 >
               </el-dropdown-item>
-            </el-dropdown-menu>
+            </el-dropdown-menu></template>
           </el-dropdown>
 
           <el-button
@@ -97,14 +97,13 @@
                 {{ item.label }}
               </el-checkbox>
             </el-checkbox-group>
-            <el-button
-              plain
-              size="small"
-              slot="reference"
-              :icon="ElIconSetting"
-              title="列表显示控制"
-              style="width: 60px; margin-left: 10px"
-            ></el-button>
+            <template #reference><el-button
+ plain
+ size="small"
+ :icon="ElIconSetting"
+ title="列表显示控制"
+ style="width: 60px; margin-left: 10px"
+></el-button></template>
           </el-popover>
         </div>
       </div>
@@ -208,7 +207,7 @@
           width="120px"
           show-overflow-tooltip
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-switch
               class="tableBuilding-switch"
               :model-value="scope.row.importFlag"
@@ -230,7 +229,7 @@
           width="150px"
           show-overflow-tooltip
         >
-          <template slot="header">
+          <template #header>
             <span>字段差异化比对</span>
             <el-popover placement="right" trigger="hover">
               平台字段/标准字段，增加平台表字段与标准字段比对功能，展示为13/13。如果两个数字不一致则红色显示
@@ -238,7 +237,7 @@
             </el-popover>
           </template>
 
-          <template slot-scope="scope">
+          <template #default="scope">
             <div :class="{ 'red-text': scope.row.notSame }">
               {{ scope.row.comparison }}
             </div>
@@ -275,7 +274,7 @@
           show-overflow-tooltip
         ></el-table-column>
         <el-table-column align="center" label="操作" width="180px">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-link
               type="primary"
               :underline="false"
@@ -301,10 +300,10 @@
             >
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -324,7 +323,7 @@
     <!-- 刷新弹框 -->
     <el-dialog
       title="刷新存储位置设置"
-      :visible.sync="refreshVisible"
+      v-model="refreshVisible"
       :close-on-click-modal="false"
       width="600px"
     >
@@ -409,7 +408,7 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="refreshVisible = false"
           >取 消</el-button
         >
@@ -419,12 +418,13 @@
           @click="refreshConfirm"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   ArrowDown as ElIconArrowDown,
   QuestionFilled as ElIconQuestion,
@@ -614,6 +614,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     // 行样式
     tableRowClass({ row, rowIndex }) {
       if (!row.comparison) {
@@ -870,7 +871,7 @@ export default {
         updateImportFlag(params)
           .then((response) => {
             this.$message.success(response.message)
-            this.$set(row, 'importFlag', val)
+            row.importFlag = val
             this.loading = false
             resolve(response)
           })

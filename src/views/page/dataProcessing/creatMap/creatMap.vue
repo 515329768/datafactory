@@ -42,7 +42,7 @@
                 style="width: 100%"
               >
                 <el-table-column width="40" align="center">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-checkbox
                       v-model="scope.row.checked"
                       @click.native.prevent
@@ -67,7 +67,7 @@
                   label="字段英文名"
                   show-overflow-tooltip
                 >
-                  <template slot-scope="scope">{{
+                  <template #default="scope">{{
                     `${scope.row.dbName || scope.row.engName}`
                   }}</template>
                 </el-table-column>
@@ -84,10 +84,10 @@
                   align="center"
                   show-overflow-tooltip
                 ></el-table-column>
-                <template slot="empty">
+                <template #empty>
                   <el-empty
                     :image-size="200"
-                    :image="require(`@/assets/image/nodata.png`)"
+                    :image="getImageUrl('@/assets/image/nodata.png')"
                   ></el-empty>
                 </template>
               </el-table>
@@ -120,7 +120,7 @@
                 @row-click="resourceRowClick"
               >
                 <el-table-column width="40" align="center">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-checkbox
                       v-model="scope.row.checked"
                       @click.native.prevent
@@ -147,7 +147,7 @@
                   label="字段英文名"
                   show-overflow-tooltip
                 >
-                  <template slot-scope="scope">{{
+                  <template #default="scope">{{
                     `${scope.row.dbName || scope.row.engName}`
                   }}</template>
                 </el-table-column>
@@ -165,10 +165,10 @@
                   align="center"
                   show-overflow-tooltip
                 ></el-table-column>
-                <template slot="empty">
+                <template #empty>
                   <el-empty
                     :image-size="200"
-                    :image="require(`@/assets/image/nodata.png`)"
+                    :image="getImageUrl('@/assets/image/nodata.png')"
                   ></el-empty>
                 </template>
               </el-table>
@@ -242,7 +242,7 @@
 
     <el-dialog
       title="选择要上传的文件（.xls/.xlsx）"
-      :visible.sync="excelVisible"
+      v-model="excelVisible"
       width="600px"
       @close="cancelDialog"
       :close-on-click-modal="false"
@@ -290,15 +290,16 @@
           </div>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="cancelDialog">取 消</el-button>
         <el-button type="primary" @click="saveDialog">确 定</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Search as ElIconSearch,
   FolderOpened as ElIconFolderOpened,
@@ -396,6 +397,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     async initFn() {
       await this.getDefaultOrFixedValueEnumFn()
       this.getCreatMapList(true)

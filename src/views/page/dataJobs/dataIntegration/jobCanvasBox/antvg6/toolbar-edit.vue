@@ -20,7 +20,7 @@
         <span>终止</span>
       </div>
       <!-- <i style="font-size: 16px;" title="测试日志" @click="parentDom.testlogHandler">
-          <img :src="require(`@/assets/image/jobCanvas/testlog.png`)" alt="">
+          <img :src="getImageUrl('@/assets/image/jobCanvas/testlog.png')" alt="">
         </i> -->
       <i v-if="taskTypeValue === 0" class="separator"></i>
       <div
@@ -66,7 +66,7 @@
           <i></i>
           <span>布局</span>
         </div>
-        <el-dropdown-menu slot="dropdown">
+        <template #dropdown><el-dropdown-menu>
           <el-dropdown-item
             v-for="layoutType in parentDom.layoutTypeList"
             :command="layoutType"
@@ -77,7 +77,7 @@
               </svg>&nbsp; -->
             {{ layoutType.label }}
           </el-dropdown-item>
-        </el-dropdown-menu>
+        </el-dropdown-menu></template>
       </el-dropdown>
       <span class="separator"></span>
       <div class="savePic" @click="handleClick('save')">
@@ -115,6 +115,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 export default {
   name: 'ToolbarEdit',
   props: ['jobStatus', 'taskType'],
@@ -153,6 +154,7 @@ export default {
   },
   created() {},
   methods: {
+    getImageUrl,
     handleClick(type) {
       switch (type) {
         case 'run':
@@ -273,163 +275,163 @@ export default {
 }
 .runPic {
   i {
-    background: url(~@/assets/image/jobCanvas/run1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/run1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/run2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/run2.png) no-repeat center;
   }
 }
 .stopPic {
   i {
-    background: url(~@/assets/image/jobCanvas/stop1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/stop1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/stop2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/stop2.png) no-repeat center;
   }
 }
 .undoPic {
   i {
-    background: url(~@/assets/image/jobCanvas/undo1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/undo1.png) no-repeat center;
     background-size: 100% 100%;
     height: 17px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/undo2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/undo2.png) no-repeat center;
   }
 }
 .redoPic {
   i {
-    background: url(~@/assets/image/jobCanvas/redo1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/redo1.png) no-repeat center;
     background-size: 100% 100%;
     height: 17px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/redo2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/redo2.png) no-repeat center;
   }
 }
 .selectPic {
   i {
-    background: url(~@/assets/image/jobCanvas/select1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/select1.png) no-repeat center;
     background-size: 100% 100%;
     height: 16px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/select2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/select2.png) no-repeat center;
   }
 }
 .deletePic {
   i {
-    background: url(~@/assets/image/jobCanvas/delete1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/delete1.png) no-repeat center;
     background-size: 100% 100%;
     height: 18px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/delete2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/delete2.png) no-repeat center;
   }
 }
 .refreshPic {
   i {
-    background: url(~@/assets/image/jobCanvas/refresh1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/refresh1.png) no-repeat center;
     background-size: 100% 100%;
     width: 15px !important;
     height: 17px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/refresh2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/refresh2.png) no-repeat center;
   }
 }
 .zoominPic {
   i {
-    background: url(~@/assets/image/jobCanvas/zoomin1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/zoomin1.png) no-repeat center;
     background-size: 100% 100%;
     width: 17px !important;
     height: 18px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/zoomin2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/zoomin2.png) no-repeat center;
   }
 }
 .zoomoutPic {
   i {
-    background: url(~@/assets/image/jobCanvas/zoomout1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/zoomout1.png) no-repeat center;
     background-size: 100% 100%;
     width: 17px !important;
     height: 18px !important;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/zoomout2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/zoomout2.png) no-repeat center;
   }
 }
 .formatPic {
   i {
-    background: url(~@/assets/image/jobCanvas/format1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/format1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/format2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/format2.png) no-repeat center;
   }
 }
 .savePic {
   i {
-    background: url(~@/assets/image/jobCanvas/save1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/save1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/save2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/save2.png) no-repeat center;
   }
 }
 .templatePic {
   i {
-    background: url(~@/assets/image/jobCanvas/template1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/template1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/template2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/template2.png) no-repeat center;
   }
 }
 .imgPic {
   i {
-    background: url(~@/assets/image/jobCanvas/pic1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/pic1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/pic2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/pic2.png) no-repeat center;
   }
 }
 .editPic {
   i {
-    background: url(~@/assets/image/jobCanvas/edit1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/edit1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/edit2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/edit2.png) no-repeat center;
   }
 }
 .checkPic {
   i {
-    background: url(~@/assets/image/jobCanvas/check1.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/check1.png) no-repeat center;
     background-size: 100% 100%;
   }
   &:hover i {
-    background: url(~@/assets/image/jobCanvas/check2.png) no-repeat center;
+    background: url(@/assets/image/jobCanvas/check2.png) no-repeat center;
   }
 }
 .runPic.disablePic i {
-  background: url(~@/assets/image/jobCanvas/run3.png) no-repeat center;
+  background: url(@/assets/image/jobCanvas/run3.png) no-repeat center;
 }
 .stopPic.disablePic i {
-  background: url(~@/assets/image/jobCanvas/stop3.png) no-repeat center;
+  background: url(@/assets/image/jobCanvas/stop3.png) no-repeat center;
 }
 .undoPic.disablePic i {
-  background: url(~@/assets/image/jobCanvas/undo3.png) no-repeat center;
+  background: url(@/assets/image/jobCanvas/undo3.png) no-repeat center;
 }
 .redoPic.disablePic i {
-  background: url(~@/assets/image/jobCanvas/redo3.png) no-repeat center;
+  background: url(@/assets/image/jobCanvas/redo3.png) no-repeat center;
 }
 .checkPic.disablePic i {
-  background: url(~@/assets/image/jobCanvas/check3.png) no-repeat center;
+  background: url(@/assets/image/jobCanvas/check3.png) no-repeat center;
 }
 .disablePic {
   cursor: not-allowed !important;

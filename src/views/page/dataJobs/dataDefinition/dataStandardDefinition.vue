@@ -5,11 +5,11 @@
         <data-set ref="DataSetTab"></data-set>
       </el-tab-pane>
       <el-tab-pane name="1">
-        <span slot="label" v-loading="dataItemLoading">数据项定义</span>
+        <template #label><span v-loading="dataItemLoading">数据项定义</span></template>
         <data-item ref="DataItemTab"></data-item>
       </el-tab-pane>
       <el-tab-pane v-if="showBenchmarking" name="2">
-        <span slot="label" v-loading="dataItemLoading">数据集对标</span>
+        <template #label><span v-loading="dataItemLoading">数据集对标</span></template>
         <data-benchmarking
           v-if="showBenchmarking"
           ref="DataBenchmarkingTab"
@@ -95,7 +95,7 @@ export default {
     }
 
     // 2、编辑时由数据组织分类决定
-    this.$bus.$on('getResourceManageObjectDetail', (val) => {
+    this.$bus.on('getResourceManageObjectDetail', (val) => {
       let isShow =
         (val.classIds[0] == 'JZCODEGASJZZFL01' &&
           val.classIds[1] == 'JZCODEGASJZZFL010191') ||
@@ -376,7 +376,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

@@ -1,0 +1,105 @@
+// small-button 字号改为14px,高度32px
+.el-button--small {
+    padding: 8px 10px;
+    font-size: 14px;
+    min-width: 84px;
+    box-sizing: border-box;
+}
+
+.customBtn.el-button {
+    background-color: transparent;
+    border-color: #00C2DE;
+    color: #00C2DE;
+
+    &:hover,
+    &:active {
+        background-color: #32cde4;
+        border-color: #32cde4;
+        color: #FFF;
+    }
+
+    &:focus {
+        background: #00b8d3;
+        border-color: #00b8d3;
+        color: #FFF;
+    }
+}
+
+.el-button--primary {
+    background-color: #00C2DE;
+    border-color: #00C2DE;
+    color: #FFF;
+
+    &:hover,
+    &:active {
+        background-color: #32cde4;
+        border-color: #32cde4;
+    }
+
+    &:focus {
+        background: #00b8d3;
+        border-color: #00b8d3;
+    }
+}
+
+.el-button--success {
+    background: #00de7d;
+    border-color: #00de7d;
+    color: #fff;
+
+    &:hover,
+    &:active {
+        background-color: #32e496;
+        border-color: #32e496;
+    }
+
+    &:focus {
+        background: #00cc73;
+        border-color: #00cc73;
+    }
+}
+
+.el-button--danger {
+    background: #FF5959;
+    border-color: #FF5959;
+    color: #fff;
+
+    &:hover,
+    &:active {
+        background-color: #f58989;
+        border-color: #f58989;
+    }
+
+    &:focus {
+        background: #fa6b6b;
+        border-color: #fa6b6b;
+    }
+}
+
+.el-button--warning {
+    background: #f2ab46;
+    border-color: #f2ab46;
+    color: #fff;
+
+    &:active,
+    &:hover {
+        background-color: #f2b55e;
+        border-color: #f2b55e;
+    }
+
+    &:focus {
+        background: #d9993f;
+        border-color: #d9993f;
+    }
+}
+
+.el-button.is-plain {
+    background: #fff;
+    border-color: #ccc;
+
+    &:focus,
+    &:hover {
+        border-color: #06c3df;
+        color: #06c3df;
+    }
+}

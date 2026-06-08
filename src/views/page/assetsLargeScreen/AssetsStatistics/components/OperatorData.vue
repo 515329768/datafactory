@@ -83,7 +83,7 @@ export default {
   table {
     width: 100%;
     tr {
-      background: url(~@/assets/assetsbigscreen_images/bottom-bg.png) no-repeat
+      background: url(@/assets/assetsbigscreen_images/bottom-bg.png) no-repeat
         bottom center;
     }
     td {
@@ -97,19 +97,19 @@ export default {
       color: #ffffff;
       margin-top: 0.162rem;
       &.dianxin {
-        background: url(~@/assets/assetsbigscreen_images/dianxin.png) no-repeat
+        background: url(@/assets/assetsbigscreen_images/dianxin.png) no-repeat
           center;
         background-position-x: 0.588rem;
         background-size: 0.5rem 0.5rem;
       }
       &.yidong {
-        background: url(~@/assets/assetsbigscreen_images/yidong.png) no-repeat
+        background: url(@/assets/assetsbigscreen_images/yidong.png) no-repeat
           center;
         background-position-x: 0.588rem;
         background-size: 0.5rem 0.5rem;
       }
       &.liantong {
-        background: url(~@/assets/assetsbigscreen_images/liantong.png) no-repeat
+        background: url(@/assets/assetsbigscreen_images/liantong.png) no-repeat
           center;
         background-position-x: 0.588rem;
         background-size: 0.5rem 0.5rem;

@@ -113,7 +113,7 @@
                 label="操作类型"
                 sortable="custom"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span>{{
                     handleOperationType(scope.row.operationType)
                   }}</span>
@@ -128,7 +128,7 @@
                 width="350"
                 sortable="custom"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span class="my-pointer" @click="viewAffairInfo(scope.row)">{{
                     scope.row.affairname
                   }}</span>
@@ -196,7 +196,7 @@
                 :filter-multiple="true"
                 filter-placement="bottom-end"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.suspension_state_ == '2'">挂起</span>
                   <span v-else>待办</span>
                 </template>

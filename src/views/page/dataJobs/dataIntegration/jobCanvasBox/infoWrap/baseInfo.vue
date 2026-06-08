@@ -43,16 +43,20 @@
     <div v-else>
       <el-empty
         :image-size="200"
-        :image="require(`@/assets/image/nodata.png`)"
+        :image="getImageUrl('@/assets/image/nodata.png')"
       ></el-empty>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Decrypt } from '@/plugins/crypopjs'
 export default {
   props: ['jobInfo'],
+  methods: {
+    getImageUrl,
+  },
   computed: {
     info() {
       return this.jobInfo

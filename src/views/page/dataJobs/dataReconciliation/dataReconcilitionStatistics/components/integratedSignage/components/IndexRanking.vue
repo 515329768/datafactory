@@ -37,7 +37,7 @@
             show-overflow-tooltip
             label="排行"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span v-if="scope.row.req > 3">{{ scope.row.seq }}</span>
               <div
                 v-else
@@ -69,7 +69,7 @@
             show-overflow-tooltip
             label="数值"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span>{{ scope.row.first }}/{{ scope.row.second }}</span>
             </template>
           </el-table-column>
@@ -80,7 +80,7 @@
             show-overflow-tooltip
             label="占比"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div class="ratio-sec">
                 <div class="ratio-sec-wrap">
                   <div

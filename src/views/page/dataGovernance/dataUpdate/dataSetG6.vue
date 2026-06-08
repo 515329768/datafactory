@@ -36,6 +36,7 @@
 <script>
 // http://localhost:8080/governance/dataGovernance/dataUpdate/dataSetG6
 import G6 from '@antv/g6'
+import { getImageUrl } from '@/utils/images'
 //import {mockData, headData}  from "./g6Mock/g6Mock.js";
 import { getG6MockData } from '@/api/assetsBigscreen'
 export default {
@@ -44,13 +45,13 @@ export default {
     return {
       loading: false,
       colorMap: {
-        col1: require('@/assets/g6Mock/col1.png'),
-        col2: require('@/assets/g6Mock/col2.png'),
-        col3: require('@/assets/g6Mock/col3.png'),
-        col4: require('@/assets/g6Mock/col4.png'),
-        col5: require('@/assets/g6Mock/col5.png'),
-        col6: require('@/assets/g6Mock/col6.png'),
-        col7: require('@/assets/g6Mock/col7.png'),
+        col1: getImageUrl('@/assets/g6Mock/col1.png'),
+        col2: getImageUrl('@/assets/g6Mock/col2.png'),
+        col3: getImageUrl('@/assets/g6Mock/col3.png'),
+        col4: getImageUrl('@/assets/g6Mock/col4.png'),
+        col5: getImageUrl('@/assets/g6Mock/col5.png'),
+        col6: getImageUrl('@/assets/g6Mock/col6.png'),
+        col7: getImageUrl('@/assets/g6Mock/col7.png'),
       },
       bottomLabelData: window.dataSetG6BottomLabelData || [
         '数据源',

@@ -31,7 +31,7 @@
       >
       </el-option>
     </el-select>
-    <el-button slot="append" size="small" class="search-btn" @click="search()">
+    <el-button size="small" class="search-btn" @click="search()">
       搜索
     </el-button>
   </div>

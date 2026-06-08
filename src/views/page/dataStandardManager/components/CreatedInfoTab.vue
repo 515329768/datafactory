@@ -24,8 +24,8 @@
       :loading="loading"
       @selectChange="selectChange"
     >
-      <el-table-column slot="special_oper" align="center" label="资产详情">
-        <template slot-scope="scope">
+      <template #special_oper><el-table-column align="center" label="资产详情">
+        <template #default="scope">
           <span
             @click="goToOrganizationDetail(scope.row)"
             :class="{ isDisabled: refreshButtonDisabled }"
@@ -33,11 +33,11 @@
             >查看</span
           >
         </template>
-      </el-table-column>
+      </el-table-column></template>
     </baseTable>
     <el-dialog
       title="字段对比"
-      :visible.sync="contrastDialogVisible"
+      v-model="contrastDialogVisible"
       :close-on-click-modal="false"
       width="94%"
       class="contrast-box"
@@ -53,12 +53,11 @@
             :data="leftTableData"
             :pager="leftPager"
           >
-            <el-table-column
-              slot="special_oper"
-              align="center"
-              label="字段类型"
-            >
-              <template slot-scope="scope">
+            <template #special_oper><el-table-column
+ align="center"
+ label="字段类型"
+>
+              <template #default="scope">
                 <el-popover
                   placement="bottom"
                   width="250"
@@ -102,14 +101,14 @@
                       @click="closePopover('columnType' + scope.$index)"
                     ></el-button>
                   </div>
-                  <div slot="reference" class="row-handle-btn">
+                  <template #reference><div class="row-handle-btn">
                     {{ scope.row.columnType }}
-                  </div>
+                  </div></template>
                 </el-popover>
               </template>
             </el-table-column>
-            <el-table-column slot="special_oper" align="center" label="操作">
-              <template slot-scope="scope">
+            <el-table-column align="center" label="操作">
+              <template #default="scope">
                 <span
                   v-if="scope.row.needAdd"
                   class="blue-handle"
@@ -117,7 +116,7 @@
                   >添加到列</span
                 >
               </template>
-            </el-table-column>
+            </el-table-column></template>
           </baseTable>
         </el-col>
         <el-col :span="12">
@@ -130,8 +129,8 @@
             :data="rightTableData"
             :pager="rightPager"
           >
-            <el-table-column slot="special_oper" align="center" label="操作">
-              <template slot-scope="scope">
+            <template #special_oper><el-table-column align="center" label="操作">
+              <template #default="scope">
                 <span
                   v-if="scope.row.type == 'left'"
                   class="blue-handle"
@@ -140,16 +139,16 @@
                   >取消添加</span
                 >
               </template>
-            </el-table-column>
+            </el-table-column></template>
           </baseTable>
         </el-col>
       </el-row>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="cancelSaveFieldComparison">取 消</el-button>
         <el-button type="primary" @click="saveFieldComparisonPrompt"
           >保 存</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
@@ -700,7 +699,7 @@ export default {
     },
   },
   mounted() {
-    this.$bus.$on('objectFieldList', (data) => {
+    this.$bus.on('objectFieldList', (data) => {
       this.objectFieldList = data
     })
   },

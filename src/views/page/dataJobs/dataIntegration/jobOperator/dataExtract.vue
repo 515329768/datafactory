@@ -6,17 +6,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>数据提取</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <div class="topBar nodeForm">
           <div class="titleText">
@@ -78,10 +78,10 @@
               :key="tabIndex"
               :name="`${tabIndex}`"
             >
-              <span slot="label">
+              <template #label><span>
                 第{{ tabIndex + 1 }}组提取
                 <el-icon><el-icon-close /></el-icon>
-              </span>
+              </span></template>
             </el-tab-pane>
           </el-tabs>
           <el-button
@@ -123,7 +123,7 @@
                 label="来源数据字段"
                 min-width="180"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.src_field"
                     multiple
@@ -143,7 +143,7 @@
                 </template>
               </el-table-column>
               <el-table-column prop="constValue" label="固定值" min-width="120">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-autocomplete
                     size="mini"
                     clearable
@@ -151,7 +151,7 @@
                     v-model="scope.row.constValue"
                     :fetch-suggestions="constQuerySearch"
                   >
-                    <template slot-scope="{ item }">
+                    <template #default="{ item }">
                       <div style="width: 200px">{{ item.label }}</div>
                     </template>
                   </el-autocomplete>
@@ -162,7 +162,7 @@
                 label="缺省值"
                 min-width="120"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-autocomplete
                     size="mini"
                     clearable
@@ -170,14 +170,14 @@
                     v-model="scope.row.defaultValue"
                     :fetch-suggestions="constQuerySearch"
                   >
-                    <template slot-scope="{ item }">
+                    <template #default="{ item }">
                       <span>{{ item.label }}</span>
                     </template>
                   </el-autocomplete>
                 </template>
               </el-table-column>
               <!-- <el-table-column prop="dictionary" label="字典转换">
-                          <template slot-scope="scope">
+                          <template #default="scope">
                               <el-select v-model="scope.row.dictionary" size="mini" placeholder="">
                                   <el-option 
                                     v-for="item in preOperatorField" 
@@ -189,7 +189,7 @@
                           </template>
                       </el-table-column> -->
               <el-table-column label="字段处理" align="center" width="80px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <i
                     title="数据校验"
                     class="data-check my-icon"
@@ -311,7 +311,7 @@
         <el-dialog
           title="数据校验策略配置"
           width="850px"
-          :visible.sync="dataRulesCheck"
+          v-model="dataRulesCheck"
           :append-to-body="true"
           :close-on-click-modal="false"
         >
@@ -325,7 +325,7 @@
               style="width: 100%"
             >
               <el-table-column label="条件逻辑" prop="logicId" width="80px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.logicId"
                     :disabled="scope.$index == 0"
@@ -338,7 +338,7 @@
                 </template>
               </el-table-column>
               <el-table-column label="(" prop="openParen" width="75px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.openParen"
                     size="mini"
@@ -350,7 +350,7 @@
                 </template>
               </el-table-column>
               <el-table-column prop="checkOutField" label="校验字段">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.checkOutField"
                     size="mini"
@@ -370,7 +370,7 @@
                 prop="checkOutType"
                 width="100px"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.checkOutType"
                     @change="checkOutTypeChange(scope.row)"
@@ -387,7 +387,7 @@
                 prop="checkOutRule"
                 width="100px"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.checkOutRule"
                     size="mini"
@@ -409,7 +409,7 @@
                 prop="checkOutContent"
                 width="140px"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-input
                     v-if="scope.row.checkOutType == '0'"
                     v-model="scope.row.checkOutContent"
@@ -434,7 +434,7 @@
                 </template>
               </el-table-column>
               <el-table-column label=")" prop="closeParen" width="75px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.closeParen"
                     size="mini"
@@ -446,7 +446,7 @@
                 </template>
               </el-table-column>
               <el-table-column label="操作" align="center" width="80px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <img
                     v-if="dataRulesTable.length != 1"
                     @click="removeDataRules(scope.$index)"
@@ -465,16 +465,16 @@
               </el-table-column>
             </el-table>
           </div>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button @click="clearDataRulesTable">清 空</el-button>
             <el-button @click="dataRulesCheck = false">取 消</el-button>
             <el-button type="primary" @click="submitDataRules">提 交</el-button>
-          </span>
+          </span></template>
         </el-dialog>
         <!-- 有效性校验 -->
         <el-dialog
           title="数据提取有效性策略配置"
-          :visible.sync="validityCheck"
+          v-model="validityCheck"
           width="560px"
           :append-to-body="true"
           :close-on-click-modal="false"
@@ -499,7 +499,7 @@
                 label="校验字段"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.field"
                     multiple
@@ -516,7 +516,7 @@
                 </template>
               </el-table-column>
               <el-table-column label="操作" align="center" width="80px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <img
                     v-if="validityTable.length != 1"
                     @click="removeValidity(scope.$index)"
@@ -535,18 +535,18 @@
               </el-table-column>
             </el-table>
           </div>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button @click="validityTable = [{ field: [] }]"
               >清 空</el-button
             >
             <el-button @click="validityCheck = false">取 消</el-button>
             <el-button type="primary" @click="submitValidity">提 交</el-button>
-          </span>
+          </span></template>
         </el-dialog>
         <!-- 智能推荐 -->
         <el-dialog
           title="数据提取智能推荐"
-          :visible.sync="recommendVisible"
+          v-model="recommendVisible"
           width="500px"
           :append-to-body="true"
           :close-on-click-modal="false"
@@ -575,12 +575,12 @@
               <el-table-column prop="field" label="契合度"></el-table-column>
             </el-table>
           </div>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button @click="recommendVisible = false">取 消</el-button>
             <el-button type="primary" @click="recommendVisible = true"
               >提 交</el-button
             >
-          </span>
+          </span></template>
         </el-dialog>
       </div>
       <div class="drawer_footer">
@@ -1003,12 +1003,8 @@ export default {
             this.getTableArr()
             // 目标数据源改变 数据重置
             this.tabList.forEach((tabItem) => {
-              this.$set(tabItem, 'connectMapping', [])
-              this.$set(
-                tabItem,
-                'relationRule',
-                this.$deepcopy(this.relationRuleArr)
-              )
+              tabItem.connectMapping = []
+              tabItem.relationRule = this.$deepcopy(this.relationRuleArr)
             })
             // 目标字段改变 需要重绘Jsplump端点和连线
             this.initJsPlumb()
@@ -1234,8 +1230,8 @@ export default {
       this.dataRulesTable = this.$deepcopy(row.checkOutRules)
     },
     checkOutTypeChange(row) {
-      this.$set(row, 'checkOutRule', '')
-      this.$set(row, 'checkOutContent', '')
+      row.checkOutRule = ''
+      row.checkOutContent = ''
     },
     addDataRules() {
       this.dataRulesTable.push({
@@ -1265,11 +1261,7 @@ export default {
       ]
     },
     submitDataRules() {
-      this.$set(
-        this.tabList[this.activeName].relationRule[this.dataRulesIndex],
-        'checkOutRules',
-        this.dataRulesTable
-      )
+      this.tabList[this.activeName].relationRule[this.dataRulesIndex].checkOutRules = this.dataRulesTable
       this.dataRulesCheck = false
     },
 
@@ -1524,7 +1516,7 @@ export default {
           target: item.targetfield,
         })
         if (commonTarget.length > 1) {
-          this.$set(item, 'priority', index + 1)
+          item.priority = index + 1
           connection[0]
             .getOverlay(`${item.sourcefield}_${item.targetfield}`)
             .setLabel(`${index + 1}`)
@@ -2127,18 +2119,18 @@ export default {
   padding-top: 15px;
 }
 .data-check {
-  background: url(~@/assets/image/jobCanvas/datacheck.png) center center
+  background: url(@/assets/image/jobCanvas/datacheck.png) center center
     no-repeat;
   &:hover {
-    background: url(~@/assets/image/jobCanvas/datacheck2.png) center center
+    background: url(@/assets/image/jobCanvas/datacheck2.png) center center
       no-repeat;
   }
 }
 .data-clear {
   margin-left: 10px;
-  background: url(~@/assets/image/jobCanvas/clean.png) center center no-repeat;
+  background: url(@/assets/image/jobCanvas/clean.png) center center no-repeat;
   &:hover {
-    background: url(~@/assets/image/jobCanvas/clean2.png) center center
+    background: url(@/assets/image/jobCanvas/clean2.png) center center
       no-repeat;
   }
 }

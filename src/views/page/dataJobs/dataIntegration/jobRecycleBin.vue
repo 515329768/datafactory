@@ -74,7 +74,7 @@
         min-width="100"
       ></el-table-column>
       <el-table-column label="调度|成功|失败" min-width="125">
-        <template slot-scope="scope"
+        <template #default="scope"
           >{{ scope.row.dispatchInfoVO.dispatchCount }} |
           {{ scope.row.dispatchInfoVO.successCount }} |
           {{ scope.row.dispatchInfoVO.failCount }}</template
@@ -97,15 +97,15 @@
         width="160"
       ></el-table-column>
       <el-table-column label="操作" align="center" width="120" fixed="right">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-icon class="el-icon"><el-icon-refresh-right /></el-icon>
           <el-icon class="el-icon"><el-icon-delete /></el-icon>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -122,7 +122,7 @@
     </el-pagination>
     <el-dialog
       title="自动清除设置"
-      :visible.sync="cleanSetVisible"
+      v-model="cleanSetVisible"
       width="500px"
       :close-on-click-modal="false"
     >
@@ -145,15 +145,16 @@
           天
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="cleanSetVisible = false">取 消</el-button>
         <el-button type="primary" @click="saveClean">提 交</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   RefreshRight as ElIconRefreshRight,
   Delete as ElIconDelete,
@@ -211,6 +212,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     search() {
       this.page.currentpage = 1
       this.getRecycleList()

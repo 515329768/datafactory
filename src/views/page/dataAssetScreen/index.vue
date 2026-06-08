@@ -145,7 +145,7 @@ export default {
 .data-asset-screen {
   width: 100vw;
   height: 100vh;
-  background: url('~@/assets/dataAssetScreen/images/bj.png') no-repeat center
+  background: url('@/assets/dataAssetScreen/images/bj.png') no-repeat center
     top;
   overflow: hidden;
   position: relative;
@@ -188,7 +188,7 @@ export default {
     height: 100%;
     top: 0;
     left: 0;
-    background: url('~@/assets/dataAssetScreen/images/screenLeftBg.png')
+    background: url('@/assets/dataAssetScreen/images/screenLeftBg.png')
       no-repeat center top;
     background-size: cover;
   }
@@ -197,7 +197,7 @@ export default {
     height: 100%;
     top: 0;
     right: 0;
-    background: url('~@/assets/dataAssetScreen/images/screenRightBg.png')
+    background: url('@/assets/dataAssetScreen/images/screenRightBg.png')
       no-repeat center top;
     background-size: cover;
   }
@@ -205,7 +205,7 @@ export default {
     width: 100%;
     height: 3.375rem;
     bottom: 0;
-    background: url('~@/assets/dataAssetScreen/images/screenBottomBg.png')
+    background: url('@/assets/dataAssetScreen/images/screenBottomBg.png')
       no-repeat center top;
     background-size: cover;
   }

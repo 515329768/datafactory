@@ -14,14 +14,9 @@
           style="width: 220px; margin-right: 10px"
           @keyup.enter.native="searchHandle"
         ></el-input>
-        <el-button
-          type="primary"
+        <el-button type="primary"
           size="small"
-          @click="searchHandle"
-          class="el-icon-search"
-        >
-          搜索</el-button
-        >
+          @click="searchHandle"><el-icon><Search /></el-icon>搜索</el-button>
         <el-button
           type="primary"
           size="small"
@@ -73,7 +68,7 @@
           min-width="200"
         ></el-table-column>
         <el-table-column label="操作" align="center" width="160">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon class="my-icon"><el-icon-edit /></el-icon>
             <el-icon class="my-icon" style="margin-left: 20px"
               ><el-icon-delete
@@ -96,7 +91,7 @@
 
     <el-dialog
       :title="publicForm.update ? '编辑' : '新增'"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="550px"
       :close-on-click-modal="false"
       @close="cancelDialog"
@@ -211,10 +206,10 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="cancelDialog">取 消</el-button>
         <el-button type="primary" @click="saveDialog">确 定</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

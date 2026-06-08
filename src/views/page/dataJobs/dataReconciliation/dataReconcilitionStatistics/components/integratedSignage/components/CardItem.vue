@@ -19,14 +19,15 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import ConicMask from './ConicMask'
 
 const CardImgObj = {
-  dataResourceCount: require('@/assets/image/integrated/icon_data.png'),
-  prdCountStr: require('@/assets/image/integrated/icon_re_pro.png'),
-  acpCountStr: require('@/assets/image/integrated/icon_re_recive.png'),
-  reReportSuccessCountStr: require('@/assets/image/integrated/icon_re_suc.png'),
-  loseCountStr: require('@/assets/image/integrated/icon_re_deficiency.png'),
+  dataResourceCount: getImageUrl('@/assets/image/integrated/icon_data.png'),
+  prdCountStr: getImageUrl('@/assets/image/integrated/icon_re_pro.png'),
+  acpCountStr: getImageUrl('@/assets/image/integrated/icon_re_recive.png'),
+  reReportSuccessCountStr: getImageUrl('@/assets/image/integrated/icon_re_suc.png'),
+  loseCountStr: getImageUrl('@/assets/image/integrated/icon_re_deficiency.png'),
 }
 
 export default {

@@ -14,7 +14,7 @@
           :index="index + ''"
           @click="getRight(item)"
         >
-          <span slot="title">{{ item.text }}</span>
+          <template #title><span>{{ item.text }}</span></template>
         </el-menu-item>
       </el-menu>
     </div>
@@ -98,7 +98,7 @@
       >
         <el-table-column type="selection" align="center"></el-table-column>
         <el-table-column prop="dm" align="center" label="代码" width="200">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="bottom"
               width="250"
@@ -126,14 +126,14 @@
                   @click="closePopover(scope.row, 'dm' + scope.$index, 'dm')"
                 ></el-button>
               </div>
-              <div slot="reference" class="row-handle-btn">
+              <template #reference><div class="row-handle-btn">
                 {{ scope.row.dm }}
-              </div>
+              </div></template>
             </el-popover>
           </template>
         </el-table-column>
         <el-table-column prop="dmmc" align="center" label="代码名称">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="bottom"
               width="250"
@@ -165,9 +165,9 @@
                   "
                 ></el-button>
               </div>
-              <div slot="reference" class="row-handle-btn">
+              <template #reference><div class="row-handle-btn">
                 {{ scope.row.dmmc }}
-              </div>
+              </div></template>
             </el-popover>
           </template>
         </el-table-column>
@@ -240,9 +240,9 @@ export default {
   methods: {
     closePopover(row, index, type) {
       if (type == 'dm') {
-        this.$set(row, 'dm', this.rowDm)
+        row.dm = this.rowDm
       } else {
-        this.$set(row, 'dmmc', this.rowDmmc)
+        row.dmmc = this.rowDmmc
       }
       this.$refs[index].doClose()
       this.$message.info('取消修改')

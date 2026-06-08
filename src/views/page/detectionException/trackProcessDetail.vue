@@ -75,7 +75,7 @@
                   :key="index"
                 >
                   <el-collapse-item title :name="index">
-                    <template slot="title">
+                    <template #title>
                       <div class="time-line">
                         <h6>{{ historyProcessList.length - index }}</h6>
                         <span>{{ item.startTimeStr }}</span> ~
@@ -157,7 +157,7 @@
                             ><el-icon-success
                           /></el-icon>
                           <i v-else-if="subitem.status == 'ING'">
-                            <img src="~@/assets/image/wait.png" alt />
+                            <img src="@/assets/image/wait.png" alt />
                           </i>
                           <p
                             style="color: #606266"
@@ -234,19 +234,19 @@
                                 <span v-else>未知</span>
                               </div>
                               <img
-                                src="~@/assets/image/exception.png"
+                                src="@/assets/image/exception.png"
                                 alt
                                 v-if="subitem.result == 'PASS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~@/assets/image/unexception.png"
+                                src="@/assets/image/unexception.png"
                                 alt
                                 v-else-if="subitem.result == 'MISS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~@/assets/image/unkown.png"
+                                src="@/assets/image/unkown.png"
                                 alt
                                 v-else
                                 class="exception-icon"
@@ -261,7 +261,7 @@
                               "
                             >
                               <div class="wait-icon">
-                                <img src="~@/assets/image/wait.gif" alt />
+                                <img src="@/assets/image/wait.gif" alt />
                               </div>
                             </el-card>
                             <el-card shadow="never" v-else>
@@ -314,19 +314,19 @@
                                 <span v-else>未知</span>
                               </div>
                               <img
-                                src="~@/assets/image/exception.png"
+                                src="@/assets/image/exception.png"
                                 alt
                                 v-if="subitem.result == 'PASS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~@/assets/image/unexception.png"
+                                src="@/assets/image/unexception.png"
                                 alt
                                 v-if="subitem.result == 'MISS'"
                                 class="exception-icon"
                               />
                               <img
-                                src="~@/assets/image/unkown.png"
+                                src="@/assets/image/unkown.png"
                                 alt
                                 v-else
                                 class="exception-icon"
@@ -351,7 +351,7 @@
     >
       <el-dialog
         :title="dialogTitle"
-        :visible.sync="newDialogVisible"
+        v-model="newDialogVisible"
         top="0"
         :modal="false"
         custom-class="status-dialog"
@@ -1019,7 +1019,7 @@ h3.title {
         .arrow {
           width: 61px;
           height: 13px;
-          background: url(~@/assets/image/arrow.png);
+          background: url(@/assets/image/arrow.png);
           display: inline-block;
         }
       }

@@ -89,29 +89,19 @@
           label="操作"
           fixed="right"
         >
-          <template slot-scope="scope">
-            <i
-              :class="[
-                'el-icon-edit',
-                { 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit },
-              ]"
+          <template #default="scope">
+            <el-icon :class="{ 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit }"
               title="编辑"
-              @click="editFn(scope.row)"
-            ></i>
-            <i
-              :class="[
-                'el-icon-delete',
-                { 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel },
-              ]"
+              @click="editFn(scope.row)"><Edit /></el-icon>
+            <el-icon :class="{ 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel }"
               title="删除"
-              @click="deleteRow(scope.row)"
-            ></i>
+              @click="deleteRow(scope.row)"><Delete /></el-icon>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -137,6 +127,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import mixinPage from '../../mixins/pagination.vue'
 import { mixin } from '../../mixins/pagination.js'
@@ -211,6 +202,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     showImportFn() {
       this.importVisible = true
     },

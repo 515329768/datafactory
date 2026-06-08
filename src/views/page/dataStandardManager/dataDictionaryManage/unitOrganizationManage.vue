@@ -161,23 +161,17 @@
             align="center"
             fixed="right"
           >
-            <template slot-scope="scope">
-              <i
-                :class="[
-                  'el-icon-edit-outline',
-                  { 'my-icon': !disabledEdit, 'disabled-cursor': disabledEdit },
-                ]"
+            <template #default="scope">
+              <el-icon
+                :class="{ 'my-icon': !disabledEdit, 'disabled-cursor': disabledEdit }"
                 title="编辑"
                 @click="handleEdit(scope.row)"
-              />
-              <i
-                :class="[
-                  'el-icon-delete',
-                  { 'my-icon': !disabledDel, 'disabled-cursor': disabledDel },
-                ]"
+              ><el-icon-edit-outline /></el-icon>
+              <el-icon
+                :class="{ 'my-icon': !disabledDel, 'disabled-cursor': disabledDel }"
                 title="删除"
                 @click="handleDeleteRow(scope.row)"
-              />
+              ><el-icon-delete /></el-icon>
             </template>
           </el-table-column>
           <template slot="empty">
@@ -240,12 +234,12 @@
                 @mouseleave.native="leave"
                 :readonly="true"
               >
-                <i
-                  slot="suffix"
-                  class="suffixIcon"
-                  :class="iconSelect"
-                  @click="iconClick"
-                ></i>
+                <template #suffix>
+                  <el-icon
+                    class="suffixIcon"
+                    @click="iconClick"
+                  ><component :is="iconSelect" /></el-icon>
+                </template>
               </el-input>
             </div>
             <el-tree

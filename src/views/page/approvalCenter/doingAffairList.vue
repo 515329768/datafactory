@@ -113,7 +113,7 @@
                 label="操作类型"
                 sortable="custom"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span>{{
                     handleOperationType(scope.row.operationType)
                   }}</span>
@@ -128,7 +128,7 @@
                 width="350"
                 sortable="custom"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span class="my-pointer" @click="viewAffairInfo(scope.row)">{{
                     scope.row.affairname
                   }}</span>
@@ -200,7 +200,7 @@
               >
               </el-table-column>
               <el-table-column label="操作" width="120" align="center">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <i
                     class="icon-callback"
                     @click="handleCallback(scope.row)"
@@ -236,7 +236,7 @@
       <el-dialog
         class="trackDialog"
         :title="title"
-        :visible.sync="trackDialogVisible"
+        v-model="trackDialogVisible"
         :close-on-click-modal="false"
       >
         <div id="approveIframe" v-if="trackUrl">

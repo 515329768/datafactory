@@ -482,13 +482,13 @@ export default {
     left: 2.481rem;
     padding: 0.125rem 0.263rem 0.25rem 0.263rem;
     z-index: 999;
-    background: url(~@/assets/assetsbigscreen_images/four-column.png) no-repeat
+    background: url(@/assets/assetsbigscreen_images/four-column.png) no-repeat
       center;
     background-size: 108% 104.5%;
     .dialog-title {
       height: 0.513rem;
       margin-bottom: 0.2rem;
-      background: url(~@/assets/assetsbigscreen_images/four-column-title.png)
+      background: url(@/assets/assetsbigscreen_images/four-column-title.png)
         no-repeat center left;
       background-position-x: -0.1rem;
       padding-left: 0.338rem;

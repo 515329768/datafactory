@@ -74,8 +74,8 @@
         @sortChangeTable="sortChangeTable"
         @handleSelectionChange="handleSelectionChange"
       >
-        <el-table-column slot="special_oper" align="center" label="操作">
-          <template slot-scope="scope">
+        <template #special_oper><el-table-column align="center" label="操作">
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-delete my-icon',
@@ -93,14 +93,14 @@
               @click="goTostandard(scope.row)"
             />
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
     <div>
       <el-dialog
         title="新增应用血缘"
         @close="cancelNewApplicationBlood('appInfoForm')"
-        :visible.sync="newAddDialogVisible"
+        v-model="newAddDialogVisible"
         :close-on-click-modal="false"
         width="30%"
         height="600px"
@@ -211,7 +211,7 @@
             ></el-input>
           </el-form-item>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="cancelNewApplicationBlood('appInfoForm')"
             >取 消</el-button
           >
@@ -220,7 +220,7 @@
             @click="saveNewApplicationBlood('appInfoForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>

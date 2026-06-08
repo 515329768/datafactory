@@ -53,7 +53,7 @@
             :filters="governStatusOptions"
             column-key="governKey"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div @click="openTrakDialog(scope.row)" class="link-detail">
                 {{ scope.row.status }}
               </div>
@@ -68,12 +68,10 @@
             align="center"
             fixed="right"
           >
-            <template slot-scope="scope">
-              <i
-                :class="['el-icon-view my-icon']"
+            <template #default="scope">
+              <el-icon class="my-icon"
                 title="数据详情"
-                @click="openDetail(scope.row)"
-              ></i>
+                @click="openDetail(scope.row)"><View /></el-icon>
             </template>
           </el-table-column>
         </template>

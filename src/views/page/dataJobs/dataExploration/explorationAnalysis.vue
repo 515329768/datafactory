@@ -44,7 +44,7 @@
       <el-dialog
         title="数据集标准定义"
         @close="closeStandardDialog"
-        :visible.sync="standardDialogVisible"
+        v-model="standardDialogVisible"
         :close-on-click-modal="false"
         width="30%"
       >
@@ -65,12 +65,12 @@
             :value="item.value"
           ></el-option>
         </el-select>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeStandardDialog">取 消</el-button>
           <el-button type="primary" @click="jumpToStandardPage"
             >确 定</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
     <div class="exploration-tab">
@@ -320,10 +320,8 @@
                 :style="{ width: formLabelWidth }"
                 >连接状态：</label
               >
-              <el-icon style="color: #00c2de"
-                ><el-icon-status-normal
-              /></el-icon>
-              <el-icon><el-icon-status-abnormal /></el-icon>
+              <i class="el-icon-status-normal" style="color: #00c2de"></i>
+              <i class="el-icon-status-abnormal"></i>
             </div>
           </div>
           <div class="clearfix"></div>
@@ -815,12 +813,10 @@
                   size="small"
                   clearable
                 ></el-input>
-                <el-button
-                  type="primary"
+                <el-button type="primary"
                   size="small"
-                  class="el-icon-search"
-                  @click="queryTableStructure"
-                ></el-button>
+                  
+                  @click="queryTableStructure"><el-icon><Search /></el-icon></el-button>
               </div>
               <div class="operate-div">
                 <el-dropdown
@@ -834,7 +830,7 @@
                       ><el-icon-arrow-down
                     /></el-icon>
                   </el-button>
-                  <el-dropdown-menu slot="dropdown">
+                  <template #dropdown><el-dropdown-menu>
                     <el-dropdown-item command="空值率探查">
                       <el-button size="small" type="text">空值率探查</el-button>
                     </el-dropdown-item>
@@ -849,7 +845,7 @@
                     <el-dropdown-item command="全部探查">
                       <el-button size="small" type="text">全部探查</el-button>
                     </el-dropdown-item>
-                  </el-dropdown-menu>
+                  </el-dropdown-menu></template>
                 </el-dropdown>
                 <el-button
                   type="primary"
@@ -872,7 +868,7 @@
               <el-dialog
                 :title="importTitle"
                 @click="closeImportDialog"
-                :visible.sync="importDialogVisible"
+                v-model="importDialogVisible"
                 :close-on-click-modal="false"
                 style="width: 700px; margin: 0px auto"
               >
@@ -900,13 +896,12 @@
                       :on-exceed="uploadExceed"
                       :auto-upload="false"
                     >
-                      <el-button
-                        slot="trigger"
-                        type="primary"
-                        size="small"
-                        style="width: 80px"
-                        >打开</el-button
-                      >
+                      <template #trigger><el-button
+ type="primary"
+ size="small"
+ style="width: 80px"
+>打开</el-button
+                      ></template>
                       <el-button
                         type="default"
                         style="margin-left: 10px"
@@ -917,7 +912,7 @@
                     </el-upload>
                   </el-col>
                 </el-row>
-                <div slot="footer" class="dialog-footer">
+                <template #footer><div class="dialog-footer">
                   <el-button class="footer-btn" @click="cancelImportDialog"
                     >取 消</el-button
                   >
@@ -927,7 +922,7 @@
                     @click="uploadFile"
                     >确 定</el-button
                   >
-                </div>
+                </div></template>
               </el-dialog>
             </div>
             <div class="field-table">
@@ -957,7 +952,7 @@
                     width="60"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span>{{ scope.row.no }}</span>
                     </template>
                   </el-table-column>
@@ -987,7 +982,7 @@
                     label="长度"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span v-if="scope.row.length == 0">-</span>
                       <span v-else>{{ scope.row.length }}</span>
                     </template>
@@ -999,7 +994,7 @@
                     width="50px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span v-if="scope.row.nullAble == 1">是</span>
                       <span v-else></span>
                     </template>
@@ -1011,7 +1006,7 @@
                     width="50px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span v-if="scope.row.isPrimaryKey == 2">是</span>
                       <span v-else></span>
                     </template>
@@ -1023,7 +1018,7 @@
                     width="50px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span v-if="scope.row.isForeignKey == 2">是</span>
                       <span v-else></span>
                     </template>
@@ -1035,7 +1030,7 @@
                     width="50px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span v-if="scope.row.isIndex == 2">是</span>
                       <span v-else></span>
                     </template>
@@ -1061,7 +1056,7 @@
                     label="原始字典"
                     width="128"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         class="pr-select"
                         size="mini"
@@ -1085,7 +1080,7 @@
                     label="限定词映射"
                     width="128"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         class="pr-select"
                         size="mini"
@@ -1127,7 +1122,7 @@
                     label="数据元映射"
                     width="128"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         class="pr-select"
                         filterable
@@ -1181,7 +1176,7 @@
                     label="数据类型"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span
                         v-if="
                           scope.row.synFieldType &&
@@ -1202,7 +1197,7 @@
                     label="数据长度"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span
                         v-if="scope.row.synFieldLength < scope.row.length"
                         :style="{ color: '#ff5959' }"
@@ -1218,7 +1213,7 @@
                     width="128"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         class="pr-select"
                         v-model="scope.row['elementId']"
@@ -1284,7 +1279,7 @@
               <el-dialog
                 title="限定词详情"
                 @close="closeDeterminerDialog"
-                :visible.sync="determinerDialogVisible"
+                v-model="determinerDialogVisible"
                 :close-on-click-modal="false"
                 width="30%"
               >
@@ -1412,7 +1407,7 @@
               <el-dialog
                 title="数据元详情"
                 @close="closeSynlteFieldDialog"
-                :visible.sync="synlteFieldDialogVisible"
+                v-model="synlteFieldDialogVisible"
                 :close-on-click-modal="false"
                 width="30%"
               >
@@ -1549,7 +1544,7 @@
           </div>
           <div class="swiper-div">
             <swiper style="height: 120px; width: 100%" :options="swiperOption">
-              <swiper-slide class="swiper-slide-box">
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 1 ? 'data-swiper-active' : ''"
@@ -1588,17 +1583,16 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag1"
+                        <el-icon
                           @click="datasetClick('datasetFlag1')"
-                        ></i>
+                        ><component :is="datasetFlag1" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
-              <swiper-slide class="swiper-slide-box">
+              </SwiperSlide>
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 2 ? 'data-swiper-active' : ''"
@@ -1639,17 +1633,16 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag2"
+                        <el-icon
                           @click="datasetClick('datasetFlag2')"
-                        ></i>
+                        ><component :is="datasetFlag2" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
-              <swiper-slide class="swiper-slide-box">
+              </SwiperSlide>
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 3 ? 'data-swiper-active' : ''"
@@ -1689,17 +1682,16 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag3"
+                        <el-icon
                           @click="datasetClick('datasetFlag3')"
-                        ></i>
+                        ><component :is="datasetFlag3" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
-              <swiper-slide class="swiper-slide-box">
+              </SwiperSlide>
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 4 ? 'data-swiper-active' : ''"
@@ -1741,17 +1733,16 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag4"
+                        <el-icon
                           @click="datasetClick('datasetFlag4')"
-                        ></i>
+                        ><component :is="datasetFlag4" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
-              <swiper-slide class="swiper-slide-box">
+              </SwiperSlide>
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 5 ? 'data-swiper-active' : ''"
@@ -1794,17 +1785,16 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag5"
+                        <el-icon
                           @click="datasetClick('datasetFlag5')"
-                        ></i>
+                        ><component :is="datasetFlag5" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
-              <swiper-slide class="swiper-slide-box">
+              </SwiperSlide>
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 6 ? 'data-swiper-active' : ''"
@@ -1852,17 +1842,16 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag6"
+                        <el-icon
                           @click="datasetClick('datasetFlag6')"
-                        ></i>
+                        ><component :is="datasetFlag6" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
-              <swiper-slide class="swiper-slide-box">
+              </SwiperSlide>
+              <SwiperSlide class="swiper-slide-box">
                 <div
                   class="data-swiper"
                   :class="swiperFlag == 7 ? 'data-swiper-active' : ''"
@@ -1910,19 +1899,18 @@
                             : 'right-btn-line-height'
                         "
                       >
-                        <i
-                          :class="datasetFlag7"
+                        <el-icon
                           @click="datasetClick('datasetFlag7')"
-                        ></i>
+                        ><component :is="datasetFlag7" /></el-icon>
                       </div>
                     </div>
                     <div class="clearfix"></div>
                   </div>
                 </div>
-              </swiper-slide>
+              </SwiperSlide>
+            <template #button-prev><div class="swiper-button-prev"></div></template>
+            <template #button-next><div class="swiper-button-next"></div></template>
             </swiper>
-            <div class="swiper-button-prev" slot="button-prev"></div>
-            <div class="swiper-button-next" slot="button-next"></div>
           </div>
           <div class="title-box title-box-first">
             <span>数据集标准探查</span>
@@ -1955,13 +1943,13 @@
               :loading="datasetTableLoading"
               height="100%"
             >
-              <el-table-column slot="special_oper" align="center" label="操作">
-                <template slot-scope="scope">
+              <template #special_oper><el-table-column align="center" label="操作">
+                <template #default="scope">
                   <el-icon class="my-icon"><el-icon-view /></el-icon>
                   <el-icon class="my-icon"><el-icon-download /></el-icon>
                   <el-icon class="my-icon"><el-icon-document /></el-icon>
                 </template>
-              </el-table-column>
+              </el-table-column></template>
             </baseTable>
           </div>
         </div>
@@ -2050,6 +2038,8 @@ import {
   exportDatasetDetectMapping,
 } from '@/api/dataWarehouse/dataExploration'
 import CasderTreeSelect from '@/components/CasderTreeSelect/index.vue'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 
 export default {
   data() {
@@ -2417,6 +2407,8 @@ export default {
     baseTable: baseTable,
     fieldBenchmarking,
     CasderTreeSelect,
+    Swiper,
+    SwiperSlide,
     ElIconStatusNormal,
     ElIconStatusAbnormal,
     ElIconQuestion,
@@ -3112,7 +3104,7 @@ export default {
               _this.form.wildcard = '*'
             }
             _this.storeCycleUnitChange(_this.form.storeCycleUnit)
-            _this.$set(_this.form, JSON.parse(JSON.stringify(_this.form)))
+            _this.form = JSON.parse(JSON.stringify(_this.form))
 
             // 生成数据资源描述
             if (!_this.form.detectId || _this.form.detectedType == 1) {
@@ -3535,8 +3527,8 @@ export default {
     },
     // 重选文件
     uploadExceed(files, fileList) {
-      this.$set(fileList[0], 'raw', files[0])
-      this.$set(fileList[0], 'name', files[0].name)
+      fileList[0].raw = files[0]
+      fileList[0].name = files[0].name
       this.$refs['fileUpload'].clearFiles()
       this.$refs['fileUpload'].handleStart(files[0])
     },
@@ -4097,14 +4089,14 @@ export default {
         width: 300px;
         height: 23px;
         margin-right: 25px;
-        background: url('~@/assets/image/left-icon.png') no-repeat;
+        background: url('@/assets/image/left-icon.png') no-repeat;
         background-size: cover;
       }
       .rightImg {
         width: 300px;
         height: 23px;
         margin-left: 25px;
-        background: url('~@/assets/image/right-icon.png') no-repeat;
+        background: url('@/assets/image/right-icon.png') no-repeat;
         background-size: cover;
       }
     }
@@ -4244,35 +4236,35 @@ export default {
     .data-swiper:hover,
     .data-swiper-active {
       color: #fff;
-      background: url(~@/assets/image/dataset-bg.png) center no-repeat;
+      background: url(@/assets/image/dataset-bg.png) center no-repeat;
       background-size: 100% 100%;
     }
     .data-slide {
       padding-right: 20px;
     }
     .data-slide-1 {
-      background: url(~@/assets/image/icon-dataset-1.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-1.png) bottom no-repeat;
     }
     .data-slide-2 {
-      background: url(~@/assets/image/icon-dataset-2.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-2.png) bottom no-repeat;
     }
     .data-slide-3 {
-      background: url(~@/assets/image/icon-dataset-3.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-3.png) bottom no-repeat;
     }
     .data-slide-4 {
-      background: url(~@/assets/image/icon-dataset-4.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-4.png) bottom no-repeat;
     }
     .data-slide-5 {
-      background: url(~@/assets/image/icon-dataset-5.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-5.png) bottom no-repeat;
     }
     .data-slide-6 {
-      background: url(~@/assets/image/icon-dataset-6.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-6.png) bottom no-repeat;
     }
     .data-slide-7 {
-      background: url(~@/assets/image/icon-dataset-7.png) bottom no-repeat;
+      background: url(@/assets/image/icon-dataset-7.png) bottom no-repeat;
     }
     .data-slide-next {
-      background: url(~@/assets/image/arrow-next.png) center no-repeat;
+      background: url(@/assets/image/arrow-next.png) center no-repeat;
     }
     .data-slide-left {
       float: left;
@@ -4331,13 +4323,13 @@ export default {
     border-bottom-left-radius: 0 !important;
   }
   .el-icon-status-normal {
-    background: url(~@/assets/image/icon-status-normal.png) center center
+    background: url(@/assets/image/icon-status-normal.png) center center
       no-repeat;
     width: 16px;
     height: 14px;
   }
   .el-icon-status-abnormal {
-    background: url(~@/assets/image/icon-status-abnormal.png) center center
+    background: url(@/assets/image/icon-status-abnormal.png) center center
       no-repeat;
     width: 14px;
     height: 14px;
@@ -4421,11 +4413,11 @@ export default {
 }
 .data-exploration .swiper-button-next,
 .swiper-container-rtl .swiper-button-prev {
-  background: url(~@/assets/image/arrow-next.png) center no-repeat;
+  background: url(@/assets/image/arrow-next.png) center no-repeat;
 }
 .data-exploration .swiper-button-prev,
 .swiper-container-rtl .swiper-button-prev {
-  background: url(~@/assets/image/arrow-next.png) center no-repeat;
+  background: url(@/assets/image/arrow-next.png) center no-repeat;
   -webkit-transform: rotate(180deg);
   transform: rotate(180deg);
 }

@@ -69,7 +69,7 @@
       ></el-table-column>
 
       <el-table-column prop="constValue" label="固定值" width="140">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-select
             allow-create
             v-model="scope.row.constValueType"
@@ -107,7 +107,7 @@
         </template>
       </el-table-column>
       <el-table-column label="操作" width="220">
-        <template slot-scope="scope">
+        <template #default="scope">
           <div class="cus-coml">
             <span @click="deleteSingle(scope.row)" class="cus-icon delete">
               <i></i>删除
@@ -115,10 +115,10 @@
           </div>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -126,6 +126,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   saveFieldRelate,
   getListFieldRelate,
@@ -179,6 +180,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     getDefaultOrFixedValueEnumFn() {
       return new Promise((resolve) => {
         getConstList()
@@ -379,11 +381,11 @@ export default {
       background-size: cover;
     }
     .up {
-      background-image: url('~@/assets/image/dataProcessing/up.png');
+      background-image: url('@/assets/image/dataProcessing/up.png');
       margin-right: 5px;
     }
     .down {
-      background-image: url('~@/assets/image/dataProcessing/down.png');
+      background-image: url('@/assets/image/dataProcessing/down.png');
     }
   }
   .cus-coml {
@@ -417,35 +419,35 @@ export default {
     }
     .delete {
       i {
-        background-image: url('~@/assets/image/dataProcessing/delelte.png');
+        background-image: url('@/assets/image/dataProcessing/delelte.png');
       }
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+        background-image: url('@/assets/image/dataProcessing/delelteactive.png');
       }
     }
     .filter {
       i {
-        background-image: url('~@/assets/image/dataProcessing/filter.png');
+        background-image: url('@/assets/image/dataProcessing/filter.png');
       }
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/filteractive.png');
+        background-image: url('@/assets/image/dataProcessing/filteractive.png');
       }
     }
     .adapt {
       i {
-        background-image: url('~@/assets/image/dataProcessing/shipei.png');
+        background-image: url('@/assets/image/dataProcessing/shipei.png');
       }
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/shipeiactive.png');
+        background-image: url('@/assets/image/dataProcessing/shipeiactive.png');
       }
     }
     .reg {
       i {
-        background-image: url('~@/assets/image/dataProcessing/reg.png');
+        background-image: url('@/assets/image/dataProcessing/reg.png');
       }
 
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/regactive.png');
+        background-image: url('@/assets/image/dataProcessing/regactive.png');
       }
     }
   }

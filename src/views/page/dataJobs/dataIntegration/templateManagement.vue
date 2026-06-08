@@ -105,7 +105,7 @@
         show-overflow-tooltip
       ></el-table-column>
       <el-table-column label="操作" align="center" width="110" fixed="right">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-icon class="el-icon"><el-icon-edit /></el-icon>
           <el-icon class="el-icon"><el-icon-delete /></el-icon>
           <el-icon class="el-icon"><el-icon-document-copy /></el-icon>
@@ -118,10 +118,10 @@
           </el-popover>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -140,6 +140,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Edit as ElIconEdit,
   Delete as ElIconDelete,
@@ -195,6 +196,7 @@ export default {
     this.getTemplateData()
   },
   methods: {
+    getImageUrl,
     search() {
       this.page.currentpage = 1
       this.getTemplateData()

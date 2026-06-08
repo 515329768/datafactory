@@ -19,10 +19,10 @@
               新增
               <el-icon class="el-icon--right"><el-icon-arrow-down /></el-icon>
             </el-button>
-            <el-dropdown-menu slot="dropdown">
+            <template #dropdown><el-dropdown-menu>
               <el-dropdown-item command="OFFLINE">存储数据</el-dropdown-item>
               <el-dropdown-item command="ONLINE">过程数据</el-dropdown-item>
-            </el-dropdown-menu>
+            </el-dropdown-menu></template>
           </el-dropdown>
           <el-button
             plain
@@ -174,7 +174,7 @@
           show-overflow-tooltip
           min-width="120px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.reportScore"
               >{{ objMap[scope.row.reportResult] }} ({{
                 scope.row.reportScore
@@ -192,7 +192,7 @@
           align="center"
           width="100px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-view',
@@ -207,7 +207,7 @@
           </template>
         </el-table-column>
         <el-table-column label="操作" width="130" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-edit-outline',
@@ -227,10 +227,10 @@
             <el-icon class="my-icon"><el-icon-tickets /></el-icon>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -248,7 +248,7 @@
       <!-- 新增、编辑弹框 -->
       <el-dialog
         title="报告导出"
-        :visible.sync="dialogVisible"
+        v-model="dialogVisible"
         width="500px"
         @close="closeDialog()"
         :close-on-click-modal="false"
@@ -259,16 +259,17 @@
             <el-checkbox label="dirtyData">错误数据</el-checkbox>
           </el-checkbox-group>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeDialog()">取 消</el-button>
           <el-button type="primary" @click="exportReport()">确 定</el-button>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   ArrowDown as ElIconArrowDown,
   Tickets as ElIconTickets,
@@ -401,6 +402,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     searchHandle(val) {
       this.currentInputVal = val
       this.page.currentpage = 1

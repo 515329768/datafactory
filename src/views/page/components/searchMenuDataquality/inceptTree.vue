@@ -8,14 +8,13 @@
         v-model.trim="filterText"
         v-on:keyup.13="searchTreeData(filterText)"
       >
-        <el-button
-          slot="append"
-          size="small"
-          class="search-btn"
-          @click="searchTreeData(filterText)"
-        >
+        <template #append><el-button
+ size="small"
+ class="search-btn"
+ @click="searchTreeData(filterText)"
+>
           搜索
-        </el-button>
+        </el-button></template>
       </el-input>
     </div>
     <div class="cont-tab" style="border-right: 10px">
@@ -40,10 +39,10 @@
         ref="originTree"
         @node-click="handleOriginNodeClick"
       >
-        <span slot-scope="{ node, data }">
+        <template #default="{ node, data }">
           <span style="font-size: 12px">{{ node.label }}</span
           ><!--<img style="margin-left:10px;" :src="config" alt="" />-->
-        </span>
+        </template>
       </el-tree>
     </div>
   </div>

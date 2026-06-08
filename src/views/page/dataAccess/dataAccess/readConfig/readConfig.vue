@@ -553,16 +553,16 @@ export default {
   },
   created() {},
   activated() {
-    this.$bus.$on('refreshSrouceField', (res) => {
+    this.$bus.on('refreshSrouceField', (res) => {
       this.refreshSourceField()
     })
   },
   deactivated() {
-    this.$bus.$off('refreshSrouceField')
+    this.$bus.off('refreshSrouceField')
   },
   methods: {
     offFn() {
-      this.$bus.$off('refreshSrouceField')
+      this.$bus.off('refreshSrouceField')
     },
     // 回显读取来源
     initReadConfig(readData) {
@@ -641,7 +641,7 @@ export default {
       // 筛选sql语句
       if (this.isOraclePost || this.isMysql || this.isCkBaseSqlserver) {
         let monacoValue = this.$refs.monaco.getValue() || ''
-        this.$set(sourceParameter, 'where', monacoValue)
+        sourceParameter.where = monacoValue
       }
 
       // 读取策略
@@ -753,7 +753,7 @@ export default {
                   this.readConfigData.dataSourceType.toUpperCase()
               )
             ) {
-              this.$set(this.readConfigData, 'dataSourceType', typeArr[0])
+              this.readConfigData.dataSourceType = typeArr[0]
             }
 
             resolve(response)
@@ -795,7 +795,7 @@ export default {
 
       let dataCenterName = text
 
-      this.$set(this.readConfigData, 'dataCenterName', dataCenterName)
+      this.readConfigData.dataCenterName = dataCenterName
       let arr = [
         'dataSource',
         'dataSourceName',
@@ -827,7 +827,7 @@ export default {
       let dataSourceName = this.dataResourceNameList.find(
         (item) => item.value == val
       ).text
-      this.$set(this.readConfigData, 'dataSourceName', dataSourceName)
+      this.readConfigData.dataSourceName = dataSourceName
       let arr = [
         'projectName',
         'tableNameEN',
@@ -839,16 +839,16 @@ export default {
     },
     // 项目/用户名change
     projectChange() {
-      this.$set(this.readConfigData, 'tableNameEN', '')
-      this.$set(this.readConfigData, 'tableNameCN', '')
-      this.$set(this.readConfigData, 'sourceId', '')
+      this.readConfigData.tableNameEN = ''
+      this.readConfigData.tableNameCN = ''
+      this.readConfigData.sourceId = ''
 
-      this.$set(this.readConfigData, 'tableBakName', '')
+      this.readConfigData.tableBakName = ''
     },
     // 置空readConfigData中的字段值
     clearField(arr) {
       arr.forEach((item) => {
-        this.$set(this.readConfigData, item, '')
+        this.readConfigData[item] = ''
       })
     },
 
@@ -898,10 +898,10 @@ export default {
     changeFilePaths(filePath) {
       let projectAndTable = filePath.split('→_→')
 
-      this.$set(this.readConfigData, 'tableNameEN', filePath)
-      this.$set(this.readConfigData, 'tableBakName', filePath.toLowerCase())
+      this.readConfigData.tableNameEN = filePath
+      this.readConfigData.tableBakName = filePath.toLowerCase()
 
-      this.$set(this.readConfigData, 'projectName', projectAndTable[0])
+      this.readConfigData.projectName = projectAndTable[0]
       this.taskHandleGetResource(true)
     },
 
@@ -1022,7 +1022,7 @@ export default {
 
             if (fieldInfo) {
               // 获取字段映射中读取数据来源数据
-              this.$bus.$emit('getReadFieldInfo', fieldInfo)
+              this.$bus.emit('getReadFieldInfo', fieldInfo)
               // 清空分片字段、增量字段名、读取分区所选值
               if (this.$refs.differRead.readPolicyConfig.splitPk) {
                 Object.assign(this.$refs.differRead.readPolicyConfig, {
@@ -1055,7 +1055,7 @@ export default {
             if (this.isFtp) {
               let { projectName, encoding, fileNamePattern, fieldDelimiter } =
                 response.data
-              this.$set(this.readConfigData, 'projectName', projectName)
+              this.readConfigData.projectName = projectName
               // Object.assign(this.$refs.differRead.readPolicyConfig, {
               //   encoding: encoding,
               //   fieldDelimiter: fieldDelimiter,
@@ -1084,7 +1084,7 @@ export default {
                 fieldDelimiter,
                 encoding,
               } = response.data
-              this.$set(this.readConfigData, 'tableNameCN', tableNameCN)
+              this.readConfigData.tableNameCN = tableNameCN
               Object.assign(this.$refs.differRead.readPolicyConfig, {
                 serialFormat: serialFormat || 'txtSingle',
                 lineSeparator: lineSeparator || '\\r\\n',
@@ -1112,9 +1112,9 @@ export default {
             // 4. Odps
             if (this.isOdps) {
               let { tableType, tableNameCN, partition1 } = response.data
-              this.$set(this.readConfigData, 'tableNameCN', tableNameCN)
+              this.readConfigData.tableNameCN = tableNameCN
               if (tableNameCN) {
-                this.$bus.$emit('getTableNameCN', tableNameCN)
+                this.$bus.emit('getTableNameCN', tableNameCN)
               }
               Object.assign(this.$refs.differRead.readPolicyConfig, {
                 tableType: tableType,
@@ -1125,9 +1125,9 @@ export default {
             // 5. ORACLE/MYSQL/POSTGRESQL
             if (this.isOraclePost || this.isMysql) {
               let { tableNameCN } = response.data
-              this.$set(this.readConfigData, 'tableNameCN', tableNameCN)
+              this.readConfigData.tableNameCN = tableNameCN
               if (tableNameCN) {
-                this.$bus.$emit('getTableNameCN', tableNameCN)
+                this.$bus.emit('getTableNameCN', tableNameCN)
               }
             }
 
@@ -1169,7 +1169,7 @@ export default {
             let { fieldInfo } = response.data
             if (fieldInfo) {
               // 获取字段映射中读取数据来源数据
-              this.$bus.$emit('getReadFieldInfo', fieldInfo)
+              this.$bus.emit('getReadFieldInfo', fieldInfo)
             }
 
             resolve(response)

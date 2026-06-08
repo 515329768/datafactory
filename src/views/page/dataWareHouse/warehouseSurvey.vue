@@ -57,12 +57,8 @@
                   : '异常'
               }}
               <el-icon class="connect-status"><el-icon-loading /></el-icon>
-              <el-icon class="connect-status"
-                ><el-icon-status-normal
-              /></el-icon>
-              <el-icon class="connect-status"
-                ><el-icon-status-abnormal
-              /></el-icon>
+              <i class="connect-status el-icon-status-normal"></i>
+              <i class="connect-status el-icon-status-abnormal"></i>
               <el-button
                 class="customBtn"
                 size="small"
@@ -758,13 +754,13 @@ export default {
         vertical-align: middle;
       }
       .el-icon-status-normal {
-        background: url(~@/assets/image/icon-status-normal.png) center center
+        background: url(@/assets/image/icon-status-normal.png) center center
           no-repeat;
         width: 18px;
         height: 18px;
       }
       .el-icon-status-abnormal {
-        background: url(~@/assets/image/icon-status-abnormal.png) center center
+        background: url(@/assets/image/icon-status-abnormal.png) center center
           no-repeat;
         width: 18px;
         height: 18px;

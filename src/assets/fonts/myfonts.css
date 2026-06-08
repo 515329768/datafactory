@@ -21,8 +21,3 @@
     url('./LetsgoDigitalRegular.ttf') format('truetype'),
     url('./LetsgoDigitalRegular.svg') format('svg');
 }
-
-@font-face {
-    font-family: 'FZLTZH-GBK';
-    src: url('./FZLTZH-GBK.TTF') format('truetype'),
-}

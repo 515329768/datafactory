@@ -35,9 +35,9 @@
         @node-expand="nodeExpand"
         @node-collapse="nodeCollapse"
       >
+        <template #default="{ node }">
         <div
           class="custom-tree-node"
-          slot-scope="{ node }"
           @dblclick="dbClickTree(node.data.data, node.label, 0)"
         >
           <img
@@ -53,12 +53,13 @@
             {{ node.label }}
           </span>
         </div>
+        </template>
       </el-tree>
     </div>
     <div class="tree-container nodata" v-else>
       <el-empty
         :image-size="200"
-        :image="require(`@/assets/image/notree.png`)"
+        :image="getImageUrl('@/assets/image/notree.png')"
       ></el-empty>
     </div>
     <!-- tree 右键单击 出现菜单 -->
@@ -72,6 +73,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import Cookies from 'js-cookie'
 import { getjobTreeData } from '@/api/dataIntegration/jobCanvas'
@@ -98,6 +100,7 @@ export default {
     this.getTreeData()
   },
   methods: {
+    getImageUrl,
     getTreeData(type) {
       return new Promise((resolve, reject) => {
         getjobTreeData({})
@@ -107,7 +110,7 @@ export default {
               this.$message.success('刷新成功')
             }
             this.treeData = response.data
-            this.$bus.$emit('myjobTree', this.treeData)
+            this.$bus.emit('myjobTree', this.treeData)
           })
           .catch((error) => {
             reject(error)

@@ -21,7 +21,7 @@
     <div class="operator-box" v-if="operatorList.length > 0">
       <el-collapse>
         <el-collapse-item v-for="item in operatorList" :key="item.name">
-          <template slot="title">
+          <template #title>
             <img
               src="@/assets/image/jobCanvas/fileIcon.png"
               alt=""
@@ -63,17 +63,16 @@
                   <div>{{ item.content }}</div>
                 </div>
 
-                <div
-                  slot="reference"
-                  class="component-style"
-                  v-if="el.desc && el.desc.length > 0"
-                >
+                <template #reference><div
+ class="component-style"
+ v-if="el.desc && el.desc.length> 0"
+>
                   <div
                     class="img-wrapper"
                     :style="{ 'background-image': `url(${el.img})` }"
                   ></div>
                   <span>{{ el.displayName }}</span>
-                </div>
+                </div></template>
               </el-popover>
             </div>
           </div>
@@ -84,13 +83,14 @@
     <div class="operator-box nodata" v-else>
       <el-empty
         :image-size="200"
-        :image="require(`@/assets/image/notree.png`)"
+        :image="getImageUrl('@/assets/image/notree.png')"
       ></el-empty>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { getOperatorTemplateCategory } from '@/api/dataIntegration/jobCanvas'
 export default {
@@ -129,6 +129,7 @@ export default {
       : `/factorygateway/jobmng/jobmng`
   },
   methods: {
+    getImageUrl,
     refreshClick() {
       this.filterText = ''
       this.getOperatorData(this.filterText, 'refresh')

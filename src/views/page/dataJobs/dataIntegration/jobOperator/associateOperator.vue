@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>关联算子</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"

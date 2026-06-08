@@ -62,7 +62,7 @@
           align="right"
         ></el-table-column>
         <el-table-column label="操作" width="180" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <div v-if="editIndex == scope.$index">
               <el-input-number
                 v-model="editNum"
@@ -111,10 +111,10 @@
             </div>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -123,6 +123,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Top as ElIconTop,
   Bottom as ElIconBottom,
@@ -161,6 +162,7 @@ export default {
     this.getTableData()
   },
   methods: {
+    getImageUrl,
     searchHandle(val) {
       this.currentInputVal = val
       this.getTableData()

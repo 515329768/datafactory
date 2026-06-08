@@ -66,7 +66,7 @@
             label="数据条数"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -83,7 +83,7 @@
             label="数据大小"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -110,7 +110,7 @@
             label="数据条数"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -127,7 +127,7 @@
             label="数据大小"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -153,7 +153,7 @@
           column-key="billState"
           :filters="filterOptions.BillStateOptions"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               v-html="
                 renderTableItem(
@@ -172,7 +172,7 @@
           column-key="accTime"
           align="center"
         >
-          <template slot-scope="scope">{{
+          <template #default="scope">{{
             scope.row.accTimeStr || '-'
           }}</template>
         </el-table-column>
@@ -184,7 +184,7 @@
           column-key="accMethod"
           :filters="filterOptions.AccMethodOptions"
         >
-          <template slot-scope="scope">{{
+          <template #default="scope">{{
             filterMap.AccMethodMap[scope.row.accMethod]
           }}</template>
         </el-table-column>
@@ -196,7 +196,7 @@
           column-key="alarmStatus"
           :filters="filterOptions.AlarmLevelOptions"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               v-if="filterMap.AlarmStatusMap[scope.row.alarmStatus]"
               :class="filterMap.AlarmStatusMap[scope.row.alarmStatus].className"
@@ -215,7 +215,7 @@
           column-key="isReportBill"
           :filters="filterOptions.ReportBillOptions"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-link
               type="primary"
               v-if="scope.row.reportBillNo"
@@ -239,7 +239,7 @@
           label="操作"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-link
               type="primary"
               :test="scope"
@@ -249,7 +249,7 @@
             >
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty :image-size="300" :image="emptyImage"></el-empty>
         </template>
       </el-table>
@@ -292,6 +292,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   DataForm,
   ConfirmDialog,
@@ -399,7 +400,7 @@ export default {
       currentRow: {}, // 点击选中的行数据
       filterOptions: objectFreeze(OPTIONS),
       filterMap: objectFreeze(MAP),
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       defaultFormData: {},
       dataOrgFilters: [],
     }

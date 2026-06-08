@@ -143,7 +143,7 @@
 
     <video
       class="center-pic"
-      src="~@/assets/bigscreen_images/shi-center.mp4"
+      src="@/assets/bigscreen_images/shi-center.mp4"
       autoplay
       loop="loop"
       muted="muted"
@@ -151,7 +151,7 @@
     ></video>
     <video
       class="center-pic"
-      src="~@/assets/bigscreen_images/sheng-center.mp4"
+      src="@/assets/bigscreen_images/sheng-center.mp4"
       autoplay
       loop="loop"
       muted="muted"
@@ -166,7 +166,12 @@ import countTo from 'vue-count-to'
 import { getDataCenterStatistics } from '@/api/dataBigscreen'
 export default {
   name: 'DataCenter',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: [Number, String],
+      default: '',
+    },
+  },
   components: {
     countTo,
   },
@@ -237,7 +242,7 @@ export default {
     }
   },
   mounted() {},
-  beforeDestroy() {
+  beforeUnmount() {
     clearInterval(this.myInterval)
   },
   watch: {
@@ -333,7 +338,7 @@ export default {
       color: #c7cedf;
       position: absolute;
       font-size: 0.2rem;
-      background: url(~@/assets/bigscreen_images/center-bg.png) no-repeat;
+      background: url(@/assets/bigscreen_images/center-bg.png) no-repeat;
       background-size: 100%;
       left: 1.33rem;
       top: 5.65rem;
@@ -383,7 +388,7 @@ export default {
           padding: 0.1rem 0rem;
           color: #c7cedf;
           font-size: 0.2rem;
-          background: url(~@/assets/bigscreen_images/center-bg2.png) no-repeat;
+          background: url(@/assets/bigscreen_images/center-bg2.png) no-repeat;
           background-size: 100%;
           span {
             display: block;
@@ -424,7 +429,7 @@ export default {
           padding: 0.05rem 0.05rem;
           color: #c7cedf;
           font-size: 0.2rem;
-          background: url(~@/assets/bigscreen_images/center-bg2.png) no-repeat;
+          background: url(@/assets/bigscreen_images/center-bg2.png) no-repeat;
           background-size: 100%;
           span {
             display: block;
@@ -467,7 +472,7 @@ export default {
       color: #c7cedf;
       position: absolute;
       font-size: 0.2rem;
-      background: url(~@/assets/bigscreen_images/center-bg1.png) no-repeat;
+      background: url(@/assets/bigscreen_images/center-bg1.png) no-repeat;
       background-size: 100%;
       top: 8.28rem;
       left: 6.78rem;

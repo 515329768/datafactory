@@ -45,25 +45,19 @@
         @textClickHandle="textClickHandle"
         style="height: calc(100% - 84px)"
       >
-        <el-table-column slot="special_oper" align="center" label="操作">
-          <template slot-scope="scope">
-            <span
-              class="el-icon-edit my-icon"
-              title="编辑"
-              @click="editBoundaryManage(scope.row)"
-            ></span>
-            <span
-              class="el-icon-delete my-icon"
-              title="删除"
-              @click="deleteBoundaryManage(scope.row)"
-            ></span>
+        <template #special_oper><el-table-column align="center" label="操作">
+          <template #default="scope">
+            <el-icon class="my-icon" title="编辑"
+              @click="editBoundaryManage(scope.row)"><Edit /></el-icon>
+            <el-icon class="my-icon" title="删除"
+              @click="deleteBoundaryManage(scope.row)"><Delete /></el-icon>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
       <div class="my-dialog">
         <el-dialog
           title="传输信息展示"
-          :visible.sync="channelDataDialogVisible"
+          v-model="channelDataDialogVisible"
           :close-on-click-modal="false"
           width="800px"
           @close="closeChannelDataDialog"
@@ -92,7 +86,7 @@
       <div class="my-dialog">
         <el-dialog
           :title="dialogTitle"
-          :visible.sync="boundaryManageDialogVisible"
+          v-model="boundaryManageDialogVisible"
           :close-on-click-modal="false"
           width="800px"
           @close="closeBoundarytDialog('boundaryManageForm')"
@@ -295,7 +289,7 @@
               </el-row>
             </div>
           </el-form>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <el-button @click="closeBoundarytDialog('boundaryManageForm')"
               >取 消</el-button
             >
@@ -305,7 +299,7 @@
               @click="submit('boundaryManageForm')"
               >保 存</el-button
             >
-          </div>
+          </div></template>
           <!-- </div> -->
         </el-dialog>
       </div>

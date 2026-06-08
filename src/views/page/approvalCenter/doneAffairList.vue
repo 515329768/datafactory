@@ -113,7 +113,7 @@
                 label="操作类型"
                 sortable="custom"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span>{{
                     handleOperationType(scope.row.operationType)
                   }}</span>
@@ -128,7 +128,7 @@
                 width="350"
                 sortable="custom"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span class="my-pointer" @click="viewAffairInfo(scope.row)">{{
                     scope.row.affairname
                   }}</span>
@@ -196,7 +196,7 @@
                 :filter-multiple="true"
                 filter-placement="bottom-end"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.suspension_state_ == '2'">挂起</span>
                   <span v-else>已办</span>
                 </template>
@@ -218,7 +218,7 @@
                 filter-placement="bottom-end"
               />
               <el-table-column label="操作" width="120" align="center">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <i
                     class="icon-callback"
                     @click="handleCallback(scope.row)"
@@ -255,7 +255,7 @@
       <el-dialog
         class="trackDialog"
         :title="trackTitle"
-        :visible.sync="trackDialogVisible"
+        v-model="trackDialogVisible"
         :close-on-click-modal="false"
       >
         <div id="approveIframe" v-if="trackUrl">
@@ -270,7 +270,7 @@
       <el-dialog
         class="viewDialog"
         :title="viewTitle"
-        :visible.sync="viewDialogVisible"
+        v-model="viewDialogVisible"
         :close-on-click-modal="false"
         @close="closeViewDialog"
       >

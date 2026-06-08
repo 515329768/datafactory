@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>输出算子</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -167,7 +167,7 @@
                   min-width="120"
                   show-overflow-tooltip
                 >
-                  <template slot="header">
+                  <template #header>
                     <span>{{ item }}</span>
                   </template>
                 </el-table-column>
@@ -472,17 +472,9 @@ export default {
                             ruleItem.url == '/jobmng/operator/getTableName'
                           ) {
                             let srcValue = item.value[ruleItem.field] || {}
-                            this.$set(
-                              this.src_table,
-                              'tableName',
-                              srcValue.tableNameEN || ''
-                            )
+                            this.src_table.tableName = srcValue.tableNameEN || ''
                             if (!!srcValue.tableNameCN) {
-                              this.$set(
-                                this.src_table,
-                                'tableNameChn',
-                                srcValue.tableNameCN || ''
-                              )
+                              this.src_table.tableNameChn = srcValue.tableNameCN || ''
                             }
                           }
                         })
@@ -600,17 +592,9 @@ export default {
       if (inject.self.field == 'tableNameEN' && inject.self.value != '') {
         this.getOutTableFieldsFun()
         // 获取来源协议
-        this.$set(
-          this.src_table,
-          'tableName',
-          inject.self.value.tableNameEN || ''
-        )
+        this.src_table.tableName = inject.self.value.tableNameEN || ''
         if (!!inject.self.value.tableNameCN) {
-          this.$set(
-            this.src_table,
-            'tableNameChn',
-            inject.self.value.tableNameCN || ''
-          )
+          this.src_table.tableNameChn = inject.self.value.tableNameCN || ''
         }
       }
     },
@@ -1019,22 +1003,22 @@ export default {
       // 处理映射数据
       if (this.operatorID.operatorTemplateName != 'dqcWriter') {
         this.sourceTable.forEach((item) => {
-          this.$set(item, 'isSelect', false)
+          item.isSelect = false
         })
         this.targetTable.forEach((item) => {
-          this.$set(item, 'isSelect', false)
+          item.isSelect = false
         })
         this.connectMapping.forEach((item) => {
           let source = item.sourcefield.split('$')[0]
           let target = item.targetfield.split('$')[0]
           this.sourceTable.forEach((sourceItem) => {
             if (sourceItem.fieldName == source) {
-              this.$set(sourceItem, 'isSelect', true)
+              sourceItem.isSelect = true
             }
           })
           this.targetTable.forEach((targetItem) => {
             if (targetItem.fieldName == target) {
-              this.$set(targetItem, 'isSelect', true)
+              targetItem.isSelect = true
             }
           })
         })

@@ -71,7 +71,7 @@ export default {
   width: 50.375rem;
   height: 37.375rem;
   margin: 0 auto;
-  background: url('~@/assets/dataAssetScreen/images/centerBg.webp') no-repeat
+  background: url('@/assets/dataAssetScreen/images/centerBg.webp') no-repeat
     center top; // 30
   background-size: contain;
   position: relative;

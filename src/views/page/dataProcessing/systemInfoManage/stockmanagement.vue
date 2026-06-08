@@ -16,7 +16,7 @@
           >
         </el-radio-group>
         <div class="rightbtn">
-          <span class="el-icon-edit" @click="editvisible = true"></span>
+          <el-icon @click="editvisible = true"><Edit /></el-icon>
           <!-- <span class="el-icon-plus" @click="newvisible=true"></span> -->
         </div>
       </div>
@@ -63,7 +63,7 @@
       </div>
       <div class="dialog">
         <el-dialog
-          :visible.sync="editvisible"
+          v-model="editvisible"
           width="50%"
           :before-close="handleClose"
           :close-on-click-modal="this.$store.state.dialogClose"
@@ -127,18 +127,18 @@
               </el-select>
             </el-form-item>
           </el-form>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <span class="cancel-btn" @click="editvisible = false">取 消</span>
             <span class="save-btn" @click="submiteditForm('editform')"
               >保 存</span
             >
-          </div>
+          </div></template>
         </el-dialog>
         <!-- 新增 -->
         <el-dialog
           title="平台协议信息"
           style="font-size: 16px"
-          :visible.sync="newvisible"
+          v-model="newvisible"
           width="50%"
           :before-close="handleClose"
         >
@@ -198,12 +198,12 @@
               </el-select>
             </el-form-item>
           </el-form>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <span class="cancel-btn" @click="cancel('newfoem', 'newvisible')"
               >取 消</span
             >
             <span class="save-btn" @click="submitForm('newfoem')">保 存</span>
-          </div>
+          </div></template>
         </el-dialog>
       </div>
     </div>

@@ -16,19 +16,21 @@
           :default-expanded-keys="expandedNodes"
           :expand-on-click-node="false"
         >
-          <div class="custom-tree-node" slot-scope="{ node, data }">
+          <template #default="{ node, data }">
+            <div class="custom-tree-node">
             <span class="fl">{{ node.label }}</span>
             <span class="fr">
               <el-icon><el-icon-plus /></el-icon>
               <el-icon style="color: #f47171"><el-icon-delete /></el-icon>
               <!-- <i
-                  v-if="data.level === 1 && data.id !== ''"
+                  v-if="data.level === 1 && data.id !== ''
                   class="el-icon-edit"
                   style="color:#ff9b00"
                   @click="updateNode(node,data)"
                 ></i> -->
             </span>
-          </div>
+            </div>
+          </template>
         </el-tree>
 
         <div class="my-editor-box">
@@ -47,22 +49,22 @@
             ></simple-button>
           </div>
 
-          <quill-editor
-            v-model="content"
+          <QuillEditor
+            v-model:content="content"
             ref="myQuillEditor"
-            :options="editorOption"
-            @blur="onEditorBlur($event)"
-            @focus="onEditorFocus($event)"
-            @ready="onEditorReady($event)"
+            :toolbar="editorOption.toolbar"
+            @blur="onEditorBlur"
+            @focus="onEditorFocus"
+            @update:content="onEditorChange"
             :style="{ height: tableHeight }"
-          ></quill-editor>
+          ></QuillEditor>
         </div>
       </div>
     </div>
 
     <el-dialog
       :title="addDialogTitle"
-      :visible.sync="addDialogVisible"
+      v-model="addDialogVisible"
       width="30%"
     >
       <el-form
@@ -106,7 +108,7 @@
           </el-radio>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="cancelAddDialog('addRuleForm')"
           >取 消</el-button
         >
@@ -116,27 +118,27 @@
           @click="submitAddDialog('addRuleForm')"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
-    <el-dialog title="删除栏目" :visible.sync="deleteDialogVisible" width="30%">
+    <el-dialog title="删除栏目" v-model="deleteDialogVisible" width="30%">
       <span>
         <el-icon style="color: #e6a23c"><el-icon-warning /></el-icon>
         此操作将永久删除栏目及栏目下所有文件, 是否继续?
       </span>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="deleteDialogVisible = false"
           >取 消</el-button
         >
         <el-button size="small" type="primary" @click="submitDeleteDialog"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <el-dialog
       title="修改栏目"
-      :visible.sync="updateDialogVisible"
+      v-model="updateDialogVisible"
       width="30%"
       center
     >
@@ -154,7 +156,7 @@
           <el-input v-model="updateForm.name" auto-complete="off"></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="cancelUpdateDialog('updateRuleForm')"
           >取 消</el-button
         >
@@ -164,7 +166,7 @@
           @click="submitUpdateDialog('updateRuleForm')"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </el-card>
 </template>
@@ -175,10 +177,8 @@ import {
   Delete as ElIconDelete,
   Warning as ElIconWarning,
 } from '@element-plus/icons'
-import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css'
-import 'quill/dist/quill.bubble.css'
-import { quillEditor } from 'vue-quill-editor'
+import { QuillEditor } from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css'
 import SimpleButton from '@/components/commons/simplebutton'
 import BaseUrl from '@/utils/baseUrl'
 import { ElMessage as Message } from 'element-plus'
@@ -197,7 +197,7 @@ import { updateInstructionsName } from '@/api/introduction'
 
 export default {
   components: {
-    quillEditor,
+    QuillEditor,
     'simple-button': SimpleButton,
     ElIconPlus,
     ElIconDelete,
@@ -295,7 +295,8 @@ export default {
       return window.innerHeight - 80 + 'px'
     },
     editor() {
-      return this.$refs.myQuillEditor.quill
+      const editor = this.$refs.myQuillEditor
+      return editor ? editor.getQuill() : null
     },
   },
   // 如果需要手动控制数据同步，父组件需要显式地处理changed事件
@@ -318,11 +319,10 @@ export default {
       this.saveEditerContent()
       //this.expandedNodes = [this.treeId];
     },
-    onEditorFocus(event) {
+    onEditorFocus(quill) {
       console.log('currentNode1:', this.currentNode)
 
       if (this.treeList[0].children == null) {
-        //还没有添加过日期，则需要直接跳出添加框
         this.addDialogVisible = true
         this.addDialogTitle = '请先添加一个汇总'
         return
@@ -333,28 +333,26 @@ export default {
         this.currentNode.level === 'undefined'
       ) {
         this.isDisabled = true
-        event.enable(false)
+        quill.enable(false)
 
         this.$message({
           type: 'warning',
           message: '请点击左侧报告名，并选择日期.',
         })
       } else if (this.currentNode.level == 0) {
-        //点击父节点不允许写内容,并清除输入框中内容
         this.isDisabled = true
-        event.enable(false)
+        quill.enable(false)
         this.$message({
           type: 'warning',
           message: '请点击左侧报告名，并选择日期.',
         })
       } else {
-        event.enable(true)
+        quill.enable(true)
         this.isDisabled = false
       }
     },
-    onEditorReady(quill) {},
-    onEditorChange({ quill, html, text }) {
-      this.content = html
+    onEditorChange(content) {
+      this.content = content
     },
     // 修改节点
     updateNode(node, data) {

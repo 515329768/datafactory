@@ -30,11 +30,11 @@
         highlight-current-row
       >
         <el-table-column label="字段名称">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-tooltip effect="light" trigger="hover" placement="right">
-              <div slot="content">
+              <template #content><div>
                 <P>{{ scope.row.fieldEn }}</P>
-              </div>
+              </div></template>
               <div v-if="scope.row.fieldCn">
                 {{ scope.row.fieldCn }} ({{ scope.row.fieldEn }})
               </div>

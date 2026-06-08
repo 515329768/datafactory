@@ -6,7 +6,7 @@
           <span>格转规则</span>
           <el-popover placement="top" trigger="click" width="240">
             <div slot>对该字段进行归一化,保证某类字段的统一格式。</div>
-            <span slot="reference" class="sjcl-tooltip-1"></span>
+            <template #reference><span class="sjcl-tooltip-1"></span></template>
           </el-popover>
         </div>
         <div>
@@ -63,7 +63,7 @@
             prop="dependFields"
             label="格转依赖字段"
           >
-            <template slot-scope="scope">{{
+            <template #default="scope">{{
               scope.row.dependFields[0]
                 ? scope.row.dependFields[0].fieldNameLabel
                 : ''
@@ -86,10 +86,10 @@
             prop="repTargetVal"
             label="替换目标值"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -99,7 +99,7 @@
     <el-dialog
       class="gridform"
       title="格转规则"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="520px"
       :close-on-click-modal="this.$store.state.dialogClose"
     >
@@ -227,17 +227,18 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" @click="submitForm('gridForm')"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Plus as ElIconPlus, Delete as ElIconDelete } from '@element-plus/icons'
 import {
   getUnifyRuleListApi,
@@ -366,6 +367,7 @@ export default {
     console.log(this.resourceId)
   },
   methods: {
+    getImageUrl,
     // 查询格转规则表格数据
     getUnifyRuleList() {
       let params = {

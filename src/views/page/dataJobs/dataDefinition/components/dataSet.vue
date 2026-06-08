@@ -545,7 +545,7 @@ export default {
                   : new Date(), // 创建时间设置默认值
               })
               // 获得数据集后，用于数据集对标的显示控制
-              this.$bus.$emit(
+              this.$bus.emit(
                 'getResourceManageObjectDetail',
                 this.dataInfoForm
               )
@@ -707,7 +707,7 @@ export default {
       getLabelTypeList()
         .then((response) => {
           response.data.forEach((element, index) => {
-            this.$set(this.labelLevelOptions[index], 'id', element.id)
+            this.labelLevelOptions[index].id = element.id
             // 获取下拉标签
             this.getLabelSelectByClassId(element.id, index)
           })
@@ -721,11 +721,7 @@ export default {
       }
       getLabelSelectByClassId(params).then((response) => {
         if (response.data) {
-          this.$set(
-            this.labelLevelOptions[index],
-            'labelCodeOption',
-            response.data.list || []
-          )
+          this.labelLevelOptions[index].labelCodeOption = response.data.list || []
         }
       })
     },

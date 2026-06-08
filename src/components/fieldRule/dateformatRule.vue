@@ -161,7 +161,7 @@ export default {
       }
       Object.entries(properties).forEach(([key, defaultValue]) => {
         if (!(key in this.ruleData)) {
-          this.$set(this.ruleData, key, defaultValue)
+          this.ruleData[key] = defaultValue
         }
       })
       let inputs = []

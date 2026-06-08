@@ -7,7 +7,12 @@
  * @FilePath: \governance\src\plugins\element.js
  */
 import ElementPlus from 'element-plus'
-import '../element-variables.scss'
+import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import 'element-plus/dist/index.css'
+import 'element-plus/theme-chalk/el-message.css'
+import 'element-plus/theme-chalk/el-message-box.css'
+import 'element-plus/theme-chalk/el-notification.css'
+import '@/styles/element-variables.scss'
 
 import { ElMessage as Message } from 'element-plus'
 import { isVNode } from 'vue'
@@ -33,5 +38,5 @@ function isObject(val) {
 })
 
 export function setupElement(app) {
-  app.use(ElementPlus)
+  app.use(ElementPlus, { locale: zhCn })
 }

@@ -86,12 +86,12 @@
           暂无协议信息
         </div>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="closeDialog">取 消</el-button>
         <el-button type="primary" @click="submitForm('ruleForm')"
           >保 存</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
 
     <!-- 设置dialog -->
@@ -140,10 +140,10 @@
           ></el-table-column>
         </el-table>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="setVisible = false">取 消</el-button>
         <el-button type="primary" @click="saveField">保 存</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

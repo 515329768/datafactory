@@ -6,14 +6,14 @@
         <h2>数据组织一级分类</h2>
         <OrganizationTopCategory v-bind="$attrs" />
         <div class="arrow">
-          <img src="~@/assets/bigscreen_images/arrow.png" alt />
+          <img src="@/assets/bigscreen_images/arrow.png" alt />
         </div>
       </div>
       <div class="panel-item">
         <h2>数据组织二级分类</h2>
         <OrganizationSecondCategory v-bind="$attrs" />
         <div class="arrow">
-          <img src="~@/assets/bigscreen_images/arrow.png" alt />
+          <img src="@/assets/bigscreen_images/arrow.png" alt />
         </div>
       </div>
       <div class="panel-item">
@@ -42,7 +42,7 @@ export default {
 .content-box {
   width: 100%;
   height: 100%;
-  background: url(~@/assets/bigscreen_images/list-bg.png) no-repeat;
+  background: url(@/assets/bigscreen_images/list-bg.png) no-repeat;
   background-size: 100% 100%;
 
   .title-text {
@@ -63,7 +63,7 @@ export default {
         color: #1788f1;
         font-size: 0.23rem;
         font-weight: normal;
-        background: url(~@/assets/bigscreen_images/line2.png) no-repeat center;
+        background: url(@/assets/bigscreen_images/line2.png) no-repeat center;
         background-size: 100%;
         padding: 0;
         margin: 0.25rem 0 0.083333rem 0.186667rem;

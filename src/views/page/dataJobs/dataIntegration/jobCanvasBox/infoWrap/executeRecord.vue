@@ -99,13 +99,14 @@
     <div v-else>
       <el-empty
         :image-size="200"
-        :image="require(`@/assets/image/nodata.png`)"
+        :image="getImageUrl('@/assets/image/nodata.png')"
       ></el-empty>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { dispatchHistoryJobData } from '@/api/dataIntegration/jobCanvas'
 export default {
   props: ['jobId'],
@@ -126,6 +127,7 @@ export default {
     this.getDispatchHistory()
   },
   methods: {
+    getImageUrl,
     getDispatchHistory() {
       this.loading = true
       return new Promise((resolve, reject) => {

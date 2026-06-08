@@ -50,29 +50,20 @@
         @sortChangeTable="sortChangeTable"
         @filterChange="filterChange"
       >
-        <el-table-column
-          slot="table_oper"
-          width="130"
-          align="center"
-          label="操作"
-        >
-          <template slot-scope="scope">
+        <template #table_oper><el-table-column
+ width="130"
+ align="center"
+ label="操作"
+>
+          <template #default="scope">
             <div class="blue-box">
-              <span
-                :class="[
-                  'el-icon-edit',
-                  {
-                    'pointer-box': !disabledEdit,
-                    'cursor-not-allow': disabledEdit,
-                  },
-                ]"
+              <el-icon :class="{ 'pointer-box': !disabledEdit, 'cursor-not-allow': disabledEdit }"
                 title="编辑"
                 @click="editDeterminer(scope.row)"
-                :disabled="disabledEdit"
-              ></span>
+                :disabled="disabledEdit"><Edit /></el-icon>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
     <div class="my-dialog">
@@ -80,7 +71,7 @@
         width="744px"
         :title="dialogTitle"
         @close="closeDeterminerForm"
-        :visible.sync="newAddDialogVisible"
+        v-model="newAddDialogVisible"
         :close-on-click-modal="false"
       >
         <el-form
@@ -257,14 +248,14 @@
             </el-col>
           </el-row>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeDeterminerForm">取 消</el-button>
           <el-button
             type="primary"
             @click="saveDeterminerForm('determinerForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
@@ -732,9 +723,9 @@ export default {
             let data = (response && response.data) || []
             data.forEach((item) => {
               if (item.determinerStateNum == '05') {
-                this.$set(item, 'determinerStateSwitch', true)
+                item.determinerStateSwitch = true
               } else {
-                this.$set(item, 'determinerStateSwitch', false)
+                item.determinerStateSwitch = false
               }
             })
             this.determinerTableList = data

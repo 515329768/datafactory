@@ -4,6 +4,8 @@ export function setupIcons(app) {
   app.component('svg-icon', SvgIcon)
 }
 
-const req = require.context('./svg', false, /\.svg$/)
-const requireAll = (requireContext) => requireContext.keys().map(requireContext)
-requireAll(req)
+// Vite: use import.meta.glob instead of require.context
+const svgModules = import.meta.glob('./svg/*.svg', { eager: true })
+Object.keys(svgModules).forEach((key) => {
+  // SVG icons are registered via vite-plugin-svg-icons
+})

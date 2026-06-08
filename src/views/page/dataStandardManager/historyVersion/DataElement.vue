@@ -51,14 +51,13 @@
         @sortChangeTable="sortChangeTable"
         @textClickHandle="textClickHandle"
       >
-        <el-table-column
-          slot="special_oper"
-          fixed="right"
-          align="center"
-          label="操作"
-          min-width="70"
-        >
-          <template slot-scope="scope">
+        <template #special_oper><el-table-column
+ fixed="right"
+ align="center"
+ label="操作"
+ min-width="70"
+>
+          <template #default="scope">
             <div class="blue-box">
               <span title="查看" @click="dialogShowChange(scope.row)">
                 <i
@@ -77,7 +76,7 @@
               </span>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
 
@@ -85,7 +84,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="dataElementTitle"
-        :visible.sync="dataElementDialogVisible"
+        v-model="dataElementDialogVisible"
         :close-on-click-modal="false"
         width="800px"
         @close="closeElementDialog"
@@ -608,10 +607,10 @@
             </div>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeElementDialog">取 消</el-button>
           <!--                    <el-button type="primary" @click="submitFieldForm('dataElementForm')">保 存</el-button>-->
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>

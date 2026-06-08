@@ -6,7 +6,7 @@
           <span>去重规则</span>
           <el-popover placement="top" trigger="click" width="240">
             <div slot>选择去重规则的依赖字段。</div>
-            <span slot="reference" class="sjcl-tooltip-1"></span>
+            <template #reference><span class="sjcl-tooltip-1"></span></template>
           </el-popover>
         </div>
         <div>
@@ -53,16 +53,16 @@
             show-overflow-tooltip
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span v-for="item in scope.row.midKeys" :key="item.guid"
                 >{{ item.nameLabel }}；</span
               >
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -71,7 +71,7 @@
     <div class="dialog">
       <el-dialog
         title="去重规则"
-        :visible.sync="dialogFormVisible"
+        v-model="dialogFormVisible"
         :close-on-click-modal="this.$store.state.dialogClose"
         class="dedupDialog"
         width="880"
@@ -151,7 +151,7 @@
                     min-width="140"
                     align="center"
                   >
-                    <template slot-scope="scope">{{
+                    <template #default="scope">{{
                       `${scope.row.chiName}(${
                         scope.row.dbName || scope.row.engName
                       })`
@@ -201,7 +201,7 @@
                     align="center"
                   ></el-table-column>
                   <el-table-column label="计算顺序" width="110" align="center">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-link
                         :type="scope.$index == 0 ? 'info' : 'primary'"
                         :underline="false"
@@ -230,18 +230,19 @@
             </el-row>
           </div>
         </el-form>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button plain @click="dialogFormVisible = false">取 消</el-button>
           <el-button type="primary" @click="submitForm('dedupForm')"
             >确 定</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Delete as ElIconDelete,
   DArrowRight as ElIconDArrowRight,
@@ -326,6 +327,7 @@ export default {
     console.log(this.resourceId)
   },
   methods: {
+    getImageUrl,
     handleSelectionChangeLeft(rows) {
       this.selectLeft = rows
     },
@@ -559,21 +561,21 @@ export default {
   padding-bottom: 20px;
 }
 .add {
-  background-image: url('~@/assets/image/dataProcessing/new.png');
+  background-image: url('@/assets/image/dataProcessing/new.png');
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/newactive.png');
+    background-image: url('@/assets/image/dataProcessing/newactive.png');
   }
 }
 .edit {
-  background-image: url('~@/assets/image/dataProcessing/edit.png');
+  background-image: url('@/assets/image/dataProcessing/edit.png');
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/editactive.png');
+    background-image: url('@/assets/image/dataProcessing/editactive.png');
   }
 }
 .delete {
-  background-image: url('~@/assets/image/dataProcessing/delelte.png');
+  background-image: url('@/assets/image/dataProcessing/delelte.png');
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+    background-image: url('@/assets/image/dataProcessing/delelteactive.png');
   }
 }
 .dialog {

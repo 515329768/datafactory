@@ -1,12 +1,11 @@
 <template>
   <el-tooltip class="tooltip-custom-wrap" placement="top">
-    <div
-      class="tooltip-custom-content"
-      :style="{ 'max-width': maxWidth }"
-      slot="content"
-    >
+    <template #content><div
+ class="tooltip-custom-content"
+ :style="{ 'max-width': maxWidth }"
+>
       {{ content }}
-    </div>
+    </div></template>
     <el-icon class="ml-5"><el-icon-question /></el-icon>
   </el-tooltip>
 </template>

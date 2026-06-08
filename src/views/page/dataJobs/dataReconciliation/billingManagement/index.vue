@@ -26,7 +26,7 @@
       </table-main>
     </div>
     <table-columns-dialog
-      :visible.sync="tableColumnsDialogVisible"
+      v-model="tableColumnsDialogVisible"
       :table-columns="cTableColumns"
       table-columns-key="BillingManagementTableColumns1"
       @updateValue="setTableColumns"

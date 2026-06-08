@@ -61,35 +61,26 @@
         @handleSizeChange="handleSizeChange"
         @handleCurrentChange="handleCurrentChange"
       >
-        <el-table-column
-          slot="table_oper"
-          width="90"
-          align="center"
-          fixed="right"
-          label="操作"
-        >
-          <template slot-scope="scope">
+        <template #table_oper><el-table-column
+ width="90"
+ align="center"
+ fixed="right"
+ label="操作"
+>
+          <template #default="scope">
             <div class="blue-box">
-              <span
-                :class="[
-                  'el-icon-edit',
-                  {
-                    'pointer-box': !disabledEdit,
-                    'cursor-not-allow': disabledEdit,
-                  },
-                ]"
+              <el-icon :class="{ 'pointer-box': !disabledEdit, 'cursor-not-allow': disabledEdit }"
                 title="编辑"
-                @click="editDataElement(scope.row)"
-              ></span>
+                @click="editDataElement(scope.row)"><Edit /></el-icon>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
     <div class="my-dialog">
       <el-dialog
         :title="dataElementTitle"
-        :visible.sync="dataElementDialogVisible"
+        v-model="dataElementDialogVisible"
         :close-on-click-modal="false"
         width="800px"
         @close="closeElementDialog"
@@ -727,19 +718,19 @@
             </div>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeElementDialog">取 消</el-button>
           <el-button type="primary" @click="submitFieldForm('dataElementForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
     <!-- 关联表弹框 -->
     <div class="relation-dialog">
       <el-dialog
         :title="relationTableDialogTitle"
-        :visible.sync="relationTableDialogVisible"
+        v-model="relationTableDialogVisible"
         :close-on-click-modal="false"
         width="60%"
       >
@@ -781,7 +772,7 @@
     <div class="codeTable-dialog">
       <el-dialog
         :title="codeTableDialogTitle"
-        :visible.sync="codeTableDialogVisible"
+        v-model="codeTableDialogVisible"
         @close="cancelCodeTableDialog"
         :close-on-click-modal="false"
         width="60%"
@@ -822,7 +813,7 @@
     </div>
     <el-dialog
       title="数据元导入"
-      :visible.sync="importDialogVisible"
+      v-model="importDialogVisible"
       :close-on-click-modal="false"
       width="560px"
     >
@@ -867,7 +858,7 @@
           ></simple-button>
         </div>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="cancelImportDialog"
           >取 消</el-button
         >
@@ -877,11 +868,11 @@
           @click="handleImport"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
     <el-dialog
       title="数据元导出"
-      :visible.sync="exportVisible"
+      v-model="exportVisible"
       :close-on-click-modal="false"
       width="500px"
     >
@@ -894,7 +885,7 @@
           <el-radio label="SQL">生成插入表记录SQL脚本文件</el-radio>
         </el-radio-group>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="cancelExportDialog"
           >取 消</el-button
         >
@@ -905,7 +896,7 @@
           @click="handelExport"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -1809,7 +1800,7 @@ export default {
                   this.fieldClassChOptions,
                   item.fieldClass
                 ) || []
-              this.$set(item, 'fieldClassArr', fieldClassArr)
+              item.fieldClassArr = fieldClassArr
             })
             this.pager.total = response.data.total
           })

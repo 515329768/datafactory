@@ -9,13 +9,11 @@
           <el-button size="small" type="primary" @click="fieldSetting"
             >字段配置</el-button
           >
-          <el-button
-            size="small"
+          <el-button size="small"
             plain
             title="新增"
-            class="el-icon-plus"
-            @click="viewDetail(null)"
-          ></el-button>
+            
+            @click="viewDetail(null)"><el-icon><Plus /></el-icon></el-button>
         </div>
       </div>
       <div>
@@ -50,7 +48,7 @@
             prop="originalField"
             label="转换前字段"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(item, index) in scope.row.originalField"
                 :key="index"
@@ -68,7 +66,7 @@
             label="转换后字段"
             show-overflow-tooltip
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div>
                 <span
                   >{{ scope.row.targetField.chiName }}({{
@@ -80,15 +78,15 @@
           </el-table-column>
 
           <el-table-column width="100" prop="repTargetVal" label="操作">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-icon class="my-icon"><el-icon-edit /></el-icon>
               <el-icon class="my-icon"><el-icon-delete /></el-icon>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -100,7 +98,7 @@
 
     <el-dialog
       :title="rowObj === null ? '新增' : '编辑'"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="580px"
       :close-on-click-modal="this.$store.state.dialogClose"
     >
@@ -208,17 +206,17 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" @click="submitForm('ruleForm')"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
 
     <el-dialog
       title="实体文件字段管理"
-      :visible.sync="fieldDialogFormVisible"
+      v-model="fieldDialogFormVisible"
       width="580px"
       :close-on-click-modal="this.$store.state.dialogClose"
     >
@@ -327,19 +325,20 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="fieldDialogFormVisible = false"
           >取 消</el-button
         >
         <el-button type="primary" @click="submitFieldForm('fieldRuleForm')"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Edit as ElIconEdit,
   Delete as ElIconDelete,
@@ -571,6 +570,7 @@ export default {
     })
   },
   methods: {
+    getImageUrl,
     submitFieldForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {

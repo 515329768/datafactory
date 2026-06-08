@@ -40,7 +40,7 @@
             column-key="updateResult"
             show-overflow-tooltip
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div v-if="scope.row.updateResult !== '异常'">
                 {{ scope.row.updateResult }}
               </div>
@@ -51,7 +51,7 @@
                 </div>
                 <div class="tips-div">{{ scope.row.updateResultDescribe }}</div>
 
-                <div slot="reference">
+                <template #reference><div>
                   <div
                     :class="[
                       'cur-pointer',
@@ -60,7 +60,7 @@
                   >
                     {{ scope.row.updateResult }}
                   </div>
-                </div>
+                </div></template>
               </el-popover>
             </template>
           </el-table-column>
@@ -82,11 +82,11 @@
           :width="100"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span class="my-pointer" @click="viewHistory(scope.row)">历史</span>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty :image-size="300" :image="emptyImage"></el-empty>
         </template>
       </el-table>
@@ -107,6 +107,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { DataForm, CustomText } from './components/index'
 import { TableColumns } from './config'
 import commonMessage from '@/mixins/common-message'
@@ -146,7 +147,7 @@ export default {
       tableColumns: TableColumns, // 表格配置数据
       loading: false, // 加载标志
       diffHeight: 265,
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       sort: {}, // 接收表格排序字段
       filter: {
         cityNameList: [],

@@ -25,7 +25,7 @@
           @click="getRight(item)"
           :title="item.text"
         >
-          <span slot="title">{{ item.text }}</span>
+          <template #title><span>{{ item.text }}</span></template>
         </el-menu-item>
       </el-menu>
     </div>

@@ -36,7 +36,7 @@ export default {
 .content-box {
   width: 100%;
   height: 100%;
-  background: url(~@/assets/bigscreen_images/first-bg.png) no-repeat;
+  background: url(@/assets/bigscreen_images/first-bg.png) no-repeat;
   background-size: 100% 100%;
   .title-text {
     font-size: 0.25rem;
@@ -62,7 +62,7 @@ export default {
         color: #1788f1;
         font-size: 0.23rem;
         font-weight: normal;
-        background: url(~@/assets/bigscreen_images/line-bg.png) no-repeat center;
+        background: url(@/assets/bigscreen_images/line-bg.png) no-repeat center;
         background-size: 100%;
       }
     }

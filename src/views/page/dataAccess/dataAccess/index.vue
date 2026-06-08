@@ -82,7 +82,7 @@
               更多
               <el-icon class="el-icon--right"><el-icon-arrow-down /></el-icon>
             </el-button>
-            <el-dropdown-menu slot="dropdown">
+            <template #dropdown><el-dropdown-menu>
               <el-dropdown-item command="delete">
                 <el-button size="medium" type="text" :disabled="disabledDel"
                   >删 除</el-button
@@ -102,7 +102,7 @@
                   >立即执行</el-button
                 >
               </el-dropdown-item>
-            </el-dropdown-menu>
+            </el-dropdown-menu></template>
           </el-dropdown>
         </div>
       </div>
@@ -186,7 +186,7 @@
           label="最新执行结果"
           width="130px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <div class="fieldRow">
               <div
                 :class="
@@ -254,7 +254,7 @@
           label="目标数据源"
           min-width="200px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <template
               v-if="
                 scope.row.writeDataSource &&
@@ -298,15 +298,10 @@
           -->
 
         <el-table-column label="操作" width="140" align="center" fixed="right">
-          <template slot-scope="scope">
-            <i
-              :class="[
-                'el-icon-edit-outline my-icon',
-                { 'cursor-not-allow': disabledEdit },
-              ]"
+          <template #default="scope">
+            <el-icon :class="{ 'cursor-not-allow': disabledEdit }"
               title="编辑"
-              @click="handleEdit(scope.row)"
-            ></i>
+              @click="handleEdit(scope.row)"><Edit /></el-icon>
 
             <el-link
               :icon="ElIconRefreshLeft"
@@ -317,28 +312,18 @@
               @click="handleReset(scope.row)"
             ></el-link>
 
-            <i
-              :class="[
-                'el-icon-time my-icon',
-                { 'cursor-not-allow': disabledQuery },
-              ]"
+            <el-icon :class="{ 'cursor-not-allow': disabledQuery }"
               title="历史实例"
-              @click="goHistory(scope.row)"
-            ></i>
-            <i
-              :class="[
-                'el-icon-document-copy my-icon',
-                { 'cursor-not-allow': disabledAdd },
-              ]"
+              @click="goHistory(scope.row)"><Clock /></el-icon>
+            <el-icon :class="{ 'cursor-not-allow': disabledAdd }"
               title="复制"
-              @click="handleCopy(scope.row, scope.$index)"
-            ></i>
+              @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -356,7 +341,7 @@
       <!-- 目标数据源---更多 -->
       <el-dialog
         title="目标数据源"
-        :visible.sync="targetVisible"
+        v-model="targetVisible"
         width="600px"
         :close-on-click-modal="false"
       >
@@ -399,7 +384,7 @@
       <!-- 重置弹框 -->
       <el-dialog
         title="增量值重置"
-        :visible.sync="resetVisible"
+        v-model="resetVisible"
         width="740px"
         :close-on-click-modal="false"
         class="zlz-dialog"
@@ -508,16 +493,17 @@
           ></el-pagination>
         </div>
 
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeDialog">取 消</el-button>
           <el-button type="primary" @click="resetConfirm">确 定</el-button>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   ArrowDown as ElIconArrowDown,
   View as ElIconView,
@@ -645,6 +631,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {

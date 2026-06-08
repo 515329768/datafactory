@@ -8,11 +8,8 @@
         :class="el.key == infoIndex ? 'activeSpan' : ''"
         >{{ el.name }}</span
       >
-      <i
-        :class="splitHeight <= 0.3 ? 'el-icon-arrow-down' : 'el-icon-arrow-up'"
-        :title="splitHeight <= 0.3 ? '收缩' : '展开'"
-        @click="toggleclick"
-      ></i>
+      <el-icon :title="splitHeight <= 0.3 ? '收缩' : '展开'"
+        @click="toggleclick"><component :is="splitHeight <= 0.3 ? 'el-icon-arrow-down' : 'el-icon-arrow-up'" /></el-icon>
     </div>
     <div class="wrap">
       <baseInfo v-if="infoIndex === 'baseInfo'" :jobInfo="jobInfo"></baseInfo>

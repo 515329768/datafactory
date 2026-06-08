@@ -152,7 +152,7 @@
         </el-table-column>
         <el-table-column align="center" label="原始标准库数据项">
           <el-table-column prop="recno" align="center" label="序号" width="60">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -170,7 +170,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="columnName" label="字段名称" min-width="140">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -203,7 +203,7 @@
             label="字段描述"
             min-width="110"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -233,7 +233,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="gadsjFieldId" label="数据元" min-width="100">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -255,7 +255,7 @@
             label="引用数据字典"
             min-width="120"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -287,7 +287,7 @@
             label="标准字典内容"
             width="110"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -311,7 +311,7 @@
             </template>
           </el-table-column>
           <el-table-column align="center" label="操作" width="140">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(objectItem, objectIndex) in scope.row
                   .objectFieldRelationMapping"
@@ -333,10 +333,10 @@
             </template>
           </el-table-column>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="250"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -355,7 +355,7 @@
     <!-- 标准数据集选择 -->
     <el-dialog
       title="标准数据集选择"
-      :visible.sync="dataSetVisible"
+      v-model="dataSetVisible"
       width="400px"
       class="data-set"
       :close-on-click-modal="false"
@@ -413,17 +413,17 @@
           ></el-option>
         </el-select>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="cancelDataSet">取 消</el-button>
         <el-button type="primary" @click="dataSetConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
 
     <!-- 数据项信息编辑 -->
     <el-dialog
       v-if="editVisible"
       title="数据项对标编辑"
-      :visible.sync="editVisible"
+      v-model="editVisible"
       width="840px"
       @closed="closeItemEdit"
       :close-on-click-modal="false"
@@ -612,15 +612,16 @@
           </el-row>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeItemEdit">取 消</el-button>
         <el-button type="primary" @click="editConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Edit as ElIconEdit,
   Plus as ElIconPlus,
@@ -733,6 +734,7 @@ export default {
     this.initBenchmarkingPage()
   },
   methods: {
+    getImageUrl,
     initBenchmarkingPage() {
       this.searchDictionaryList()
       this.getOriginalDictionaryNameList()
@@ -1199,44 +1201,44 @@ export default {
     // 原始数据字典 change
     dictionaryRefIdChange(val, row) {
       if (!val) {
-        this.$set(row, 'dictionaryRef', '')
-        this.$set(row, 'dictionaryContentId', '')
-        this.$set(row, 'dictionaryContent', '')
+        row.dictionaryRef = ''
+        row.dictionaryContentId = ''
+        row.dictionaryContent = ''
         return
       } else {
-        this.$set(row, 'dictionaryRefId', val)
+        row.dictionaryRefId = val
       }
       if (!row.dictionaryContentId) {
-        this.$set(row, 'dictionaryContentId', '01')
-        this.$set(row, 'dictionaryContent', '代码值')
+        row.dictionaryContentId = '01'
+        row.dictionaryContent = '代码值'
       }
       let obj = this.dictionaryList.find(
         (item) => item.value == row.dictionaryRefId
       )
-      this.$set(row, 'dictionaryRef', (obj && obj.label) || '')
+      row.dictionaryRef = (obj && obj.label) || ''
     },
     // 标准数据字典 change
     standardDictionaryRefIdChange(val, row) {
       if (!val) {
-        this.$set(row, 'dictionaryRef', '')
-        this.$set(row, 'dictionaryContentId', '')
-        this.$set(row, 'dictionaryContent', '')
+        row.dictionaryRef = ''
+        row.dictionaryContentId = ''
+        row.dictionaryContent = ''
         return
       } else {
-        this.$set(row, 'dictionaryRefId', val)
+        row.dictionaryRefId = val
       }
       if (!row.dictionaryContentId) {
-        this.$set(row, 'dictionaryContentId', '01')
-        this.$set(row, 'dictionaryContent', '代码值')
+        row.dictionaryContentId = '01'
+        row.dictionaryContent = '代码值'
       }
       let obj = this.standardDictionaryList.find(
         (item) => item.value == row.dictionaryRefId
       )
-      this.$set(row, 'dictionaryRef', (obj && obj.label) || '')
+      row.dictionaryRef = (obj && obj.label) || ''
     },
     // 字典内容 change
     dictionaryContentIdChange(val, row) {
-      this.$set(row, 'dictionaryContent', val == '01' ? '代码值' : '代码描述')
+      row.dictionaryContent = val == '01' ? '代码值' : '代码描述'
     },
     // 字段名称 change
     columnNameChange(val, row, objIndex) {
@@ -1244,41 +1246,13 @@ export default {
       if (!this.checkIsNull(val)) {
         obj = this.columnNameList.find((item) => item.columnName == val)
       }
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'recno',
-        (obj && obj.recno) || ''
-      )
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'fieldChineseName',
-        (obj && obj.fieldChineseName) || ''
-      )
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'gadsjFieldId',
-        (obj && obj.gadsjFieldId) || ''
-      )
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'dictionaryRefId',
-        (obj && obj.dictionaryRefId) || ''
-      )
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'dictionaryRef',
-        (obj && obj.dictionaryRef) || ''
-      )
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'dictionaryContentId',
-        (obj && obj.dictionaryContentId) || ''
-      )
-      this.$set(
-        row.objectFieldRelationMapping[objIndex],
-        'dictionaryContent',
-        (obj && obj.dictionaryContent) || ''
-      )
+      row.objectFieldRelationMapping[objIndex].recno = (obj && obj.recno) || ''
+      row.objectFieldRelationMapping[objIndex].fieldChineseName = (obj && obj.fieldChineseName) || ''
+      row.objectFieldRelationMapping[objIndex].gadsjFieldId = (obj && obj.gadsjFieldId) || ''
+      row.objectFieldRelationMapping[objIndex].dictionaryRefId = (obj && obj.dictionaryRefId) || ''
+      row.objectFieldRelationMapping[objIndex].dictionaryRef = (obj && obj.dictionaryRef) || ''
+      row.objectFieldRelationMapping[objIndex].dictionaryContentId = (obj && obj.dictionaryContentId) || ''
+      row.objectFieldRelationMapping[objIndex].dictionaryContent = (obj && obj.dictionaryContent) || ''
     },
     // 标准字段名称 列的不同行内容不可重复
     disabledColumnName(row, objIndex, value) {

@@ -94,7 +94,7 @@
             label="执行结果"
             width="130px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div class="fieldRow">
                 <div
                   :class="
@@ -173,7 +173,7 @@
             min-width="120px"
             align="right"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-link
                 type="primary"
                 :underline="false"
@@ -221,37 +221,24 @@
             align="right"
           ></el-table-column>
           <el-table-column label="操作" width="120" align="center">
-            <template slot-scope="scope">
-              <i
-                :class="[
-                  'el-icon-document my-icon',
-                  { 'cursor-not-allow': disabledQuery },
-                ]"
+            <template #default="scope">
+              <el-icon :class="{ 'cursor-not-allow': disabledQuery }"
                 title="详情"
-                @click="handleDetail(scope.row, 'batch')"
-              ></i>
-              <i
-                v-if="!scope.row.runLoading"
-                :class="[
-                  'el-icon-refresh-left my-icon',
-                  { 'cursor-not-allow': disabledAdd },
-                ]"
+                @click="handleDetail(scope.row, 'batch')"><Document /></el-icon>
+              <el-icon :class="{ 'cursor-not-allow': disabledAdd }" v-if="!scope.row.runLoading"
                 title="重跑"
-                @click="handleRun(scope.row)"
-              ></i>
+                @click="handleRun(scope.row)"><RefreshLeft /></el-icon>
               <el-icon class="my-icon"><el-icon-loading /></el-icon>
-              <i
-                :class="['el-icon-document-copy my-icon']"
+              <el-icon class="my-icon"
                 title="复制"
-                @click="handleCopy(scope.row, scope.$index)"
-              ></i>
+                @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
             </template>
           </el-table-column>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -269,7 +256,7 @@
       <!-- 详情 -->
       <el-dialog
         title="任务执结果详情"
-        :visible.sync="detailVisible"
+        v-model="detailVisible"
         width="600px"
         :close-on-click-modal="false"
       >
@@ -279,7 +266,7 @@
       <!-- 分片总数弹出框 -->
       <el-dialog
         title="分片任务执行情况"
-        :visible.sync="taskVisible"
+        v-model="taskVisible"
         width="900px"
         :close-on-click-modal="false"
       >
@@ -369,30 +356,17 @@
               align="right"
             ></el-table-column>
             <el-table-column label="操作" width="120" align="center">
-              <template slot-scope="scope">
-                <i
-                  :class="[
-                    'el-icon-document my-icon',
-                    { 'cursor-not-allow': disabledQuery },
-                  ]"
+              <template #default="scope">
+                <el-icon :class="{ 'cursor-not-allow': disabledQuery }"
                   title="详情"
-                  @click="handleDetail(scope.row, 'split')"
-                ></i>
-                <i
-                  v-if="!scope.row.runLoading"
-                  :class="[
-                    'el-icon-refresh-left my-icon',
-                    { 'cursor-not-allow': disabledAdd },
-                  ]"
+                  @click="handleDetail(scope.row, 'split')"><Document /></el-icon>
+                <el-icon :class="{ 'cursor-not-allow': disabledAdd }" v-if="!scope.row.runLoading"
                   title="重跑"
-                  @click="handleRun(scope.row)"
-                ></i>
+                  @click="handleRun(scope.row)"><RefreshLeft /></el-icon>
                 <el-icon class="my-icon"><el-icon-loading /></el-icon>
-                <i
-                  :class="['el-icon-document-copy my-icon']"
+                <el-icon class="my-icon"
                   title="复制"
-                  @click="handleCopy(scope.row, scope.$index)"
-                ></i>
+                  @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
               </template>
             </el-table-column>
           </el-table-column>
@@ -403,6 +377,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   View as ElIconView,
   Loading as ElIconLoading,
@@ -502,6 +477,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     filterMethod(value, row) {
       return true
     },
@@ -699,7 +675,7 @@ export default {
         type: 'warning',
       })
         .then(() => {
-          this.$set(row, 'runLoading', true)
+          row.runLoading = true
           // 重新执行任务实例
           this.taskRunAgain(row)
         })
@@ -715,7 +691,7 @@ export default {
         taskRunAgain(params)
           .then((response) => {
             this.loading = false
-            this.$set(row, 'runLoading', false)
+            row.runLoading = false
 
             resolve(response)
           })

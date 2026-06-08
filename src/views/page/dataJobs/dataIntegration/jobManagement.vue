@@ -48,7 +48,7 @@
               ><el-icon-arrow-down
             /></el-icon>
           </el-button>
-          <el-dropdown-menu slot="dropdown">
+          <template #dropdown><el-dropdown-menu>
             <el-dropdown-item command="start">
               <el-button size="small" type="text">启 动</el-button>
             </el-dropdown-item>
@@ -67,7 +67,7 @@
             <el-dropdown-item command="delete">
               <el-button size="small" type="text">删 除</el-button>
             </el-dropdown-item>
-          </el-dropdown-menu>
+          </el-dropdown-menu></template>
         </el-dropdown>
       </div>
     </div>
@@ -117,7 +117,7 @@
         width="120"
       ></el-table-column>
       <el-table-column label="调度|成功|失败" align="left" min-width="120">
-        <template slot-scope="scope"
+        <template #default="scope"
           >{{ scope.row.dispatchInfoVO.dispatchCount }} |
           {{ scope.row.dispatchInfoVO.successCount }} |
           {{ scope.row.dispatchInfoVO.failCount }}</template
@@ -141,7 +141,7 @@
         align="left"
         width="120"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span
             v-if="scope.row.taskStatus === '运行成功'"
             class="dot dot1"
@@ -186,7 +186,7 @@
         width="160"
       ></el-table-column>
       <el-table-column label="操作" align="center" width="130" fixed="right">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-icon class="el-icon"><el-icon-date /></el-icon>
           <el-icon class="el-icon"><el-icon-edit /></el-icon>
           <el-icon class="el-icon"><el-icon-document-copy /></el-icon>
@@ -199,10 +199,10 @@
           </el-popover>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -234,6 +234,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   ArrowDown as ElIconArrowDown,
   QuestionFilled as ElIconQuestion,
@@ -319,6 +320,7 @@ export default {
     this.getJobData()
   },
   methods: {
+    getImageUrl,
     search() {
       this.page.currentpage = 1
       this.getJobData()

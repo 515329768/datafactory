@@ -12,11 +12,10 @@
           clearable
           class="mr-middle"
         >
-          <el-button
-            slot="append"
-            :icon="ElIconSearch"
-            @click="filterDataFn"
-          ></el-button>
+          <template #append><el-button
+ :icon="ElIconSearch"
+ @click="filterDataFn"
+></el-button></template>
         </el-input>
         <el-button type="primary" @click="resetFn" class="search-input-br0"
           >重置</el-button
@@ -66,7 +65,7 @@
           align="center"
           width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-input
               type="text"
               v-model="scope.row.originVal"
@@ -84,7 +83,7 @@
           align="center"
           width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-input
               type="text"
               v-model="scope.row.targetVal"
@@ -102,7 +101,7 @@
           align="center"
           width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               v-model="scope.row.companyId"
               size="mini"
@@ -126,7 +125,7 @@
           width="250"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-form
               :model="scope.row"
               class="adapCityFormSec"
@@ -163,7 +162,7 @@
         </el-table-column>
 
         <el-table-column label="操作" width="90" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon class="my-icon"><el-icon-edit /></el-icon>
             <el-icon class="my-icon"><el-icon-tickets /></el-icon>
             <el-icon class="my-icon"><el-icon-delete /></el-icon>
@@ -172,13 +171,13 @@
       </el-table>
       <div class="addRule">
         <span class="rule-span" @click="addNewRule">
-          <span class="el-icon-plus"></span>
+          <el-icon><Plus /></el-icon>
           <span>新增</span>
         </span>
       </div>
     </div>
 
-    <div slot="footer" class="dialog-footer">
+    <div class="dialog-footer">
       <el-button plain @click="closeDialog">取 消</el-button>
       <el-button size="mini" type="warning" @click.stop="clearTableFn"
         >清空</el-button

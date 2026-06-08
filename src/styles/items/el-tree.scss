@@ -1,0 +1,46 @@
+/*左侧树形菜单*/
+.el-tree {
+    background: transparent;
+}
+
+// ui规范中树结构样式
+.custom-tree {
+    overflow: scroll;
+
+    .el-tree-node__content {
+        height: 36px;
+    }
+
+    .el-tree-node__expand-icon {
+        position: absolute;
+        right: 15px;
+    }
+
+    &.el-tree.el-tree--highlight-current>.el-tree-node.is-current>.el-tree-node__content {
+        background: #fff url(@/assets/image/icon-root-bg.png) no-repeat bottom left;
+    }
+
+    &.el-tree--highlight-current .el-tree-node.is-current>.el-tree-node__content {
+        color: #818590;
+        background-color: #f1f1fb;
+    }
+
+    .tree-content {
+        padding-left: 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .img-icon {
+        margin-right: 10px;
+        vertical-align: middle;
+    }
+
+    .tree-text {
+        vertical-align: middle;
+    }
+
+    .second-text {
+        padding-left: 7px;
+    }
+}

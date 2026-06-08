@@ -12,11 +12,9 @@
           style="width: 180px; margin: 10px 0"
         ></el-input>
 
-        <i
-          :class="['el-icon-plus', { 'disabled-icon': disabledAdd }]"
+        <el-icon :class="{ 'disabled-icon': disabledAdd }"
           title="新增分组"
-          @click="addGroup"
-        ></i>
+          @click="addGroup"><Plus /></el-icon>
 
         <div class="bar-list" v-show="searchGroupList.length > 0">
           <div
@@ -26,16 +24,14 @@
             :class="currentGroup == item.value ? 'activeLine' : ''"
           >
             <span :title="item.label">{{ item.label }}</span>
-            <i
-              :class="['el-icon-delete', { 'disabled-icon': disabledDel }]"
-              @click.stop="deleteGroup(item)"
-            ></i>
+            <el-icon :class="{ 'disabled-icon': disabledDel }"
+              @click.stop="deleteGroup(item)"><Delete /></el-icon>
           </div>
         </div>
         <el-empty
           v-show="searchGroupList.length == 0"
           :image-size="200"
-          :image="require(`@/assets/image/notree.png`)"
+          :image="getImageUrl('@/assets/image/notree.png')"
         ></el-empty>
       </div>
     </div>
@@ -168,7 +164,7 @@
             label="数据项中文名"
             min-width="140px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-select
                 v-if="scope.row.fieldEdit"
                 v-model="scope.row.fieldId"
@@ -228,7 +224,7 @@
             label="限定词"
             min-width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-select
                 v-if="scope.row.determinerEdit"
                 v-model="scope.row.determinerId"
@@ -267,7 +263,7 @@
             align="center"
             width="70px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.isQuery"
                 :true-label="1"
@@ -281,7 +277,7 @@
             align="center"
             width="70px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.isContorl"
                 :true-label="1"
@@ -295,7 +291,7 @@
             align="center"
             width="70px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.needValue"
                 :true-label="1"
@@ -309,7 +305,7 @@
             align="center"
             width="100px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.md5Index"
                 :true-label="1"
@@ -319,7 +315,7 @@
           </el-table-column>
 
           <el-table-column prop="memo" label="数据项说明" min-width="120px">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-input
                 v-model="scope.row.memo"
                 clearable
@@ -329,7 +325,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="headMemo" label="表头说明" min-width="120px">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-input
                 v-model="scope.row.headMemo"
                 clearable
@@ -338,10 +334,10 @@
               ></el-input>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -359,13 +355,13 @@
       <el-empty
         v-else
         :image-size="500"
-        :image="require(`@/assets/image/nocard.png`)"
+        :image="getImageUrl('@/assets/image/nocard.png')"
       ></el-empty>
     </div>
 
     <el-dialog
       title="公共数据项导入"
-      :visible.sync="importDialogVisible"
+      v-model="importDialogVisible"
       :close-on-click-modal="false"
       width="500px"
     >
@@ -391,19 +387,20 @@
           @httpUpload="httpUpload"
         ></simple-button>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="cancelImportDialog"
           >取 消</el-button
         >
         <el-button class="footer-btn-submit" type="primary" @click="uploadFile"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import uuidv1 from 'uuid/v1'
 import SimpleSearch from '@/components/commons/simplesearch'
@@ -486,6 +483,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {
@@ -692,24 +690,24 @@ export default {
     determinerIdChange(val, row) {
       if (val) {
         let arr = this.determineList.filter((item) => item.value == val)[0]
-        this.$set(row, 'determinerName', arr.label)
+        row.determinerName = arr.label
       } else {
-        this.$set(row, 'determinerName', '')
+        row.determinerName = ''
       }
-      this.$set(row, 'determinerEdit', false)
+      row.determinerEdit = false
     },
     fieldChineseNameChange(val, row) {
       if (val) {
         let arr = this.chineseList.filter((item) => item.value == val)[0]
-        this.$set(row, 'fieldChineseName', arr.label)
-        this.$set(row, 'fieldId', arr.value)
-        this.$set(row, 'fieldName', arr.memo)
+        row.fieldChineseName = arr.label
+        row.fieldId = arr.value
+        row.fieldName = arr.memo
       } else {
-        this.$set(row, 'fieldChineseName', '')
-        this.$set(row, 'fieldId', '')
-        this.$set(row, 'fieldName', '')
+        row.fieldChineseName = ''
+        row.fieldId = ''
+        row.fieldName = ''
       }
-      this.$set(row, 'fieldEdit', false)
+      row.fieldEdit = false
     },
 
     visibleChange(scope, type, isShow) {
@@ -973,7 +971,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

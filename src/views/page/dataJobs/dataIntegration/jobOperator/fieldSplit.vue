@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>字段拆分</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -141,7 +141,7 @@
                     label="拆分字段及规则"
                     min-width="180px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <div class="fieldRow">
                         <el-tooltip
                           :content="scope.row.splitField"
@@ -164,7 +164,7 @@
                     width="120px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-autocomplete
                         v-model="scope.row.splitPosition"
                         :fetch-suggestions="querySearch"
@@ -180,7 +180,7 @@
                     width="120px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         v-model="scope.row.outPattern"
                         size="mini"
@@ -205,7 +205,7 @@
                     :render-header="addRedStar"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         v-if="scope.row.outPattern == '选择'"
                         :prop="`data.${scope.$index}.outField`"
@@ -238,7 +238,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="90px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <img
                         @click="handleDelete(scope.row, scope.$index)"
                         src="@/assets/image/jobCanvas/-.png"
@@ -294,7 +294,7 @@
     </el-drawer>
     <el-dialog
       title="拆分规则查看"
-      :visible.sync="infoVisible"
+      v-model="infoVisible"
       :append-to-body="true"
       width="400px"
       class="detail-rule"
@@ -315,9 +315,9 @@
           <el-col :span="16">{{ fieldSeparator }}</el-col>
         </el-row>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="infoVisible = false">关 闭</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
@@ -507,11 +507,7 @@ export default {
             let fieldSplitConfig = contentDisplay.find(
               (item) => item.id == 'fieldSplitConfig'
             )
-            this.$set(
-              this.splitTableData,
-              'data',
-              (fieldSplitConfig && fieldSplitConfig.value) || []
-            )
+            this.splitTableData.data = (fieldSplitConfig && fieldSplitConfig.value) || []
             // 回显输出参数
             let outputData = contentDisplay.find(
               (item) => item.id == 'outputtable'
@@ -578,7 +574,7 @@ export default {
       if (val == '新增') {
         // 新增字段命名为时间戳
         let fieldName = 'split_' + new Date().getTime()
-        this.$set(row, 'outField', fieldName)
+        row.outField = fieldName
         // 新增字段添加到输出参数列表中
         let maxSeq =
           this.outputTableData.length == 0
@@ -600,7 +596,7 @@ export default {
             (item) => item.fieldName != row.outField
           )
         }
-        this.$set(row, 'outField', '')
+        row.outField = ''
       }
     },
     // 操作列+号显示控制
@@ -703,7 +699,7 @@ export default {
     fieldNameChange(oldName, newName) {
       this.splitTableData.data.forEach((item) => {
         if (item.outField == oldName) {
-          this.$set(item, 'outField', newName)
+          item.outField = newName
         }
       })
     },

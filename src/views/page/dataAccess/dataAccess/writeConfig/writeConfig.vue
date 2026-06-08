@@ -566,7 +566,7 @@
     <!-- 详情 -->
     <el-dialog
       :title="isNameEdit ? '编辑输出目标名称' : '新增输出目标'"
-      :visible.sync="nameVisible"
+      v-model="nameVisible"
       width="500px"
       @close="nameCancle"
       :close-on-click-modal="false"
@@ -592,10 +592,10 @@
           </el-form-item>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="nameCancle">取 消</el-button>
         <el-button type="primary" @click="nameConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
@@ -885,7 +885,7 @@ export default {
     this.setDefaultTab()
   },
   mounted() {
-    this.$bus.$on('baseConfigChange', (res) => {
+    this.$bus.on('baseConfigChange', (res) => {
       let isAddGuid = res.recordId
       let options = res.checkOptions
 
@@ -972,7 +972,7 @@ export default {
       return maxNo
     },
     writeModeSelect(val) {
-      this.$bus.$emit('processDisable', val)
+      this.$bus.emit('processDisable', val)
     },
     // 各类型仓库显示控制
     isFtp(val) {
@@ -1050,9 +1050,9 @@ export default {
       ]
 
       this.outputActive = this.writeConfigData[0].writeId
-      this.$set(this.writeIdMapFieldInfo, '目标1', [])
+      this.writeIdMapFieldInfo['目标1'] = []
       const flag = this.query.tableId ? true : false
-      this.$set(this.writeIdMapProcessFlag, '目标1', flag)
+      this.writeIdMapProcessFlag['目标1'] = flag
     },
 
     // 回显输出目标
@@ -1093,7 +1093,7 @@ export default {
                   }
                 })
 
-              this.$set(item.fieldRelation, 'outputTable', outputTableArr)
+              item.fieldRelation.outputTable = outputTableArr
             }
           }
 
@@ -1113,7 +1113,7 @@ export default {
             },
           }
           this.writeConfigData.push(obj)
-          this.$set(this.writeIdMapFieldInfo, item.writeId, [])
+          this.writeIdMapFieldInfo[item.writeId] = []
         })
         this.outputActive = this.writeConfigData[0].writeId
 
@@ -1274,11 +1274,7 @@ export default {
       //   this.activeIndex
       // ].sourceParameter.dataCenterName = text;
 
-      this.$set(
-        this.writeConfigData[this.activeIndex].sourceParameter,
-        'dataCenterName',
-        text
-      )
+      this.writeConfigData[this.activeIndex].sourceParameter.dataCenterName = text
 
       this.writeConfigData[this.activeIndex].sourceParameter.dataSource = ''
       this.writeConfigData[this.activeIndex].sourceParameter.dataSourceName = ''
@@ -1353,7 +1349,7 @@ export default {
     },
     // 仓库类型change
     dataSourceChange(val) {
-      this.$set(this.writeIdMapProcessFlag, this.outputActive, false)
+      this.writeIdMapProcessFlag[this.outputActive] = false
       this.writeConfigData[this.activeIndex].sourceParameter.dataSource = ''
       this.writeConfigData[this.activeIndex].sourceParameter.dataSourceName = ''
       this.writeConfigData[this.activeIndex].sourceParameter.projectName = ''
@@ -1362,7 +1358,7 @@ export default {
       this.treeData = []
 
       // 仓库类型change，清空输出目标字段
-      this.$bus.$emit('dataSourceTypeChange', this.outputActive)
+      this.$bus.emit('dataSourceTypeChange', this.outputActive)
 
       // 输出策略
       let dataSourceType =
@@ -1370,13 +1366,9 @@ export default {
       let policyKey = this.policyMap[dataSourceType]
       let obj = this.$deepcopy(this.writeConfigs)
       let ruleParameter = obj[policyKey] || {}
-      this.$set(
-        this.writeConfigData[this.activeIndex],
-        'ruleParameter',
-        ruleParameter
-      )
+      this.writeConfigData[this.activeIndex].ruleParameter = ruleParameter
       // 通知输出数据源类型变化
-      this.$bus.$emit('outputDataSourceBus', dataSourceType)
+      this.$bus.emit('outputDataSourceBus', dataSourceType)
     },
     // 数据源下拉
     getDataResource() {
@@ -1410,11 +1402,7 @@ export default {
       const text = this.dataResourceNameList.find(
         (item) => item.value == val
       ).text
-      this.$set(
-        this.writeConfigData[this.activeIndex].sourceParameter,
-        'dataSourceName',
-        text
-      )
+      this.writeConfigData[this.activeIndex].sourceParameter.dataSourceName = text
 
       this.writeConfigData[this.activeIndex].sourceParameter.projectName = ''
       this.writeConfigData[this.activeIndex].sourceParameter.tableNameEN = ''
@@ -1524,7 +1512,7 @@ export default {
 
     // 在编辑状态且为ftp仓库类型下，根据数据源值判断数据处理disabled状态
     getDataResourceInfo(val) {
-      this.$set(this.writeIdMapProcessFlag, this.outputActive, false)
+      this.writeIdMapProcessFlag[this.outputActive] = false
       if (
         val &&
         this.writeConfigData[this.activeIndex].sourceParameter.dataSourceType ==
@@ -1536,15 +1524,11 @@ export default {
         return new Promise((resolve, reject) => {
           getDataResourceInfo(params)
             .then((response) => {
-              this.$set(
-                this.writeIdMapProcessFlag,
-                this.outputActive,
-                response.data.ftpType == 1
-              )
+              this.writeIdMapProcessFlag[this.outputActive] = response.data.ftpType == 1
             })
             .catch((error) => {
               if (error.response.status === 0 || error.response.status === 2) {
-                this.$set(this.writeIdMapProcessFlag, this.outputActive, false)
+                this.writeIdMapProcessFlag[this.outputActive] = false
               }
               reject(error)
             })
@@ -1591,78 +1575,42 @@ export default {
           .then((response) => {
             this.loading = false
             let { dataSourceVersion } = response.data
-            this.$set(
-              this.writeConfigData[this.activeIndex].sourceParameter,
-              'dataSourceVersion',
-              dataSourceVersion
-            )
+            this.writeConfigData[this.activeIndex].sourceParameter.dataSourceVersion = dataSourceVersion
 
             // fieldInfo 用于输出策略，输出目标字段中的下拉数据
             let { fieldInfo } = response.data
-            this.$set(
-              this.writeIdMapFieldInfo,
-              this.outputActive,
-              fieldInfo || []
-            )
+            this.writeIdMapFieldInfo[this.outputActive] = fieldInfo || []
 
             // 回显编辑数据时，只获取读取策略中的下拉数据，其余字段无需回填
             if (!val) return
 
             // fieldInfo变动，去重置输出目标数据
             if (fieldInfo) {
-              this.$bus.$emit('getwriteFieldInfo', this.outputActive)
+              this.$bus.emit('getwriteFieldInfo', this.outputActive)
             }
 
             // hive--表类型回填
             let { tableType, fileType } = response.data
             if (this.isHive(this.sourceType) && tableType) {
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'tableType',
-                tableType
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'fileType',
-                fileType
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'partition',
-                ''
-              )
+              this.writeConfigData[this.activeIndex].ruleParameter.tableType = tableType
+              this.writeConfigData[this.activeIndex].ruleParameter.fileType = fileType
+              this.writeConfigData[this.activeIndex].ruleParameter.partition = ''
               if (tableType == '分区表') {
                 let partition = fieldInfo[fieldInfo.length - 1].fieldName
-                this.$set(
-                  this.writeConfigData[this.activeIndex].ruleParameter,
-                  'partition',
-                  partition
-                )
+                this.writeConfigData[this.activeIndex].ruleParameter.partition = partition
               }
             }
 
             if (this.isOdps(this.sourceType)) {
               let { tableType, partition1 } = response.data
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'tableType',
-                tableType
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'partition1',
-                partition1
-              )
+              this.writeConfigData[this.activeIndex].ruleParameter.tableType = tableType
+              this.writeConfigData[this.activeIndex].ruleParameter.partition1 = partition1
             }
 
             // kafka--数据名称回填
             if (this.isKafka(this.sourceType)) {
               let { tableNameCN } = response.data
-              this.$set(
-                this.writeConfigData[this.activeIndex].sourceParameter,
-                'tableNameCN',
-                tableNameCN
-              )
+              this.writeConfigData[this.activeIndex].sourceParameter.tableNameCN = tableNameCN
             }
 
             // redis回填
@@ -1675,36 +1623,12 @@ export default {
                 keyFieldDelimiter,
                 tableNameEN,
               } = response.data
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'key',
-                tableNameEN
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'keyType',
-                keyType
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'valueType',
-                valueType
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'valueFieldDelimiter',
-                valueFieldDelimiter
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'keySource',
-                keySource
-              )
-              this.$set(
-                this.writeConfigData[this.activeIndex].ruleParameter,
-                'keyFieldDelimiter',
-                keyFieldDelimiter
-              )
+              this.writeConfigData[this.activeIndex].ruleParameter.key = tableNameEN
+              this.writeConfigData[this.activeIndex].ruleParameter.keyType = keyType
+              this.writeConfigData[this.activeIndex].ruleParameter.valueType = valueType
+              this.writeConfigData[this.activeIndex].ruleParameter.valueFieldDelimiter = valueFieldDelimiter
+              this.writeConfigData[this.activeIndex].ruleParameter.keySource = keySource
+              this.writeConfigData[this.activeIndex].ruleParameter.keyFieldDelimiter = keyFieldDelimiter
 
               this.$refs[
                 `differWrite${this.writeConfigData[this.activeIndex].writeId}`
@@ -1786,16 +1710,8 @@ export default {
         writeId: newName,
       })
       this.writeConfigData.push(obj)
-      this.$set(
-        this.writeIdMapFieldInfo,
-        newName,
-        this.writeIdMapFieldInfo[this.outputActive] || []
-      )
-      this.$set(
-        this.writeIdMapProcessFlag,
-        newName,
-        this.writeIdMapProcessFlag[this.outputActive] || false
-      )
+      this.writeIdMapFieldInfo[newName] = this.writeIdMapFieldInfo[this.outputActive] || []
+      this.writeIdMapProcessFlag[newName] = this.writeIdMapProcessFlag[this.outputActive] || false
     },
     nameConfirm() {
       this.$refs.nameForm.validate((valid) => {
@@ -1835,14 +1751,10 @@ export default {
                 relations: [],
               },
             })
-            this.$set(this.writeIdMapFieldInfo, this.nameForm.name, [])
-            this.$set(this.writeIdMapProcessFlag, this.nameForm.name, false)
+            this.writeIdMapFieldInfo[this.nameForm.name] = []
+            this.writeIdMapProcessFlag[this.nameForm.name] = false
           } else {
-            this.$set(
-              this.writeConfigData[this.activeIndex],
-              'writeId',
-              this.nameForm.name
-            )
+            this.writeConfigData[this.activeIndex].writeId = this.nameForm.name
             this.outputActive = this.nameForm.name
 
             // writeId修改，同步修改writeIdMapFieldInfo相应值
@@ -1851,16 +1763,8 @@ export default {
               (keyItem) =>
                 !this.writeConfigData.some((item) => item.writeId == keyItem)
             )[0]
-            this.$set(
-              this.writeIdMapFieldInfo,
-              this.outputActive,
-              this.writeIdMapFieldInfo[editKey]
-            )
-            this.$set(
-              this.writeIdMapProcessFlag,
-              this.outputActive,
-              this.writeIdMapProcessFlag[editKey]
-            )
+            this.writeIdMapFieldInfo[this.outputActive] = this.writeIdMapFieldInfo[editKey]
+            this.writeIdMapProcessFlag[this.outputActive] = this.writeIdMapProcessFlag[editKey]
             delete this.writeIdMapFieldInfo[editKey]
             delete this.writeIdMapProcessFlag[editKey]
           }
@@ -1873,7 +1777,7 @@ export default {
       })
     },
     nameCancle() {
-      this.$set(this.nameForm, 'name', '')
+      this.nameForm.name = ''
       this.$refs.nameForm.clearValidate()
       this.nameVisible = false
     },
@@ -1888,7 +1792,7 @@ export default {
       this.iconSelect = 'el-icon-arrow-down'
     },
     // nodeDbClick(node, item) {
-    //   this.$set(item.sourceParameter, 'projectName', node.data.value)
+    //   item.sourceParameter.projectName = node.data.value
     //   let refName = `selectBoard_${item.writeId}`
     //   this.$refs[refName][0].doClose();
     // },

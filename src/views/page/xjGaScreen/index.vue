@@ -102,7 +102,7 @@
                 <div class="service-img">
                   <img
                     :src="
-                      require(`@/assets/xj_ga/ser-${index}-${subIndex}.png`)
+                      getImageUrl('@/assets/xj_ga/ser-' + index + '-' + subIndex + '.png')
                     "
                   />
                 </div>
@@ -121,6 +121,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { getPropertyLargeScreenDataForXJ } from '@/api/dataBigscreen'
 import titleCardVue from './components/title-card.vue'
 import insertChartVue from './components/insert-chart.vue'
@@ -188,7 +189,7 @@ export default {
 .xj-ga-container {
   width: 100%;
   height: 100%;
-  background: url('~@/assets/xj_ga/bg.png') no-repeat;
+  background: url('@/assets/xj_ga/bg.png') no-repeat;
   background-size: 100% 100%;
   position: relative;
   .update-time {
@@ -200,7 +201,7 @@ export default {
   }
   .top-cont {
     height: 85px;
-    background: url('~@/assets/xj_ga/top.png') no-repeat;
+    background: url('@/assets/xj_ga/top.png') no-repeat;
     background-size: 100% 100%;
     display: flex;
     justify-content: center;
@@ -280,7 +281,7 @@ export default {
           .service-img {
             width: 3.3854vw;
             height: 2.86458vw;
-            background: url('~@/assets/xj_ga/ser_bg.png') no-repeat;
+            background: url('@/assets/xj_ga/ser_bg.png') no-repeat;
             background-size: 100% 100%;
             img {
               width: 1.77083vw;
@@ -311,7 +312,7 @@ export default {
         .main-chart {
           height: calc(100% - 116px);
           margin: 0 6.25%;
-          background: url('~@/assets/xj_ga/main_move.webp') center 90% no-repeat;
+          background: url('@/assets/xj_ga/main_move.webp') center 90% no-repeat;
           background-size: 100% auto;
         }
         .center-top {
@@ -322,7 +323,7 @@ export default {
           .top-item {
             width: 261px;
             height: 116px;
-            background: url('~@/assets/xj_ga/top_bg.png') no-repeat;
+            background: url('@/assets/xj_ga/top_bg.png') no-repeat;
             display: flex;
             flex-direction: column;
             align-items: center;

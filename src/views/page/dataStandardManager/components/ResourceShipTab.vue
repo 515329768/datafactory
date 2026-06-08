@@ -27,7 +27,7 @@
     <!--      @select="select"-->
     <!--    >-->
     <!--      <el-table-column slot="special_oper" align="center" label="导入" width="60">-->
-    <!--        <template slot-scope="scope">-->
+    <!--        <template #default="scope">-->
     <!--          <span-->
     <!--            title="导入"-->
     <!--            class="el-icon-download"-->
@@ -77,7 +77,7 @@
         min-width="120px"
       ></el-table-column>
       <el-table-column label="操作" width="210" align="center">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="mini" @click="toJumpExplorationAnalysis"
             >探查分析信息</el-button
           >
@@ -102,7 +102,7 @@
     <!--增加来源关系-->
     <el-dialog
       title="增加来源关系"
-      :visible.sync="addShipDialogVisible"
+      v-model="addShipDialogVisible"
       :close-on-click-modal="false"
       width="25%"
       @close="cancelAddSourceRelation"
@@ -355,20 +355,20 @@
           </el-form-item>
         </el-form>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="cancelAddSourceRelation">取 消</el-button>
         <el-button
           type="primary"
           @click="addSourceRelationPage('addShipDialogForm')"
           >添 加</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!--导入源字段-->
     <el-dialog
       title="导入源字段"
-      :visible.sync="importDialogVisible"
+      v-model="importDialogVisible"
       :close-on-click-modal="false"
       width="76%"
     >
@@ -385,13 +385,13 @@
         @cell-click="selectAttributeCompletion"
       >
         <el-table-column align="center" prop="fieldUniqueness" width="50">
-          <template slot="header" slot-scope="scope">
+          <template #header="scope">
             <el-checkbox
               v-model="fieldUniquenessSelectAll"
               @change="selectAllFieldUniqueness"
             />
           </template>
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox v-model="scope.row.fieldUniqueness"></el-checkbox>
           </template>
         </el-table-column>
@@ -419,7 +419,7 @@
           show-overflow-tooltip
           label="是否是索引"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.isPrimarykey == 1">是</span>
             <span v-else>否</span>
           </template>
@@ -430,7 +430,7 @@
           show-overflow-tooltip
           label="是否为必填"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.isNonnull == 1">是</span>
             <span v-else>否</span>
           </template>
@@ -458,10 +458,10 @@
         :total="totalCount"
         layout="total, sizes,prev, pager, next, jumper"
       ></el-pagination>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button type="primary" @click="saveSrcFieldsBut">导 入</el-button>
         <el-button @click="cancelSrcFieldsBut">取 消</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
@@ -922,7 +922,7 @@ export default {
     },
     selectAllFieldUniqueness() {
       this.importTableDataList.forEach((e) => {
-        this.$set(e, 'fieldUniqueness', this.fieldUniquenessSelectAll)
+        e.fieldUniqueness = this.fieldUniquenessSelectAll
       })
     },
     selectAttributeCompletion(row, column, cell, event) {
@@ -1020,7 +1020,7 @@ export default {
             if (response.data) {
               let result = response.data
               if (result) {
-                this.$bus.$emit('getTableList', result)
+                this.$bus.emit('getTableList', result)
               }
               this.cancelSrcFieldsBut()
             }
@@ -1695,7 +1695,7 @@ export default {
       this.getDataCenterList() /** 新增来源关系弹窗 --- 仓库 */
     }
     this.getSysToSelect() /** 新增来源关系弹窗 --- 来源系统 */
-    this.$bus.$on('objectFieldList', (data) => {
+    this.$bus.on('objectFieldList', (data) => {
       this.objectFieldList = data
     })
   },
@@ -1708,7 +1708,7 @@ export default {
       this.pager.total = this.resourceShipData.length
     },
     resourceShipData(newVal, oldVal) {
-      this.$bus.$emit('resourceShipData', newVal)
+      this.$bus.emit('resourceShipData', newVal)
       this.$emit('giveResourceShipDataList', newVal)
     },
     editButtonDisabled(newVal, oldVal) {

@@ -53,7 +53,7 @@
             label="数据条数"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -70,7 +70,7 @@
             label="数据大小"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -96,7 +96,7 @@
             label="数据条数"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -113,7 +113,7 @@
             label="数据大小"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 :class="
                   getClassName(
@@ -138,7 +138,7 @@
           align="center"
           width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <!-- {{scope.row['accResult']}} -->
             <span
               v-html="
@@ -156,7 +156,7 @@
           width="160"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             {{ scope.row.accTimeStr || '-' }}
           </template>
         </el-table-column>
@@ -166,7 +166,7 @@
           align="center"
           width="120"
         >
-          <template slot-scope="scope">{{
+          <template #default="scope">{{
             filterMap.AccMethodMap[scope.row.accMethod]
           }}</template>
         </el-table-column>
@@ -176,7 +176,7 @@
           align="center"
           width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               v-if="filterMap.AlarmStatusMap[scope.row.alarmStatus]"
               :class="filterMap.AlarmStatusMap[scope.row.alarmStatus].className"
@@ -202,7 +202,7 @@
           label="操作"
           align="center"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-link
               type="primary"
               :test="scope"
@@ -212,7 +212,7 @@
             >
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty :image-size="300" :image="emptyImage"></el-empty>
         </template>
       </el-table>
@@ -248,6 +248,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { BaseDialog } from '@/components/BaseDialog'
 import { SubTitle } from '@/components/SubTitle'
 import ConfirmDialog from './ConfirmDialog.vue'
@@ -362,7 +363,7 @@ export default {
       filterOptions: objectFreeze(OPTIONS),
       filterMap: objectFreeze(MAP),
       reportBillDialogvisible: false,
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
     }
   },
   methods: {

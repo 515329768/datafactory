@@ -87,7 +87,7 @@ export default {
         line-height: 0.56rem;
         letter-spacing: 0rem;
         color: #ffffff;
-        background: url(~@/assets/assetsbigscreen_images/title.png) no-repeat
+        background: url(@/assets/assetsbigscreen_images/title.png) no-repeat
           center left;
         span {
           color: #ff9e01;

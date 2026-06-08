@@ -21,7 +21,7 @@
               buttonValue="搜索"
               buttonType="defaultBut"
               @handleClick="searchText"
-              class="el-icon-search"
+              iconClass="el-icon-search"
             >
             </simple-button>
             <simple-button

@@ -230,7 +230,7 @@ export default {
   position: relative;
   margin-top: 0.37rem;
   .tree {
-    background-image: url(~@/assets/assetsbigscreen_images/tree-bg-new.png);
+    background-image: url(@/assets/assetsbigscreen_images/tree-bg-new.png);
     width: 6.5rem;
     height: 3.125rem;
     background-size: 100% 100%;
@@ -248,11 +248,11 @@ export default {
         &.left {
           position: absolute;
           left: 0.25rem;
-          background: url(~@/assets/bigscreen_images/left.png) no-repeat;
+          background: url(@/assets/bigscreen_images/left.png) no-repeat;
           background-size: 100%;
           padding-right: 0.383333rem;
           &:hover {
-            background: url(~@/assets/bigscreen_images/left-hover.png) no-repeat;
+            background: url(@/assets/bigscreen_images/left-hover.png) no-repeat;
             background-size: 100%;
             .title {
               color: #1fd0d7;
@@ -266,7 +266,7 @@ export default {
             }
           }
           &.active {
-            background: url(~@/assets/bigscreen_images/left-hover.png) no-repeat;
+            background: url(@/assets/bigscreen_images/left-hover.png) no-repeat;
             background-size: 100%;
             .title {
               color: #1fd0d7;
@@ -283,11 +283,11 @@ export default {
         &.right {
           position: absolute;
           right: 0.57rem;
-          background: url(~@/assets/bigscreen_images/right.png) no-repeat;
+          background: url(@/assets/bigscreen_images/right.png) no-repeat;
           background-size: 100%;
           padding-left: 0.683333rem;
           &:hover {
-            background: url(~@/assets/bigscreen_images/right-hover.png)
+            background: url(@/assets/bigscreen_images/right-hover.png)
               no-repeat;
             background-size: 100%;
             .title {
@@ -302,7 +302,7 @@ export default {
             }
           }
           &.active {
-            background: url(~@/assets/bigscreen_images/right-hover.png)
+            background: url(@/assets/bigscreen_images/right-hover.png)
               no-repeat;
             background-size: 100%;
             .title {

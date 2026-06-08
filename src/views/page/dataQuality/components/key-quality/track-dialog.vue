@@ -1,7 +1,7 @@
 <template>
   <el-dialog
     title="数据治理进程"
-    :visible.sync="trackingVisible"
+    v-model="trackingVisible"
     width="60vw"
     @close="closeTrack"
     :close-on-click-modal="false"
@@ -127,13 +127,13 @@
         <p>治理进度</p>
         <el-steps :active="activeStep" align-center>
           <el-step title="创建任务">
-            <template slot="description">
+            <template #description>
               <div>{{ configData.sponsor }}</div>
               <div>{{ configData.sponsorTime }}</div>
             </template>
           </el-step>
           <el-step title="数据治理">
-            <template slot="description" v-if="activeStep >= 2">
+            <template #description v-if="activeStep >= 2">
               <div>{{ configData.manager }}</div>
               <div v-if="activeStep > 2">{{ configData.managerTime }}</div>
               <el-button v-else type="text" @click="handleReview"
@@ -142,7 +142,7 @@
             </template>
           </el-step>
           <el-step title="治理审核">
-            <template slot="description" v-if="activeStep >= 3">
+            <template #description v-if="activeStep >= 3">
               <div>{{ configData.sponsor }}</div>
               <div v-if="activeStep > 3">{{ configData.reviewerTime }}</div>
               <el-button v-else type="text" @click="handleReview"
@@ -180,7 +180,7 @@
     <el-dialog
       title="审核"
       width="500px"
-      :visible.sync="reviewVisible"
+      v-model="reviewVisible"
       @close="reviewClose"
       :close-on-click-modal="false"
       append-to-body
@@ -205,7 +205,7 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="reviewClose">取 消</el-button>
         <el-button type="primary" @click="updateConclusion('不通过')"
           >不 通 过</el-button
@@ -213,13 +213,13 @@
         <el-button type="primary" @click="updateConclusion('通过')"
           >通 过</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
-    <span slot="footer" class="dialog-footer">
+    <template #footer><span class="dialog-footer">
       <el-button @click="closeTrack">取 消</el-button>
       <el-button type="primary" @click="trackConfirm">保 存</el-button>
-    </span>
+    </span></template>
   </el-dialog>
 </template>
 

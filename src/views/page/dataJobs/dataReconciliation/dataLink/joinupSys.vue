@@ -11,14 +11,14 @@
         :max-height="maxTableHeight"
         size="small"
       >
-        <el-table-column slot="table_oper" align="center" label="数据对账">
-          <template slot-scope="scope">
+        <template #table_oper><el-table-column align="center" label="数据对账">
+          <template #default="scope">
             <i
               @click="dateReconcileationClick(scope.row)"
               class="check-bill"
             ></i>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </commonTable>
     </div>
     <div v-show="tableDivName === 'standardizationTable'">
@@ -31,14 +31,14 @@
         :max-height="maxTableHeight"
         size="small"
       >
-        <el-table-column slot="table_oper" align="center" label="数据对账">
-          <template slot-scope="scope">
+        <template #table_oper><el-table-column align="center" label="数据对账">
+          <template #default="scope">
             <i
               @click="dateReconcileationClick(scope.row)"
               class="check-bill"
             ></i>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </commonTable>
     </div>
   </div>
@@ -412,14 +412,14 @@ export default {
   display: inline-block;
   width: 18px;
   height: 18px;
-  background: url(~@/assets/image/sx.png) no-repeat center;
+  background: url(@/assets/image/sx.png) no-repeat center;
   cursor: pointer;
 }
 .check-bill {
   display: inline-block;
   width: 18px;
   height: 18px;
-  background: url(~@/assets/image/sjdz.png) no-repeat center;
+  background: url(@/assets/image/sjdz.png) no-repeat center;
   cursor: pointer;
 }
 .conditionClass {

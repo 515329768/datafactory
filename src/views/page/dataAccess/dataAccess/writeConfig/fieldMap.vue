@@ -19,14 +19,13 @@
               v-if="isRefresh"
             >
               <span>读取数据来源已更改，请刷新后重新配置字段映射!</span>
-              <el-button
-                slot="reference"
-                plain
-                size="small"
-                style="margin-right: 10px"
-                @click="handleRefreshField"
-                >刷新</el-button
-              >
+              <template #reference><el-button
+ plain
+ size="small"
+ style="margin-right: 10px"
+ @click="handleRefreshField"
+>刷新</el-button
+              ></template>
             </el-popover>
             <el-button plain size="small" v-if="isFileMap" @click="copyField"
               >输出字段</el-button
@@ -76,7 +75,7 @@
       </el-col>
     </el-row>
     <!-- 新增字段 -->
-    <el-dialog title="新增字段" width="450px" :visible.sync="addFieldVisible">
+    <el-dialog title="新增字段" width="450px" v-model="addFieldVisible">
       <el-form
         ref="addFieldForm"
         :rules="addFieldFormValidRules"
@@ -150,7 +149,7 @@
           ></el-table-column>
           <!-- <el-table-column prop="length" label="长度" min-width="50" show-overflow-tooltip></el-table-column> -->
           <el-table-column label="操作" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-link
                 type="primary"
                 size="mini"
@@ -162,10 +161,10 @@
               </el-link>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -206,7 +205,7 @@
             show-overflow-tooltip
           ></el-table-column>
           <el-table-column prop="fieldName" label="字段英文名" min-width="110">
-            <template slot-scope="scope">
+            <template #default="scope">
               <edit-row
                 :row="scope.row"
                 :sIndex="scope.$index"
@@ -241,7 +240,7 @@
             width="80"
             show-overflow-tooltip
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               {{
                 scope.row.isKey == 2 ? '是' : scope.row.isKey == 1 ? '否' : ''
               }}
@@ -254,7 +253,7 @@
             width="80"
             show-overflow-tooltip
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               {{
                 scope.row.isValue == 2
                   ? '是'
@@ -264,10 +263,10 @@
               }}
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -304,7 +303,7 @@
           ></el-table-column>
           <el-table-column label="操作" width="145px">
             <template
-              slot-scope="scope"
+              #default="scope"
               v-if="checkOperable(scope.row.fieldName)"
             >
               <div v-if="editIndex == scope.$index">
@@ -369,10 +368,10 @@
               </div>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -382,7 +381,7 @@
     <!-- 字段映射--字段处理规则 -->
     <el-dialog
       :title="`【${rowData.fieldName}】字段`"
-      :visible.sync="transSetVisible"
+      v-model="transSetVisible"
       width="60%"
       @close="transConfigCancle"
       :close-on-click-modal="false"
@@ -433,15 +432,16 @@
           </el-tab-pane>
         </el-tabs>
       </el-main>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="transConfigCancle">取 消</el-button>
         <el-button type="primary" @click="transConfigConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   CircleCheck as ElIconSuccess,
   Top as ElIconTop,
@@ -692,19 +692,19 @@ export default {
   },
   created() {
     // 读取来源选择表名后获取读取数据来源
-    this.$bus.$on('getReadFieldInfo', (val) => {
+    this.$bus.on('getReadFieldInfo', (val) => {
       this.getReadFieldInfo(val)
     })
 
     // 输出目标表名修改时，输出目标字段数据重置
-    this.$bus.$on('getwriteFieldInfo', (val) => {
+    this.$bus.on('getwriteFieldInfo', (val) => {
       if (val == this.writeId) {
         this.getWriteFieldInfo(val)
       }
     })
 
     // 仓库类型change，清空输出目标字段
-    this.$bus.$on('dataSourceTypeChange', (val) => {
+    this.$bus.on('dataSourceTypeChange', (val) => {
       if (val == this.writeId) {
         this.fieldRelation.outputTable = []
         this.fieldRelation.relations = []
@@ -729,9 +729,10 @@ export default {
     },
   },
   beforeDestory() {
-    this.$bus.$off('emitTaskHandleQuery')
+    this.$bus.off('emitTaskHandleQuery')
   },
   methods: {
+    getImageUrl,
     initTransInfo() {
       //初始化默认值
       this.rowData = {}
@@ -762,7 +763,7 @@ export default {
      * 绑定监控保存的事件
      */
     bindTaskHandleQuery() {
-      this.$bus.$on('pushStandardizeMetaInfo', (taskId) => {
+      this.$bus.on('pushStandardizeMetaInfo', (taskId) => {
         this.goProcess(taskId)
       })
     },
@@ -778,13 +779,13 @@ export default {
       return true
     },
     refreshSrouceField() {
-      this.$bus.$emit('refreshSrouceField')
+      this.$bus.emit('refreshSrouceField')
       this.clearField()
     },
     // 跳转到数据处理
     goProcess(taskId) {
       if (!taskId || !this.taskId) {
-        return this.$bus.$emit('emitTaskHandleQuery')
+        return this.$bus.emit('emitTaskHandleQuery')
       }
       const {
         centerId,
@@ -938,12 +939,12 @@ export default {
     // 输出目标字段选择后，回填该行内容，设置连线关系
     fieldNameChange(val, row, index) {
       let obj = this.writeFieldInfo.find((item) => item.fieldName == val)
-      this.$set(row, 'no', (obj && obj.no) || '')
-      this.$set(row, 'comments', (obj && obj.comments) || '')
-      this.$set(row, 'type', (obj && obj.type) || '')
-      this.$set(row, 'length', (obj && obj.length) || '')
-      this.$set(row, 'isKey', (obj && obj.isKey) || '')
-      this.$set(row, 'isValue', (obj && obj.isValue) || '')
+      row.no = (obj && obj.no) || ''
+      row.comments = (obj && obj.comments) || ''
+      row.type = (obj && obj.type) || ''
+      row.length = (obj && obj.length) || ''
+      row.isKey = (obj && obj.isKey) || ''
+      row.isValue = (obj && obj.isValue) || ''
 
       let sourcefield = this.inputTableData[index].fieldName
       let targetfield = row.fieldName
@@ -957,11 +958,7 @@ export default {
             targetfield: targetfield,
           })
         } else {
-          this.$set(
-            this.fieldRelation.inputTable[index],
-            'targetfield',
-            targetfield
-          )
+          this.fieldRelation.inputTable[index].targetfield = targetfield
         }
       } else {
         this.fieldRelation.relations.splice(isIndex, 1)
@@ -1128,7 +1125,7 @@ export default {
             //验证form
             promises.push(transRef.validate())
             //获取配置
-            this.$set(transInfo, name, transRef.ruleData)
+            transInfo[name] = transRef.ruleData
           })
           await Promise.all(promises)
           //设置到字段信息
@@ -1138,7 +1135,7 @@ export default {
           }
           this.transSetVisible = false
         } else {
-          this.$set(this.rowData, 'transformer', null)
+          this.rowData.transformer = null
         }
         const index = this.inputTableData.findIndex(
           (item) => item.fieldName === this.rowData.fieldName

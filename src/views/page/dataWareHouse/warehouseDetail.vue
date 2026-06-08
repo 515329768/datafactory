@@ -109,7 +109,9 @@
               <div>
                 托管仓库：数据可注册到数据资源目录，如ODPS、ADS、HIVE、HBase等仓库；<br />非托管仓库：数据不可注册到数据资源目录，如待接入的外部数据源FTP、Kafka等。
               </div>
-              <el-icon style="color: #999999"><el-icon-question /></el-icon>
+              <template #reference>
+                <el-icon style="color: #999999"><el-icon-question /></el-icon>
+              </template>
             </el-popover>
           </el-form-item>
         </el-col>
@@ -158,7 +160,7 @@
           >
             <el-input
               type="textarea"
-              rows="3"
+              :rows="3"
               v-model="form.remark"
               placeholder="详细的仓库描述信息"
             ></el-input>
@@ -188,6 +190,7 @@ export default {
     ElIconQuestion,
   },
   name: 'warehouseDetail',
+  emits: ['setIsLocalDetail', 'testConnectFinish', 'closeDialog'],
   props: {
     resId: String,
     resType: String,
@@ -605,7 +608,12 @@ export default {
       let _this = this
       _this.$refs.warehouseForm.validate((valid) => {
         if (valid) {
-          _this.$refs.createdForm.$f.validate((valid) => {
+          const api = _this.$refs.createdForm?.$f
+          if (!api) {
+            this.handleSaveDataResource()
+            return true
+          }
+          api.validate((valid) => {
             if (valid) {
               this.handleSaveDataResource()
               return true
@@ -614,7 +622,9 @@ export default {
             }
           })
         } else {
-          _this.$refs.createdForm.$f.validate((valid) => {
+          const api = _this.$refs.createdForm?.$f
+          if (!api) return false
+          api.validate((valid) => {
             return false
           })
         }
@@ -722,16 +732,6 @@ export default {
             reject(error)
           })
       })
-    },
-    // form重置
-    resetFields() {
-      let _this = this
-      _this.$refs.warehouseForm.resetFields()
-      _this.$refs.additionalForm.resetFields()
-      if (_this.$refs.createdForm) {
-        _this.$refs.createdForm.$f.clearValidateState()
-        _this.$refs.createdForm.$f.destroy()
-      }
     },
     // 提示语
     sendMessage(messageText, type) {

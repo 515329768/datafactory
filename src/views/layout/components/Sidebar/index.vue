@@ -20,11 +20,9 @@
         />
       </el-menu>
       <div v-if="!sidebar.hide" class="fold-btn" @click="toggleSideBar">
-        <i
-          :class="
+        <el-icon><component :is="
             sidebar.opened ? 'el-icon-d-arrow-left' : 'el-icon-d-arrow-right'
-          "
-        ></i>
+          " /></el-icon>
       </div>
     </el-scrollbar>
   </div>

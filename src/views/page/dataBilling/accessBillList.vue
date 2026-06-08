@@ -102,11 +102,11 @@
             @current-change="handleCurrentChange"
             :pager="pageDetail"
           >
-            <template scope="scope" slot="row-chainRatio">
+            <template scope="scope" #row-chainRatio>
               <span>{{ scope.row.chainRatio }}%</span>
             </template>
 
-            <template scope="scope" slot="row-dataCount">
+            <template scope="scope" #row-dataCount>
               <span
                 style="cursor: pointer; color: #409eff"
                 @click="viewDetail(scope.row)"

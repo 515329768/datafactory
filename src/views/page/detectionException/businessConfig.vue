@@ -80,7 +80,7 @@
                 width="80"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-icon style="font-size: 16px"><el-icon-edit /></el-icon>
                   <el-icon style="margin-left: 10px; font-size: 16px"
                     ><el-icon-delete
@@ -106,7 +106,7 @@
         <el-dialog
           top="30px"
           :title="title"
-          :visible.sync="businessQuestionDialogVisible"
+          v-model="businessQuestionDialogVisible"
           @close="closeDialog"
           :close-on-click-modal="false"
         >
@@ -161,14 +161,14 @@
               />
             </el-form-item>
           </el-form>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <el-button
               class="footer-btn-submit"
               type="primary"
               @click="submit('businessQuestionForm')"
               >保 存</el-button
             >
-          </div>
+          </div></template>
         </el-dialog>
       </div>
     </el-card>

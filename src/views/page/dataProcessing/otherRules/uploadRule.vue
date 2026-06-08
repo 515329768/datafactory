@@ -5,13 +5,11 @@
         <span style="color: #303133; font-weight: bold"
           >实体文件上传规则信息</span
         >
-        <el-button
-          plain
-          class="el-icon-plus"
+        <el-button plain
+          
           @click="viewDetail(null)"
           size="small"
-          title="新增"
-        ></el-button>
+          title="新增"><el-icon><Plus /></el-icon></el-button>
       </div>
       <div>
         <el-table
@@ -53,7 +51,7 @@
             show-overflow-tooltip
           ></el-table-column>
           <el-table-column min-width="120" prop="suffix" label="后缀列表">
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 style="padding: 0 5px"
                 v-for="(item, index) in scope.row.suffix"
@@ -65,15 +63,15 @@
             </template>
           </el-table-column>
           <el-table-column width="100" label="操作">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-icon class="my-icon"><el-icon-edit /></el-icon>
               <el-icon class="my-icon"><el-icon-delete /></el-icon>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -82,7 +80,7 @@
 
     <el-dialog
       :title="rowObj === null ? '新增' : '编辑'"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="580px"
       :close-on-click-modal="this.$store.state.dialogClose"
     >
@@ -207,17 +205,18 @@
           </el-select>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" @click="submitForm('ruleForm')"
           >保 存</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Edit as ElIconEdit,
   Delete as ElIconDelete,
@@ -354,6 +353,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     // 实体文件上传规则列表
     getfileUploadInfoList() {
       let params = {

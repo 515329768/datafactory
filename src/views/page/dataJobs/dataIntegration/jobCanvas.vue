@@ -1,7 +1,7 @@
 <template>
   <div class="content-wrap">
     <SplitPane v-model="splitWidth" min="50px">
-      <div slot="left" class="leftCon" v-loading="navLoading">
+      <template #left><div class="leftCon" v-loading="navLoading">
         <div class="topNav">
           <div
             v-for="item in navData"
@@ -11,12 +11,12 @@
           >
             <img
               v-if="typeActive == item.key"
-              :src="require(`@/assets/image/jobCanvas/${item.activeImg}`)"
+              :src="getImageUrl('@/assets/image/jobCanvas/' + item.activeImg)"
               alt=""
             />
             <img
               v-else
-              :src="require(`@/assets/image/jobCanvas/${item.img}`)"
+              :src="getImageUrl('@/assets/image/jobCanvas/' + item.img)"
               alt=""
             />
             <p>{{ item.label }}</p>
@@ -44,8 +44,8 @@
               @meauClick="rightClickTree"
             ></template-job> -->
         </div>
-      </div>
-      <div slot="right" style="height: 100%" v-loading="fullscreenLoading">
+      </div></template>
+      <template #right><div style="height: 100%" v-loading="fullscreenLoading">
         <div class="rightCon" v-if="tabList.length > 0">
           <SplitPane 
             v-model="splitHeight"
@@ -53,7 +53,7 @@
             mode="vertical"
             @on-move-start="moveStart"
           >
-            <div style="height: 100%; position: relative" slot="top">
+            <template #top><div style="height: 100%; position: relative">
               <el-tabs
                 v-model="activeTab"
                 type="card"
@@ -84,7 +84,7 @@
                   :name="el.jobId"
                   style="height: 100%"
                 >
-                  <span slot="label" :title="el.jobName" class="slot-label">
+                  <template #label><span :title="el.jobName" class="slot-label">
                     <i
                       v-show="
                         jobinfoObj[el.jobId] &&
@@ -94,7 +94,7 @@
                     ></i>
                     {{ titleLength(el.jobName) }}
                     <el-icon><el-icon-close /></el-icon>
-                  </span>
+                  </span></template>
                   <!-- 作业版本 -->
                   <div
                     class="version-tip"
@@ -125,8 +125,8 @@
               <div class="addtabBtn" @click="addTabClick">
                 新建作业 <el-icon><el-icon-plus /></el-icon>
               </div>
-            </div>
-            <div slot="bottom" class="infoContent">
+            </div></template>
+            <template #bottom><div class="infoContent">
               <infoWrap
                 ref="infoWrap"
                 :jobData="
@@ -137,7 +137,7 @@
                 "
                 :splitHeight.sync="splitHeight"
               ></infoWrap>
-            </div>
+            </div></template>
           </SplitPane>
           <!-- 画布的右键菜单内容 -->
           <div
@@ -159,14 +159,14 @@
         <div v-else class="rightCon rightCon-nodata">
           <el-empty
             :image-size="500"
-            :image="require(`@/assets/image/notext.png`)"
+            :image="getImageUrl('@/assets/image/notext.png')"
           >
             <el-button type="primary" size="small" @click="addTabClick"
               >新建作业</el-button
             >
           </el-empty>
         </div>
-      </div>
+      </div></template>
     </SplitPane>
     <createJob
       :dialogVisible="createDialogShow"
@@ -294,12 +294,8 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Close as ElIconClose, Plus as ElIconPlus } from '@element-plus/icons'
-import { Split } from 'iview'
-if (window.__vue_app__) {
-  window.__vue_app__.component('Split', Split)
-}
-import 'iview/dist/styles/iview.css'
 import isEqual from 'lodash/isEqual'
 import cloneDeep from 'lodash/cloneDeep'
 import remove from 'lodash/remove'
@@ -569,6 +565,7 @@ export default {
     document.removeEventListener('keydown', this.keydownFunc)
   },
   methods: {
+    getImageUrl,
     setSplitWidth() {
       this.$nextTick(() => {
         if (
@@ -854,8 +851,8 @@ export default {
           this.jobinfoObj[data.jobId].jobdata.graphInfoVO.vertexLst &&
           this.jobinfoObj[data.jobId].jobdata.graphInfoVO.vertexLst.forEach(
             (item) => {
-              this.$set(item, 'isChange', 0)
-              this.$set(item, 'checkStatus', null)
+              item.isChange = 0
+              item.checkStatus = null
               let nodeItem = this.graph.findById(item.id)
               if (!!nodeItem) {
                 nodeItem.update(item)
@@ -1107,7 +1104,7 @@ export default {
           .then((response) => {
             if (response.data) {
               this.$nextTick(() => {
-                this.$set(this.jobinfoObj[this.activeTab], 'jobdata', {})
+                this.jobinfoObj[this.activeTab].jobdata = {}
                 this.jobinfoObj[this.activeTab].jobdata = response.data
                 this.flowFunc()
                 // “rightClickTree”--tree右键编辑时，需要先打开该任务获取到信息，再打开编辑弹窗
@@ -1129,7 +1126,7 @@ export default {
             this.loading = false
           })
           .catch((error) => {
-            this.$set(this.jobinfoObj[this.activeTab], 'jobdata', null)
+            this.jobinfoObj[this.activeTab].jobdata = null
             this.loading = false
             reject('任务查询接口报错' + error)
           })
@@ -1177,16 +1174,16 @@ export default {
                     jobdata: {},
                   }
                 )
-                this.$set(this.jobGraphLayout, item.taskId, {
+                this.jobGraphLayout[item.taskId] = {
                   guid: '',
                   label: '',
-                })
-                this.$set(this.jobGraphHistory, item.taskId, {
+                }
+                this.jobGraphHistory[item.taskId] = {
                   historyData: '',
                   historyIndex: 0,
                   undoCount: 0,
                   pasteCount: 0,
-                })
+                }
                 arr.push({
                   jobId: item.taskId,
                   jobName: item.taskName,
@@ -1245,16 +1242,16 @@ export default {
               taskType: type,
               jobdata: {},
             }
-            this.$set(this.jobGraphLayout, this.activeTab, {
+            this.jobGraphLayout[this.activeTab] = {
               guid: '',
               label: '',
-            })
-            this.$set(this.jobGraphHistory, this.activeTab, {
+            }
+            this.jobGraphHistory[this.activeTab] = {
               historyData: '',
               historyIndex: 0,
               undoCount: 0,
               pasteCount: 0,
-            })
+            }
             this.tabClick({ name: id }, jumpType)
             console.log(this.tabList)
           })
@@ -1303,9 +1300,9 @@ export default {
           if (self.selectedNodes.length <= 1) {
             menuStr = `
         <ul class='one-node'>
-          <li type='edit'><i class='el-icon-edit-outline'></i>编辑</li>
-          <li type='copy'><i class='el-icon-copy-document'></i>复制</li>
-          <li type='delete'><i class='el-icon-delete'></i>删除</li>
+          <li type='edit'>编辑</li>
+          <li type='copy'>复制</li>
+          <li type='delete'>删除</li>
         </ul>
       `
           }
@@ -1313,11 +1310,11 @@ export default {
           if (self.selectedNodes.length > 1) {
             menuStr = `
         <ul class='more-nodes'>
-          <li type='copy'><i class='el-icon-copy-document'></i>复制</li>
-          <li type='delete'><i class='el-icon-delete'></i>删除</li>
+          <li type='copy'>复制</li>
+          <li type='delete'>删除</li>
           <li class='line'></li>
-          <li type='horizontal'><i class='el-icon-circle-check'></i>横向对齐</li>
-          <li type='vertical'><i class='el-icon-circle-check'></i>纵向对齐</li>
+          <li type='horizontal'>横向对齐</li>
+          <li type='vertical'>纵向对齐</li>
         </ul>
       `
           }
@@ -1817,7 +1814,7 @@ export default {
             .then((response) => {
               resolve(response)
               this.$message.success('作业运行成功')
-              this.$set(this.jobinfoObj[jobId].jobdata, 'jobStatus', 1)
+              this.jobinfoObj[jobId].jobdata.jobStatus = 1
               this.$forceUpdate()
             })
             .catch((error) => {
@@ -1839,7 +1836,7 @@ export default {
             .then((response) => {
               resolve(response)
               this.$message.success('终止运行成功')
-              this.$set(this.jobinfoObj[this.activeTab].jobdata, 'jobStatus', 0)
+              this.jobinfoObj[this.activeTab].jobdata.jobStatus = 0
               this.$forceUpdate()
             })
             .catch((error) => {
@@ -2164,10 +2161,10 @@ export default {
         // 为了切换布局之后再拖动节点，初始化布局状态
         this.$nextTick(() => {
           if (this.jobGraphLayout[this.activeTab].guid !== '') {
-            this.$set(this.jobGraphLayout, this.activeTab, {
+            this.jobGraphLayout[this.activeTab] = {
               guid: '',
               label: '',
-            })
+            }
             this.flowFunc()
           }
         })
@@ -2237,7 +2234,7 @@ export default {
                 this.jobinfoObj[jobId].jobdata.graphInfoVO.vertexLst &&
                 this.jobinfoObj[jobId].jobdata.graphInfoVO.vertexLst.forEach(
                   (item) => {
-                    this.$set(item, 'isChange', 0)
+                    item.isChange = 0
                     let nodeItem = this.graph.findById(item.id)
                     if (!!nodeItem) {
                       nodeItem.update(item)
@@ -2420,8 +2417,8 @@ export default {
                   this.jobinfoObj[taskId].jobdata.graphInfoVO.vertexLst &&
                   this.jobinfoObj[taskId].jobdata.graphInfoVO.vertexLst.forEach(
                     (item) => {
-                      this.$set(item, 'checkStatus', 1)
-                      this.$set(item, 'checkMessage', '')
+                      item.checkStatus = 1
+                      item.checkMessage = ''
                       let nodeItem = this.graph.findById(item.id)
                       if (!!nodeItem) {
                         nodeItem.update(item)
@@ -2439,8 +2436,8 @@ export default {
                         (list) => list.operatorConfigId == item.id
                       )
                       if (!checkNode) return
-                      this.$set(item, 'checkStatus', checkNode.suc ? 1 : 2)
-                      this.$set(item, 'checkMessage', checkNode.message)
+                      item.checkStatus = checkNode.suc ? 1 : 2
+                      item.checkMessage = checkNode.message
                       let nodeItem = this.graph.findById(item.id)
                       if (!!nodeItem) {
                         nodeItem.update(item)
@@ -2476,8 +2473,8 @@ export default {
               this.jobinfoObj[taskId].jobdata.graphInfoVO.vertexLst.forEach(
                 (item, index) => {
                   if (item.id == operatorConfigId) {
-                    this.$set(item, 'checkStatus', response.data.suc ? 1 : 2)
-                    this.$set(item, 'checkMessage', response.data.message)
+                    item.checkStatus = response.data.suc ? 1 : 2
+                    item.checkMessage = response.data.message
                     let nodeItem = this.graph.findById(item.id)
                     if (!!nodeItem) {
                       nodeItem.update(item)
@@ -2629,9 +2626,9 @@ export default {
         this.jobinfoObj[node.taskId].jobdata.graphInfoVO.vertexLst.forEach(
           (item) => {
             if (item.id == node.operatorConfigId) {
-              this.$set(item, 'label', node.label)
-              this.$set(item, 'isChange', 1) // 算子已修改，该算子设置为编辑状态
-              this.$set(item, 'checkStatus', null) // 算子修改后，去除之前的校验状态
+              item.label = node.label
+              item.isChange = 1 // 算子已修改，该算子设置为编辑状态
+              item.checkStatus = null // 算子修改后，去除之前的校验状态
               let nodeItem = this.graph.findById(item.id)
               if (!!nodeItem) {
                 nodeItem.update(item)
@@ -2642,7 +2639,7 @@ export default {
           }
         )
       // 设置作业为编辑状态
-      this.$set(this.jobinfoObj[node.taskId], 'editStatus', 1)
+      this.jobinfoObj[node.taskId].editStatus = 1
     },
 
     // 拖拽时 选中作业信息选项
@@ -2783,7 +2780,7 @@ export default {
     margin-left: 6px;
     overflow: hidden;
     user-select: none;
-    background: #ffffff url('~@/assets/image/jobCanvas/bg.png') no-repeat;
+    background: #ffffff url('@/assets/image/jobCanvas/bg.png') no-repeat;
     background-size: cover;
   }
   .nodeMenu {

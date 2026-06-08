@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>标识算子</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -102,7 +102,7 @@
                   align="center"
                   show-overflow-tooltip
                 >
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-link type="primary" :underline="false">{{
                       scope.row.propertyType
                     }}</el-link>
@@ -134,7 +134,7 @@
                     :key="index"
                     :name="index"
                   >
-                    <template slot="title">
+                    <template #title>
                       数据标识
                       <span v-if="!!item.tagName">（{{ item.tagName }}）</span>
                       <el-icon><el-icon-minus /></el-icon>
@@ -247,7 +247,7 @@
                           align="center"
                           :render-header="addRedStar"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <el-form-item
                               :prop="`data.${index}.rules.${scope.$index}.associateField`"
                               :rules="[
@@ -276,7 +276,7 @@
                           </template>
                         </el-table-column>
                         <el-table-column label="操作" width="60" align="center">
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <el-icon class="my-icon"><el-icon-view /></el-icon>
                           </template>
                         </el-table-column>
@@ -296,7 +296,7 @@
         </div>
         <el-dialog
           title="标识规则查看"
-          :visible.sync="infoVisible"
+          v-model="infoVisible"
           :append-to-body="true"
           class="detail-rule"
         >
@@ -344,9 +344,9 @@
               }}</el-col>
             </el-row>
           </div>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button @click="infoVisible = false">关 闭</el-button>
-          </span>
+          </span></template>
         </el-dialog>
       </div>
       <div class="drawer_footer">
@@ -525,11 +525,7 @@ export default {
               (item) => item.id == 'tagRuleConfig'
             )
             let data = tagRule.length > 0 ? tagRule[0].value : []
-            this.$set(
-              this.tagRuleConfigData,
-              'data',
-              data.length > 0 ? data : this.tagRuleConfigData.data
-            )
+            this.tagRuleConfigData.data = data.length > 0 ? data : this.tagRuleConfigData.data
             this.tagRuleConfigData.data.forEach((item, index) => {
               this.activeCollapse.push(index)
             })
@@ -579,11 +575,11 @@ export default {
         getTagRules(params)
           .then((res) => {
             if (res.data) {
-              this.$set(item, 'tagName', res.data.tagName || '')
-              this.$set(item, 'tagStatus', res.data.tagStatus || '')
-              this.$set(item, 'tagValue', res.data.tagValue || '')
-              this.$set(item, 'ruleOption', res.data.ruleOption || '')
-              this.$set(item, 'rules', res.data.rules || [])
+              item.tagName = res.data.tagName || ''
+              item.tagStatus = res.data.tagStatus || ''
+              item.tagValue = res.data.tagValue || ''
+              item.ruleOption = res.data.ruleOption || ''
+              item.rules = res.data.rules || []
             }
             resolve(res)
           })
@@ -600,11 +596,7 @@ export default {
     // 回填字段change
     outFieldChange(val, row) {
       let outFieldChn = this.tagFieldList.find((item) => item.fieldName == val)
-      this.$set(
-        row,
-        'outFieldChn',
-        (outFieldChn && outFieldChn.fieldDescription) || ''
-      )
+      row.outFieldChn = (outFieldChn && outFieldChn.fieldDescription) || ''
     },
 
     openDetail(item, row, index) {

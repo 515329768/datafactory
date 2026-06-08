@@ -144,7 +144,7 @@
       <el-dialog
         title="代码值信息"
         @close="closeAddDialog"
-        :visible.sync="addElementDialogVisible"
+        v-model="addElementDialogVisible"
         :close-on-click-modal="false"
         width="700px"
       >
@@ -193,12 +193,12 @@
             </el-row>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeAddDialog">取 消</el-button>
           <el-button type="primary" @click="submitForm('dialogForm')"
             >添 加</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
@@ -476,7 +476,7 @@ export default {
                 let row = { ...this.dialogForm }
                 row.codeValId = codeValIdModalBack.trim()
                 row.codeId = this.elementCodeForm.codeId
-                this.$set(this.elementConfigData, index, row)
+                this.elementConfigData[index] = row
               }
             })
           } else {

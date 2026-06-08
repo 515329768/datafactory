@@ -27,7 +27,8 @@
         :expand-on-click-node="false"
         :filter-node-method="filterNode"
       >
-        <div slot-scope="{ node }" class="tree-content">
+        <template #default="{ node }">
+          <div class="tree-content">
           <img
             v-if="node.level == 1"
             src="@/assets/image/icon-datacenter.png"
@@ -37,7 +38,8 @@
           <span :class="['tree-text', node.level == 2 ? 'second-text' : '']">{{
             node.label
           }}</span>
-        </div>
+          </div>
+        </template>
       </el-tree>
     </div>
     <div class="contain">

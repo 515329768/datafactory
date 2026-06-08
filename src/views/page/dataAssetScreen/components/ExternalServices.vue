@@ -82,18 +82,18 @@ export default {
         display: block;
         width: 72px;
         height: 63px;
-        background: url('~@/assets/dataAssetScreen/images/kx.png') no-repeat;
+        background: url('@/assets/dataAssetScreen/images/kx.png') no-repeat;
         margin-right: 16px;
       }
       .wan {
-        background: url('~@/assets/dataAssetScreen/images/wan.png') no-repeat;
+        background: url('@/assets/dataAssetScreen/images/wan.png') no-repeat;
       }
       .services-title {
         display: block;
         width: 99px;
         height: 17px;
         line-height: 17px;
-        background: url('~@/assets/dataAssetScreen/images/servicesTitle.png')
+        background: url('@/assets/dataAssetScreen/images/servicesTitle.png')
           no-repeat;
         .text {
           font-family: MicrosoftYaHei-Bold;

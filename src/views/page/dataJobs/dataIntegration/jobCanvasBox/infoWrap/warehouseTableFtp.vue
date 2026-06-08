@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       title="数据信息"
-      :visible.sync="isShow"
+      v-model="isShow"
       width="700px"
       top="5vh"
       @close="closeDialog"
@@ -126,7 +126,7 @@
         width="600px"
         append-to-body
         @close="closeFileDialog"
-        :visible.sync="fileDialogVisible"
+        v-model="fileDialogVisible"
         :close-on-click-modal="false"
       >
         <div class="file-list" v-loading="loadingFileList">
@@ -134,9 +134,9 @@
             {{ item }}
           </p>
         </div>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button size="small" @click="closeFileDialog()">关 闭</el-button>
-        </div>
+        </div></template>
       </el-dialog>
     </el-dialog>
   </div>
@@ -548,7 +548,7 @@ export default {
       display: inline-block;
       width: 14px;
       height: 16px;
-      background: url(~@/assets/image/icon-file-selected.png) center no-repeat;
+      background: url(@/assets/image/icon-file-selected.png) center no-repeat;
       background-size: 100% 100%;
     }
   }
@@ -573,7 +573,7 @@ export default {
   .el-icon-row-add {
     width: 24px;
     height: 24px;
-    background: url(~@/assets/image/icon-row-add.png) center center no-repeat;
+    background: url(@/assets/image/icon-row-add.png) center center no-repeat;
     cursor: pointer;
     position: absolute;
     right: 10px;
@@ -582,7 +582,7 @@ export default {
   .el-icon-row-delete {
     width: 24px;
     height: 24px;
-    background: url(~@/assets/image/icon-row-delete.png) center center no-repeat;
+    background: url(@/assets/image/icon-row-delete.png) center center no-repeat;
     cursor: pointer;
     position: absolute;
     right: 10px;

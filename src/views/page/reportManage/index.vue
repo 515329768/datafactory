@@ -49,7 +49,8 @@
           :highlight-current="true"
           @node-click="handleNodeClick"
         >
-          <div slot-scope="{ node }" class="tree-content">
+          <template #default="{ node }">
+            <div class="tree-content">
             <img
               v-if="node.level == 1"
               src="@/assets/image/icon-datacenter.png"
@@ -60,7 +61,8 @@
               :class="['tree-text', node.level == 2 ? 'second-text' : '']"
               >{{ node.label }}</span
             >
-          </div>
+            </div>
+          </template>
         </el-tree>
       </div>
     </div>

@@ -40,7 +40,7 @@
           <div class="my-dialog">
             <el-dialog
               :title="title"
-              :visible.sync="dialogFormVisible"
+              v-model="dialogFormVisible"
               :close-on-click-modal="false"
               style="width: 700px; margin: 0px auto"
             >
@@ -74,7 +74,7 @@
                   </el-radio-group>
                 </el-form-item>
               </el-form>
-              <div slot="footer" class="dialog-footer">
+              <template #footer><div class="dialog-footer">
                 <el-button class="footer-btn" @click="cancelDialog"
                   >取 消</el-button
                 >
@@ -84,7 +84,7 @@
                   @click="exportTableOrganizationList"
                   >导 出
                 </el-button>
-              </div>
+              </div></template>
             </el-dialog>
           </div>
         </div>
@@ -107,7 +107,7 @@
               min-width="130"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span>{{
                   scope.row.primaryClassifyCh == null
                     ? '未知'
@@ -125,7 +125,7 @@
               :column-key="'secondaryClassifyCh'"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span class="my-pointer" @click="viewForm(scope.row)">{{
                   scope.row.secondaryClassifyCh == null
                     ? '未知'
@@ -239,14 +239,14 @@
               label="统计日期"
             ></el-table-column>
             <el-table-column prop="" min-width="80" align="center" label="详情">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon class="viewFormButton"><el-icon-view /></el-icon>
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -269,6 +269,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { View as ElIconView } from '@element-plus/icons'
 import searchMenu from '../components/searchMenu/index'
 import BaseUrl from '@/utils/baseUrl'
@@ -349,6 +350,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     resizeBoxWidthFn(e) {
       document.onselectstart = function () {
         return false

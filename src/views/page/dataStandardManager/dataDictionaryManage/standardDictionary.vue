@@ -11,11 +11,9 @@
           :prefix-icon="ElIconSearch"
           style="width: 180px"
         ></el-input>
-        <i
-          :class="['el-icon-plus', { 'disabled-cursor': disabledAdd }]"
+        <el-icon :class="{ 'disabled-cursor': disabledAdd }"
           title="新增字典"
-          @click="addDictionary"
-        ></i>
+          @click="addDictionary"><Plus /></el-icon>
       </div>
       <el-tree
         ref="nodeTree"
@@ -30,7 +28,8 @@
         :check-on-click-node="true"
         :expand-on-click-node="false"
       >
-        <div slot-scope="{ node }" :title="node.label" class="tree-content">
+        <template #default="{ node }">
+          <div :title="node.label" class="tree-content">
           <img
             v-if="node.level == 1"
             src="@/assets/image/icon-datacenter.png"
@@ -40,7 +39,8 @@
           <span :class="['tree-text', node.level == 2 ? 'second-text' : '']">{{
             node.label
           }}</span>
-        </div>
+          </div>
+        </template>
       </el-tree>
     </div>
 
@@ -232,14 +232,14 @@
     <div class="dictionary-content" v-if="!showContent">
       <el-empty
         :image-size="500"
-        :image="require(`@/assets/image/nocard.png`)"
+        :image="getImageUrl('@/assets/image/nocard.png')"
       ></el-empty>
     </div>
 
     <!-- 新增/编辑代码 -->
     <el-dialog
       :title="dialogTitle"
-      :visible.sync="dialogVisible"
+      v-model="dialogVisible"
       :close-on-click-modal="false"
       @close="closeDialogVisible"
       width="700px"
@@ -328,18 +328,18 @@
           </el-col>
         </el-row>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialogVisible">取 消</el-button>
         <el-button type="primary" @click="submitForm('dialogForm')"
           >保 存</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!--导入-->
     <el-dialog
       title="导入设置"
-      :visible.sync="importDialogVisible"
+      v-model="importDialogVisible"
       :close-on-click-modal="false"
       width="560px"
     >
@@ -365,19 +365,20 @@
           >模板下载</el-button
         >
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="cancelImportDialog"
           >取 消</el-button
         >
         <el-button class="footer-btn-submit" type="primary" @click="uploadFile"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import BaseUrl from '@/utils/baseUrl'
 import {
@@ -505,6 +506,7 @@ export default {
     this.getTreeData()
   },
   methods: {
+    getImageUrl,
     searchTree() {
       this.getTreeData()
     },
@@ -764,7 +766,7 @@ export default {
                 let row = { ...this.dialogForm }
                 row.codeValId = codeValIdModalBack.trim()
                 row.codeId = this.elementCodeForm.codeId
-                this.$set(this.elementConfigData, index, row)
+                this.elementConfigData[index] = row
               }
             })
           } else {
@@ -930,7 +932,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

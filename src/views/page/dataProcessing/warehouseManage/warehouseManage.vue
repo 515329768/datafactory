@@ -66,7 +66,7 @@
           show-overflow-tooltip
           width="160px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox
               v-model="scope.row.importFlag"
               :true-label="1"
@@ -75,7 +75,7 @@
           </template>
         </el-table-column>
         <el-table-column label="操作" width="200" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-link
               :type="scope.row.importFlag ? 'primary' : 'info'"
               :underline="false"
@@ -92,10 +92,10 @@
             >
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -117,6 +117,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import SimpleSearch from '@/components/commons/simplesearch'
 import warehouseTactics from './warehouseTactics'
 import fieldInfo from './fieldInfo'
@@ -169,6 +170,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     isTactics(val) {
       let arr = [5, 12, 4, 1, 15, 16] // 'huawei-hive', 'cdh-hive', 'hbase', 'odps', 'mq', 'redis'
       return (

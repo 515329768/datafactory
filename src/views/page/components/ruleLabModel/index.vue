@@ -90,7 +90,7 @@
         >
         </el-table-column>
         <el-table-column prop="rule" label="检测规则" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-form-item
               :prop="'assessData.' + scope.$index + '.rule'"
               :rules="formRules.rule"
@@ -107,7 +107,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="memo" label="描述" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-form-item
               :prop="'assessData.' + scope.$index + '.memo'"
               :rules="formRules.rulememo"

@@ -59,7 +59,7 @@ export default {
     margin-top: 1.875rem;
     width: 26rem;
     height: 11rem;
-    background: url('~@/assets/dataAssetScreen/images/dataReconciliationBg.png')
+    background: url('@/assets/dataAssetScreen/images/dataReconciliationBg.png')
       no-repeat;
     background-size: contain;
     .reconciliation-box {

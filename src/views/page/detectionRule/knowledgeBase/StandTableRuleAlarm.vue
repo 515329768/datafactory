@@ -216,7 +216,7 @@ export default {
   created() {},
   methods: {
     acceptFromTop() {
-      this.$bus.$on('alarmId', (dataId) => {
+      this.$bus.on('alarmId', (dataId) => {
         this.alarmId = dataId
         this.getSetting()
       })
@@ -352,7 +352,7 @@ export default {
     this.acceptFromTop()
   },
   beforeDestroy() {
-    this.$bus.$off('alarmId')
+    this.$bus.off('alarmId')
   },
 }
 </script>

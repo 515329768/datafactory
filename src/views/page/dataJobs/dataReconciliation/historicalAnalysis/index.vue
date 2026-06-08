@@ -47,7 +47,7 @@
               column-key="updateResult"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span v-if="scope.row.updateResult !== '异常'">{{
                   scope.row.updateResult
                 }}</span>
@@ -55,7 +55,7 @@
                   <div class="tips-div">
                     {{ scope.row.updateResultDescribe }}
                   </div>
-                  <div slot="reference">
+                  <template #reference><div>
                     <div
                       class="update-text"
                       :class="[
@@ -65,7 +65,7 @@
                     >
                       {{ scope.row.updateResult }}
                     </div>
-                  </div>
+                  </div></template>
                 </el-popover>
               </template>
             </el-table-column>
@@ -80,7 +80,7 @@
               show-overflow-tooltip
             ></el-table-column>
           </template>
-          <template slot="empty">
+          <template #empty>
             <el-empty :image-size="300" :image="emptyImage"></el-empty>
           </template>
         </el-table>
@@ -90,6 +90,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import echarts from '@/plugins/echarts'
 import { queryHistoryStatInfo } from '@/api/deliveryMonitoring'
 import { HistoryTableColumns, DayOptions } from './config'
@@ -108,7 +109,7 @@ export default {
       dateArr: [],
       pushDataArr: [],
       receiverArr: [],
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       query: {},
     }
   },

@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>清洗算子</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -70,7 +70,7 @@
                     width="80px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.conditionLogicalId`"
                         :rules="[
@@ -95,7 +95,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="(" prop="openParen" width="75px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         v-model="scope.row.openParen"
                         size="mini"
@@ -112,7 +112,7 @@
                     width="120px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.filterField`"
                         :rules="[
@@ -145,7 +145,7 @@
                     width="120px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.filterRuleId`"
                         :rules="[
@@ -174,7 +174,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="过滤内容" prop="filterContent">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.filterContent`"
                         :rules="[
@@ -219,7 +219,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label=")" prop="closeParen" width="75px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         v-model="scope.row.closeParen"
                         size="mini"
@@ -231,7 +231,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="80px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <img
                         v-if="filterRuleData.data.length != 1"
                         @click="removefilter(scope.$index)"
@@ -353,7 +353,7 @@
                     min-width="130px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.unifyField`"
                         :rules="[
@@ -389,7 +389,7 @@
                     prop="dependentField"
                     min-width="130px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         v-model="scope.row.dependentField"
                         size="mini"
@@ -411,7 +411,7 @@
                     width="110px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.invalidHandleType`"
                         :rules="[
@@ -443,7 +443,7 @@
                     min-width="130px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.precision`"
                         :rules="[
@@ -472,7 +472,7 @@
                     min-width="130px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.assignedValue`"
                         :rules="[
@@ -497,7 +497,7 @@
                     min-width="130px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.assignedValue`"
                         :rules="[
@@ -522,7 +522,7 @@
                     min-width="110px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.assignedValue`"
                         :rules="[
@@ -544,7 +544,7 @@
                     prop="replaceValue"
                     min-width="110px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.replaceValue`"
                         :inline-message="true"
@@ -562,7 +562,7 @@
                     min-width="130px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.assignedValue`"
                         :rules="[
@@ -587,7 +587,7 @@
                     min-width="110px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.startPos`"
                         :rules="[
@@ -614,7 +614,7 @@
                     prop="cutLen"
                     min-width="110px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.cutLen`"
                         :inline-message="true"
@@ -637,7 +637,7 @@
                     min-width="120px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.assignedValue`"
                         :rules="[
@@ -659,7 +659,7 @@
                     prop="replaceValue"
                     min-width="110px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.replaceValue`"
                         :inline-message="true"
@@ -675,7 +675,7 @@
                     min-width="100px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.outPattern`"
                         :rules="[
@@ -706,7 +706,7 @@
                     min-width="140px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         ref="outFieldItem"
                         :prop="`data.${scope.$index}.outField`"
@@ -745,7 +745,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="80px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <img
                         v-if="unifyRuleData.data.length != 1"
                         @click="removeUnify(scope.$index)"
@@ -1052,11 +1052,7 @@ export default {
                 (item) => item.id == 'filterRuleConfig'
               )
               if (data.length > 0) {
-                this.$set(
-                  this.filterRuleData,
-                  'data',
-                  data[0].value.filterRules || []
-                )
+                this.filterRuleData.data = data[0].value.filterRules || []
               }
             }
             // 回显格转规则tab数据
@@ -1065,11 +1061,7 @@ export default {
                 (item) => item.id == 'unifyRuleConfig'
               )
               if (data.length > 0) {
-                this.$set(
-                  this.unifyRuleData,
-                  'data',
-                  data[0].value.unifyRules || []
-                )
+                this.unifyRuleData.data = data[0].value.unifyRules || []
               }
             }
             // 回显去重规则tab数据
@@ -1142,9 +1134,9 @@ export default {
       this.md5DependentFieldData.forEach((item) => {
         if (item.fieldName == row.fieldName) {
           if (row.isSelect) {
-            this.$set(item, 'isSelect', false)
+            item.isSelect = false
           } else {
-            this.$set(item, 'isSelect', true)
+            item.isSelect = true
           }
         }
       })
@@ -1152,9 +1144,9 @@ export default {
     handleSelectAllMD5(selection) {
       this.md5DependentFieldData.forEach((item) => {
         if (selection.length == 0) {
-          this.$set(item, 'isSelect', false)
+          item.isSelect = false
         } else {
-          this.$set(item, 'isSelect', true)
+          item.isSelect = true
         }
       })
     },
@@ -1162,7 +1154,7 @@ export default {
     // 格转字段change时 若输出方式为 “覆盖” 直接回填格转字段的值
     unifyFieldChange(val, item) {
       if (item.outPattern == '覆盖') {
-        this.$set(item, 'outField', item.unifyField)
+        item.outField = item.unifyField
       }
     },
     // 格转输出方式change
@@ -1172,7 +1164,7 @@ export default {
         this.$refs['outFieldItem'].resetField()
         // 覆盖时要回填格转字段值
         if (val == '覆盖') {
-          this.$set(item, 'outField', item.unifyField)
+          item.outField = item.unifyField
         }
       })
     },

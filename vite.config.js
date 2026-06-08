@@ -6,7 +6,7 @@ import path from 'path'
 import fs from 'fs'
 
 export default defineConfig(({ mode }) => {
-  const backendUrl = process.env.VITE_BACKEND_URL || 'http://localhost:8080'
+  const backendUrl = process.env.VITE_BACKEND_URL || 'http://172.18.60.91:2889'
 
   return {
     plugins: [
@@ -58,6 +58,7 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),
+        'vue': 'vue/dist/vue.esm-bundler.js',
         '@element-plus/icons': '@element-plus/icons-vue',
         'vue-search-highlight': 'vue-search-highlight/dist/vue-search-highlight.common.js',
       },
@@ -69,6 +70,7 @@ export default defineConfig(({ mode }) => {
           api: 'modern-compiler',
           silenceDeprecations: ['import'],
           loadPaths: [path.resolve(__dirname)],
+          additionalData: `@use "@/styles/variables.scss" as *;\n@use "@/styles/mixin.scss" as *;\n`,
         },
       },
     },

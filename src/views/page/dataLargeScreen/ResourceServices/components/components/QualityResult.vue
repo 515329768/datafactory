@@ -290,7 +290,7 @@ export default {
     text-align: center;
     margin: 0;
     padding: 0 0 0.083333rem 0;
-    background: url(~@/assets/bigscreen_images/third-title.png) no-repeat center
+    background: url(@/assets/bigscreen_images/third-title.png) no-repeat center
       bottom;
     font-weight: normal;
   }

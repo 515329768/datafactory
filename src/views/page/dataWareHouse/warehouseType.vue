@@ -26,6 +26,7 @@ import BaseUrl from '@/utils/baseUrl'
 
 export default {
   name: 'warehouseType',
+  emits: ['nextStep'],
   data() {
     return {
       localResType: [],

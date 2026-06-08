@@ -169,7 +169,7 @@
             >
             </el-table-column>
             <el-table-column align="center" label="数据对账">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="dateReconcileationClick(scope.row)"
                   class="check-bill"
@@ -177,7 +177,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="更新">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon style="font-size: 18px"><el-icon-loading /></el-icon>
                 <i
                   @click="accessRefreshRow(scope.row)"
@@ -186,17 +186,17 @@
               </template>
             </el-table-column>
             <el-table-column min-width="130" align="center" label="服务器状况">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="accessFullMessageClick(scope.row)"
                   class="join-up"
                 ></i>
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -286,7 +286,7 @@
             >
             </el-table-column>
             <el-table-column align="center" label="数据对账">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="dateReconcileationClick(scope.row)"
                   class="check-bill"
@@ -294,7 +294,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="更新">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon><el-icon-loading /></el-icon>
                 <i
                   @click="standardizationRefreshRow(scope.row)"
@@ -303,17 +303,17 @@
               </template>
             </el-table-column>
             <el-table-column min-width="130" align="center" label="服务器状况">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="standardizationFullMessageClick(scope.row)"
                   class="join-up"
                 ></i>
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -411,7 +411,7 @@
             >
             </el-table-column>
             <el-table-column align="center" label="数据对账">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="dateReconcileationClick(scope.row)"
                   class="check-bill"
@@ -419,7 +419,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="更新">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon style="font-size: 18px"><el-icon-loading /></el-icon>
                 <i
                   @click="storageRefreshRow(scope.row)"
@@ -428,7 +428,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" min-width="130" label="服务器状况">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="storageFullMessageClick(scope.row)"
                   class="join-up"
@@ -436,12 +436,12 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="异常数据">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <img
                   v-if="
                     scope.row.tableNameEn != null && scope.row.tableNameEn != ''
                   "
-                  src="~@/assets/image/icon-view.png"
+                  src="@/assets/image/icon-view.png"
                   style="
                     vertical-align: middle;
                     margin-bottom: 2px;
@@ -451,15 +451,15 @@
                 />
                 <img
                   v-else
-                  src="~@/assets/image/icon-view-gray.png"
+                  src="@/assets/image/icon-view-gray.png"
                   style="vertical-align: middle; margin-bottom: 2px"
                 />
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -557,7 +557,7 @@
             >
             </el-table-column>
             <el-table-column align="center" label="数据对账">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="dateReconcileationClick(scope.row)"
                   class="check-bill"
@@ -565,7 +565,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="更新">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon style="font-size: 18px"><el-icon-loading /></el-icon>
                 <i
                   @click="standardizationRefreshRow(scope.row)"
@@ -574,17 +574,17 @@
               </template>
             </el-table-column>
             <el-table-column align="center" min-width="130" label="服务器状况">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="standardizationFullMessageClick(scope.row)"
                   class="join-up"
                 ></i>
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -659,10 +659,10 @@
               label="分发去向"
             >
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -681,13 +681,14 @@
       </div>
     </div>
     <!-- 服务器状况-->
-    <el-dialog :title="title" :visible.sync="dialogFormVisible" width="80%">
+    <el-dialog :title="title" v-model="dialogFormVisible" width="80%">
       <joinupSystem ref="joinupSystem"></joinupSystem>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Loading as ElIconLoading,
   Search as ElIconSearch,
@@ -895,6 +896,7 @@ export default {
     dateUpdate: 'dateChanged',
   },
   methods: {
+    getImageUrl,
     // 日期格式调整为yyyy-MM-dd
     dateFormat(row, column) {
       var date = row[column.property]
@@ -2335,9 +2337,9 @@ export default {
             height: 80px;
             top: 85px;
             left: 0;
-            background: url(~@/assets/image/link/wbsjl.png) no-repeat;
+            background: url(@/assets/image/link/wbsjl.png) no-repeat;
             &.active {
-              background: url(~@/assets/image/link/wbsjl-a.png) no-repeat;
+              background: url(@/assets/image/link/wbsjl-a.png) no-repeat;
             }
           }
           &.jion-up {
@@ -2345,31 +2347,31 @@ export default {
             height: 80px;
             top: 85px;
             left: 140px;
-            background: url(~@/assets/image/link/jieru.png) no-repeat;
+            background: url(@/assets/image/link/jieru.png) no-repeat;
             cursor: pointer;
             i {
               top: -20px;
               left: 55px;
             }
             &:before {
-              content: url(~@/assets/image/link/rightarrow.png);
+              content: url(@/assets/image/link/rightarrow.png);
               position: relative;
               left: -65px;
               top: 26px;
             }
             &:after {
-              content: url(~@/assets/image/link/rightarrow.png);
+              content: url(@/assets/image/link/rightarrow.png);
               position: relative;
               left: 70px;
               top: -10px;
             }
             &.active {
-              background: url(~@/assets/image/link/jieru-a.png) no-repeat;
+              background: url(@/assets/image/link/jieru-a.png) no-repeat;
               &:before {
-                content: url(~@/assets/image/link/rightarrow-a.png);
+                content: url(@/assets/image/link/rightarrow-a.png);
               }
               &:after {
-                content: url(~@/assets/image/link/rightarrow-a.png);
+                content: url(@/assets/image/link/rightarrow-a.png);
               }
             }
           }
@@ -2378,9 +2380,9 @@ export default {
             height: 80px;
             top: 85px;
             left: 275px;
-            background: url(~@/assets/image/link/wenjia.png) no-repeat;
+            background: url(@/assets/image/link/wenjia.png) no-repeat;
             &.active {
-              background: url(~@/assets/image/link/wenjia-a.png) no-repeat;
+              background: url(@/assets/image/link/wenjia-a.png) no-repeat;
             }
           }
           &.net-border {
@@ -2388,15 +2390,15 @@ export default {
             height: 118px;
             top: 65px;
             left: 395px;
-            background: url(~@/assets/image/link/wlbj.png) no-repeat;
+            background: url(@/assets/image/link/wlbj.png) no-repeat;
             &:before {
-              content: url(~@/assets/image/link/rightarrow1.png);
+              content: url(@/assets/image/link/rightarrow1.png);
               position: relative;
               left: -45px;
               top: 47px;
             }
             &:after {
-              content: url(~@/assets/image/link/rightarrow1.png);
+              content: url(@/assets/image/link/rightarrow1.png);
               position: relative;
               left: 45px;
               top: 29px;
@@ -2407,9 +2409,9 @@ export default {
             height: 80px;
             top: 85px;
             left: 490px;
-            background: url(~@/assets/image/link/wenjia.png) no-repeat;
+            background: url(@/assets/image/link/wenjia.png) no-repeat;
             &.active {
-              background: url(~@/assets/image/link/wenjia-a.png) no-repeat;
+              background: url(@/assets/image/link/wenjia-a.png) no-repeat;
             }
           }
           &.normalizing {
@@ -2417,31 +2419,31 @@ export default {
             height: 80px;
             top: 85px;
             left: 645px;
-            background: url(~@/assets/image/link/bzh.png) no-repeat;
+            background: url(@/assets/image/link/bzh.png) no-repeat;
             cursor: pointer;
             i {
               top: -17px;
               left: 50px;
             }
             &:before {
-              content: url(~@/assets/image/link/rightarrow.png);
+              content: url(@/assets/image/link/rightarrow.png);
               position: relative;
               left: -70px;
               top: 26px;
             }
             &:after {
-              content: url(~@/assets/image/link/rightarrow1.png);
+              content: url(@/assets/image/link/rightarrow1.png);
               position: relative;
               left: 60px;
               top: 9px;
             }
             &.active {
-              background: url(~@/assets/image/link/bzh-a.png) no-repeat;
+              background: url(@/assets/image/link/bzh-a.png) no-repeat;
               &:before {
-                content: url(~@/assets/image/link/rightarrow-a.png);
+                content: url(@/assets/image/link/rightarrow-a.png);
               }
               &:after {
-                content: url(~@/assets/image/link/rightarrow1-a.png);
+                content: url(@/assets/image/link/rightarrow1-a.png);
               }
             }
           }
@@ -2450,9 +2452,9 @@ export default {
             height: 80px;
             top: 85px;
             right: 0;
-            background: url(~@/assets/image/link/sjzx.png) no-repeat;
+            background: url(@/assets/image/link/sjzx.png) no-repeat;
             &.active {
-              background: url(~@/assets/image/link/sjzx-a.png) no-repeat;
+              background: url(@/assets/image/link/sjzx-a.png) no-repeat;
             }
           }
           &.warehousing {
@@ -2460,31 +2462,31 @@ export default {
             height: 80px;
             top: 0px;
             left: 645px;
-            background: url(~@/assets/image/link/ruku.png) no-repeat;
+            background: url(@/assets/image/link/ruku.png) no-repeat;
             cursor: pointer;
             i {
               top: -45px;
               left: 55px;
             }
             &:before {
-              content: url(~@/assets/image/link/turnarrow.png);
+              content: url(@/assets/image/link/turnarrow.png);
               position: relative;
               left: -120px;
               top: 26px;
             }
             &:after {
-              content: url(~@/assets/image/link/turnarrow1.png);
+              content: url(@/assets/image/link/turnarrow1.png);
               position: relative;
               left: 75px;
               top: -36px;
             }
             &.active {
-              background: url(~@/assets/image/link/ruku-a.png) no-repeat;
+              background: url(@/assets/image/link/ruku-a.png) no-repeat;
               &:before {
-                content: url(~@/assets/image/link/turnarrow-a.png);
+                content: url(@/assets/image/link/turnarrow-a.png);
               }
               &:after {
-                content: url(~@/assets/image/link/turnarrow1-a.png);
+                content: url(@/assets/image/link/turnarrow1-a.png);
               }
             }
           }
@@ -2493,7 +2495,7 @@ export default {
             height: 80px;
             top: 180px;
             left: 645px;
-            background: url(~@/assets/image/link/wbsjl.png) no-repeat;
+            background: url(@/assets/image/link/wbsjl.png) no-repeat;
             cursor: pointer;
             i {
               top: -25px;
@@ -2501,16 +2503,16 @@ export default {
             }
 
             &:after {
-              content: url(~@/assets/image/link/toparrow.png);
+              content: url(@/assets/image/link/toparrow.png);
               position: relative;
               left: 37px;
               top: -20px;
             }
             &.active {
-              background: url(~@/assets/image/link/wbsjl-a.png) no-repeat;
+              background: url(@/assets/image/link/wbsjl-a.png) no-repeat;
 
               &:after {
-                content: url(~@/assets/image/link/toparrow-a.png);
+                content: url(@/assets/image/link/toparrow-a.png);
               }
             }
           }
@@ -2535,21 +2537,21 @@ export default {
         display: inline-block;
         width: 18px;
         height: 18px;
-        background: url(~@/assets/image/sjdz.png) no-repeat center;
+        background: url(@/assets/image/sjdz.png) no-repeat center;
         cursor: pointer;
       }
       .refresh-bill {
         display: inline-block;
         width: 18px;
         height: 18px;
-        background: url(~@/assets/image/sx.png) no-repeat center;
+        background: url(@/assets/image/sx.png) no-repeat center;
         cursor: pointer;
       }
       .join-up {
         display: inline-block;
         width: 18px;
         height: 18px;
-        background: url(~@/assets/image/jrxtzk.png) no-repeat center;
+        background: url(@/assets/image/jrxtzk.png) no-repeat center;
         cursor: pointer;
       }
     }
@@ -2577,7 +2579,7 @@ export default {
   }
 }
 .marked {
-  background: url(~@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
+  background: url(@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
     no-repeat right top;
   background-size: 30%;
 }

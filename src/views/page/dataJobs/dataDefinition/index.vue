@@ -65,7 +65,7 @@
         show-overflow-tooltip
       ></el-table-column>
       <el-table-column align="center" label="数据标准定义" width="110px">
-        <template slot-scope="scope">
+        <template #default="scope">
           <span
             :class="[
               { textSpan: !disabledEdit, 'cursor-not-allow': disabledEdit },
@@ -76,7 +76,7 @@
         </template>
       </el-table-column>
       <el-table-column align="center" label="数据质量定义" width="110px">
-        <template slot-scope="scope">
+        <template #default="scope">
           <span
             :class="[
               { textSpan: !disabledEdit, 'cursor-not-allow': disabledEdit },
@@ -92,10 +92,10 @@
         label="发布时间"
         width="160px"
       ></el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -114,6 +114,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { searchDataDefinitionTable } from '@/api/dataDefinition/dataDefinition'
 export default {
@@ -172,6 +173,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     searchHandle(val) {
       if (this.disabledQuery) {
         return

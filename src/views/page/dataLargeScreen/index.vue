@@ -13,7 +13,7 @@
       </header>
       <section class="mainbox">
         <swiper style="width: 21.8rem; height: 13.5rem" :options="swiperOption">
-          <swiper-slide>
+          <SwiperSlide>
             <div class="slide-item" style="margin-top: 1.833333rem">
               <div class="item left">
                 <DataAccess :intervalTime="intervalTime" />
@@ -25,8 +25,8 @@
                 <DataProcessing :intervalTime="intervalTime" />
               </div>
             </div>
-          </swiper-slide>
-          <swiper-slide>
+          </SwiperSlide>
+          <SwiperSlide>
             <div class="slide-item" style="margin-top: 1.53rem">
               <div class="list">
                 <DataOrganization :intervalTime="intervalTime" />
@@ -38,8 +38,8 @@
                 <DataServices :intervalTime="intervalTimeMin" />
               </div>
             </div>
-          </swiper-slide>
-          <div class="swiper-pagination" slot="pagination"></div>
+          </SwiperSlide>
+          <template #pagination><div class="swiper-pagination"></div></template>
         </swiper>
       </section>
     </div>
@@ -56,6 +56,8 @@ import DataCenter from "./DataCenter";
 import DataOrganization from "./DataOrganization";
 import ResourceServices from "./ResourceServices";
 import DataServices from "./DataServices";
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 
 export default {
   name: "dataBigScreen",
@@ -66,6 +68,8 @@ export default {
     DataOrganization,
     ResourceServices,
     DataServices,
+    Swiper,
+    SwiperSlide,
   },
   data() {
     return {
@@ -178,7 +182,7 @@ export default {
         height: 3.9375rem;
         margin: 0 auto;
         display: block;
-        background: url(~@/assets/bigscreen_images/head-title-bg.png) no-repeat
+        background: url(@/assets/bigscreen_images/head-title-bg.png) no-repeat
           top center;
         background-size: 100% 100%;
         line-height: 1rem;

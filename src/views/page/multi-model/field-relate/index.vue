@@ -114,10 +114,10 @@
           prop="constValue"
           label="固定值"
         ></el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -136,6 +136,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import mixinPage from '../mixins/pagination.vue'
 import { mixin } from '../mixins/pagination.js'
@@ -212,6 +213,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     goEdit() {
       this.$router.push({
         name: 'createFieldMap',

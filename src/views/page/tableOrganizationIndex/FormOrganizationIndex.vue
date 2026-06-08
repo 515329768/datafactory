@@ -33,7 +33,7 @@
                     :name="item.value"
                     :lazy="true"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :indeterminate="storageIndeterminate[index]"
                         style="margin-right: 5px"
@@ -43,21 +43,18 @@
                       >
                       </el-checkbox>
                       {{ item.label }}
-                      <i
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
-                        @click="
+                      <el-icon @click="
                           tabStorageShow(
                             $event,
                             index,
                             storageLocationPrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
 
                     <transition name="fade" appear>
                       <el-checkbox-group
@@ -123,7 +120,7 @@
                     :name="item.value"
                     :lazy="true"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :readonly="loading"
                         :indeterminate="organizationIndeterminate[index]"
@@ -134,22 +131,20 @@
                         "
                       ></el-checkbox>
                       {{ item.label }}
-                      <i
-                        v-show="allOrganizationClassify[index].length !== 0"
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
+                      <el-icon v-show="allOrganizationClassify[index].length !== 0"
+                        
                         @click="
                           tabOrganizationShow(
                             $event,
                             index,
                             dataOrganizationPrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
 
                     <!-- 含三级 -->
                     <el-tabs
@@ -176,7 +171,7 @@
                         :lazy="true"
                         style=""
                       >
-                        <span slot="label">
+                        <template #label><span>
                           <el-checkbox
                             :readonly="loading"
                             :indeterminate="secondItem.indeterminate"
@@ -193,25 +188,23 @@
                           >
                           </el-checkbox>
                           {{ secondItem.label }}
-                          <i
-                            v-show="
+                          <el-icon v-show="
                               dataOrganizationSecondaryClassifyList[secondIndex]
                                 .children !== undefined
                             "
-                            :class="[
-                              secondItem.classShow
-                                ? 'el-icon-arrow-down'
-                                : 'el-icon-arrow-up',
-                            ]"
+                            
                             @click="
                               tabOrganizationShowSecond(
                                 $event,
                                 index,
                                 dataOrganizationSecondaryClassifyList
                               )
-                            "
-                          ></i>
-                        </span>
+                            "><component :is="[
+                              secondItem.classShow
+                                ? 'el-icon-arrow-down'
+                                : 'el-icon-arrow-up',
+                            ]" /></el-icon>
+                        </span></template>
                         <transition name="fade" appear>
                           <el-checkbox-group
                             :readonly="loading"
@@ -312,7 +305,7 @@
                       :name="item.value"
                       :lazy="true"
                     >
-                      <span slot="label">
+                      <template #label><span>
                         <el-checkbox
                           :readonly="loading"
                           :indeterminate="sourceIndeterminate[index]"
@@ -321,22 +314,20 @@
                           @change="sourceAllChange($event, index, item.label)"
                         ></el-checkbox>
                         {{ item.label }}
-                        <i
-                          v-show="allSourceClassify[index].length !== 0"
-                          :class="[
-                            item.classShow
-                              ? 'el-icon-arrow-down'
-                              : 'el-icon-arrow-up',
-                          ]"
+                        <el-icon v-show="allSourceClassify[index].length !== 0"
+                          
                           @click="
                             tabSourceShow(
                               $event,
                               index,
                               dataSourcePrimaryClassifyList
                             )
-                          "
-                        ></i>
-                      </span>
+                          "><component :is="[
+                            item.classShow
+                              ? 'el-icon-arrow-down'
+                              : 'el-icon-arrow-up',
+                          ]" /></el-icon>
+                      </span></template>
                       <transition name="fade" appear>
                         <el-checkbox-group
                           :readonly="loading"
@@ -574,7 +565,7 @@
                     :name="item.value"
                     :lazy="true"
                   >
-                    <span slot="label">
+                    <template #label><span>
                       <el-checkbox
                         :indeterminate="labelIndeterminate[index]"
                         style="margin-right: 5px"
@@ -583,21 +574,18 @@
                       >
                       </el-checkbox>
                       {{ item.label
-                      }}<i
-                        :class="[
-                          item.classShow
-                            ? 'el-icon-arrow-down'
-                            : 'el-icon-arrow-up',
-                        ]"
-                        @click="
+                      }}<el-icon @click="
                           tabLabelShow(
                             $event,
                             index,
                             dataLabelPrimaryClassifyList
                           )
-                        "
-                      ></i>
-                    </span>
+                        "><component :is="[
+                          item.classShow
+                            ? 'el-icon-arrow-down'
+                            : 'el-icon-arrow-up',
+                        ]" /></el-icon>
+                    </span></template>
                     <transition name="fade" appear>
                       <el-checkbox-group
                         v-model="labelClassify[index]"
@@ -763,13 +751,12 @@
                   {{ item.label }}
                 </el-checkbox>
               </el-checkbox-group>
-              <el-button
-                plain
-                size="small"
-                slot="reference"
-                :icon="ElIconSetting"
-                style="width: 70px"
-              ></el-button>
+              <template #reference><el-button
+ plain
+ size="small"
+ :icon="ElIconSetting"
+ style="width: 70px"
+></el-button></template>
             </el-popover>
           </el-col>
         </el-row>
@@ -777,7 +764,7 @@
 
       <el-dialog
         title="资产高级查询条件设置"
-        :visible.sync="termSettingVisible"
+        v-model="termSettingVisible"
         :close-on-click-modal="false"
         width="900px"
         class="high-dialog"
@@ -787,7 +774,7 @@
           @termSetting="getTermSetting"
           @closeDialog="termSettingVisible = false"
         ></TableAdvancedTermSetting>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button class="footer-btn" @click="cancelSettingDialog"
             >取 消</el-button
           >
@@ -797,13 +784,13 @@
             @click="confirmTerms"
             >确定</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
 
       <div class="my-dialog">
         <el-dialog
           :title="title"
-          :visible.sync="dialogFormVisible"
+          v-model="dialogFormVisible"
           :close-on-click-modal="false"
           style="width: 700px; margin: 0px auto"
         >
@@ -824,7 +811,7 @@
               </el-radio-group>
             </el-form-item>
           </el-form>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <el-button
               class="footer-btn-submit"
               type="primary"
@@ -834,13 +821,13 @@
             <el-button class="footer-btn" @click="cancelDialog"
               >取 消</el-button
             >
-          </div>
+          </div></template>
         </el-dialog>
       </div>
       <div class="my-dialog">
         <el-dialog
           title="审批页面"
-          :visible.sync="approveVisible"
+          v-model="approveVisible"
           style="width: 800px; margin: 0px auto"
           :close-on-click-modal="false"
         >
@@ -865,7 +852,6 @@
           "
           v-loading="loading"
           element-loading-text="拼命加载中"
-          element-loading-spinner="el-icon-loading"
           element-loading-background="rgba(0, 0, 0, 0.1)"
           :data="tableData"
           @filter-change="filterMethod"
@@ -899,7 +885,7 @@
             show-overflow-tooltip
             key="name"
           >
-            <template slot-scope="scope" fixed="left">
+            <template #default="scope" fixed="left">
               <span
                 :class="{ 'my-pointer': !disabledQuery }"
                 @click="viewDetail(scope.row)"
@@ -1135,47 +1121,47 @@
             label="操作"
             min-width="140"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div class="blue-box">
-                <i
-                  title="注册"
+                <el-icon
                   :class="[
-                    'el-icon-edit my-icon',
+                    'my-icon',
                     { 'cursor-not-allow': disabledEdit },
                   ]"
+                  title="注册"
                   @click="registerNew(scope.row)"
-                ></i>
-                <i
+                ><el-icon-edit /></el-icon>
+                <el-icon
                   :class="[
-                    'el-icon-tickets my-icon',
+                    'my-icon',
                     { 'cursor-not-allow': disabledQuery },
                   ]"
                   title="资产详情"
                   @click="viewDetail(scope.row)"
-                />
-                <i
+                ><el-icon-tickets /></el-icon>
+                <el-icon
                   :class="[
-                    'el-icon-share my-icon',
+                    'my-icon',
                     { 'cursor-not-allow': disabledQuery },
                   ]"
                   title="数据血缘"
                   @click="goToDataBloodLine(scope.row)"
-                />
-                <i
+                ><el-icon-share /></el-icon>
+                <el-icon
                   :class="[
-                    'el-icon-s-check my-icon',
+                    'my-icon',
                     { 'cursor-not-allow': disabledQuery },
                   ]"
                   title="质量检测"
                   @click="gotoQualityTest(scope.row)"
-                />
+                ><el-icon-s-check /></el-icon>
               </div>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -1197,6 +1183,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   DArrowLeft as ElIconDArrowLeft,
   DArrowRight as ElIconDArrowRight,
@@ -1515,6 +1502,7 @@ export default {
     }
   },
   methods: {
+    getImageUrl,
     headerDragend() {
       if (this.$refs.dataTable && this.$refs.dataTable.doLayout) {
         this.$refs.dataTable.doLayout()
@@ -1618,7 +1606,7 @@ export default {
       }
     },
     closeLifeCyclePopver(num) {
-      this.$set(this.lifeCyclePopverVisible, num, false)
+      this.lifeCyclePopverVisible[num] = false
     },
     updateLifeCycle(num, row) {
       const numberRegex = /^\d+$/
@@ -1632,8 +1620,8 @@ export default {
           tempLifeCycle.substr(0, 1) === '0'
         ) {
           tempLifeCycle = this.removeHeadZero(tempLifeCycle)
-          this.$set(this.lifeCycleVal, num, tempLifeCycle)
-          this.$set(this.lifeCyclePopverVisible, num, false)
+          this.lifeCycleVal[num] = tempLifeCycle
+          this.lifeCyclePopverVisible[num] = false
           if (tempLifeCycle === '0') {
             this.sendMessage('存储周期不可设置为0', 'warning')
             return
@@ -2367,7 +2355,7 @@ export default {
         this.dataOrganizationSecondaryClassifyList != null
       ) {
         this.dataOrganizationSecondaryClassifyList.forEach((secondItem) => {
-          this.$set(secondItem, 'selected', val)
+          secondItem.selected = val
           this.organizationAllChangeSecond(
             val,
             secondItem,
@@ -2468,8 +2456,8 @@ export default {
             }
           })
         }
-        this.$set(secondItem, 'indeterminate', false)
-        this.$set(secondItem, 'selected', true)
+        secondItem.indeterminate = false
+        secondItem.selected = true
       } else {
         this.classifyTags = this.classifyTags.filter((tagItem) => {
           if (tagItem == null) {
@@ -2946,9 +2934,9 @@ export default {
                   )
                     ? true
                     : false
-                  this.$set(v, 'indeterminate', isIndeterminate)
-                  this.$set(v, 'selected', false)
-                  this.$set(v, 'checkList', []) // 所选的三级数据
+                  v.indeterminate = isIndeterminate
+                  v.selected = false
+                  v.checkList = [] // 所选的三级数据
                 }
               })
 
@@ -3002,7 +2990,7 @@ export default {
               v.classShow = true
               v.indeterminate = false
             })
-            this.$set(arr, 'children', response.data || [])
+            arr.children = response.data || []
             console.log('三级数据===', response.data)
           })
           .catch((error) => {

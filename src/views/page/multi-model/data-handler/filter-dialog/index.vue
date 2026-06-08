@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       title="数据处理配置信息"
-      :visible.sync="isShow"
+      v-model="isShow"
       width="70vw"
       top="4vh"
       @close="closeDialog"
@@ -319,7 +319,7 @@
           </div>
         </div>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="closeDialog">取 消</el-button>
         <el-button
           class="footer-btn-submit"
@@ -327,7 +327,7 @@
           @click="confirmDialogFn"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

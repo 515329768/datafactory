@@ -16,12 +16,12 @@
             <el-table-column prop="sysId" label="平台名称"> </el-table-column>
             <el-table-column prop="sysHost" label="平台地址"> </el-table-column>
             <el-table-column align="right">
-              <template slot="header" slot-scope="scope">
+              <template #header="scope">
                 <el-button size="mini" @click="showFlowSystemForm()"
                   >新增
                 </el-button>
               </template>
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-button
                   size="mini"
                   @click="deleteFlowSystem(scope.$index, scope.row)"
@@ -34,7 +34,7 @@
       </div>
     </el-form>
 
-    <el-dialog title="新增加工系统" :visible.sync="flowSystemFormVisible">
+    <el-dialog title="新增加工系统" v-model="flowSystemFormVisible">
       <el-form
         class="sysConfigForm"
         :model="flowSystemForm"
@@ -80,14 +80,14 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <div slot="footer">
+      <template #footer><div>
         <el-button @click="hideFlowSystemForm()">取 消</el-button>
         <el-button
           type="primary"
           @click="confirmFlowSystem('flowSystemFormRef')"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

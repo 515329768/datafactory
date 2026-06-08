@@ -47,7 +47,8 @@
             :filter-node-method="filterNode"
             :loading="loading"
           >
-            <div slot-scope="{ node }" class="tree-content">
+            <template #default="{ node }">
+            <div class="tree-content">
               <img
                 v-if="node.level == 1"
                 src="@/assets/image/icon-datacenter.png"
@@ -71,11 +72,12 @@
                 style="margin-left: 10px"
               />
             </div>
+            </template>
           </el-tree>
           <div v-else class="no-tree">
             <el-empty
               :image-size="200"
-              :image="require(`@/assets/image/notree.png`)"
+              :image="getImageUrl('@/assets/image/notree.png')"
             ></el-empty>
           </div>
         </el-tab-pane>
@@ -85,6 +87,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import SearchInput from '@/components/SearchInp'
 import config from '@/assets/image/config.png'
@@ -131,6 +134,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     handleNodeClick(data) {
       if (this.codeName && data.codeName == this.codeName) {
         this.$emit('nodeClickData', { codeName: '' }, 1)

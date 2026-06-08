@@ -2,7 +2,8 @@
   <el-dialog
     class="enable-dialog"
     title="启用配置"
-    :visible.sync="visible"
+    :model-value="visible"
+    @update:model-value="$emit('update:visible', $event)"
     width="80%"
     @closed="closeDialog"
   >
@@ -78,7 +79,7 @@
             </el-table-column>
 
             <el-table-column prop="serviceStatus" label="运行状态" width="160">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span class="icon-radio-wrap"
                   ><i
                     class="icon-radio"
@@ -91,10 +92,10 @@
               </template>
             </el-table-column>
 
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -117,6 +118,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { pageSize, pageSizes } from '@/utils'
 import {
@@ -162,6 +164,7 @@ export default {
     this.queryTable()
   },
   methods: {
+    getImageUrl,
     restartFn() {
       if (this.multipleSelection.length === 0) {
         this.$message.success('请先选择节点')

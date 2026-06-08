@@ -59,7 +59,7 @@ export default {
     .alarm-item {
       width: 7.4375rem;
       height: 5.6875rem;
-      background: url('~@/assets/dataAssetScreen/images/alramItemBg.png')
+      background: url('@/assets/dataAssetScreen/images/alramItemBg.png')
         no-repeat;
       background-size: 100% 100%;
       text-align: center;

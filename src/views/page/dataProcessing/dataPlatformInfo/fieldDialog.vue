@@ -57,12 +57,12 @@
               align="center"
               width="80"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <div>{{ scope.row.require == 1 ? '必填' : '非必填' }}</div>
               </template>
             </el-table-column>
             <!-- <el-table-column prop="empty" label="是否空值" align="center" width="80px">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-checkbox
                     v-model="scope.row.empty"
                     :true-label="1"
@@ -77,7 +77,7 @@
               align="center"
               width="80px"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.output"
                   :true-label="1"
@@ -92,7 +92,7 @@
               align="center"
               width="160px"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <div style="display: flex; justify-content: space-around">
                   <el-button
                     type="text"
@@ -120,10 +120,10 @@
           </el-table>
         </div>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="closeDialog">取 消</el-button>
         <el-button type="primary" @click="submitForm">保 存</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -263,17 +263,17 @@ export default {
 
 <style lang="scss" scoped>
 .column-btn {
-  /*background-image: url("~@/assets/image/dataProcessing/edit.png");*/
-  background-image: url('~@/assets/image/dataProcessing/editactive.png');
+  /*background-image: url("@/assets/image/dataProcessing/edit.png");*/
+  background-image: url('@/assets/image/dataProcessing/editactive.png');
   /*&:hover {*/
-  /*  background-image: url("~@/assets/image/dataProcessing/editactive.png");*/
+  /*  background-image: url("@/assets/image/dataProcessing/editactive.png");*/
   /*}*/
 }
 .delete {
-  /*background-image: url("~@/assets/image/dataProcessing/delelte.png");*/
-  background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+  /*background-image: url("@/assets/image/dataProcessing/delelte.png");*/
+  background-image: url('@/assets/image/dataProcessing/delelteactive.png');
   /*&:hover {*/
-  /*  background-image: url("~@/assets/image/dataProcessing/delelteactive.png");*/
+  /*  background-image: url("@/assets/image/dataProcessing/delelteactive.png");*/
   /*}*/
 }
 .sort-leval {

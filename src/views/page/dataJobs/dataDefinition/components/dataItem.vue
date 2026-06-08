@@ -41,7 +41,7 @@
           min-width="120px"
         ></el-table-column>
         <el-table-column label="操作" width="120" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-button
               type="text"
               size="mini"
@@ -86,14 +86,14 @@
               ><el-icon-arrow-down
             /></el-icon>
           </el-button>
-          <el-dropdown-menu slot="dropdown">
+          <template #dropdown><el-dropdown-menu>
             <el-dropdown-item command="check">
               <el-button size="small" type="text">已建表信息</el-button>
             </el-dropdown-item>
             <el-dropdown-item command="delete">
               <el-button size="small" type="text">批量删除</el-button>
             </el-dropdown-item>
-          </el-dropdown-menu>
+          </el-dropdown-menu></template>
         </el-dropdown>
       </div>
     </div>
@@ -141,7 +141,7 @@
         label="字段类型"
         min-width="120px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ fieldTypeListMap[scope.row.fieldType] || '' }}</span>
         </template>
       </el-table-column>
@@ -152,7 +152,7 @@
         min-width="120px"
       ></el-table-column>
       <!--          <el-table-column prop="fieldId" label="数据项唯一编码" show-overflow-tooltip min-width="160px">-->
-      <!--               <template slot-scope="scope">-->
+      <!--               <template #default="scope">-->
       <!--                  <span>{{scope.row.label && scope.row.fieldId ? `${scope.row.fieldId}(${scope.row.label})` : scope.row.fieldId}}</span>-->
       <!--              </template>-->
       <!--          </el-table-column>-->
@@ -172,7 +172,7 @@
         align="center"
         min-width="80px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ scope.row.isQuery ? '是' : '否' }}</span>
         </template>
       </el-table-column>
@@ -182,7 +182,7 @@
         align="center"
         min-width="80px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ scope.row.isContorl ? '是' : '否' }}</span>
         </template>
       </el-table-column>
@@ -198,7 +198,7 @@
         min-width="120px"
       ></el-table-column>
       <el-table-column prop="sjlygcfl" label="数据项类型" min-width="140px">
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ sjlygcflOptionsMap[scope.row.sjlygcfl] || '' }}</span>
         </template>
       </el-table-column>
@@ -208,7 +208,7 @@
         align="center"
         min-width="80px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ scope.row.pkRecnoStatus ? '是' : '否' }}</span>
         </template>
       </el-table-column>
@@ -218,7 +218,7 @@
         align="center"
         min-width="100px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ scope.row.md5IndexStatus ? '是' : '否' }}</span>
         </template>
       </el-table-column>
@@ -228,7 +228,7 @@
         align="center"
         min-width="120px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span v-if="scope.row.reconciliationType == 1">{{
             '对账标识字段'
           }}</span>
@@ -244,7 +244,7 @@
         align=""
         min-width="120"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span v-if="scope.row.partitionRecno == 1">{{ '一级分区列' }}</span>
           <span v-else-if="scope.row.partitionRecno == 2">{{
             '二级分区列'
@@ -253,17 +253,17 @@
         </template>
       </el-table-column>
       <el-table-column label="操作" width="120" align="center" fixed="right">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-icon class="my-icon" style="margin-right: 10px"
             ><el-icon-edit
           /></el-icon>
           <el-icon class="my-icon"><el-icon-delete /></el-icon>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="250"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -294,7 +294,7 @@
     <el-dialog
       v-if="createdInfoVisible"
       title="已建表信息"
-      :visible.sync="createdInfoVisible"
+      v-model="createdInfoVisible"
       width="1000px"
       @closed="createdInfoVisible = false"
       :close-on-click-modal="false"
@@ -308,13 +308,13 @@
           ref="CreatedInfoTab"
         />
       </div>
-      <span slot="footer" class="dialog-footer"> </span>
+      <template #footer><span class="dialog-footer"> </span></template>
     </el-dialog>
     <!-- 数据项信息编辑 -->
     <el-dialog
       v-if="editVisible"
       :title="isEdit ? '数据项编辑' : '新增数据项'"
-      :visible.sync="editVisible"
+      v-model="editVisible"
       width="840px"
       @closed="closeItemEdit"
       :close-on-click-modal="false"
@@ -583,16 +583,16 @@
           </el-row>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeItemEdit">取 消</el-button>
         <el-button type="primary" @click="editConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
 
     <!-- 添加公共数据项 -->
     <el-dialog
       title="公共数据项选择"
-      :visible.sync="addVisible"
+      v-model="addVisible"
       width="1000px"
       @closed="closeAddPublicData"
       :close-on-click-modal="false"
@@ -666,7 +666,7 @@
             min-width="90px"
             :disabled="noChoose"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.isQuery"
                 :true-label="1"
@@ -681,7 +681,7 @@
             min-width="90px"
             :disabled="noChoose"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.isContorl"
                 :true-label="1"
@@ -696,27 +696,27 @@
             min-width="110px"
             :disabled="noChoose"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox v-model="scope.row.md5IndexStatus"></el-checkbox>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="250"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="addVisible = false">取 消</el-button>
         <el-button type="primary" @click="addPublicData">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
     <!-- 导入原始数据项 -->
     <el-dialog
       title="导入原始数据项"
-      :visible.sync="importVisible"
+      v-model="importVisible"
       width="830px"
       :close-on-click-modal="false"
     >
@@ -797,15 +797,16 @@
           {{ checkAll ? '反选' : '全选' }}
         </el-checkbox>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="importVisible = false">取 消</el-button>
         <el-button type="primary" @click="confirmImportSource">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   ArrowDown as ElIconArrowDown,
   Edit as ElIconEdit,
@@ -1126,6 +1127,7 @@ export default {
     this.initDataItem()
   },
   methods: {
+    getImageUrl,
     initDataItem() {
       this.loadingItem = true
       // 获取数据项信息 (从数据定义进来、探查进来(编辑)才调用)
@@ -1189,7 +1191,7 @@ export default {
       if (this.dataLevel === '01') {
         this.securityLevelList.forEach((item) => {
           let flag = item.value == '01' ? false : true
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (this.dataLevel === '02') {
@@ -1198,18 +1200,18 @@ export default {
             item.value == '01' || item.value == '02' || item.value == '03'
               ? false
               : true
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (this.dataLevel === '03') {
         this.securityLevelList.forEach((item) => {
           let flag = item.value == '07' || item.value == '08' ? true : false
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (this.dataLevel === '04') {
         this.securityLevelList.forEach((item) => {
-          this.$set(item, 'disabled', false)
+          item.disabled = false
         })
       }
       this.securityLevelDefault()
@@ -1218,8 +1220,8 @@ export default {
     securityLevelDefault() {
       this.objectFieldListFilter.forEach((item) => {
         if (this.checkIsNull(item.securityLevel)) {
-          this.$set(item, 'securityLevel', '01')
-          this.$set(item, 'securityLevelCh', '第一级')
+          item.securityLevel = '01'
+          item.securityLevelCh = '第一级'
         }
       })
     },
@@ -1380,8 +1382,8 @@ export default {
                 if (!item.gadsjFieldId) {
                   gadsjId = ''
                 }
-                this.$set(item, 'gadsjId', gadsjId)
-                this.$set(item, 'uuid', uuidv1())
+                item.gadsjId = gadsjId
+                item.uuid = uuidv1()
               })
               this.objectFieldList = cloneDeep(arr)
               this.objectFieldListFilter = this.objectFieldList
@@ -1526,7 +1528,7 @@ export default {
       // 字段分类el-Cascader回显
       let fieldClassArr =
         this.getParentsById(this.fieldClassList, row.fieldClassId) || []
-      this.$set(row, 'fieldClassArr', fieldClassArr)
+      row.fieldClassArr = fieldClassArr
       this.$nextTick(() => {
         Object.assign(this.fieldData, row)
       })
@@ -1876,19 +1878,19 @@ export default {
         if (!item.gadsjFieldId) {
           gadsjId = ''
         }
-        this.$set(item, 'gadsjId', gadsjId)
-        this.$set(item, 'updateStatus', 1) // 新增
-        this.$set(item, 'uuid', uuidv1())
-        this.$set(item, 'sjlygcfl', 5)
-        this.$set(item, 'fieldClassArr', []) // 字段分类
-        this.$set(item, 'securityLevel', '01') // 安全级别
-        this.$set(item, 'securityLevelCh', '第一级')
-        this.$set(item, 'gadsjFieldId', item.fieldId)
-        this.$set(item, 'reconciliationType', '')
-        this.$set(item, 'partitionRecno', '0')
+        item.gadsjId = gadsjId
+        item.updateStatus = 1 // 新增
+        item.uuid = uuidv1()
+        item.sjlygcfl = 5
+        item.fieldClassArr = [] // 字段分类
+        item.securityLevel = '01' // 安全级别
+        item.securityLevelCh = '第一级'
+        item.gadsjFieldId = item.fieldId
+        item.reconciliationType = ''
+        item.partitionRecno = '0'
         if (!this.checkIsNull(item.determinerId)) {
           let fieldId = this.createFieldId(item.determinerId, item.gadsjFieldId)
-          this.$set(item, 'fieldId', fieldId)
+          item.fieldId = fieldId
         }
       })
       this.objectFieldList = [...arr, ...this.objectFieldList]
@@ -1946,7 +1948,7 @@ export default {
             this.importSourceTableData = [...response.data]
             this.importSourceTableDataFilter = this.importSourceTableData
             this.importSourceTableDataFilter.forEach((item) => {
-              this.$set(item, 'sjlygcfl', 0)
+              item.sjlygcfl = 0
             })
             // 默认全选
             this.checkChange(true)
@@ -1992,39 +1994,31 @@ export default {
       let arr = this.importMultipleSelection
       let recno = this.objectFieldList.length
       arr.forEach((item) => {
-        // this.$set(item, 'fieldId', !!item.gadsjFieldId ? item.gadsjFieldId : item.fieldId)  // gadsjFieldId存在时 fieldId取gadsjFieldId值
-        this.$set(item, 'gadsjId', item.fieldId)
-        this.$set(item, 'updateStatus', 1)
-        this.$set(item, 'uuid', uuidv1())
-        this.$set(item, 'fieldClassArr', [])
+        // item.fieldId = !!item.gadsjFieldId ? item.gadsjFieldId : item.fieldId  // gadsjFieldId存在时 fieldId取gadsjFieldId值
+        item.gadsjId = item.fieldId
+        item.updateStatus = 1
+        item.uuid = uuidv1()
+        item.fieldClassArr = []
         if (this.checkIsNull(item.securityLevel)) {
-          this.$set(item, 'securityLevel', '01')
-          this.$set(item, 'securityLevelCh', '第一级')
+          item.securityLevel = '01'
+          item.securityLevelCh = '第一级'
         }
-        this.$set(
-          item,
-          'label',
-          !!item.fieldChineseName ? item.fieldChineseName : ''
-        )
+        item.label = !!item.fieldChineseName ? item.fieldChineseName : ''
         recno = recno + 1
-        this.$set(item, 'recno', recno)
-        this.$set(item, 'gadsjFieldId', item.fieldId)
-        this.$set(item, 'reconciliationType', '')
-        this.$set(item, 'partitionRecno', '0')
+        item.recno = recno
+        item.gadsjFieldId = item.fieldId
+        item.reconciliationType = ''
+        item.partitionRecno = '0'
         // 合成fieldId（objectfield.gadsj_fieldId + '_' + 限定词ID）
         if (
           !this.checkIsNull(item.determinerId) &&
           !this.checkIsNull(item.gadsjFieldId)
         ) {
           let filedId = this.createFieldId(item.determinerId, item.gadsjFieldId)
-          this.$set(item, 'fieldId', filedId)
+          item.fieldId = filedId
         }
         // 字段类型代码
-        this.$set(
-          item,
-          'fieldType',
-          !!item.fieldTypeCode ? item.fieldTypeCode : item.fieldType
-        )
+        item.fieldType = !!item.fieldTypeCode ? item.fieldTypeCode : item.fieldType
       })
       this.objectFieldList = [...this.objectFieldList, ...arr]
       this.objectFieldListFilter = this.objectFieldList
@@ -2060,14 +2054,14 @@ export default {
     // 数据元(fieldId) change
     gadsjFieldChange(val, row) {
       if (!val) {
-        this.$set(row, 'gadsjId', '')
-        this.$set(row, 'gadsjFieldId', '')
-        this.$set(row, 'fieldId', '')
+        row.gadsjId = ''
+        row.gadsjFieldId = ''
+        row.fieldId = ''
         return
       }
       let obj = this.gadsjFieldList.find((item) => item.value == val)
-      this.$set(row, 'label', (obj && obj.label) || '')
-      this.$set(row, 'synlteFieldMemo', (obj && obj.memo) || '')
+      row.label = (obj && obj.label) || ''
+      row.synlteFieldMemo = (obj && obj.memo) || ''
       let params = {
         fieldId: val,
       }
@@ -2077,12 +2071,12 @@ export default {
             if (response.data) {
               let obj = response.data
               // 设置 gadsjFieldId、fieldId
-              this.$set(row, 'gadsjFieldId', val)
+              row.gadsjFieldId = val
               if (!this.checkIsNull(row.determinerId)) {
                 let fileId = this.createFieldId(row.determinerId, val)
-                this.$set(row, 'fieldId', fileId)
+                row.fieldId = fileId
               } else {
-                this.$set(row, 'fieldId', val)
+                row.fieldId = val
               }
               // 更新以下非空项
               let columnName = row.columnName ? row.columnName : obj.columnName
@@ -2095,14 +2089,14 @@ export default {
                   ? row.fieldLen
                   : obj.fieldLen
                 : obj.fieldLen
-              this.$set(row, 'columnName', columnName)
-              this.$set(row, 'fieldChineseName', fieldChineseName)
-              this.$set(row, 'fieldType', fieldType)
-              this.$set(row, 'fieldLen', fieldLen)
+              row.columnName = columnName
+              row.fieldChineseName = fieldChineseName
+              row.fieldType = fieldType
+              row.fieldLen = fieldLen
               // 英文名不可编辑时 不和数据元联动
               if (!this.isDisabledFieldName(row)) {
                 let fieldName = row.fieldName ? row.fieldName : obj.fieldName
-                this.$set(row, 'fieldName', fieldName)
+                row.fieldName = fieldName
               }
             }
             resolve(response)
@@ -2197,7 +2191,7 @@ export default {
     },
     // 可查询 change
     isQueryChange(val, row) {
-      this.$set(row, 'isIndex', val)
+      row.isIndex = val
     },
     // 字段分类 change
     fieldClassIdChange(val, row) {
@@ -2205,8 +2199,8 @@ export default {
         this.$nextTick(() => {
           let strCh =
             this.$refs['fieldCascader'].getCheckedNodes()[0].pathLabels
-          this.$set(row, 'fieldClassCh', strCh[1])
-          this.$set(row, 'fieldClassId', val[1])
+          row.fieldClassCh = strCh[1]
+          row.fieldClassId = val[1]
         })
       }
     },
@@ -2219,7 +2213,7 @@ export default {
       //   }
       // })
       // let max = arr.length > 0 ? Math.max(...arr) : 1
-      // this.$bus.$emit("getDataLevel", max);
+      // this.$bus.emit("getDataLevel", max);
       if (!val) {
         row.securityLevelCh = ''
         return
@@ -2232,9 +2226,9 @@ export default {
     sjxlxChange(val, row) {
       if (val || val === 0) {
         let arr = this.sjlygcflOptions.filter((item) => item.value == val)[0]
-        this.$set(row, 'sjxlx', arr.value)
+        row.sjxlx = arr.value
       } else {
-        this.$set(row, 'sjxlx', '')
+        row.sjxlx = ''
       }
     },
   },

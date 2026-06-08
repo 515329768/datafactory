@@ -81,7 +81,7 @@
             label="运行状态"
             min-width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span v-if="scope.row.runState === 'UP'" class="dot dot1"></span>
               <span v-else class="dot dot2"></span>
               <span>{{ scope.row.runState == 'UP' ? '良好' : '断开' }}</span>
@@ -104,7 +104,7 @@
             width="190px"
             align="right"
           >
-            <template slot-scope="{}" slot="header">
+            <template #header="{}">
               <span>操作系统预留内存(GB)</span>
               <el-popover placement="right" trigger="hover">
                 <el-table :data="memoryData" style="width: 100%">
@@ -138,7 +138,7 @@
             width="160px"
             align="right"
           >
-            <template slot-scope="{}" slot="header">
+            <template #header="{}">
               <span>其他预留内存(GB)</span>
               <el-popover placement="right" trigger="hover">
                 <el-table :data="memoryData" style="width: 100%">
@@ -180,7 +180,7 @@
             width="140px"
             align="right"
           >
-            <template slot-scope="{}" slot="header">
+            <template #header="{}">
               <span>最大并行任务数</span>
               <el-popover placement="right" trigger="hover" width="200">
                 <span
@@ -191,7 +191,7 @@
                 <el-icon><el-icon-question /></el-icon>
               </el-popover>
             </template>
-            <template slot-scope="scope">
+            <template #default="scope">
               {{
                 scope.row.maxThreadSize === '' ||
                 scope.row.maxThreadSize === undefined ||
@@ -208,7 +208,7 @@
             min-width="130px"
             align="right"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               {{
                 scope.row.useThreadSize === '' ||
                 scope.row.useThreadSize === undefined ||
@@ -225,7 +225,7 @@
             align="center"
             width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-switch
                 class="cluster-switch"
                 v-model="scope.row.useState"
@@ -238,10 +238,10 @@
             </template>
           </el-table-column>
 
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -291,7 +291,7 @@
           label="值"
           width="300px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-switch
               v-if="scope.row.paramsKey == 'jvmSwitch'"
               v-model="scope.row.paramValue"
@@ -370,7 +370,7 @@
     <!-- 参数设置 -->
     <el-dialog
       title="参数设置"
-      :visible.sync="paramsVisible"
+      v-model="paramsVisible"
       width="580px"
       @close="paramsCancle"
       :close-on-click-modal="false"
@@ -424,16 +424,16 @@
           </el-form-item>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="paramsCancle">取 消</el-button>
         <el-button type="primary" @click="paramsConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
 
     <!-- 详情 -->
     <el-dialog
       title="资源监控"
-      :visible.sync="resourceVisible"
+      v-model="resourceVisible"
       width="680px"
       :close-on-click-modal="false"
     >
@@ -454,7 +454,7 @@
     <!-- 运行设置 -->
     <el-dialog
       title="运行设置"
-      :visible.sync="runSetVisible"
+      v-model="runSetVisible"
       width="580px"
       height="400px"
       @close="runSetCancle"
@@ -470,15 +470,16 @@
           </el-form-item>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="runSetCancle">取 消</el-button>
         <el-button type="primary" @click="runSetConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import {
   queryNodeInfoPage,
@@ -678,6 +679,7 @@ export default {
     this.getTaskConfig()
   },
   methods: {
+    getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {
@@ -783,7 +785,7 @@ export default {
             this.configLoading = false
             let data = response.data || {}
             this.configTableData.forEach((item) => {
-              this.$set(item, 'paramValue', data[item.paramsKey])
+              item.paramValue = data[item.paramsKey]
             })
             resolve(response)
           })
@@ -797,7 +799,7 @@ export default {
       this.configLoading = true
       let params = {}
       this.configTableData.forEach((item) => {
-        this.$set(params, item.paramsKey, item.paramValue)
+        params[item.paramsKey] = item.paramValue
       })
       return new Promise((resolve, reject) => {
         setTaskConfig(params)
@@ -816,7 +818,7 @@ export default {
     jvmChange(val) {
       this.configTableData.forEach((item) => {
         if (item.paramsKey == 'jvmRamMax') {
-          this.$set(item, 'paramValue', val ? 2 : '')
+          item.paramValue = val ? 2 : ''
         }
       })
     },
@@ -1183,7 +1185,7 @@ export default {
       &:hover {
         cursor: pointer;
         background-image: linear-gradient(0deg, #00c2de 0%, #0083de 100%);
-        background: url(~@/assets/image/dataset-bg.png) center no-repeat;
+        background: url(@/assets/image/dataset-bg.png) center no-repeat;
         background-size: 100% 100%;
         box-shadow: none;
         & > div {

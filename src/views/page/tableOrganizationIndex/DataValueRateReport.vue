@@ -52,7 +52,7 @@
 
           <el-dialog
             :title="title"
-            :visible.sync="dialogFormVisible"
+            v-model="dialogFormVisible"
             :close-on-click-modal="false"
             style="width: 700px; margin: 0px auto"
           >
@@ -71,7 +71,7 @@
                 </el-radio-group>
               </el-form-item>
             </el-form>
-            <div slot="footer" class="dialog-footer">
+            <template #footer><div class="dialog-footer">
               <el-button
                 class="footer-btn-submit"
                 type="primary"
@@ -81,7 +81,7 @@
               <el-button class="footer-btn" @click="cancelDialog"
                 >取 消</el-button
               >
-            </div>
+            </div></template>
           </el-dialog>
         </el-form>
       </div>
@@ -105,7 +105,7 @@
             align="center"
             label="一级分类"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span>{{
                 scope.row.primaryClassifyCh == null
                   ? '未知'
@@ -118,7 +118,7 @@
             align="center"
             label="二级分类"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span @click="viewForm(scope.row)">{{
                 scope.row.secondaryClassifyCh == null
                   ? '未知'

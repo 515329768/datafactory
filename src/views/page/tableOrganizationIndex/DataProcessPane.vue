@@ -62,7 +62,7 @@
               hide-loading
               @select="search(searchValue)"
             >
-              <template slot-scope="{ item }">
+              <template #default="{ item }">
                 <div
                   :title="item.value"
                   :class="item.value === '清空历史搜索' ? 'clearStorage' : ''"
@@ -72,15 +72,13 @@
               </template>
             </el-autocomplete>
             <el-button
-              slot="append"
-              size="small"
-              type="primary"
-              plain
-              :icon="ElIconSearch"
-              @click="search(searchValue)"
-              style="margin-left: 10px"
-              >搜索</el-button
-            >
+ size="small"
+ type="primary"
+ plain
+ :icon="ElIconSearch"
+ @click="search(searchValue)"
+ style="margin-left: 10px"
+>搜索</el-button>
           </div>
         </div>
       </div>

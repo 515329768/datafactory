@@ -178,7 +178,7 @@
     </div>
 
     <!-- 合格率 -->
-    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="900px">
+    <el-dialog :title="dialogTitle" v-model="dialogVisible" width="900px">
       <!-- 折线图 -->
       <commonChart
         id="line-chart"
@@ -202,7 +202,7 @@
           align="center"
           show-overflow-tooltip
         >
-          <template slot="header">
+          <template #header>
             <span>{{ item }}</span>
           </template>
         </el-table-column>
@@ -550,14 +550,14 @@ export default {
       width: 300px;
       height: 23px;
       margin-right: 25px;
-      background: url('~@/assets/image/left-icon.png') no-repeat;
+      background: url('@/assets/image/left-icon.png') no-repeat;
       background-size: cover;
     }
     .rightImg {
       width: 300px;
       height: 23px;
       margin-left: 25px;
-      background: url('~@/assets/image/right-icon.png') no-repeat;
+      background: url('@/assets/image/right-icon.png') no-repeat;
       background-size: cover;
     }
   }

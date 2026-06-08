@@ -304,13 +304,12 @@
                 >{{ item.label }}</el-checkbox
               >
             </el-checkbox-group>
-            <el-button
-              plain
-              size="small"
-              slot="reference"
-              :icon="ElIconSetting"
-              style="width: 70px"
-            ></el-button>
+            <template #reference><el-button
+ plain
+ size="small"
+ :icon="ElIconSetting"
+ style="width: 70px"
+></el-button></template>
           </el-popover>
         </div>
       </div>
@@ -337,63 +336,26 @@
           @sortChangeTable="sortChangeTable"
           @textClickHandle="textClickHandle"
         >
-          <el-table-column
-            slot="special_oper"
-            fixed="right"
-            align="center"
-            label="操作"
-            min-width="140"
-          >
-            <template slot-scope="scope">
+          <template #special_oper><el-table-column
+ fixed="right"
+ align="center"
+ label="操作"
+ min-width="140"
+>
+            <template #default="scope">
               <div class="blue-box">
-                <span
-                  title="生命周期编辑"
-                  :class="[
-                    'el-icon-edit',
-                    {
-                      'my-icon': !disabledEdit,
-                      'cursor-not-allow': disabledEdit,
-                    },
-                  ]"
-                  @click="gotoLifeCycleEditDialog(scope.row)"
-                ></span>
-                <span
-                  title="价值密度编辑"
-                  :class="[
-                    'el-icon-edit-outline',
-                    {
-                      'my-icon': !disabledEdit,
-                      'cursor-not-allow': disabledEdit,
-                    },
-                  ]"
-                  @click="gotoValueDensityDialog(scope.row)"
-                ></span>
+                <el-icon :class="{ 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit, }" title="生命周期编辑"
+                  @click="gotoLifeCycleEditDialog(scope.row)"><Edit /></el-icon>
+                <el-icon :class="{ 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit, }" title="价值密度编辑"
+                  @click="gotoValueDensityDialog(scope.row)"><Edit /></el-icon>
 
-                <span
-                  title="资产详情"
-                  :class="[
-                    'el-icon-tickets',
-                    {
-                      'my-icon': !disabledQuery,
-                      'cursor-not-allow': disabledQuery,
-                    },
-                  ]"
-                  @click="goToProcess(scope.row)"
-                ></span>
-                <span
-                  title="数据血缘"
-                  :class="[
-                    'el-icon-share',
-                    {
-                      'my-icon': !disabledQuery,
-                      'cursor-not-allow': disabledQuery,
-                    },
-                  ]"
-                  @click="goToDataBloodLine(scope.row)"
-                ></span>
+                <el-icon :class="{ 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery, }" title="资产详情"
+                  @click="goToProcess(scope.row)"><Tickets /></el-icon>
+                <el-icon :class="{ 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery, }" title="数据血缘"
+                  @click="goToDataBloodLine(scope.row)"><Share /></el-icon>
               </div>
             </template>
-          </el-table-column>
+          </el-table-column></template>
         </baseTable>
       </div>
     </div>
@@ -402,7 +364,7 @@
     <el-dialog
       class="lifeCycleEdit"
       title="生命周期编辑"
-      :visible.sync="lifeCycleEditDialog"
+      v-model="lifeCycleEditDialog"
       width="650px"
     >
       <div class="mb-m">
@@ -499,7 +461,7 @@
           </el-popover>
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button
           @click="lifeCycleEditDialog = false"
           class="organizationButton"
@@ -511,14 +473,14 @@
           class="organizationButton"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!--价值密度编辑框-->
     <el-dialog
       class="valueDensityEdit"
       title="价值密度编辑"
-      :visible.sync="valueDensityDialog"
+      v-model="valueDensityDialog"
       width="650px"
     >
       <div
@@ -786,7 +748,7 @@
           >
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button
           @click="valueDensityDialog = false"
           class="organizationButton"
@@ -798,14 +760,14 @@
           class="organizationButton"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!--审批页面-->
     <div class="my-dialog">
       <el-dialog
         title="审批页面"
-        :visible.sync="approveVisible"
+        v-model="approveVisible"
         style="width: 1500px; margin: 0px auto"
         :close-on-click-modal="false"
       >
@@ -2534,7 +2496,7 @@ export default {
   margin-left: 15px;
 }
 
-div >>> .el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+:deep(.el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active) {
   color: #3582ef;
 }
 .el-tabs--border-card > .el-tabs__header .el-tabs__item {

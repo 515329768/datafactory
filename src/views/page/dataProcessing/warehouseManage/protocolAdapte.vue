@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       :title="`【${fieldRowData.fieldEngName}(${fieldRowData.code})】平台协议适配`"
-      :visible.sync="isShow"
+      v-model="isShow"
       :close-on-click-modal="false"
       width="800px"
       @close="closeDialog"
@@ -39,7 +39,7 @@
               label="字段原值"
               :render-header="addRedStar"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-form-item
                   :prop="`fieldTableData.${scope.$index}.src`"
                   :rules="[
@@ -61,7 +61,7 @@
               label="转换后的值"
               :render-header="addRedStar"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-form-item
                   :prop="`fieldTableData.${scope.$index}.target`"
                   :rules="[
@@ -84,7 +84,7 @@
               label="备注说明"
               align="left"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-input
                   v-model="scope.row.memo"
                   size="mini"
@@ -98,7 +98,7 @@
               label="操作"
               align="center"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-link
                   type="primary"
                   :underline="false"
@@ -110,12 +110,12 @@
           </el-table>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialog">取消</el-button>
         <el-button type="primary" @click="savePlatformFieldAdapter"
           >确定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>

@@ -86,7 +86,7 @@
             <el-empty
               v-else
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
         </el-col>
@@ -120,10 +120,10 @@
               label="数据处理（条）"
               align="right"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -157,10 +157,10 @@
               label="平均时长（秒）"
               align="right"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -186,6 +186,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   getDisTypeList,
   getMonitorList,
@@ -221,6 +222,7 @@ export default {
     this.getBatchTimeRank()
   },
   methods: {
+    getImageUrl,
     getPieEcharts() {
       this.myPieEchart = this.$echarts.init(this.$refs.pieEchart)
       let option = {
@@ -546,7 +548,7 @@ export default {
       box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
       &:hover {
         background-image: linear-gradient(0deg, #00c2de 0%, #0083de 100%);
-        background: url(~@/assets/image/dataset-bg.png) center no-repeat;
+        background: url(@/assets/image/dataset-bg.png) center no-repeat;
         background-size: 100% 100%;
         & > div {
           color: #ffffff;

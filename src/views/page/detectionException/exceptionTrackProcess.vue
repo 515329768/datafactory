@@ -73,7 +73,7 @@
                 show-overflow-tooltip
                 label="待处理告警数"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span
                     class="handler-btn"
                     @click="openWaitDailog(scope.row.id)"
@@ -109,7 +109,7 @@
                 align="center"
                 width="120px"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-select
                     v-model="scope.row.handleSuggestZH"
                     placeholder="请选择"
@@ -132,7 +132,7 @@
                 show-overflow-tooltip
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.handleSuggestZH == '无需治理'"
                     >治理</span
                   >
@@ -164,7 +164,7 @@
                 column-key="handleStatus"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <!-- <span v-if="scope.row.governStatus == 'UNCONFIRMED'">待治理</span> -->
                   <span v-if="scope.row.governStatus == 'ING'">治理中</span>
                   <span v-else-if="scope.row.governStatus == 'FINISHED'"
@@ -186,7 +186,7 @@
                 column-key="method"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.method == 'FILTER'">过滤处理</span>
                   <span v-else-if="scope.row.method == 'PUTNULL'"
                     >置空处理</span
@@ -228,7 +228,7 @@
                 filter-placement="bottom-end"
                 column-key="result"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <div
                     v-if="
                       scope.row.governStatus == 'ING' ||
@@ -262,7 +262,7 @@
     <div class="status-class" :class="{ isControlStyle: isControlStyle }">
       <el-dialog
         title="检测历史"
-        :visible.sync="waitDialogVisible"
+        v-model="waitDialogVisible"
         top="0"
         :modal="false"
         center
@@ -887,12 +887,12 @@ export default {
     width: 20px;
     left: 20px;
     height: 20px;
-    background-image: url(~@/assets/image/fix.png);
+    background-image: url(@/assets/image/fix.png);
     background-size: 100%;
     cursor: pointer;
   }
   .fixed-btn.fixd {
-    background-image: url(~@/assets/image/fixed.png);
+    background-image: url(@/assets/image/fixed.png);
   }
   .dataNameClass {
     color: $mainColor;

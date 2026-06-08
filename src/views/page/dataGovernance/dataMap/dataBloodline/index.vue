@@ -13,15 +13,14 @@
           v-model.trim="inputSearchVal"
           @keyup.enter.native="queryInputContent"
         >
-          <el-select
-            v-model="searchType"
-            slot="prepend"
-            placeholder="请选择"
-            style="width: 75px"
-          >
+          <template #prepend><el-select
+ v-model="searchType"
+ placeholder="请选择"
+ style="width: 75px"
+>
             <el-option label="模糊" value="like"></el-option>
             <el-option label="精确" value="exact"></el-option>
-          </el-select>
+          </el-select></template>
         </el-input>
       </div>
 
@@ -47,7 +46,7 @@
               v-if="false"
             ></el-table-column>
             <el-table-column prop="nodeName" label="协议名">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-tooltip
                   effect="light"
                   placement="right"
@@ -88,11 +87,11 @@
               v-if="false"
             ></el-table-column>
             <el-table-column label="协议名称">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-tooltip effect="light" trigger="hover" placement="right">
-                  <div slot="content">
+                  <template #content><div>
                     <P>协议编码：{{ scope.row.protocalCode }}</P>
-                  </div>
+                  </div></template>
                   <div style="font-size: 12px">{{ scope.row.nodeName }}</div>
                 </el-tooltip>
               </template>
@@ -128,7 +127,7 @@
               v-if="false"
             ></el-table-column>
             <el-table-column>
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-row>
                   <el-col :span="24">
                     <div style="font-size: 12px; padding-left: 5px">
@@ -203,7 +202,8 @@
               ref="organizationTree"
               @node-click="treeNodeClick"
             >
-              <div slot-scope="{ node }" class="tree-content">
+              <template #default="{ node }">
+                <div class="tree-content">
                 <img
                   v-if="node.level == 1"
                   src="@/assets/image/icon-datacenter.png"
@@ -214,7 +214,8 @@
                   :class="['tree-text', node.level == 2 ? 'second-text' : '']"
                   >{{ node.label }}</span
                 >
-              </div>
+                </div>
+              </template>
             </el-tree>
           </div>
         </el-tab-pane>
@@ -278,40 +279,34 @@
           </div> -->
       </div>
       <div class="image-icon">
-        <span
-          class="el-icon-zoom-out my-icon-class"
-          title="缩小"
+        <el-icon class="my-icon-class" title="缩小"
           style="color: #e2064b"
-          @click="changeZoom($event, 'close')"
-        ></span>
-        <span
-          class="el-icon-zoom-in my-icon-class"
-          title="放大"
+          @click="changeZoom($event, 'close')"><ZoomOut /></el-icon>
+        <el-icon class="my-icon-class" title="放大"
           style="color: #8700ff"
-          @click="changeZoom($event, 'open')"
-        ></span>
+          @click="changeZoom($event, 'open')"><ZoomIn /></el-icon>
         <img
-          src="~@/assets/image/dataBlood/icon1.png"
+          src="@/assets/image/dataBlood/icon1.png"
           title="聚焦"
           @click="focusAll"
         />
         <img
-          src="~@/assets/image/dataBlood/icon2.png"
+          src="@/assets/image/dataBlood/icon2.png"
           title="刷新"
           @click="refreshAll"
         />
         <img
-          src="~@/assets/image/dataBlood/icon3.png"
+          src="@/assets/image/dataBlood/icon3.png"
           title="轨迹搜索"
           @click="showTravel"
         />
         <img
-          src="~@/assets/image/dataBlood/生成图片.png"
+          src="@/assets/image/dataBlood/生成图片.png"
           title="生成图片"
           @click="downImage"
         />
         <img
-          src="~@/assets/image/dataBlood/nameTransform.png"
+          src="@/assets/image/dataBlood/nameTransform.png"
           title="中英文转换"
           @click="enChTrans"
         />
@@ -409,11 +404,8 @@
     <div class="travel-box" :class="{ isShow: travelSearchVisible == true }">
       <div class="title mb-m">
         <span>轨迹搜索</span>
-        <span
-          class="el-icon-close"
-          title="关闭"
-          @click="closeTravelSearchDialog"
-        ></span>
+        <el-icon title="关闭"
+          @click="closeTravelSearchDialog"><Close /></el-icon>
       </div>
       <div style="padding: 0 15px">
         <span>来源表：</span>
@@ -3555,21 +3547,21 @@ export default {
     height: 20px;
     cursor: pointer;
     background-size: 100%;
-    background-image: url(~@/assets/image/icon/expand.svg);
+    background-image: url(@/assets/image/icon/expand.svg);
     transform: rotateY(180deg);
     transform-origin: center;
     position: absolute;
     top: 7px;
     left: 8px;
     &:hover {
-      background-image: url(~@/assets/image/icon/expand-a.svg);
+      background-image: url(@/assets/image/icon/expand-a.svg);
     }
     &.expand {
       transform: rotateY(0deg);
-      background-image: url(~@/assets/image/icon/expand.svg);
+      background-image: url(@/assets/image/icon/expand.svg);
 
       &:hover {
-        background-image: url(~@/assets/image/icon/expand-a.svg);
+        background-image: url(@/assets/image/icon/expand-a.svg);
       }
     }
   }

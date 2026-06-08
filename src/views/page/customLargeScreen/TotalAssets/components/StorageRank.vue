@@ -104,7 +104,7 @@ export default {
     line-height: 0.6rem;
     letter-spacing: 0rem;
     color: #ffffff;
-    background: url(~@/assets/assetsbigscreen_images/title-rank.png) no-repeat
+    background: url(@/assets/assetsbigscreen_images/title-rank.png) no-repeat
       center left;
   }
   .rank-table {

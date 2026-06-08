@@ -17,7 +17,7 @@ import '@/styles/index.scss' // global css
 
 import App from './App.vue'
 import '@/utils/global' //全局
-import router from './router'
+import { initRouter } from './router'
 import store from './store'
 import deepcopy from 'deepcopy/dist/deepcopy.min.js' // 深拷贝工具
 import eventBus from './utils/eventBus'
@@ -27,7 +27,8 @@ import '@/permission' // permission control
 // 多进程插件
 import components from '@/components/index.js'
 
-import VueQuillEditor from 'vue-quill-editor'
+import { QuillEditor } from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css'
 
 // ------------------------------------------------------------------
 // 之前vue2的相关依赖
@@ -44,39 +45,47 @@ import formCreate from '@form-create/element-ui'
 // htmlToPdf
 import htmlToPdf from '@/utils/htmlToPdf'
 import { setupIcons } from '@/icons' // icon
+import { setupIconCompat } from '@/plugins/icon-compat' // Element UI icon compat
 
-const app = createApp(App)
+// Wait for router initialization (fetch backend data) before mounting app
+initRouter().then(async (router) => {
+  const app = createApp(App)
 
-// Element Plus
-setupElement(app)
+  // Element Plus
+  setupElement(app)
 
-// Axios
-setupAxios(app)
+  // Axios
+  setupAxios(app)
 
-// Icons
-setupIcons(app)
+  // Icons
+  setupIcons(app)
 
-// Directives
-app.directive('scroll-select', scrollSelect)
+  // Element UI icon compatibility layer
+  setupIconCompat(app)
 
-// Global properties
-app.config.globalProperties.$echarts = Echarts
-app.config.globalProperties.$jsPlumb = jsPlumb.jsPlumb
-app.config.globalProperties.$deepcopy = deepcopy
-app.config.globalProperties.$bus = eventBus
-app.config.devtools = true
+  // Directives
+  app.directive('scroll-select', scrollSelect)
 
-// Router & Store
-app.use(router)
-app.use(store)
+  // Global properties
+  app.config.globalProperties.$echarts = Echarts
+  app.config.globalProperties.$jsPlumb = jsPlumb.jsPlumb
+  app.config.globalProperties.$deepcopy = deepcopy
+  app.config.globalProperties.$bus = eventBus
+  app.config.devtools = true
 
-// Plugins (try app.use; some Vue2 plugins may need fallback)
-try { app.use(formCreate) } catch (e) { console.warn('formCreate:', e) }
-app.use(htmlToPdf)
-app.use(components)
-try { app.use(VueQuillEditor) } catch (e) { console.warn('VueQuillEditor:', e) }
+  // Router & Store
+  app.use(router)
+  app.use(store)
 
-// Store app reference for legacy Vue 2 compat code
-window.__vue_app__ = app
+  // Plugins (try app.use; some Vue2 plugins may need fallback)
+  try { app.use(formCreate) } catch (e) { console.warn('formCreate:', e) }
+  app.use(htmlToPdf)
+  app.use(components)
 
-app.mount('#app')
+  // Store app reference for legacy Vue 2 compat code
+  window.__vue_app__ = app
+
+  // Wait for router to be ready before mounting
+  await router.isReady()
+  app.mount('#app')
+})

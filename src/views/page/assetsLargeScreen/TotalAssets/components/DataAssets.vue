@@ -133,7 +133,7 @@ export default {
   margin: 0 auto;
   .count-div {
     height: 3.625rem;
-    background: url(~@/assets/assetsbigscreen_images/kuang-dz.png) no-repeat top
+    background: url(@/assets/assetsbigscreen_images/kuang-dz.png) no-repeat top
       center;
     background-size: 100% 100%;
     .title {
@@ -147,14 +147,14 @@ export default {
         font-stretch: normal;
         letter-spacing: 0rem;
         color: #ffffff;
-        background: url(~@/assets/assetsbigscreen_images/data-assets.png)
+        background: url(@/assets/assetsbigscreen_images/data-assets.png)
           no-repeat center;
       }
     }
     .content-bg {
       width: 100%;
       height: 2.85rem;
-      background: url(~@/assets/assetsbigscreen_images/juxing-dz.png) no-repeat
+      background: url(@/assets/assetsbigscreen_images/juxing-dz.png) no-repeat
         bottom;
       background-size: 100% 100%;
       position: absolute;

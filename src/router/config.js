@@ -1244,8 +1244,8 @@ export const routeArr = [
     hidden: true,
   },
   {
-    path: '*',
-    name: '*',
+    path: '/:pathMatch(.*)*',
+    name: 'pathMatch',
     component: 'Layout',
     meta: { icon: '*', title: null },
     children: [],

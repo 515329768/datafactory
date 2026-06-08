@@ -52,12 +52,12 @@
           </el-form-item>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="closeDialog">取 消</el-button>
         <el-button type="primary" @click="submitForm('ruleForm')"
           >保 存</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

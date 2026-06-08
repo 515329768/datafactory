@@ -1,5 +1,6 @@
 <script>
 import { h } from 'vue'
+import { ArrowLeft, ArrowRight } from '@element-plus/icons'
 
 export default {
   props: {
@@ -105,13 +106,13 @@ export default {
             class: ['scrollView__nav-prev', scrollable.prev ? '' : 'is-disabled'],
             onClick: scrollPrev,
           }, [
-            h('i', { style: lineHeight, class: 'el-icon-arrow-left' }),
+            h('el-icon', { style: lineHeight }, [h(ArrowLeft)]),
           ]),
           h('span', {
             class: ['scrollView__nav-next', scrollable.next ? '' : 'is-disabled'],
             onClick: scrollNext,
           }, [
-            h('i', { style: lineHeight, class: 'el-icon-arrow-right' }),
+            h('el-icon', { style: lineHeight }, [h(ArrowRight)]),
           ]),
         ]
       : null

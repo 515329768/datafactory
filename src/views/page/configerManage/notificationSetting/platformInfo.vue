@@ -80,7 +80,7 @@
           :key="index"
           :name="item.id"
         >
-          <template slot="title">
+          <template #title>
             <div class="collapse-title">
               <el-row>
                 <el-col :span="5">{{
@@ -96,13 +96,11 @@
               </el-row>
             </div>
             <div class="collapse-icon">
-              <i
-                :class="
+              <el-icon><component :is="
                   collapseActive.some((active) => active == item.id)
                     ? 'el-icon-caret-bottom'
                     : 'el-icon-caret-right'
-                "
-              ></i>
+                " /></el-icon>
               <span v-show="isEdit" @click.stop="deleteCollapse(item)"></span>
             </div>
           </template>
@@ -274,7 +272,7 @@
       <div class="nodata" v-else>
         <el-empty
           :image-size="500"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         >
         </el-empty>
       </div>
@@ -283,6 +281,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import uuidv1 from 'uuid/v1'
 import {
@@ -342,6 +341,7 @@ export default {
     this.getNotifyPlatInfo()
   },
   methods: {
+    getImageUrl,
     // 前端搜索
     handleSearch() {
       if (this.platName) {
@@ -418,7 +418,7 @@ export default {
       })
         .then(() => {
           this.collapseList.forEach((item) => {
-            this.$set(item.content, 'isSelect', val)
+            item.content.isSelect = val
           })
         })
         .catch(() => {})
@@ -465,7 +465,7 @@ export default {
           partitionNum: '',
         },
       }
-      this.$set(item, 'content', { ...item.content, ...typeContent[type] })
+      item.content = { ...item.content, ...typeContent[type] }
     },
 
     // 删除
@@ -531,7 +531,7 @@ export default {
         })
       })
       let contentArrStr = contentArr.map((item) => {
-        this.$set(item, 'content', JSON.stringify(item.content))
+        item.content = JSON.stringify(item.content)
         return item
       })
       return new Promise((resolve, reject) => {

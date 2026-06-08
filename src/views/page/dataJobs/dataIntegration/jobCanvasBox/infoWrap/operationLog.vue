@@ -53,7 +53,7 @@
         min-width="120px"
       ></el-table-column>
       <el-table-column label="版本" min-width="130" align="center">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tooltip
             :disabled="!scope.row.version"
             :content="scope.row.version"
@@ -69,13 +69,13 @@
     <div v-else>
       <el-empty
         :image-size="200"
-        :image="require(`@/assets/image/nodata.png`)"
+        :image="getImageUrl('@/assets/image/nodata.png')"
       ></el-empty>
     </div>
 
     <el-dialog
       title="作业Json数据"
-      :visible.sync="isShow"
+      v-model="isShow"
       :close-on-click-modal="false"
       append-to-body
       width="800px"
@@ -91,16 +91,17 @@
         >
         </el-input>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialog">取消</el-button>
         <el-button type="primary" @click="handleCopy">复制</el-button>
         <!-- <el-button type="primary" v-clipboard:copy="textarea" v-clipboard:success="handleCopy">复制</el-button> -->
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Document as ElIconDocument } from '@element-plus/icons'
 import { getLogList } from '@/api/dataIntegration/jobCanvas'
 export default {
@@ -120,6 +121,7 @@ export default {
     this.getLogList()
   },
   methods: {
+    getImageUrl,
     getLogList() {
       this.loading = true
       return new Promise((resolve, reject) => {

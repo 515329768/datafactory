@@ -33,7 +33,7 @@ export default {
   .header {
     height: 30px;
     width: 100%;
-    background: url('~@/assets/xj_ga/sub_title.png') left center no-repeat;
+    background: url('@/assets/xj_ga/sub_title.png') left center no-repeat;
     .text {
       height: 100%;
       width: 100%;

@@ -28,7 +28,7 @@ export default {
   display: flex;
   width: 100%;
   height: 7.6875rem;
-  background: url('~@/assets/dataAssetScreen/images/topBg.png') no-repeat center
+  background: url('@/assets/dataAssetScreen/images/topBg.png') no-repeat center
     top;
   justify-content: center;
   font-family: 'ZhengKuChaoJiHei';

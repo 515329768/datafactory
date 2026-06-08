@@ -63,13 +63,13 @@ export default {
       }
     }
     .btn-icon-1 {
-      background: url('~@/assets/dataAssetScreen/images/btn1.png') no-repeat;
+      background: url('@/assets/dataAssetScreen/images/btn1.png') no-repeat;
     }
     .btn-icon-2 {
-      background: url('~@/assets/dataAssetScreen/images/btn2.png') no-repeat;
+      background: url('@/assets/dataAssetScreen/images/btn2.png') no-repeat;
     }
     .btn-icon-3 {
-      background: url('~@/assets/dataAssetScreen/images/btn3.png') no-repeat;
+      background: url('@/assets/dataAssetScreen/images/btn3.png') no-repeat;
     }
     .btn-bottom {
       width: 89px;
@@ -87,7 +87,7 @@ export default {
       .bg {
         width: 89px;
         height: 25px;
-        background: url('~@/assets/dataAssetScreen/images/btnBg.png') no-repeat
+        background: url('@/assets/dataAssetScreen/images/btnBg.png') no-repeat
           center bottom;
         margin-top: -10px;
       }
@@ -95,19 +95,19 @@ export default {
 
     &:hover {
       .btn-icon-1 {
-        background: url('~@/assets/dataAssetScreen/images/btnActive1.png')
+        background: url('@/assets/dataAssetScreen/images/btnActive1.png')
           no-repeat;
       }
       .btn-icon-2 {
-        background: url('~@/assets/dataAssetScreen/images/btnActive2.png')
+        background: url('@/assets/dataAssetScreen/images/btnActive2.png')
           no-repeat;
       }
       .btn-icon-3 {
-        background: url('~@/assets/dataAssetScreen/images/btnActive3.png')
+        background: url('@/assets/dataAssetScreen/images/btnActive3.png')
           no-repeat;
       }
       .bg {
-        background: url('~@/assets/dataAssetScreen/images/btnBgActive.png')
+        background: url('@/assets/dataAssetScreen/images/btnBgActive.png')
           no-repeat center bottom;
       }
     }

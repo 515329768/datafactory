@@ -1,0 +1,10 @@
+//to reset element-ui default css
+.el-upload {
+    input[type="file"] {
+        display: none !important;
+    }
+}
+
+.el-upload__input {
+    display: none;
+}

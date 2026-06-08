@@ -104,7 +104,7 @@
             :pager="pageDetail"
             :columns="cols"
           >
-            <template slot-scope="scope" slot="row-status">
+            <template #row-status="scope">
               <el-icon style="font-size: 16px; color: green"
                 ><el-icon-check
               /></el-icon>

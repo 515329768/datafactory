@@ -23,7 +23,8 @@
         :filter-node-method="filterNode"
         @node-click="handleNodeClick"
       >
-        <div slot-scope="{ node }" class="tree-content">
+        <template #default="{ node }">
+          <div class="tree-content">
           <img
             v-if="node.level == 1"
             src="@/assets/image/icon-datacenter.png"
@@ -33,12 +34,13 @@
           <span :class="['tree-text', node.level == 2 ? 'second-text' : '']">{{
             node.label
           }}</span>
-        </div>
+          </div>
+        </template>
       </el-tree>
       <div v-else class="no-tree">
         <el-empty
           :image-size="200"
-          :image="require(`@/assets/image/notree.png`)"
+          :image="getImageUrl('@/assets/image/notree.png')"
         ></el-empty>
       </div>
     </div>
@@ -132,7 +134,7 @@
           :key="index"
         >
           <el-card class="box-card">
-            <div slot="header" class="icon-title clearfix">
+            <template #header><div class="icon-title clearfix">
               <span class="my-tableName-box" :title="item.tableNameCh">{{
                 item.tableNameCh
               }}</span>
@@ -161,7 +163,7 @@
                 title="标准定义"
                 @click="jumpTo(item, '数据定义')"
               ></i>
-            </div>
+            </div></template>
             <div class="text item">
               <el-row class="mb-m">
                 <el-col :span="2">
@@ -225,7 +227,7 @@
         <el-empty
           v-if="organizationDataList.length == 0"
           :image-size="500"
-          :image="require(`@/assets/image/nocard.png`)"
+          :image="getImageUrl('@/assets/image/nocard.png')"
         ></el-empty>
       </el-row>
       <el-row class="footer">
@@ -246,6 +248,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Search as ElIconSearch,
   Refresh as ElIconRefresh,
@@ -316,6 +319,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     initData() {
       // this.initClassifyList();
       this.initClassfyListTree()

@@ -27,15 +27,15 @@
       @filterChange="filterChange"
       @sortChangeTable="sortChangeTable"
     >
-      <el-table-column slot="special_oper" align="center" label="操作">
-        <template slot-scope="scope">
+      <template #special_oper><el-table-column align="center" label="操作">
+        <template #default="scope">
           <div class="blue-box">
             <span class="pointer-box" @click="goToWorkFlow(scope.row)"
               >运行监控</span
             >
           </div>
         </template>
-      </el-table-column>
+      </el-table-column></template>
     </baseTable>
   </div>
 </template>

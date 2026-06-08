@@ -2,7 +2,8 @@
   <el-dialog
     class="table-columns-dialog"
     title="节点分配"
-    :visible.sync="dialogVisible"
+    :model-value="dialogVisible"
+    @update:model-value="$emit('update:dialogVisible', $event)"
     width="30%"
     @closed="closeDialog"
   >
@@ -19,7 +20,7 @@
       >
       </el-tree>
     </div>
-    <div slot="footer" class="dialog-footer">
+    <template #footer><div class="dialog-footer">
       <el-button @click="closeDialog" size="small">取 消</el-button>
       <el-button
         type="primary"
@@ -28,7 +29,7 @@
         :loading="saveLoading"
         >确 定</el-button
       >
-    </div>
+    </div></template>
   </el-dialog>
 </template>
 

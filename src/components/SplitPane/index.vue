@@ -65,7 +65,19 @@ export default {
       } else {
         ratio = ((e.clientX - rect.left) / rect.width) * 100
       }
-      if (ratio < 10) ratio = 10
+      // 处理 min 属性
+      let minRatio = 10
+      if (props.min) {
+        const minVal = parseFloat(props.min)
+        if (props.min.includes('px') && rect.width > 0) {
+          minRatio = (minVal / rect.width) * 100
+        } else if (props.min.includes('%')) {
+          minRatio = minVal
+        } else {
+          minRatio = minVal
+        }
+      }
+      if (ratio < minRatio) ratio = minRatio
       if (ratio > 90) ratio = 90
       emit('update:modelValue', ratio + '%')
     }

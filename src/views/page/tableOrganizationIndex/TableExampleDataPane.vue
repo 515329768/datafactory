@@ -24,7 +24,7 @@
         width="70"
         fixed="left"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ (currentPage - 1) * pageSize + scope.$index + 1 }}</span>
         </template>
       </el-table-column>
@@ -36,7 +36,7 @@
         align="center"
         :minWidth="Math.max(item.label.length, 5) * 16 + 'px'"
       >
-        <template slot="header" slot-scope="{ column }">
+        <template #header="{ column }">
           <div
             class="table-head"
             :style="{ lineHeight: '23px', verticalAlign: 'middle' }"
@@ -49,14 +49,14 @@
             </el-tooltip>
           </div>
         </template>
-        <template slot-scope="scope">
+        <template #default="scope">
           {{ scope.row[scope.column.property] }}
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -76,6 +76,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   getTableStructure,
   getTableExampleData,
@@ -108,6 +109,7 @@ export default {
     this.getTableExampleData()
   },
   methods: {
+    getImageUrl,
     // 获取字段信息
     getTableStructureList() {
       let _this = this

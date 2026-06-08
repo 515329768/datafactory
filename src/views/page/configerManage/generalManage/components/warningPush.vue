@@ -70,10 +70,10 @@
             align="center"
             min-width="150px"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -82,7 +82,7 @@
     <el-dialog
       class="addDialog"
       :title="isEdit ? '编辑' : '新增'"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
     >
       <el-form :rules="rules" ref="form" :model="form" label-width="120px">
         <el-form-item label="推送模式 ：" prop="pushMode">
@@ -169,15 +169,16 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" @click="handleOk">确 定</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import SimpleButton from '@/components/commons/simplebutton'
 import {
   getGeneralSetting,
@@ -270,6 +271,7 @@ export default {
     }
   },
   methods: {
+    getImageUrl,
     initSetting() {},
     getSetting() {
       this.loading = true

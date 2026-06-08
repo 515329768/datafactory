@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       :title="`【${rowData.tableName}】入库配置策略`"
-      :visible.sync="isShow"
+      v-model="isShow"
       :close-on-click-modal="false"
       width="820px"
       @close="closeDialog"
@@ -99,7 +99,7 @@
               show-overflow-tooltip
               width="100px"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-checkbox v-model="scope.row.relyField"></el-checkbox>
               </template>
             </el-table-column>
@@ -110,7 +110,7 @@
               show-overflow-tooltip
               width="100px"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-link
                   :type="scope.row.relyField ? 'primary' : 'info'"
                   :underline="false"
@@ -121,7 +121,7 @@
               </template>
             </el-table-column>
             <el-table-column label="字段顺序" width="160" align="center">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-link
                   :type="
                     !scope.row.relyField || scope.$index == 0
@@ -175,10 +175,10 @@
                 >
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -236,12 +236,12 @@
               show-overflow-tooltip
               width="100px"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-checkbox v-model="scope.row.relyField"></el-checkbox>
               </template>
             </el-table-column>
             <el-table-column label="字段顺序" width="160" align="center">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-link
                   :type="
                     !scope.row.relyField || scope.$index == 0
@@ -295,10 +295,10 @@
                 >
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -340,12 +340,12 @@
           </el-col>
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialog">取消</el-button>
         <el-button type="primary" @click="savePlatformImportStrategy"
           >确定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <protocol-adapte
@@ -357,6 +357,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import SimpleSearch from '@/components/commons/simplesearch'
 import protocolAdapte from './protocolAdapte'
@@ -420,6 +421,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     platformImportStrategyList() {
       this.loading = true
       let params = {

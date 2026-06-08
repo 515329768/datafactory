@@ -8,7 +8,7 @@
       @mouseenter.native="mouseEnter"
       @mouseleave.native="mouseLeave"
     >
-      <swiper-slide v-for="(item, key) in tabList" :key="key">
+      <SwiperSlide v-for="(item, key) in tabList" :key="key">
         <div v-if="version == 'dz'" class="content">
           <table
             border="0"
@@ -81,14 +81,20 @@
             </tbody>
           </table>
         </div>
-      </swiper-slide>
+      </SwiperSlide>
     </swiper>
   </div>
 </template>
 
 <script>
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 export default {
   name: 'SubjectBase',
+  components: {
+    Swiper,
+    SwiperSlide,
+  },
   props: {
     bigScreenData: Object,
   },
@@ -163,7 +169,7 @@ export default {
       margin-left: 0.15rem;
       margin-top: 0.125rem;
       font-family: MicrosoftYaHei;
-      background: url(~@/assets/assetsbigscreen_images/subject-base-bg.png)
+      background: url(@/assets/assetsbigscreen_images/subject-base-bg.png)
         no-repeat bottom center;
       background-size: 100% 100%;
       tr {
@@ -193,7 +199,7 @@ export default {
       margin-left: 0.15rem;
       margin-top: 0.05rem;
       font-family: MicrosoftYaHei;
-      background: url(~@/assets/assetsbigscreen_images/resource-base-bg-dz.png)
+      background: url(@/assets/assetsbigscreen_images/resource-base-bg-dz.png)
         no-repeat bottom center;
       background-size: 100% 100%;
       tr {

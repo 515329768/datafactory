@@ -4,13 +4,14 @@
       <el-empty
         v-if="graphData.nodes.length == 0"
         :image-size="200"
-        :image="require(`@/assets/image/nodata.png`)"
+        :image="getImageUrl('@/assets/image/nodata.png')"
       ></el-empty>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import G6 from '@antv/g6'
 import { dataBloodRelation } from '@/api/dataIntegration/jobCanvas'
 /**
@@ -113,6 +114,7 @@ export default {
     })
   },
   methods: {
+    getImageUrl,
     getDataBloodRelation() {
       this.loading = true
       return new Promise((resolve, reject) => {

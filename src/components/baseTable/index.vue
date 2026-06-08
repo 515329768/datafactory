@@ -31,7 +31,7 @@
         align="center"
         width="70"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <span>{{ (pager.pageNo - 1) * pager.limit + scope.$index + 1 }}</span>
         </template>
       </el-table-column>
@@ -56,7 +56,7 @@
           :fixed="item.fixed ? item.fixed : false"
           show-overflow-tooltip
         >
-          <template slot="header" slot-scope="{ column }">
+          <template #header="{ column }">
             <span v-if="item.type == 'checkbox'">
               <el-checkbox
                 v-model="item.selectAll"
@@ -72,7 +72,7 @@
             <span v-else>{{ item.label }}</span>
           </template>
 
-          <template slot-scope="scope">
+          <template #default="scope">
             <slot v-if="item.slot"></slot>
 
             <template v-else> </template>
@@ -173,47 +173,29 @@
         align="center"
         :width="rowEditable && rowViewable && rowDeletable ? '100' : '70'"
       >
-        <template slot-scope="scope">
-          <i
-            v-if="rowEditable"
-            :class="[
-              'el-icon-edit my-icon',
-              { 'cursor-not-allow': disabledEdit },
-            ]"
+        <template #default="scope">
+          <el-icon :class="{ 'cursor-not-allow': disabledEdit }" v-if="rowEditable"
             :disabled="disabledEdit"
             @click="handleOneRowEdit(scope.row)"
-            title="编辑"
-          ></i>
+            title="编辑"><Edit /></el-icon>
 
-          <i
-            v-if="rowViewable"
-            :class="[
-              'el-icon-view my-icon',
-              { 'cursor-not-allow': disabledQuery },
-            ]"
+          <el-icon :class="{ 'cursor-not-allow': disabledQuery }" v-if="rowViewable"
             :disabled="disabledQuery"
             @click="handleOneRowView(scope.row)"
-            title="查看"
-          ></i>
+            title="查看"><View /></el-icon>
 
-          <i
-            v-if="rowDeletable"
-            :class="[
-              'el-icon-delete my-icon',
-              { 'cursor-not-allow': disabledDel },
-            ]"
+          <el-icon :class="{ 'cursor-not-allow': disabledDel }" v-if="rowDeletable"
             :disabled="disabledDel"
             @click="handleOneRowDelete(scope.row)"
-            title="删除"
-          ></i>
+            title="删除"><Delete /></el-icon>
         </template>
       </el-table-column>
       <slot name="special_oper" />
       <!-- 暂无数据 -->
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -231,7 +213,7 @@
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      style="text-align: right; margin: 10px 0"
+      style="justify-content: flex-end; margin: 10px 0"
       :current-page="pager.pageNo"
       :page-size="pager.limit"
       :page-sizes="pager.sizes"
@@ -245,8 +227,26 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 export default {
   name: 'baseTable',
+  emits: [
+    'handleSelectionChange',
+    'filterChange',
+    'sortChangeTable',
+    'handleSizeChange',
+    'handleCurrentChange',
+    'rowClick',
+    'rowdbClick',
+    'cellClick',
+    'selectChange',
+    'select',
+    'handleCheckAllChange',
+    'textClickHandle',
+    'handleOneRowEdit',
+    'handleOneRowView',
+    'handleOneRowDelete',
+  ],
   props: {
     showPage: {
       type: Boolean,
@@ -357,6 +357,7 @@ export default {
     this.handleFrontPagination()
   },
   methods: {
+    getImageUrl,
     headerDragend() {
       if (this.$refs.baseTable && this.$refs.baseTable.doLayout) {
         this.$nextTick(() => {
@@ -438,7 +439,7 @@ export default {
     // 表格内复选框的全选
     selectAllChange(column, selectAll) {
       this.data.forEach((e) => {
-        this.$set(e, column.property, selectAll)
+        e[column.property] = selectAll
       })
     },
     // 表格内可点击的文字
@@ -492,7 +493,6 @@ export default {
   watch: {
     data: {
       handler(newValue, oldValue) {
-        this.data = newValue
         this.handleFrontPagination()
       },
       deep: true,

@@ -76,7 +76,7 @@
       </div>
     </el-form>
 
-    <el-dialog title="差异率设置" :visible.sync="visible" width="30%">
+    <el-dialog title="差异率设置" v-model="visible" width="30%">
       <el-form :model="setForm" ref="setForm" size="small">
         <el-form-item
           :label-width="formLabelWidth"
@@ -111,12 +111,12 @@
         </el-form-item>
       </el-form>
 
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="cancelDialog">取 消</el-button>
         <el-button type="primary" size="small" @click="confirmDialog"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>

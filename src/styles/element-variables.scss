@@ -1,0 +1,26 @@
+/* Element Plus 主题变量覆盖 */
+:root {
+  --el-color-primary: #00c2de;
+  --el-color-primary-light-3: #4dd5e8;
+  --el-color-primary-light-5: #80e1ef;
+  --el-color-primary-light-7: #b3edf5;
+  --el-color-primary-light-8: #ccf2f8;
+  --el-color-primary-light-9: #e6f7fc;
+  --el-color-primary-dark-2: #009bb2;
+  --el-button-font-size-small: 14px;
+  --el-button-border-radius-small: 2px;
+  --el-button-padding-vertical-small: 6px;
+  --el-button-padding-horizontal-small: 16px;
+  --el-table-text-color: #484848;
+  --el-table-header-text-color: #333333;
+  --el-table-header-bg-color: #edf4f7;
+}
+
+/* 侧边栏深色菜单覆盖 */
+.sidebar-container {
+  --el-menu-text-color: #fff;
+  --el-menu-hover-text-color: #fff;
+  --el-menu-active-color: #fff;
+  --el-menu-bg-color: #1f2d3d;
+  --el-menu-hover-bg-color: #157c8f;
+}

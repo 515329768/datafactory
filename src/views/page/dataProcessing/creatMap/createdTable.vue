@@ -57,7 +57,7 @@
         show-overflow-tooltip
       ></el-table-column>
       <el-table-column prop="defaultVal" label="缺省值" width="140">
-        <template slot-scope="scope">
+        <template #default="scope">
           <div>
             <el-select
               v-model="scope.row.defaultVal"
@@ -96,7 +96,7 @@
         </template>
       </el-table-column>
       <el-table-column prop="fixVal" label="固定值" width="140">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-select
             v-model="scope.row.fixVal"
             placeholder="请输入"
@@ -134,7 +134,7 @@
         </template>
       </el-table-column>
       <el-table-column label="优先级">
-        <template slot-scope="scope">
+        <template #default="scope">
           <div class="adjust">
             <span class="up" @click="adjustUp(scope.row, 1)"></span>
             <span class="down" @click="adjustUp(scope.row, 0)"></span>
@@ -142,7 +142,7 @@
         </template>
       </el-table-column>
       <el-table-column label="操作" width="220">
-        <template slot-scope="scope">
+        <template #default="scope">
           <div class="cus-coml">
             <span @click="deleteSingle(scope.row)" class="cus-icon delete">
               <i></i>删除
@@ -168,10 +168,10 @@
           </div>
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty
           :image-size="300"
-          :image="require(`@/assets/image/nodata.png`)"
+          :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
     </el-table>
@@ -196,6 +196,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import regDialog from './regDialog.vue'
 import rulesDialog from './rulesDialog.vue'
 import filterDialog from './filterDialog.vue'
@@ -262,6 +263,7 @@ export default {
   created() {},
   mounted() {},
   methods: {
+    getImageUrl,
     visibleChange(scope, type, isShow) {
       if (!isShow) {
         scope.row[type] = false
@@ -420,11 +422,11 @@ export default {
       background-size: cover;
     }
     .up {
-      background-image: url('~@/assets/image/dataProcessing/up.png');
+      background-image: url('@/assets/image/dataProcessing/up.png');
       margin-right: 5px;
     }
     .down {
-      background-image: url('~@/assets/image/dataProcessing/down.png');
+      background-image: url('@/assets/image/dataProcessing/down.png');
     }
   }
   .cus-coml {
@@ -458,35 +460,35 @@ export default {
     }
     .delete {
       i {
-        background-image: url('~@/assets/image/dataProcessing/delelte.png');
+        background-image: url('@/assets/image/dataProcessing/delelte.png');
       }
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+        background-image: url('@/assets/image/dataProcessing/delelteactive.png');
       }
     }
     .filter {
       i {
-        background-image: url('~@/assets/image/dataProcessing/filter.png');
+        background-image: url('@/assets/image/dataProcessing/filter.png');
       }
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/filteractive.png');
+        background-image: url('@/assets/image/dataProcessing/filteractive.png');
       }
     }
     .adapt {
       i {
-        background-image: url('~@/assets/image/dataProcessing/shipei.png');
+        background-image: url('@/assets/image/dataProcessing/shipei.png');
       }
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/shipeiactive.png');
+        background-image: url('@/assets/image/dataProcessing/shipeiactive.png');
       }
     }
     .reg {
       i {
-        background-image: url('~@/assets/image/dataProcessing/reg.png');
+        background-image: url('@/assets/image/dataProcessing/reg.png');
       }
 
       &:hover i {
-        background-image: url('~@/assets/image/dataProcessing/regactive.png');
+        background-image: url('@/assets/image/dataProcessing/regactive.png');
       }
     }
   }

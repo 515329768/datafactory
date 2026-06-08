@@ -117,10 +117,10 @@
             show-overflow-tooltip
           >
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -140,7 +140,7 @@
     <!-- 对账的详情页面-->
     <el-dialog
       :title="title"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="50%"
       class="distributeBillModal"
       v-loading="loadingDialog"
@@ -151,6 +151,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import {
   getDistributeBillList,
@@ -242,6 +243,7 @@ export default {
     this.initRoute()
   },
   methods: {
+    getImageUrl,
     // 表单选项初始值
     renderHeader(h, obj) {
       return [
@@ -537,7 +539,7 @@ export default {
   max-width: 50%;
 }
 .marked {
-  background: url(~@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
+  background: url(@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
     no-repeat right top;
   background-size: 30%;
 }

@@ -59,10 +59,10 @@
       <div style="margin-top: 10px" v-if="type == 'mind'">
         注：对源、目标协议中相同数据元内部标识符的字段进行智能映射。
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <!-- <el-button type="primary" @click="closeDialog">确 定</el-button> -->
         <el-button type="primary" @click="closeDialog">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>

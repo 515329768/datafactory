@@ -163,35 +163,19 @@
               label="支持操作"
               fixed="right"
             >
-              <template slot-scope="scope">
-                <i
-                  :class="[
-                    'el-icon-view',
-                    {
-                      'my-icon': !disabledQuery,
-                      'cursor-not-allow': disabledQuery,
-                    },
-                  ]"
+              <template #default="scope">
+                <el-icon :class="{ 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery }"
                   title="查看"
-                  @click="viewDetail(scope.row)"
-                ></i>
-                <i
-                  :class="[
-                    'el-icon-delete',
-                    {
-                      'my-icon': !disabledDel,
-                      'cursor-not-allow': disabledDel,
-                    },
-                  ]"
+                  @click="viewDetail(scope.row)"><View /></el-icon>
+                <el-icon :class="{ 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel }"
                   title="删除"
-                  @click="deleteRow(scope.row)"
-                ></i>
+                  @click="deleteRow(scope.row)"><Delete /></el-icon>
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -221,15 +205,15 @@
       >
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>数据清洗</span>
               <el-popover placement="top" trigger="click" width="240">
                 <div slot>
                   去除不符合规范的数据，包括垃圾过滤、数据去重、格式清洗。
                 </div>
-                <span slot="reference" class="sjcl-tooltip"></span>
+                <template #reference><span class="sjcl-tooltip"></span></template>
               </el-popover>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 过滤规则：
@@ -272,15 +256,15 @@
         </el-col>
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>数据关联</span>
               <el-popover placement="top" trigger="click" width="240">
                 <div slot>
                   将数据和其它知识数据、业务数据等进行关联。例如：机卡号回填、身份证回填等。
                 </div>
-                <span slot="reference" class="sjcl-tooltip"></span>
+                <template #reference><span class="sjcl-tooltip"></span></template>
               </el-popover>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 关联规则：
@@ -302,15 +286,15 @@
         </el-col>
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>数据比对</span>
               <el-popover placement="top" trigger="click" width="240">
                 <div slot>
                   按照规则对结构化数据进行相同比较或相似度计算，对于命中规则的数据，支持按照输出描述进行输出。
                 </div>
-                <span slot="reference" class="sjcl-tooltip"></span>
+                <template #reference><span class="sjcl-tooltip"></span></template>
               </el-popover>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 比对规则：
@@ -332,15 +316,15 @@
         </el-col>
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>数据标识</span>
               <el-popover placement="top" trigger="click" width="240">
                 <div slot>
                   按照规则对数据属性进行扩展标识，并将标签的信息记录输出。包括行为标签、内容标签、语种标签、使用标签等。
                 </div>
-                <span slot="reference" class="sjcl-tooltip"></span>
+                <template #reference><span class="sjcl-tooltip"></span></template>
               </el-popover>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 标识规则：
@@ -390,9 +374,9 @@
 
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>其他规则</span>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 时间字段规则：
@@ -441,9 +425,9 @@
         </el-col>
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>数据分发</span>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 数据分发：
@@ -466,9 +450,9 @@
         </el-col>
         <el-col :sm="12" :lg="6" :md="6">
           <el-card shadow="hover" class="card-style">
-            <div slot="header" class="clearfix">
+            <template #header><div class="clearfix">
               <span>存储配置</span>
-            </div>
+            </div></template>
             <div class="text">
               <div style="margin-bottom: 4px">
                 FTP,OSS,高密存储配置：
@@ -511,14 +495,13 @@
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
         >
-          <el-input
-            slot="trigger"
-            v-model="fileName"
-            size="small"
-            :readonly="true"
-            placeholder="支持固定格式Excel文件导入"
-            style="width: 280px; margin-right: 5px"
-          ></el-input>
+          <template #trigger><el-input
+ v-model="fileName"
+ size="small"
+ :readonly="true"
+ placeholder="支持固定格式Excel文件导入"
+ style="width: 280px; margin-right: 5px"
+></el-input></template>
         </simple-button>
         <el-button
           size="small"
@@ -528,7 +511,7 @@
           >模板下载</el-button
         >
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="closeDialog">取 消</el-button>
         <el-button
           type="primary"
@@ -536,12 +519,13 @@
           @click="importConfirm"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Search as ElIconSearch,
   QuestionFilled as ElIconQuestion,
@@ -660,6 +644,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     closeEnableDialog() {
       this.enableVisble = false
     },
@@ -1033,7 +1018,7 @@ export default {
   display: inline-block;
   width: 18px;
   height: 18px;
-  background: url('~@/assets/image/dataProcessing/help.png') no-repeat;
+  background: url('@/assets/image/dataProcessing/help.png') no-repeat;
   background-size: cover;
   position: absolute;
   top: 2px;

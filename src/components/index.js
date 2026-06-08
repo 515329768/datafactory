@@ -1,7 +1,9 @@
 import commonTable from './commonTable'
+import SplitPane from './SplitPane'
 
 export default {
-  install(Vue) {
-    Vue.component('commonTable', commonTable)
+  install(app) {
+    app.component('commonTable', commonTable)
+    app.component('SplitPane', SplitPane)
   },
 }

@@ -24,7 +24,8 @@
         default-expand-all
         :filter-node-method="filterNode"
       >
-        <div slot-scope="{ node }" class="tree-content">
+        <template #default="{ node }">
+          <div class="tree-content">
           <img
             v-if="node.level == 1"
             src="@/assets/image/icon-datacenter.png"
@@ -34,12 +35,13 @@
           <span :class="['tree-text', node.level == 2 ? 'second-text' : '']">{{
             node.label
           }}</span>
-        </div>
+          </div>
+        </template>
       </el-tree>
       <div v-else class="no-tree">
         <el-empty
           :image-size="200"
-          :image="require(`@/assets/image/notree.png`)"
+          :image="getImageUrl('@/assets/image/notree.png')"
         ></el-empty>
       </div>
     </div>
@@ -105,7 +107,7 @@
     </div>
     <el-dialog
       :title="dialogTitle"
-      :visible.sync="dialogVisible"
+      v-model="dialogVisible"
       :close-on-click-modal="false"
       @close="closeDialogVisible"
       width="500px"
@@ -183,17 +185,18 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialogVisible">取 消</el-button>
         <el-button type="primary" @click="submitForm('dialogForm')"
           >保 存</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import {
   getLabelTreeData,
@@ -371,6 +374,7 @@ export default {
     this.getLabelManageData()
   },
   methods: {
+    getImageUrl,
     /** 获取标签代码值 */
     getLabelCodeByLevelChange(val) {
       let params = {

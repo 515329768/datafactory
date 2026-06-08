@@ -243,12 +243,12 @@ export default {
       this.readPolicyConfig.valueFieldDelimiter = val === 'key' ? '' : '\\t'
       this.readPolicyConfig.key = ''
 
-      this.$set(this.readRule.key[0], 'required', val === 'key')
-      this.$set(this.readRule.list_read_direction[0], 'required', val === 'key')
+      this.readRule.key[0].required = val === 'key'
+      this.readRule.list_read_direction[0].required = val === 'key'
 
-      this.$set(this.readRule.valueType[0], 'required', val === 'all')
-      this.$set(this.readRule.valueFieldDelimiter[0], 'required', val === 'all')
-      this.$set(this.readRule.keyBatchSize[0], 'required', val === 'all')
+      this.readRule.valueType[0].required = val === 'all'
+      this.readRule.valueFieldDelimiter[0].required = val === 'all'
+      this.readRule.keyBatchSize[0].required = val === 'all'
 
       this.$forceUpdate()
 

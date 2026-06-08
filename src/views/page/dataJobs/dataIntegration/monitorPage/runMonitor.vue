@@ -196,7 +196,7 @@
           :filter-method="filterStatus"
           min-width="120"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span :style="{ color: getColorStatus(scope.row) }">{{
               scope.row.statusDesc
             }}</span>

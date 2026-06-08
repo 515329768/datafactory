@@ -3,12 +3,12 @@
     <div class="basic-configuration-inner">
       <el-tabs class="basic-configuration-tabs" v-model="activeName">
         <el-tab-pane name="BillCollectionStrategy">
-          <span slot="label">
+          <template #label><span>
             账单采集策略
             <tool-tip
               content="实时监听配置中的账单位置，采集不同类型的账单（流水），入库到相应的账单库中。"
             ></tool-tip>
-          </span>
+          </span></template>
           <bill-collection-strategy
             class="basic-box"
             :base-data="baseData"
@@ -33,12 +33,12 @@
           />
         </el-tab-pane>
         <el-tab-pane name="BillPushStrategy">
-          <span slot="label">
+          <template #label><span>
             账单推送策略
             <tool-tip
               content="将不同类型的对账单，推送到外部系统的指定位置。"
             ></tool-tip>
-          </span>
+          </span></template>
           <bill-push-strategy
             class="basic-box"
             :base-data="baseData"

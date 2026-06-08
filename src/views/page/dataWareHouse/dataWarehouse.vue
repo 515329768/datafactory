@@ -13,7 +13,7 @@
         ></el-input>
       </div>
       <el-tree
-        class="filter-tree"
+        class="filter-tree custom-tree"
         :data="treeData"
         node-key="id"
         v-loading="loadingTree"
@@ -27,7 +27,8 @@
         :filter-node-method="filterNode"
         @node-click="handleNodeClick"
       >
-        <span slot-scope="{ node, data }" style="padding-left: 20px">
+        <template #default="{ node, data }">
+          <span style="padding-left: 20px">
           <span
             v-if="data.type == 3"
             :title="node.label"
@@ -63,15 +64,16 @@
             <i class="tree-icon data-center-icon"></i>
             {{ node.label }}({{ data.size }})
           </span>
-        </span>
+          </span>
+        </template>
       </el-tree>
     </div>
     <div class="content-right">
       <div v-if="!infoVisible">
-        <div class="search-div">
-          <div class="search-div-con">
+        <div class="hand-box mb-m">
+          <div class="search-groups">
             <el-date-picker
-              style="width: 356px; margin-right: 12px"
+              style="width: 356px"
               v-model="dataTime"
               type="datetimerange"
               size="small"
@@ -86,7 +88,7 @@
 
             <el-input
               ref="resNameInput"
-              style="vertical-align: top; margin-right: 12px"
+              style="width: 180px"
               v-model="resNameInput"
               placeholder="输入仓库名称或描述"
               @keyup.enter.native="searchWarehouse"
@@ -95,7 +97,8 @@
             ></el-input>
 
             <el-button
-              type="primary"
+              plain
+              :icon="ElIconSearch"
               size="small"
               :disabled="disabledQuery"
               @click="searchWarehouse"
@@ -103,22 +106,14 @@
             >
           </div>
 
-          <div>
-            <el-button
-              class="el-icon-circle-plus"
-              plain
+          <div class="btn-groups">
+            <el-button plain
               size="small"
               :disabled="disabledAdd"
-              @click="addWarehouse"
-              >新增</el-button
-            >
-            <el-button
-              class="el-icon-menu"
-              plain
+              @click="addWarehouse"><el-icon><CirclePlus /></el-icon>新增</el-button>
+            <el-button plain
               size="small"
-              @click="toggleShow"
-              >{{ showType === 'card' ? ' 表格' : ' 卡片' }}</el-button
-            >
+              @click="toggleShow"><el-icon><Menu /></el-icon>{{ showType === 'card' ? ' 表格' : ' 卡片' }}</el-button>
           </div>
         </div>
 
@@ -175,7 +170,7 @@
             <el-pagination
               @size-change="handleSizeChange"
               @current-change="handleCurrentChange"
-              style="text-align: right; margin: 10px 0"
+              style="justify-content: flex-end; margin: 10px 0"
               :current-page="pager.pageNo"
               :page-size="pager.limit"
               :page-sizes="pager.sizes"
@@ -201,16 +196,14 @@
             @filterChange="filterChange"
             @sortChangeTable="sortChangeTable"
           >
-            <el-table-column
-              slot="special_oper"
-              align="center"
-              min-width="90px"
-              label="操作"
-            >
-              <template slot-scope="scope">
-                <i
+            <template #special_oper><el-table-column
+ align="center"
+ min-width="90px"
+ label="操作"
+>
+              <template #default="scope">
+                <el-icon
                   :class="[
-                    'el-icon-edit-outline',
                     'my-middle',
                     {
                       'my-icon': !disabledEdit,
@@ -219,10 +212,9 @@
                   ]"
                   title="编辑"
                   @click="handleOneRowEdit(scope.row)"
-                />
-                <i
+                ><el-icon-edit-outline /></el-icon>
+                <el-icon
                   :class="[
-                    'el-icon-delete',
                     'my-middle',
                     {
                       'my-icon': !disabledDel,
@@ -232,9 +224,9 @@
                   title="删除"
                   style="margin-left: 10px"
                   @click="handleOneRowDelete(scope.row)"
-                />
+                ><el-icon-delete /></el-icon>
               </template>
-            </el-table-column>
+            </el-table-column></template>
           </baseTable>
         </div>
       </div>
@@ -257,7 +249,7 @@
     <el-dialog
       class="detail-dialog"
       :title="title"
-      :visible.sync="dialogVisible"
+      v-model="dialogVisible"
       :close-on-click-modal="false"
       @close="closeDialog"
     >
@@ -277,7 +269,7 @@
         @testConnectFinish="testConnectFinish"
         @setIsLocalDetail="setIsLocalDetail"
       ></WarehouseDetail>
-      <div v-if="dialogVisible" slot="footer" class="dialog-footer">
+      <template #footer><div v-if="dialogVisible" class="dialog-footer">
         <el-button size="small" @click="closeDialog()" v-if="!stepOne"
           >取 消</el-button
         >
@@ -285,7 +277,7 @@
           size="small"
           type="primary"
           @click="lastStep()"
-          v-if="!stepOne && title == '新增数据仓库信息'"
+          v-if="!stepOne && title == '新增仓库'"
           >上一步</el-button
         >
         <el-button
@@ -303,13 +295,14 @@
           v-if="!stepOne"
           >确定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
+import { markRaw } from 'vue'
+import { Search as ElIconSearch, Loading as ElIconLoading } from '@element-plus/icons'
 import isEqual from 'lodash/isEqual'
 import '@/assets/iconfont/iconfont.css'
 import BaseUrl from '@/utils/baseUrl'
@@ -452,7 +445,7 @@ export default {
       listDataAll: [],
       listDataTemp: [],
       testConnected: false,
-      testIcon: '',
+      testIcon: null,
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
@@ -468,7 +461,7 @@ export default {
         prop: 'createTime',
         order: 'desc',
       },
-      ElIconSearch,
+      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'dataWarehouse',
@@ -667,7 +660,7 @@ export default {
       this.expandedList.splice(this.expandedList.indexOf(nodeId), 1)
     },
     // 展开节点记录清除
-    beforeDestroy() {
+    beforeUnmount() {
       this.expandedList = []
     },
     // 树节点选择
@@ -806,7 +799,7 @@ export default {
         return
       }
       this.stepOne = false
-      this.title = '新增数据仓库信息'
+      this.title = '新增仓库'
       this.resourceType = resourceType
       this.isLocalDetail = isLocalDetail
       this.resourceId = ''
@@ -818,12 +811,12 @@ export default {
     },
     // 测试连通
     testConnect() {
-      this.testIcon = 'el-icon-loading'
+      this.testIcon = ElIconLoading
       this.$refs.formCreated.testConnect()
     },
     // 测试loading结束
     testConnectFinish() {
-      this.testIcon = ''
+      this.testIcon = null
       this.testConnected = true
     },
     // 提交表单
@@ -850,7 +843,11 @@ export default {
       this.resInfo = null
       this.isLocalDetail = 0
       if (this.$refs.formCreated) {
-        this.$refs.formCreated.resetFields()
+        const f = this.$refs.formCreated
+        f.$refs.warehouseForm?.resetFields()
+        f.$refs.additionalForm?.resetFields()
+        f.$refs.createdForm?.$f?.clearValidateState?.()
+        f.$refs.createdForm?.$f?.destroy?.()
       }
       if (this.testConnected) {
         // 仓库概况刷新
@@ -863,7 +860,7 @@ export default {
         }
       }
       this.testConnected = false
-      this.testIcon = ''
+      this.testIcon = null
       if (type == 'submit') {
         // 仓库概况刷新
         if (!this.dialogVisible && this.infoVisible) {
@@ -975,22 +972,10 @@ export default {
     height: 100%;
     float: left;
     background-color: #fcfbfd;
+    border-right: 1px solid #ece9f0;
     .search-wrap {
       margin: 25px 0px 15px 0px;
       text-align: center;
-      .search-btn {
-        height: 30px;
-        border-radius: 2px;
-        border-color: $mainColor;
-        color: $mainColor;
-        white-space: nowrap;
-        background-color: white;
-        display: inline-block;
-        vertical-align: top;
-        &:hover {
-          @include transitionBg;
-        }
-      }
     }
     .filter-tree {
       height: calc(100% - 75px);
@@ -1004,7 +989,7 @@ export default {
         margin-right: 10px;
       }
       .data-center-icon {
-        background: url(~@/assets/image/icon-datacenter.png) center center
+        background: url(@/assets/image/icon-datacenter.png) center center
           no-repeat;
         background-size: 100% 100%;
       }
@@ -1012,82 +997,8 @@ export default {
   }
   .content-right {
     float: left;
-    .search-div {
-      height: 55px;
-      background-color: #fff;
-      margin: 30px 20px 0px 20px;
-      padding: 0 10px 0px 10px;
-      display: -ms-flexbox;
-      display: flex;
-      -ms-flex-pack: justify;
-      justify-content: space-between;
-      -ms-flex-align: center;
-      align-items: center;
-      .el-input {
-        width: 232px;
-      }
-      :deep(.el-icon-search){
-        width: 46px;
-        height: 32px;
-        padding: 0;
-        font-size: 20px;
-        line-height: 32px;
-        border-top-left-radius: 0 !important;
-        border-bottom-left-radius: 0 !important;
-      }
-      .operation-div {
-        i {
-          width: 30px;
-          height: 30px;
-          display: inline-block;
-          line-height: 30px;
-          font-size: 14px;
-          position: relative;
-          text-align: center;
-          cursor: pointer;
-        }
-        i.el-icon-circle-plus {
-          color: rgb(170, 170, 170);
-          width: 150px;
-          font-size: 16px;
-          span {
-            font-size: 14px;
-          }
-        }
-        i.el-icon-circle-plus:hover,
-        i.active {
-          color: $mainColor;
-        }
-        .icon-card-list {
-          width: 125px;
-          height: 30px;
-          line-height: 30px;
-          display: inline-block;
-          background: url(~@/assets/image/card-list.png) no-repeat center left;
-          font-size: 14px;
-          color: $mainColor;
-          position: relative;
-          text-align: center;
-          cursor: pointer;
-          font-family: element-icons !important;
-          speak: none;
-          font-style: normal;
-          font-weight: 400;
-          font-variant: normal;
-          text-transform: none;
-          vertical-align: baseline;
-          display: inline-block;
-          -webkit-font-smoothing: antialiased;
-          -moz-osx-font-smoothing: grayscale;
-        }
-        .icon-card:before {
-          content: '\e6ad';
-        }
-        .icon-list:before {
-          content: '\e6ad';
-        }
-      }
-    }
+    background-color: #fff;
+    padding: 15px 20px;
     .card-div {
       margin-top: 20px;
       // 卡片本身还有个15的边距
@@ -1143,60 +1054,28 @@ export default {
     overflow-y: auto;
   }
   .connect-status-error {
-    background: url(~@/assets/image/connect-error.png) no-repeat center right;
+    background: url(@/assets/image/connect-error.png) no-repeat center right;
     background-size: 100% 100%;
   }
   .tree-connect-status-unknown {
-    background: url(~@/assets/image/icon-tree-unknown.png) no-repeat center
+    background: url(@/assets/image/icon-tree-unknown.png) no-repeat center
       right;
     background-size: 100% 100%;
   }
   .tree-connect-status-success {
-    background: url(~@/assets/image/icon-warehouse-success.png) no-repeat center
+    background: url(@/assets/image/icon-warehouse-success.png) no-repeat center
       right;
     background-size: 100% 100%;
   }
   .tree-connect-status-error {
-    background: url(~@/assets/image/icon-warehouse-error.png) no-repeat center
+    background: url(@/assets/image/icon-warehouse-error.png) no-repeat center
       right;
     background-size: 100% 100%;
-  }
-  .el-icon-operate-edit {
-    background: url(~@/assets/image/icon-operate-edit.png) center center
-      no-repeat;
-    width: 12px;
-    height: 12px;
-  }
-  .el-icon-operate-view {
-    background: url(~@/assets/image/icon-operate-view.png) center center
-      no-repeat;
-    width: 16px;
-    height: 12px;
-  }
-  .el-icon-operate-delete {
-    background: url(~@/assets/image/icon-operate-delete.png) center center
-      no-repeat;
-    width: 15px;
-    height: 15px;
   }
 }
 
 :deep(.warehouse-box .warehouse-box-card:hover){
   transform: scale(1.03);
-}
-:deep(.detail-dialog .el-dialog){
-  width: 600px;
-  min-width: 600px;
-  height: 620px;
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  margin: 0 !important;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  max-height: calc(100% - 60px);
-  max-width: calc(100% - 60px);
 }
 </style>
 
@@ -1206,14 +1085,14 @@ export default {
   width: 17px;
   height: 17px;
   display: inline-block;
-  background: url(~@/assets/image/icon-warehouse-success.png) no-repeat center;
+  background: url(@/assets/image/icon-warehouse-success.png) no-repeat center;
   background-size: 100% 100%;
 }
 .warehouse-content .warehouse-error {
   width: 17px;
   height: 17px;
   display: inline-block;
-  background: url(~@/assets/image/icon-warehouse-error.png) no-repeat center;
+  background: url(@/assets/image/icon-warehouse-error.png) no-repeat center;
   background-size: 100% 100%;
 }
 
@@ -1238,7 +1117,7 @@ export default {
   > .el-tree-node__children
   > .el-tree-node.is-current
   > .el-tree-node__content {
-  background: url(~@/assets/image/icon-root-bg.png) no-repeat bottom left;
+  background: url(@/assets/image/icon-root-bg.png) no-repeat bottom left;
   background-color: #fff;
 }
 .warehouse-content
@@ -1257,23 +1136,12 @@ export default {
   color: #818590;
   background-color: #f1f1fb;
 }
-.warehouse-content .el-tree-node__content {
-  height: 36px;
-}
 .warehouse-content .el-table th.gutter {
   display: table-cell !important;
 }
 .filter-tree .el-tree-node__expand-icon {
   position: absolute;
   right: 4%;
-}
-
-.filter-tree .el-icon-caret-right:before {
-  content: '\E6E0';
-}
-
-.filter-tree .el-tree-node__label {
-  padding-left: 15px;
 }
 
 .warehouse-box .el-card {
@@ -1290,30 +1158,42 @@ export default {
   border-top-right-radius: 4px;
   border-bottom-right-radius: 4px;
 }
-.warehouse-content
-  .search-div
-  .el-input--small.search-input-br0
-  .el-input__inner {
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 0px;
-}
 
-.detail-dialog .el-dialog__body {
-  max-height: 518px;
-  overflow-y: auto;
-  padding: 20px 40px 20px 20px;
-}
-
-.detail-dialog .el-dialog__footer {
-  position: absolute;
+.detail-dialog {
+  padding: 0;
   width: 600px;
-  right: 0px;
-  bottom: 0px;
-}
-
-.search-div-con {
+  min-width: 600px;
+  height: 620px;
   display: flex;
-  align-items: center;
-  flex-direction: row;
+  flex-direction: column;
+  position: absolute;
+  margin: 0 !important;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-height: calc(100% - 60px);
+  max-width: calc(100% - 60px);
+
+  .el-dialog__header {
+    padding: 0 20px;
+    margin-right: 0;
+    height: 50px;
+    line-height: 50px;
+  }
+
+  .el-dialog__headerbtn {
+    height: 50px;
+  }
+
+  .el-dialog__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 40px 20px 20px;
+  }
+
+  .el-dialog__footer {
+    padding: 16px 24px;
+    border-top: 1px solid #f0f0f0;
+  }
 }
 </style>

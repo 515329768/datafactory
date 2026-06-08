@@ -127,13 +127,13 @@ export default {
     }
     div.type {
       color: #00f0ff;
-      background: url(~@/assets/assetsbigscreen_images/label-type.png) no-repeat
+      background: url(@/assets/assetsbigscreen_images/label-type.png) no-repeat
         center;
       background-size: 100% 100%;
     }
     div.count {
       color: #ffd200;
-      background: url(~@/assets/assetsbigscreen_images/label-count.png)
+      background: url(@/assets/assetsbigscreen_images/label-count.png)
         no-repeat center;
       background-size: 100% 100%;
     }
@@ -155,7 +155,7 @@ export default {
     .title-row {
       padding-left: 0.125rem;
       margin-bottom: 0.175rem;
-      background: url(~@/assets/assetsbigscreen_images/split.png) no-repeat
+      background: url(@/assets/assetsbigscreen_images/split.png) no-repeat
         center left;
     }
     h6 {
@@ -194,32 +194,32 @@ export default {
       .leftPic0 {
         vertical-align: middle;
         margin-right: 0.075rem;
-        content: url('~@/assets/assetsbigscreen_images/bar1.png');
+        content: url('@/assets/assetsbigscreen_images/bar1.png');
       }
       .leftPic1 {
         vertical-align: middle;
         margin-right: 0.075rem;
-        content: url('~@/assets/assetsbigscreen_images/bar2.png');
+        content: url('@/assets/assetsbigscreen_images/bar2.png');
       }
       .leftPic2 {
         vertical-align: middle;
         margin-right: 0.075rem;
-        content: url('~@/assets/assetsbigscreen_images/bar3.png');
+        content: url('@/assets/assetsbigscreen_images/bar3.png');
       }
       .leftPic3 {
         vertical-align: middle;
         margin-right: 0.075rem;
-        content: url('~@/assets/assetsbigscreen_images/bar4.png');
+        content: url('@/assets/assetsbigscreen_images/bar4.png');
       }
       .leftPic4 {
         vertical-align: middle;
         margin-right: 0.075rem;
-        content: url('~@/assets/assetsbigscreen_images/bar5.png');
+        content: url('@/assets/assetsbigscreen_images/bar5.png');
       }
       .rightPic {
         vertical-align: middle;
         margin-right: 0.075rem;
-        content: url('~@/assets/assetsbigscreen_images/bar0.png');
+        content: url('@/assets/assetsbigscreen_images/bar0.png');
       }
     }
   }

@@ -41,9 +41,9 @@
               >{{ item.label }}</el-checkbox
             >
           </el-checkbox-group>
-          <el-button plain size="small" class="ml-10" slot="reference"
-            >列筛选器</el-button
-          >
+          <template #reference><el-button plain size="small" class="ml-10"
+>列筛选器</el-button
+          ></template>
         </el-popover>
       </data-form>
 
@@ -123,7 +123,7 @@
           align="center"
           width="200px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="top"
               width="400"
@@ -132,9 +132,9 @@
               title="问题描述"
             >
               <div class="column-con">{{ scope.row.errorInfo }}</div>
-              <div class="text-tooltip" slot="reference">
+              <template #reference><div class="text-tooltip">
                 {{ scope.row.errorInfo }}
-              </div>
+              </div></template>
             </el-popover>
           </template>
         </el-table-column>
@@ -147,7 +147,7 @@
           align="center"
           width="200px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="top"
               width="400"
@@ -156,9 +156,9 @@
               title="数据内容"
             >
               <div class="column-con" v-html="getHtml(scope.row.content)"></div>
-              <div div class="text-tooltip" slot="reference">
+              <template #reference><div div class="text-tooltip">
                 <div v-html="getToHtml(scope.row.content)"></div>
-              </div>
+              </div></template>
             </el-popover>
           </template>
         </el-table-column>
@@ -172,7 +172,7 @@
           width="180px"
           sortable="custom"
         ></el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty :image-size="300" :image="emptyImage"></el-empty>
         </template>
       </el-table>
@@ -203,6 +203,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { DataForm, DataPushDialog, DataStoreDialog } from './components/index'
 import commonMessage from '@/mixins/common-message'
 import { getProblemManageList, exportDataList } from '@/api/dataProblem'
@@ -249,7 +250,7 @@ export default {
       selectionData: [],
       reportBillDialogConfig: {},
       currentRow: {}, // 点击选中的行数据
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       defaultFormData: {},
       exportLoading: false,
     }

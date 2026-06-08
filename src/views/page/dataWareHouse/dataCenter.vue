@@ -34,11 +34,12 @@
         >
       </div>
       <div class="btn-groups">
-        <i
-          :class="['el-icon-circle-plus', { 'disabled-class': disabledAdd }]"
+        <el-button
+          plain
+          size="small"
+          :disabled="disabledAdd"
           @click="openAddDialog()"
-          ><span> 新增数据中心</span></i
-        >
+        ><el-icon><CirclePlus /></el-icon> 新增</el-button>
       </div>
     </div>
     <div class="table-list">
@@ -53,98 +54,78 @@
         @textClickHandle="textClickHandle"
         @filterChange="filterChange"
       >
-        <el-table-column slot="special_oper" align="center" label="操作">
-          <template slot-scope="scope">
-            <i
+        <template #special_oper><el-table-column align="center" label="操作">
+          <template #default="scope">
+            <el-icon
               :class="[
-                'el-icon-edit-outline',
                 'my-middle',
                 { 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit },
               ]"
               title="编辑"
               @click="handleOneRowEdit(scope.row)"
-            />
-            <i
+            ><el-icon-edit-outline /></el-icon>
+            <el-icon
               :class="[
-                'el-icon-delete',
                 'my-middle',
                 { 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
               style="margin-left: 10px"
               @click="handleOneRowDelete(scope.row)"
-            />
+            ><el-icon-delete /></el-icon>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
-    <div class="dataCenterDialog">
-      <el-dialog
-        :title="dialogTitle"
-        @close="cancelAddDataCenter('dataCenterForm')"
-        :visible.sync="addDialogVisible"
-        :close-on-click-modal="false"
-      >
+    <el-dialog
+      :title="dialogTitle"
+      @close="cancelAddDataCenter('dataCenterForm')"
+      v-model="addDialogVisible"
+      :close-on-click-modal="false"
+      class="small-custom-dialog"
+      width="500px"
+    >
         <el-form
           :model="dataCenterForm"
           :rules="dataCenterRules"
           ref="dataCenterForm"
           size="small"
-          label-width="125px"
+          label-position="right"
+          label-width="auto"
         >
-          <el-form-item style="display: none" prop="centerId">
+          <el-form-item label="数据中心名称：" prop="centerName">
             <el-input
-              v-model="dataCenterForm.centerId"
-              style="display: none"
+              v-model="dataCenterForm.centerName"
+              placeholder="请输入数据中心名称"
+              clearable
+              :disabled="viewFlag"
             ></el-input>
           </el-form-item>
-          <el-form-item style="display: none" prop="gmtModified">
+          <el-form-item label="数据中心位置：" prop="centerLevel">
+            <el-select
+              v-model="dataCenterForm.centerLevel"
+              style="width: 100%"
+              placeholder="请选择数据中心位置"
+              clearable
+              :disabled="viewFlag"
+            >
+              <el-option label="部" value="部"></el-option>
+              <el-option label="省" value="省"></el-option>
+              <el-option label="市" value="市"></el-option>
+              <el-option label="网站" value="网站"></el-option>
+            </el-select>
+          </el-form-item>
+          <el-form-item label="数据中心说明：" prop="remark">
             <el-input
-              v-model="dataCenterForm.gmtModified"
-              style="display: none"
+              v-model="dataCenterForm.remark"
+              type="textarea"
+              :rows="3"
+              placeholder="请输入数据中心说明"
+              :disabled="viewFlag"
             ></el-input>
           </el-form-item>
-          <el-row>
-            <el-col :span="24">
-              <el-form-item label="数据中心名称：" prop="centerName">
-                <el-input
-                  v-model="dataCenterForm.centerName"
-                  size="small"
-                  :disabled="viewFlag"
-                >
-                </el-input>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item label="数据中心位置：" prop="centerLevel">
-                <el-select
-                  v-model="dataCenterForm.centerLevel"
-                  size="small"
-                  style="width: 100%"
-                  placeholder="请选择数据中心位置"
-                  :disabled="viewFlag"
-                >
-                  <el-option label="部" value="部"></el-option>
-                  <el-option label="省" value="省"></el-option>
-                  <el-option label="市" value="市"></el-option>
-                  <el-option label="网站" value="网站"></el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :span="24">
-              <el-form-item label="数据中心说明：" prop="remark">
-                <el-input
-                  v-model="dataCenterForm.remark"
-                  type="textarea"
-                  rows="3"
-                  size="small"
-                  :disabled="viewFlag"
-                ></el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button
             @click="cancelAddDataCenter('dataCenterForm')"
             v-if="!viewFlag"
@@ -154,16 +135,16 @@
             type="primary"
             @click="addDataCenter('dataCenterForm')"
             v-if="!viewFlag"
-            >保 存
-          </el-button>
-        </span>
-      </el-dialog>
-    </div>
+            >保 存</el-button
+          >
+        </span></template>
+    </el-dialog>
   </div>
 </template>
 
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
+import { markRaw } from 'vue'
 import SimpleButton from '@/components/commons/simplebutton'
 import baseTable from '@/components/baseTable/index'
 import {
@@ -255,7 +236,7 @@ export default {
       userId: '',
       userName: '',
       viewFlag: false,
-      ElIconSearch,
+      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'dataCenter',
@@ -532,55 +513,16 @@ export default {
   padding: 15px;
 
   .hand-box {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-
-    .handle-btn {
-      width: 70px;
-      height: 30px;
-      border: 1px solid $mainColor;
-
-      &:hover {
-        @include transitionBg;
-      }
-    }
 
     .btn-groups {
-      i {
-        width: 30px;
-        height: 30px;
-        display: inline-block;
-        line-height: 30px;
-        font-size: 14px;
-        position: relative;
-        text-align: center;
-        cursor: pointer;
-      }
-
-      i.el-icon-circle-plus {
+      .el-button.is-plain {
         color: rgb(170, 170, 170);
-        width: 150px;
-        font-size: 16px;
-
-        span {
-          font-size: 14px;
+        border-color: rgb(170, 170, 170);
+        .el-icon { margin-right: 4px; }
+        &:hover {
+          color: $mainColor;
+          border-color: $mainColor;
         }
-      }
-
-      i.el-icon-circle-plus:hover,
-      i.active {
-        color: $mainColor;
-      }
-
-      i.el-icon-circle-plus.disabled-class {
-        cursor: default;
-      }
-
-      i.el-icon-circle-plus.disabled-class:hover,
-      i.active {
-        color: rgb(170, 170, 170);
       }
     }
   }
@@ -588,26 +530,6 @@ export default {
     vertical-align: middle;
   }
 
-  .el-icon-operate-edit {
-    background: url(~@/assets/image/icon-operate-edit.png) center center
-      no-repeat;
-    width: 12px;
-    height: 12px;
-  }
-
-  .el-icon-operate-view {
-    background: url(~@/assets/image/icon-operate-view.png) center center
-      no-repeat;
-    width: 16px;
-    height: 12px;
-  }
-
-  .el-icon-operate-delete {
-    background: url(~@/assets/image/icon-operate-delete.png) center center
-      no-repeat;
-    width: 15px;
-    height: 15px;
-  }
 }
 </style>
 
@@ -618,38 +540,6 @@ export default {
   .el-table th.gutter {
     display: table-cell !important;
   }
-
-  .el-form-item--small .el-form-item__content {
-    height: 32px;
-  }
-
-  .search-groups {
-    display: flex;
-
-    & > div {
-      margin-right: 10px;
-    }
-  }
-
-  .dataCenterDialog .el-dialog {
-    width: 600px;
-    height: 320px;
-    min-width: 600px;
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    margin: 0 !important;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    max-height: calc(100% - 60px);
-    max-width: calc(100% - 60px);
-  }
-
-  .dataCenterDialog .el-dialog__body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 40px 20px 20px;
-  }
 }
+
 </style>

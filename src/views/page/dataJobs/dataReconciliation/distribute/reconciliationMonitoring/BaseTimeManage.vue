@@ -47,7 +47,7 @@
         @selectionChange="selectionChange"
         @filterChange="filterChange"
       >
-        <template slot="row-settings" slot-scope="scope">
+        <template #row-settings="scope">
           <el-link
             type="primary"
             :underline="false"
@@ -68,7 +68,7 @@
       </table-main>
     </div>
     <base-time-dialog
-      :visible.sync="baseLineDialogVisible"
+      v-model="baseLineDialogVisible"
       :current-rows="currentBaseTimes"
       :multiple="settingMultiple"
       @submit="_saveOrUpdateBaseTime"

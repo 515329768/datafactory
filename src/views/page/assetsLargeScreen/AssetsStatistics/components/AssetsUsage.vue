@@ -114,7 +114,7 @@ export default {
     }
     .title-row {
       padding-left: 0.125rem;
-      background: url(~@/assets/assetsbigscreen_images/split.png) no-repeat
+      background: url(@/assets/assetsbigscreen_images/split.png) no-repeat
         center left;
       .title {
         font-family: MicrosoftYaHei;
@@ -184,13 +184,13 @@ export default {
       width: 0.155rem;
     }
     .hotOne {
-      content: url('~@/assets/assetsbigscreen_images/fire1.png');
+      content: url('@/assets/assetsbigscreen_images/fire1.png');
     }
     .hotTwo {
-      content: url('~@/assets/assetsbigscreen_images/fire2.png');
+      content: url('@/assets/assetsbigscreen_images/fire2.png');
     }
     .hotThree {
-      content: url('~@/assets/assetsbigscreen_images/fire3.png');
+      content: url('@/assets/assetsbigscreen_images/fire3.png');
     }
   }
 }

@@ -30,7 +30,7 @@
             align="center"
           ></el-table-column>
           <el-table-column label="子协议适配" align="center" width="100">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-button
                 @click.native.stop="columnClick('adapterVisible', scope.row)"
                 type="text"
@@ -50,10 +50,10 @@
           </el-table-column>
         </el-table>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="closeDialog">取 消</el-button>
         <!-- <span class="custom-btn" @click="saveaDepend">保 存</span> -->
-      </div>
+      </div></template>
     </el-dialog>
 
     <!-- 子协议适配 -->
@@ -90,7 +90,7 @@
             align="center"
           ></el-table-column>
           <el-table-column label="操作" align="center" width="80">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-button
                 @click.native.stop="adapterColumn(scope.row, scope.$index)"
                 type="text"
@@ -111,10 +111,10 @@
           </el-table-column>
         </el-table>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="adapterVisible = false">取 消</el-button>
         <el-button type="primary" @click="saveAdapter">保 存</el-button>
-      </div>
+      </div></template>
     </el-dialog>
 
     <!-- 新增编辑原值转换值 -->
@@ -153,12 +153,12 @@
           </el-form-item>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="addVisible = false">取 消</el-button>
         <el-button type="primary" @click="submitForm('ruleForm')"
           >保 存</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -394,15 +394,15 @@ export default {
 
 <style lang="scss" scoped>
 .btnEdit {
-  background-image: url('~@/assets/image/dataProcessing/edit.png');
+  background-image: url('@/assets/image/dataProcessing/edit.png');
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/editactive.png');
+    background-image: url('@/assets/image/dataProcessing/editactive.png');
   }
 }
 .delete {
-  background-image: url('~@/assets/image/dataProcessing/delelte.png');
+  background-image: url('@/assets/image/dataProcessing/delelte.png');
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+    background-image: url('@/assets/image/dataProcessing/delelteactive.png');
   }
 }
 </style>

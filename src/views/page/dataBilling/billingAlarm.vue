@@ -200,7 +200,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="对账详情">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="reconcileationDetail(scope.row, 'standardization')"
                   class="check-bill"
@@ -267,7 +267,7 @@
               </template>
             </el-table-column>
             <el-table-column align="center" label="对账详情">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i
                   @click="reconcileationDetail(scope.row, 'storage')"
                   class="check-bill"
@@ -332,7 +332,7 @@
           </el-table-column>
           <el-table-column align="center" label>
             <el-table-column align="center" label="数据统计">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <img
                   src="../../../assets/image/icon-view-chart.png"
                   style="
@@ -345,10 +345,10 @@
               </template>
             </el-table-column>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -368,7 +368,7 @@
       <el-dialog
         class="settingDialog"
         :title="formTitle"
-        :visible.sync="dialogFormVisible"
+        v-model="dialogFormVisible"
         v-if="dialogFormVisible"
         width="60%"
         :close-on-click-modal="false"
@@ -385,7 +385,7 @@
       <el-dialog
         class="chartDialog"
         :title="chartTitle"
-        :visible.sync="dialogChartVisible"
+        v-model="dialogChartVisible"
         v-if="dialogChartVisible"
         :close-on-click-modal="false"
         :modal-append-to-body="false"
@@ -402,6 +402,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { getLinkAccountList, getExistsLinkBillDates } from '@/api/dataBilling'
 import { ElMessage as Message } from 'element-plus'
@@ -475,6 +476,7 @@ export default {
     this.getExistsLinkBillDatesFn()
   },
   methods: {
+    getImageUrl,
     getExistsLinkBillDatesFn() {
       getExistsLinkBillDates({}).then((res) => {
         this.markDate = res.data
@@ -794,7 +796,7 @@ export default {
 }
 
 .marked {
-  background: url(~@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
+  background: url(@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
     no-repeat right top;
   background-size: 30%;
 }

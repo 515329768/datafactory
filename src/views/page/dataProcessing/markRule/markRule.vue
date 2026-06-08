@@ -58,7 +58,7 @@
             label="内容字段"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.contentField"
                 @change="
@@ -80,7 +80,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="protocolCode" label="协议代码" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.protocolCode"
                 @change="
@@ -102,7 +102,7 @@
             </template>
           </el-table-column>
           <el-table-column prop="language" label="语种" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.language"
                 @change="
@@ -120,7 +120,7 @@
             label="中国语种"
             align="center"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.chineseLanguage"
                 @change="
@@ -143,10 +143,10 @@
               ></el-checkbox>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -170,6 +170,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { debounce } from '../common/debounce'
 import mixinPage from '../mixins/pagination.vue'
@@ -248,6 +249,7 @@ export default {
   mounted() {},
   computed: {},
   methods: {
+    getImageUrl,
     getInitPage() {
       this.setCheckedField()
       this.nameList.forEach((item) => {

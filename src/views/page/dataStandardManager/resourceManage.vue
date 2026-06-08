@@ -383,7 +383,7 @@
 
     <el-dialog
       title="协议编码生成规则"
-      :visible.sync="viewDialogVisible"
+      v-model="viewDialogVisible"
       :close-on-click-modal="false"
       width="50%"
     >
@@ -403,7 +403,7 @@
     <div class="my-dialog">
       <el-dialog
         title="审批申请"
-        :visible.sync="importApprovalInfoDialogVisible"
+        v-model="importApprovalInfoDialogVisible"
         :close-on-click-modal="false"
         width="64%"
       >
@@ -798,7 +798,7 @@ export default {
       getLabelTypeList().then((response) => {
         if (response.data) {
           response.data.forEach((element, index) => {
-            this.$set(this.labelLevelOptions[index], 'id', element.id)
+            this.labelLevelOptions[index].id = element.id
             // 获取下拉标签
             this.getLabelSelectByClassId(element.id, index)
           })
@@ -812,11 +812,7 @@ export default {
       }
       getLabelSelectByClassId(params).then((response) => {
         if (response.data) {
-          this.$set(
-            this.labelLevelOptions[index],
-            'labelCodeOption',
-            response.data.list || []
-          )
+          this.labelLevelOptions[index].labelCodeOption = response.data.list || []
         } else {
           this.$message.error(response.message)
         }
@@ -2553,8 +2549,8 @@ export default {
         console.log('watch====', val)
         // 先清空之前的标签显示
         // this.labelLevelOptions.forEach(item => {
-        //   this.$set(item.labelTag, 'labelCode', '')
-        //   this.$set(item.labelTag, 'labelName', '')
+        //   item.labelTag.labelCode = ''
+        //   item.labelTag.labelName = ''
         // })
         val.forEach((item) => {
           this.labelLevelOptions.forEach((labelItem) => {

@@ -1,7 +1,7 @@
 <template>
   <div class="detail-box">
     <div class="blood-box">
-      <img src="~@/assets/bigscreen_images/blood1.png" alt />
+      <img src="@/assets/bigscreen_images/blood1.png" alt />
       <div class="content">
         <div class="text1">{{ source }}</div>
         <div class="text2">{{ dataResult.accessCount }}</div>
@@ -84,7 +84,7 @@ export default {
   height: 2.8rem;
   position: relative;
   .blood-box {
-    background-image: url(~@/assets/bigscreen_images/blood2.gif);
+    background-image: url(@/assets/bigscreen_images/blood2.gif);
     width: 6.428333rem;
     background-size: 100% 100%;
     height: 2.893333rem;

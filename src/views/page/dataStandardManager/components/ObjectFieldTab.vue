@@ -94,7 +94,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="fieldTitle"
-        :visible.sync="fieldDialogVisible"
+        v-model="fieldDialogVisible"
         :close-on-click-modal="false"
         width="64%"
         @close="closeFieldDialog"
@@ -429,17 +429,15 @@
             </div>
             <div class="dialog-title">
               其他信息
-              <span
-                class="dialog-arrow"
-                :class="
-                  showOtherParamer ? 'el-icon-arrow-up' : 'el-icon-arrow-down'
-                "
+              <el-icon class="dialog-arrow"
+                
                 @click="
                   showOtherParamer
                     ? (showOtherParamer = false)
                     : (showOtherParamer = true)
-                "
-              ></span>
+                "><component :is="
+                  showOtherParamer ? 'el-icon-arrow-up' : 'el-icon-arrow-down'
+                " /></el-icon>
             </div>
             <transition name="fade" appear>
               <div class="form-content" v-show="showOtherParamer">
@@ -761,17 +759,17 @@
             </transition>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeFieldDialog">取 消</el-button>
           <el-button type="primary" @click="submitFieldForm('fieldDialogForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
     <el-dialog
       title="建表(默认全字段建表)"
-      :visible.sync="createTableDialogVisible"
+      v-model="createTableDialogVisible"
       :close-on-click-modal="false"
       :width="highFlag ? '60%' : '40%'"
       @close="closeCreateTable"
@@ -1079,7 +1077,7 @@
                   </el-form-item>
 
                   <el-form-item prop="ckLifeCycle">
-                    <template slot="label">生命周期 :</template>
+                    <template #label>生命周期 :</template>
                     <el-input
                       onkeyup="value=value.replace(/^(0+)|[^\d]+/g,'')"
                       v-model.number="createTableDialogForm.ckLifeCycle"
@@ -1094,7 +1092,7 @@
                 :key="1"
               >
                 <el-form-item prop="regionType">
-                  <template slot="label">
+                  <template #label>
                     HBASE分区类型:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1115,35 +1113,31 @@
                   </el-select>
                 </el-form-item>
                 <el-form-item prop="regionCount">
-                  <template
-                    slot="label"
+                  <template #label
                     v-if="createTableDialogForm.regionType == -1"
                   >
                     无效分区:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
-                  <template
-                    slot="label"
+                  <template #label
                     v-else-if="createTableDialogForm.regionType == 0"
                   >
                     每天一个分区:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
-                  <template
-                    slot="label"
+                  <template #label
                     v-else-if="createTableDialogForm.regionType == 2"
                   >
                     HBASE分区个数:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
-                  <template
-                    slot="label"
+                  <template #label
                     v-else-if="createTableDialogForm.regionType == 1"
                   >
                     HBASE总分区个数:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
-                  <template slot="label" v-else>
+                  <template #label v-else>
                     HBASE分区天数:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1154,7 +1148,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="esSplitType">
-                  <template slot="label">
+                  <template #label>
                     ES索引类型:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1175,7 +1169,7 @@
                   </el-select>
                 </el-form-item>
                 <el-form-item prop="esSplitCount">
-                  <template slot="label">
+                  <template #label>
                     ES单索引天数:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1186,7 +1180,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="esShards">
-                  <template slot="label">
+                  <template #label>
                     ES单索引分片数:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1197,7 +1191,7 @@
                 </el-form-item>
 
                 <el-form-item prop="geoRedundant">
-                  <template slot="label">
+                  <template #label>
                     Geohash是否冗余:
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1218,7 +1212,7 @@
                   </el-select>
                 </el-form-item>
                 <el-form-item prop="lifecycle">
-                  <template slot="label">
+                  <template #label>
                     生命周期(天) :
                     <el-icon><el-icon-question /></el-icon>
                   </template>
@@ -1229,7 +1223,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="prestoMemo">
-                  <template slot="label">备注 :</template>
+                  <template #label>备注 :</template>
                   <el-input
                     v-model="createTableDialogForm.prestoMemo"
                     style="width: 280px"
@@ -1241,7 +1235,7 @@
                 :key="2"
               >
                 <el-form-item prop="odpsPartition">
-                  <template slot="label">
+                  <template #label>
                     分区字段:
                     <el-popover
                       placement="top-start"
@@ -1280,7 +1274,7 @@
                 :key="3"
               >
                 <el-form-item prop="partitionFirst">
-                  <template slot="label">
+                  <template #label>
                     一级分区字段：
                     <el-popover
                       placement="top-start"
@@ -1315,7 +1309,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="partitionSecond">
-                  <template slot="label">
+                  <template #label>
                     二级分区字段：
                     <el-popover
                       placement="top-start"
@@ -1357,7 +1351,7 @@
                 :key="4"
               >
                 <el-form-item prop="topicName">
-                  <template slot="label">topicName :</template>
+                  <template #label>topicName :</template>
                   <el-input
                     v-model.number="createTableDialogForm.topicName"
                     style="width: 280px"
@@ -1365,7 +1359,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="shardCount">
-                  <template slot="label">通道数 :</template>
+                  <template #label>通道数 :</template>
                   <el-input
                     onkeyup="value=value.replace(/^(0+)|[^\d]+/g,'')"
                     v-model.number="createTableDialogForm.shardCount"
@@ -1373,7 +1367,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="dataHublifeCycle">
-                  <template slot="label">生命周期 :</template>
+                  <template #label>生命周期 :</template>
                   <el-input
                     onkeyup="value=value.replace(/^(0+)|[^\d]+/g,'')"
                     v-model.number="createTableDialogForm.dataHublifeCycle"
@@ -1381,7 +1375,7 @@
                   ></el-input>
                 </el-form-item>
                 <el-form-item prop="comment">
-                  <template slot="label">备注 :</template>
+                  <template #label>备注 :</template>
                   <el-input
                     v-model.number="createTableDialogForm.comment"
                     style="width: 280px"
@@ -1432,23 +1426,21 @@
             :pager="createdTablePager"
             @cellClick="selectAttribute"
           >
-            <el-table-column
-              prop="fieldChineseName"
-              show-overflow-tooltip
-              slot="special_oper"
-              align="left"
-              label="字段中文名"
-              min-width="140px"
-            ></el-table-column>
-            <el-table-column
-              prop="columnName"
-              show-overflow-tooltip
-              slot="special_oper"
-              align="left"
-              label="建表字段"
-              min-width="120px"
-            >
-              <template slot-scope="scope">
+            <template #special_oper><el-table-column
+ prop="fieldChineseName"
+ show-overflow-tooltip
+ align="left"
+ label="字段中文名"
+ min-width="140px"
+></el-table-column>
+<el-table-column
+ prop="columnName"
+ show-overflow-tooltip
+ align="left"
+ label="建表字段"
+ min-width="120px"
+>
+              <template #default="scope">
                 <el-input
                   type="text"
                   v-model="scope.row.columnName"
@@ -1456,30 +1448,27 @@
                 ></el-input>
               </template>
             </el-table-column>
-            <el-table-column
-              prop="fieldtypes"
-              show-overflow-tooltip
-              slot="special_oper"
-              align="left"
-              label="源字段类型"
-              min-width="140px"
-            ></el-table-column>
-            <el-table-column
-              prop="fieldType"
-              :formatter="standardFieldType"
-              show-overflow-tooltip
-              slot="special_oper"
-              align="left"
-              label="标准字段类型"
-              min-width="140px"
-            >
+<el-table-column
+ prop="fieldtypes"
+ show-overflow-tooltip
+ align="left"
+ label="源字段类型"
+ min-width="140px"
+></el-table-column>
+<el-table-column
+ prop="fieldType"
+ :formatter="standardFieldType"
+ show-overflow-tooltip
+ align="left"
+ label="标准字段类型"
+ min-width="140px"
+>
             </el-table-column>
-            <el-table-column
-              slot="special_oper"
-              align="center"
-              label="建表字段类型"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ align="center"
+ label="建表字段类型"
+>
+              <template #default="scope">
                 <el-popover
                   placement="bottom"
                   width="280"
@@ -1523,22 +1512,21 @@
                       @click="closePopover('columnType' + scope.$index)"
                     ></el-button>
                   </div>
-                  <div slot="reference" class="row-handle-btn">
+                  <template #reference><div class="row-handle-btn">
                     {{
                       scope.row.createColumnType == ''
                         ? 'Empty'
                         : scope.row.createColumnType
                     }}
-                  </div>
+                  </div></template>
                 </el-popover>
               </template>
             </el-table-column>
-            <el-table-column
-              slot="special_oper"
-              align="center"
-              label="建表字段长度"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ align="center"
+ label="建表字段长度"
+>
+              <template #default="scope">
                 <el-popover
                   placement="bottom"
                   width="250"
@@ -1584,20 +1572,19 @@
                       {{ errorTips }}
                     </div>
                   </div>
-                  <div slot="reference" class="row-handle-btn">
+                  <template #reference><div class="row-handle-btn">
                     {{ scope.row.createColumnLen }}
-                  </div>
+                  </div></template>
                 </el-popover>
               </template>
             </el-table-column>
-            <el-table-column
-              slot="special_oper"
-              prop="isRowkey"
-              align="center"
-              label="rowKey"
-              v-if="createTableDialogForm.dataResourceType == 'HBASE'"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ prop="isRowkey"
+ align="center"
+ label="rowKey"
+ v-if="createTableDialogForm.dataResourceType == 'HBASE'"
+>
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.isRowkey"
                   :true-label="trueLabel"
@@ -1605,14 +1592,13 @@
                 ></el-checkbox>
               </template>
             </el-table-column>
-            <el-table-column
-              slot="special_oper"
-              prop="indexs"
-              align="center"
-              label="建立索引"
-              v-if="createTableDialogForm.dataResourceType == 'HBASE'"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ prop="indexs"
+ align="center"
+ label="建立索引"
+ v-if="createTableDialogForm.dataResourceType == 'HBASE'"
+>
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.indexs"
                   :true-label="trueLabel"
@@ -1620,14 +1606,13 @@
                 ></el-checkbox>
               </template>
             </el-table-column>
-            <el-table-column
-              slot="special_oper"
-              prop="isSource"
-              align="center"
-              label="存source"
-              v-if="createTableDialogForm.dataResourceType == 'HBASE'"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ prop="isSource"
+ align="center"
+ label="存source"
+ v-if="createTableDialogForm.dataResourceType == 'HBASE'"
+>
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.isSource"
                   :true-label="trueLabel"
@@ -1635,14 +1620,13 @@
                 ></el-checkbox>
               </template>
             </el-table-column>
-            <el-table-column
-              slot="special_oper"
-              prop="isStore"
-              align="center"
-              label="存store"
-              v-if="createTableDialogForm.dataResourceType == 'HBASE'"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ prop="isStore"
+ align="center"
+ label="存store"
+ v-if="createTableDialogForm.dataResourceType == 'HBASE'"
+>
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.isStore"
                   :true-label="trueLabel"
@@ -1651,14 +1635,13 @@
               </template>
             </el-table-column>
 
-            <el-table-column
-              slot="special_oper"
-              prop="isDocval"
-              align="center"
-              label="存docvalue"
-              v-if="createTableDialogForm.dataResourceType == 'HBASE'"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ prop="isDocval"
+ align="center"
+ label="存docvalue"
+ v-if="createTableDialogForm.dataResourceType == 'HBASE'"
+>
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.isDocval"
                   :true-label="trueLabel"
@@ -1667,21 +1650,20 @@
               </template>
             </el-table-column>
 
-            <el-table-column
-              slot="special_oper"
-              prop="isFilter"
-              align="center"
-              label="过滤列"
-              v-if="createTableDialogForm.dataResourceType == 'HBASE'"
-            >
-              <template slot-scope="scope">
+<el-table-column
+ prop="isFilter"
+ align="center"
+ label="过滤列"
+ v-if="createTableDialogForm.dataResourceType == 'HBASE'"
+>
+              <template #default="scope">
                 <el-checkbox
                   v-model="scope.row.isFilter"
                   :true-label="trueLabel"
                   :false-label="falseLabel"
                 ></el-checkbox>
               </template>
-            </el-table-column>
+            </el-table-column></template>
           </baseTable>
           <div>
             <div class="mb-m">SQL生成结果展示页面：</div>
@@ -1693,7 +1675,7 @@
           </div>
         </div>
       </div>
-      <span slot="footer" class="dialog-footer" v-if="!highFlag">
+      <template #footer><span class="dialog-footer" v-if="!highFlag">
         <el-button @click="closeCreateTable">取 消</el-button>
         <el-button type="primary" @click="saveTable('createTableDialogForm')"
           >建 表</el-button
@@ -1703,19 +1685,18 @@
           @click="createTableNextStep('createTableDialogForm')"
           >高 级</el-button
         >
-      </span>
-      <span slot="footer" class="dialog-footer" v-else>
+      </span><span class="dialog-footer" v-else>
         <el-button @click="closeCreateTable">取 消</el-button>
         <el-button type="primary" @click="createTablePreviousStep()"
           >保 存</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!-- 添加公共数据项 -->
     <el-dialog
       title="公共数据项选择"
-      :visible.sync="addVisible"
+      v-model="addVisible"
       width="800px"
       @closed="closeAddPublicData"
       :close-on-click-modal="false"
@@ -1784,16 +1765,16 @@
           ></el-table-column>
         </el-table>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="addVisible = false">取 消</el-button>
         <el-button type="primary" @click="addPublicData">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
 
     <!--       <div class="my-dialog">-->
     <!--       <el-dialog-->
     <!--        title="登记表"-->
-    <!--        :visible.sync="registerTableDialogVisible"-->
+    <!--        v-model="registerTableDialogVisible"-->
     <!--        :close-on-click-modal="false"-->
     <!--        width="40%"-->
     <!--      >-->
@@ -1826,7 +1807,7 @@
     <div class="my-dialog">
       <el-dialog
         title="选择来源关系"
-        :visible.sync="jumpRelationVisable"
+        v-model="jumpRelationVisable"
         :close-on-click-modal="false"
         width="40%"
       >
@@ -1846,16 +1827,16 @@
             ></el-option>
           </el-select>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="cancelRelationJump">取 消</el-button>
           <el-button type="primary" @click="addRelationJump">确 定</el-button>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
     <div class="my-dialog">
       <el-dialog
         title="选择来源关系"
-        :visible.sync="jumpRelationEtlVisable"
+        v-model="jumpRelationEtlVisable"
         :close-on-click-modal="false"
         width="40%"
       >
@@ -1875,18 +1856,18 @@
             ></el-option>
           </el-select>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="cancelRelationJumpEtl">取 消</el-button>
           <el-button type="primary" @click="addRelationJumpEtl"
             >确 定</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
     <div class="my-dialog">
       <el-dialog
         title="数据接入"
-        :visible.sync="jumpEtlDialogVisable"
+        v-model="jumpEtlDialogVisable"
         :close-on-click-modal="false"
         width="500px"
         @close="closeSkipNewTask"
@@ -1916,17 +1897,17 @@
             </el-radio-group>
           </el-row>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeSkipNewTask">取 消</el-button>
           <el-button type="primary" @click="skipNewTaskPage">确 定</el-button>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
 
     <div class="my-dialog">
       <el-dialog
         title="批量设置"
-        :visible.sync="allDialogVisible"
+        v-model="allDialogVisible"
         :close-on-click-modal="false"
         @close="closeAllDialog"
         width="64%"
@@ -2044,12 +2025,12 @@
             </el-row>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeAllDialog">取 消</el-button>
           <el-button type="primary" @click="submitAllDialog('allDialogForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
 
@@ -2057,7 +2038,7 @@
       <el-dialog
         title="提示"
         @click="closeImportDialog"
-        :visible.sync="importDialogVisible"
+        v-model="importDialogVisible"
         :close-on-click-modal="false"
         style="width: 700px; margin: 0px auto"
       >
@@ -2086,13 +2067,12 @@
               :on-exceed="uploadExceed"
               :auto-upload="false"
             >
-              <el-button
-                slot="trigger"
-                type="primary"
-                size="small"
-                style="width: 80px"
-                >打开</el-button
-              >
+              <template #trigger><el-button
+ type="primary"
+ size="small"
+ style="width: 80px"
+>打开</el-button
+              ></template>
               <el-button
                 type="default"
                 style="margin-left: 10px"
@@ -2103,7 +2083,7 @@
             </el-upload>
           </el-col>
         </el-row>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button
             class="footer-btn-submit"
             type="primary"
@@ -2113,7 +2093,7 @@
           <el-button class="footer-btn" @click="cancelImportDialog"
             >取 消</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
     </div>
   </div>
@@ -3430,14 +3410,14 @@ export default {
         if (!item.gadsjFieldId) {
           gadsjId = ''
         }
-        this.$set(item, 'gadsjId', gadsjId)
-        this.$set(item, 'updateStatus', 1) // 新增
-        this.$set(item, 'uuid', uuidv1())
-        this.$set(item, 'sjlygcfl', 5)
-        this.$set(item, 'gadsjFieldId', item.fieldId)
+        item.gadsjId = gadsjId
+        item.updateStatus = 1 // 新增
+        item.uuid = uuidv1()
+        item.sjlygcfl = 5
+        item.gadsjFieldId = item.fieldId
         if (!this.checkIsNull(item.determinerId)) {
           let fieldId = this.createFieldId(item.determinerId, item.gadsjFieldId)
-          this.$set(item, 'fieldId', fieldId)
+          item.fieldId = fieldId
         }
       })
 
@@ -4488,7 +4468,7 @@ export default {
                     this.fieldClassChOptions,
                     item.fieldClassId
                   ) || []
-                this.$set(item, 'fieldClassArr', fieldClassArr)
+                item.fieldClassArr = fieldClassArr
               })
             }
             this.allFilters = []
@@ -4922,8 +4902,8 @@ export default {
     },
     // 重选文件
     uploadExceed(files, fileList) {
-      this.$set(fileList[0], 'raw', files[0])
-      this.$set(fileList[0], 'name', files[0].name)
+      fileList[0].raw = files[0]
+      fileList[0].name = files[0].name
       this.$refs['fieldUpload'].clearFiles()
       this.$refs['fieldUpload'].handleStart(files[0])
     },
@@ -4962,7 +4942,7 @@ export default {
             })
             this.objectFieldData = this.objectFieldData.concat(brr)
             this.objectFieldData.forEach((item) => {
-              this.$set(item, 'sjlygcfl', 0)
+              item.sjlygcfl = 0
             })
           })
           .catch((error) => {
@@ -5164,11 +5144,7 @@ export default {
               this.fieldDialogForm.columnName
             )
             if (!this.checkIsNull(this.multipleSelection[0].determinerId)) {
-              this.$set(
-                this.fieldDialogForm,
-                'fieldDeterminer',
-                this.multipleSelection[0].determinerId
-              )
+              this.fieldDialogForm.fieldDeterminer = this.multipleSelection[0].determinerId
             }
             if (
               !this.checkIsNull(this.multipleSelection[0].fieldId) &&
@@ -5334,7 +5310,7 @@ export default {
       if (dataLevel === '01') {
         this.securityLevelOptions.forEach((item) => {
           let flag = item.value == '01' ? false : true
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (dataLevel === '02') {
@@ -5343,18 +5319,18 @@ export default {
             item.value == '01' || item.value == '02' || item.value == '03'
               ? false
               : true
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (dataLevel === '03') {
         this.securityLevelOptions.forEach((item) => {
           let flag = item.value == '07' || item.value == '08' ? true : false
-          this.$set(item, 'disabled', flag)
+          item.disabled = flag
         })
       }
       if (dataLevel === '04') {
         this.securityLevelOptions.forEach((item) => {
-          this.$set(item, 'disabled', false)
+          item.disabled = false
         })
       }
       this.securityLevelDefault()
@@ -5362,7 +5338,7 @@ export default {
     securityLevelDefault() {
       this.objectFieldData.forEach((item) => {
         if (this.checkIsNull(item.securityLevel))
-          this.$set(item, 'securityLevel', '01')
+          item.securityLevel = '01'
       })
       if (this.checkIsNull(this.fieldDialogForm.securityLevel))
         this.fieldDialogForm.securityLevel = '01'
@@ -5618,7 +5594,7 @@ export default {
               ) {
                 obj.recno = value.recno
                 obj.fieldType = this.fieldDialogForm.fieldType
-                this.$set(this.objectFieldData, i, obj)
+                this.objectFieldData[i] = obj
               }
             }
           }
@@ -5981,7 +5957,7 @@ export default {
     this.getDataBaseType() /** 获取大数据类型 */
     this.getAllFieldClassListHandle() /** 获取字段分类下拉菜单 */
     this.determinerRemoteMethods('')
-    this.$bus.$on('getTableList', (data) => {
+    this.$bus.on('getTableList', (data) => {
       data.forEach((element) => {
         if (element) this.targetObjectFieldData.push(element)
       })
@@ -6011,12 +5987,12 @@ export default {
             }
           }
         }
-        this.$set(element, 'gadsjFieldId', element.fieldId)
+        element.gadsjFieldId = element.fieldId
         this.objectFieldData.push(element)
       })
       this.pager.total = this.objectFieldData.length
     })
-    this.$bus.$on('resourceShipData', (data) => {
+    this.$bus.on('resourceShipData', (data) => {
       this.resourceShipData = data
     })
     // 获取ck建表字段的函数名称
@@ -6031,7 +6007,7 @@ export default {
       this.pager.total = this.objectFieldData.length
     },
     objectFieldData(newVal, oldVal) {
-      this.$bus.$emit('objectFieldList', newVal)
+      this.$bus.emit('objectFieldList', newVal)
       this.$emit('giveList', newVal)
     },
     editButtonDisabled(newVal, oldVal) {

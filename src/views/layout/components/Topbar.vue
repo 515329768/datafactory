@@ -2,7 +2,7 @@
   <div class="top-nav">
     <div class="logo" @click="goHome">
       <img
-        src="~@/assets/image/nav/logo.png"
+        src="@/assets/image/nav/logo.png"
         :alt="systemName"
         :title="systemName"
       />
@@ -18,7 +18,8 @@
           </div>
           <el-icon><el-icon-caret-bottom /></el-icon>
         </div>
-        <el-dropdown-menu slot="dropdown">
+        <template #dropdown>
+        <el-dropdown-menu>
           <el-dropdown-item :icon="ElIconDownload" command="download"
             >用户手册</el-dropdown-item
           >
@@ -29,6 +30,7 @@
             >退出登录</el-dropdown-item
           >
         </el-dropdown-menu>
+        </template>
       </el-dropdown>
     </div>
     <div id="topWrap">
@@ -36,6 +38,9 @@
         <el-menu
           :default-active="activeMenu"
           mode="horizontal"
+          :text-color="'#fff'"
+          :active-text-color="'#fff'"
+          background-color="transparent"
           @select="handleSelect"
         >
           <div
@@ -65,7 +70,7 @@
     <!-- 系统版本 -->
     <el-dialog
       :title="systemName"
-      :visible.sync="versionVisible"
+      v-model="versionVisible"
       width="300px"
       append-to-body
       class="version-dialog"
@@ -79,6 +84,7 @@
 </template>
 
 <script>
+import { markRaw } from 'vue'
 import {
   CaretBottom as ElIconCaretBottom,
   Download as ElIconDownload,
@@ -101,9 +107,9 @@ export default {
       systemVersion: window.systemVersion,
       activeMenu: '',
       activeNav: '',
-      ElIconDownload,
-      ElIconWarningOutline,
-      ElIconSwitchButton,
+      ElIconDownload: markRaw(ElIconDownload),
+      ElIconWarningOutline: markRaw(ElIconWarningOutline),
+      ElIconSwitchButton: markRaw(ElIconSwitchButton),
     }
   },
   components: {
@@ -365,7 +371,7 @@ export default {
 
 <style lang="scss" scoped>
 .set-avator .downloadBtn {
-  background: url(~@/assets/image/nav/download.png) no-repeat;
+  background: url(@/assets/image/nav/download.png) no-repeat;
   width: 23px;
   height: 18px;
 }

@@ -4,20 +4,20 @@
     lock-scroll
     append-to-body
     class="base-dialog"
-    :visible.sync="dialogVisible"
+    v-model="dialogVisible"
     :width="width"
     :top="top"
     :fullscreen="fullscreen"
     :close-on-click-modal="closeOnClickModal"
     @closed="handleClose"
   >
-    <div class="base-dialog-title" slot="title">
+    <template #title><div class="base-dialog-title">
       {{ title }}
-    </div>
+    </div></template>
     <div class="dialog-content">
       <slot></slot>
     </div>
-    <div slot="footer" class="dialog-footer" v-if="!hideFoot">
+    <template #footer><div class="dialog-footer" v-if="!hideFoot">
       <el-button @click="handleClose" size="small">{{ closeName }}</el-button>
       <el-button
         class="el-button-submit"
@@ -27,7 +27,7 @@
         size="small"
         >{{ submitName }}</el-button
       >
-    </div>
+    </div></template>
   </el-dialog>
 </template>
 

@@ -124,8 +124,8 @@ export default {
       })
     },
     // 地图初始化
-    initMap() {
-      require('echarts/map/js/province/' + this.provinceNamePy + '.js')
+    async initMap() {
+      await import('echarts/map/js/province/' + this.provinceNamePy + '.js')
       this.$axios.get('static/' + this.provinceNamePy + '.json').then((res) => {
         let features = res.features,
           geoCoordMap = {},

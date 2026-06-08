@@ -17,14 +17,16 @@
           :expand-on-click-node="false"
           :default-expanded-keys="expandedNodes"
         >
-          <div class="custom-tree-node" slot-scope="{ node, data }">
+          <template #default="{ node, data }">
+            <div class="custom-tree-node">
             <span class="fl">{{ node.label }}</span>
             <span class="fr">
               <el-icon><el-icon-plus /></el-icon>
               <el-icon style="color: #f47171"><el-icon-delete /></el-icon>
               <el-icon style="color: #ff9b00"><el-icon-edit /></el-icon>
             </span>
-          </div>
+            </div>
+          </template>
         </el-tree>
         <div class="my-editor-box">
           <div class="btn-group">
@@ -60,20 +62,20 @@
               <el-icon><el-icon-question /></el-icon>
             </el-popover>
           </div>
-          <quill-editor
-            v-model="content"
+          <QuillEditor
+            v-model:content="content"
             ref="myQuillEditor"
-            :options="editorOption"
-            @blur="onEditorBlur($event)"
-            @focus="onEditorFocus($event)"
-            @ready="onEditorReady($event)"
+            :toolbar="editorOption.toolbar"
+            @blur="onEditorBlur"
+            @focus="onEditorFocus"
+            @update:content="onEditorChange"
             :style="{ height: tableHeight }"
-          ></quill-editor>
+          ></QuillEditor>
         </div>
       </div>
     </div>
 
-    <el-dialog title="新增栏目" :visible.sync="addDialogVisible" width="30%">
+    <el-dialog title="新增栏目" v-model="addDialogVisible" width="30%">
       <el-form
         :model="addForm"
         :rules="addRules"
@@ -88,7 +90,7 @@
           <el-input v-model="addForm.name" auto-complete="off"></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="cancelAddDialog('addRuleForm')"
           >取 消</el-button
         >
@@ -98,25 +100,25 @@
           @click="submitAddDialog('addRuleForm')"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
-    <el-dialog title="删除栏目" :visible.sync="deleteDialogVisible" width="30%">
+    <el-dialog title="删除栏目" v-model="deleteDialogVisible" width="30%">
       <span>
         <el-icon style="color: #e6a23c"><el-icon-warning /></el-icon>
         此操作将永久删除栏目及栏目下所有文件, 是否继续?
       </span>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="deleteDialogVisible = false"
           >取 消</el-button
         >
         <el-button size="small" type="primary" @click="submitDeleteDialog"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
-    <el-dialog title="修改栏目" :visible.sync="updateDialogVisible" width="30%">
+    <el-dialog title="修改栏目" v-model="updateDialogVisible" width="30%">
       <el-form
         :model="updateForm"
         :rules="addRules"
@@ -131,7 +133,7 @@
           <el-input v-model="updateForm.name" auto-complete="off"></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button size="small" @click="cancelUpdateDialog('updateRuleForm')"
           >取 消</el-button
         >
@@ -141,7 +143,7 @@
           @click="submitUpdateDialog('updateRuleForm')"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </el-card>
 </template>
@@ -154,10 +156,8 @@ import {
   QuestionFilled as ElIconQuestion,
   Warning as ElIconWarning,
 } from '@element-plus/icons'
-import 'quill/dist/quill.core.css'
-import 'quill/dist/quill.snow.css'
-import 'quill/dist/quill.bubble.css'
-import { quillEditor } from 'vue-quill-editor'
+import { QuillEditor } from '@vueup/vue-quill'
+import '@vueup/vue-quill/dist/vue-quill.snow.css'
 import SimpleButton from '@/components/commons/simplebutton'
 import BaseUrl from '@/utils/baseUrl'
 import { ElMessage as Message } from 'element-plus'
@@ -172,7 +172,7 @@ import {
 } from '../../../api/introduction'
 export default {
   components: {
-    quillEditor,
+    QuillEditor,
     'simple-button': SimpleButton,
     ElIconPlus,
     ElIconDelete,
@@ -231,13 +231,12 @@ export default {
       return window.innerHeight - 220 + 'px'
     },
     editor() {
-      return this.$refs.myQuillEditor.quill
+      const editor = this.$refs.myQuillEditor
+      return editor ? editor.getQuill() : null
     },
   },
-  // 如果需要手动控制数据同步，父组件需要显式地处理changed事件
   methods: {
     onEditorBlur(quill) {
-      // console.log("editor blur!", quill);
     },
     initButton() {
       if (this.currentKey == '') {
@@ -252,27 +251,22 @@ export default {
     fileDocUploadSuccess(val) {
       this.content = val.data
       this.saveEditerContent()
-      //this.expandedNodes = [this.treeId];
     },
-    onEditorFocus(event) {
+    onEditorFocus(quill) {
       if (this.currentKey == '') {
         this.isDisabled = true
-        event.enable(false)
+        quill.enable(false)
         this.$message({
           type: 'warning',
           message: '请选择左侧对应要编辑内容的栏目!',
         })
       } else {
-        event.enable(true)
+        quill.enable(true)
         this.isDisabled = false
       }
     },
-    onEditorReady(quill) {
-      //console.log("editor ready!", quill);
-    },
-    onEditorChange({ quill, html, text }) {
-      // console.log("editor change!", quill, html, text);
-      this.content = html
+    onEditorChange(content) {
+      this.content = content
     },
     // 修改节点
     updateNode(node, data) {

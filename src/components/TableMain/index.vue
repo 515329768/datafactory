@@ -40,7 +40,7 @@
           :fixed="item.fixed"
           :column-key="item.columnKey || item.prop"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               :class="item.className"
               v-if="item.render"
@@ -81,7 +81,7 @@
           :fixed="item.fixed"
           :column-key="item.columnKey || item.prop"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <slot :name="`row-${item.prop}`" :row="scope.row">
               {{ scope.row[item.prop] || '-' }}
             </slot>
@@ -89,7 +89,7 @@
         </el-table-column>
       </template>
 
-      <template slot="empty">
+      <template #empty>
         <el-empty :image-size="300" :image="emptyImage"></el-empty>
       </template>
     </el-table>
@@ -109,6 +109,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 //import resizeMixin from "@/mixins/resize";
 export default {
   name: 'TableMain',
@@ -164,7 +165,7 @@ export default {
   computed: {},
   data() {
     return {
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       //height: 100
     }
   },

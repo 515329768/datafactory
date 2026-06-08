@@ -50,18 +50,15 @@
           align="center"
           v-if="ConfigList.length != 0"
         >
-          <template slot-scope="scope">
-            <span class="el-icon-edit my-icon" @click="edit(scope.row)"></span>
-            <span
-              class="el-icon-delete my-icon"
-              @click="delet(scope.row)"
-            ></span>
+          <template #default="scope">
+            <el-icon class="my-icon" @click="edit(scope.row)"><Edit /></el-icon>
+            <el-icon class="my-icon" @click="delet(scope.row)"><Delete /></el-icon>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -80,7 +77,7 @@
     <div class="page-dialog">
       <!-- 编辑对话框 -->
       <el-dialog
-        :visible.sync="editdialogVisible"
+        v-model="editdialogVisible"
         width="580px"
         :before-close="handleClose"
         :close-on-click-modal="this.$store.state.dialogClose"
@@ -161,17 +158,17 @@
             </el-select>
           </el-form-item>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button plain @click="editdialogVisible = false">取 消</el-button>
           <el-button type="primary" @click="saveMemoryConfig('editform')"
             >确 定</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
 
       <!-- 新增对话框 -->
       <el-dialog
-        :visible.sync="addVisible"
+        v-model="addVisible"
         width="580px"
         :before-close="handleClose"
         :close-on-click-modal="this.$store.state.dialogClose"
@@ -253,21 +250,21 @@
             </el-select>
           </el-form-item>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button plain @click="cancel('addform', 'addVisible')"
             >取 消</el-button
           >
           <el-button type="primary" @click="addMemoryConfig('addform')"
             >确 定</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
 
     <!--文件导入设置对话框-->
     <div class="fileimport">
       <el-dialog
-        :visible.sync="fileimportVisible"
+        v-model="fileimportVisible"
         width="796px"
         :before-close="handleClose"
         :close-on-click-modal="this.$store.state.dialogClose"
@@ -351,7 +348,7 @@
                   prop="columnName"
                 ></el-table-column>
                 <el-table-column label="列号" width="100px;" prop="remark">
-                  <template slot-scope="{ row, $index }">
+                  <template #default="{ row, $index }">
                     <el-form
                       :model="row"
                       :rules="formattablerules"
@@ -418,7 +415,7 @@
             </div>
           </el-col>
         </el-row>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button plain @click="canclebtn('fileimportVisible')"
             >取 消</el-button
           >
@@ -427,13 +424,14 @@
             @click="importfile('fileimportform', 'formatt')"
             >确 定</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Setting as ElIconSetting,
   Plus as ElIconPlus,
@@ -533,6 +531,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     rowClass({ rowIndex }) {
       if (rowIndex === 0) {
         return 'background:#f5f7fa'

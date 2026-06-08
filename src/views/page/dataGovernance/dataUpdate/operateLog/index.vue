@@ -28,10 +28,10 @@
             class-name="operate-content"
             min-width="200px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-popover placement="top" width="400" trigger="hover">
                 <div class="tips-div">{{ scope.row.operateCondition }}</div>
-                <div slot="reference">
+                <template #reference><div>
                   <div
                     style="
                       overflow: hidden;
@@ -46,7 +46,7 @@
                   >
                     {{ scope.row.operateCondition }}
                   </div>
-                </div>
+                </div></template>
               </el-popover>
             </template>
           </el-table-column>
@@ -56,7 +56,7 @@
             :label="item.label"
             align="center"
           >
-            <template slot-scope="scope">{{
+            <template #default="scope">{{
               operateMap.get(scope.row.operateType)
             }}</template>
           </el-table-column>
@@ -69,7 +69,7 @@
           ></el-table-column>
         </template>
 
-        <template slot="empty">
+        <template #empty>
           <el-empty :image-size="300" :image="emptyImage"></el-empty>
         </template>
       </el-table>
@@ -89,6 +89,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { DataForm } from './components/index'
 import { TableColumns } from './config'
 import commonMessage from '@/mixins/common-message'
@@ -122,7 +123,7 @@ export default {
       loading: false, // 加载标志
       filterTableFlag: true, // true 没过滤过
       diffHeight: 265, //calc(100vh - 265px)
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       defaultFormData: {
         opeModule: '',
         opeBeginTime: '', // 开始日期

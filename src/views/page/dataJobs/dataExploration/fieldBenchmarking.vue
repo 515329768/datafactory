@@ -2,7 +2,7 @@
   <div class="field-benchmarking">
     <el-dialog
       title="字段对标信息"
-      :visible.sync="isShow"
+      v-model="isShow"
       :close-on-click-modal="false"
       width="1000px"
       :loading="dialogLoading"
@@ -98,13 +98,13 @@
           </el-row>
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button type="primary" style="width: 100px" @click="saveMapping"
           >保存提取规则</el-button
         >
         <el-button type="primary" @click="exportMapping">结果导出</el-button>
         <el-button @click="closeDialog">关闭</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>

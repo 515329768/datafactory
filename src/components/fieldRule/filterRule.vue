@@ -30,7 +30,7 @@
             min-width="110"
             :render-header="addRedStar"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-form-item
                 :prop="`fieldFilters.${scope.$index}.code`"
                 :rules="[
@@ -60,7 +60,7 @@
             min-width="110"
             :render-header="addRedStar"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-form-item
                 :prop="`fieldFilters.${scope.$index}.value`"
                 :rules="[
@@ -77,12 +77,12 @@
             </template>
           </el-table-column>
           <el-table-column prop="relation" label="逻辑关系" width="80">
-            <template slot-scope="scope">
+            <template #default="scope">
               <span>{{ scope.row.relation == 'or' ? '或' : '且' }}</span>
             </template>
           </el-table-column>
           <el-table-column label="操作" align="center" width="90">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div class="ml-s">
                 <img
                   @click="handleFilterDelete(scope.row, scope.$index)"
@@ -100,7 +100,7 @@
               </div>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <div>暂无数据</div>
             <el-button type="primary" size="mini" @click="handleFilterAdd"
               >新增</el-button
@@ -162,7 +162,7 @@ export default {
       }
       Object.entries(properties).forEach(([key, defaultValue]) => {
         if (!(key in this.ruleData)) {
-          this.$set(this.ruleData, key, defaultValue)
+          this.ruleData[key] = defaultValue
         }
       })
     },

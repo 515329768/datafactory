@@ -19,11 +19,10 @@
         size="small"
         style="width: 200px"
       >
-        <el-button
-          slot="append"
-          :icon="ElIconSearch"
-          @click="searchHandle"
-        ></el-button>
+        <template #append><el-button
+ :icon="ElIconSearch"
+ @click="searchHandle"
+></el-button></template>
       </el-input>
     </div>
     <div class="container" id="container"></div>

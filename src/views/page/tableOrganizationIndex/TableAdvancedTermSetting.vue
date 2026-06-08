@@ -52,7 +52,7 @@
         </el-col>
         <el-col :span="1">
           <span class="brand">
-            <img src="~@/assets/image/brand.png" alt="" />
+            <img src="@/assets/image/brand.png" alt="" />
           </span>
         </el-col>
       </el-row>

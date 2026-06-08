@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       :title="formInfo.objectId === '' ? '添加入库配置' : '编辑入库配置'"
-      :visible.sync="isShow"
+      v-model="isShow"
       width="700px"
       top="4vh"
       @close="closeDialog"
@@ -55,7 +55,7 @@
           </el-form-item>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="closeDialog">取 消</el-button>
         <el-button
           class="footer-btn-submit"
@@ -64,7 +64,7 @@
           @click="confirm"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

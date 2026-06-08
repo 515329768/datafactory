@@ -830,7 +830,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})
@@ -924,7 +924,7 @@ export default {
             _this.fullscreenLoading = false
             setTimeout(() => {
               //关闭弹出页
-              this.$bus.$emit('closeSelectedTag', this.$route)
+              this.$bus.emit('closeSelectedTag', this.$route)
             }, 100)
           })
           .catch((error) => {

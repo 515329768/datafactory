@@ -79,10 +79,10 @@
         </el-form>
       </div>
       <!-- #doto -->
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="isShow = false">取 消</el-button>
         <el-button type="primary" @click="saveReg('regForm')">确 定</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

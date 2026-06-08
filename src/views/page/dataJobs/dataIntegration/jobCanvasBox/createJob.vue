@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       :title="formInfo.jobId === '' ? '新增作业' : '编辑作业'"
-      :visible.sync="isShow"
+      v-model="isShow"
       width="700px"
       top="4vh"
       @close="closeDialog"
@@ -239,12 +239,12 @@
           </el-form-item>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="closeDialog">取 消</el-button>
         <el-button class="footer-btn-submit" type="primary" @click="confirm"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -449,7 +449,7 @@ export default {
             this.treeData.forEach((node) => {
               this.treeFirstpathMap[node.id] = node
             })
-            this.$bus.$emit('myjobTree', this.treeData)
+            this.$bus.emit('myjobTree', this.treeData)
             // 获取当前作业所在的二级目录
             this.subpathOptions =
               this.treeFirstpathMap[this.formInfo.rootPathId].childNodes

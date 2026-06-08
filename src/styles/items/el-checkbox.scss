@@ -1,0 +1,8 @@
+.el-checkbox__input.is-checked+.el-checkbox__label {
+    color: #00c2de;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+    border-color: #06c3df;
+    background-color: #00c2de;
+}

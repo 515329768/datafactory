@@ -27,7 +27,8 @@
         :expand-on-click-node="false"
         :filter-node-method="filterNode"
       >
-        <div slot-scope="{ node }" class="tree-content">
+        <template #default="{ node }">
+          <div class="tree-content">
           <img
             v-if="node.level == 1"
             src="@/assets/image/icon-datacenter.png"
@@ -37,12 +38,13 @@
           <span :class="['tree-text', node.level == 2 ? 'second-text' : '']">{{
             node.label
           }}</span>
-        </div>
+          </div>
+        </template>
       </el-tree>
       <div v-else class="no-tree">
         <el-empty
           :image-size="200"
-          :image="require(`@/assets/image/notree.png`)"
+          :image="getImageUrl('@/assets/image/notree.png')"
         ></el-empty>
       </div>
     </div>
@@ -163,7 +165,7 @@
             <el-empty
               v-else
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
           <div class="dataAreas">
@@ -179,7 +181,7 @@
             <el-empty
               v-else
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
         </div>
@@ -223,10 +225,10 @@
               label="占比(%)"
               align="right"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="160"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -269,10 +271,10 @@
               label="占比(%)"
               align="right"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="160"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -315,17 +317,17 @@
               label="占比(%)"
               align="right"
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="160"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
         </div>
       </div>
     </div>
-    <el-dialog :title="dialogTitle" :visible.sync="dialogVisible" width="650px">
+    <el-dialog :title="dialogTitle" v-model="dialogVisible" width="650px">
       <simple-search
         ref="simpleSearch"
         placehodlerContent="请输入关键词"
@@ -370,10 +372,10 @@
           label="占比(%)"
           align="right"
         ></el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="200"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -393,6 +395,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import echarts from 'echarts'
 import commonChart from '@/components/commonChart/index.vue'
@@ -471,6 +474,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     // 获取左侧树、页面顶部卡片数据值
     getHDMCommon() {
       return new Promise((resolve, reject) => {
@@ -928,38 +932,38 @@ export default {
         line-height: 110px;
       }
       .sjl {
-        background: url(~@/assets/image/historicalDataMonitor/sjl.png) no-repeat;
+        background: url(@/assets/image/historicalDataMonitor/sjl.png) no-repeat;
         background-size: 100% 100%;
       }
       .sjl-bg {
-        background: url(~@/assets/image/historicalDataMonitor/1.png) no-repeat;
+        background: url(@/assets/image/historicalDataMonitor/1.png) no-repeat;
         background-size: 100% 100%;
       }
       .sjzl {
-        background: url(~@/assets/image/historicalDataMonitor/sjzl.png)
+        background: url(@/assets/image/historicalDataMonitor/sjzl.png)
           no-repeat;
         background-size: 100% 100%;
       }
       .sjzl-bg {
-        background: url(~@/assets/image/historicalDataMonitor/2.png) no-repeat;
+        background: url(@/assets/image/historicalDataMonitor/2.png) no-repeat;
         background-size: 100% 100%;
       }
       .sjhb {
-        background: url(~@/assets/image/historicalDataMonitor/sjhb.png)
+        background: url(@/assets/image/historicalDataMonitor/sjhb.png)
           no-repeat;
         background-size: 100% 100%;
       }
       .sjhb-bg {
-        background: url(~@/assets/image/historicalDataMonitor/3.png) no-repeat;
+        background: url(@/assets/image/historicalDataMonitor/3.png) no-repeat;
         background-size: 100% 100%;
       }
       .sjdd {
-        background: url(~@/assets/image/historicalDataMonitor/sjdd.png)
+        background: url(@/assets/image/historicalDataMonitor/sjdd.png)
           no-repeat;
         background-size: 100% 100%;
       }
       .sjdd-bg {
-        background: url(~@/assets/image/historicalDataMonitor/4.png) no-repeat;
+        background: url(@/assets/image/historicalDataMonitor/4.png) no-repeat;
         background-size: 100% 100%;
       }
     }

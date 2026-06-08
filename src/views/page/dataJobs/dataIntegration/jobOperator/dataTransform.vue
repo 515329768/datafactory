@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>数据转换</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -65,7 +65,7 @@
                     min-width="140px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.transformField`"
                         :rules="[
@@ -100,7 +100,7 @@
                     min-width="120px"
                     :render-header="addRedStar"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         :prop="`data.${scope.$index}.transformType`"
                         :rules="[
@@ -135,12 +135,12 @@
                     align="center"
                     width="100px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-icon class="my-icon"><el-icon-document /></el-icon>
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="100px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <img
                         v-if="transformRuleData.data.length != 1"
                         @click="removeTransform(scope.$index)"
@@ -172,7 +172,7 @@
         <!-- 适配信息 -->
         <el-dialog
           :title="adapteTitle"
-          :visible.sync="adapteVisible"
+          v-model="adapteVisible"
           width="720px"
           :append-to-body="true"
           :close-on-click-modal="false"
@@ -362,7 +362,7 @@
                   label="原值"
                   align="center"
                 >
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-input
                       v-model="scope.row.src"
                       clearable
@@ -377,7 +377,7 @@
                   label="转换后的值"
                   align="center"
                 >
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-input
                       v-model="scope.row.dst"
                       clearable
@@ -387,7 +387,7 @@
                   </template>
                 </el-table-column>
                 <el-table-column label="操作" align="center" width="120px">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-icon class="my-icon"><el-icon-delete /></el-icon>
                   </template>
                 </el-table-column>
@@ -405,15 +405,15 @@
               </el-pagination>
             </div>
           </div>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button @click="adapteVisible = false">取 消</el-button>
             <el-button type="primary" @click="submitAdapte">提 交</el-button>
-          </span>
+          </span></template>
         </el-dialog>
         <!-- 查看字典 -->
         <el-dialog
           :title="dictionaryTitle"
-          :visible.sync="dictionaryVisible"
+          v-model="dictionaryVisible"
           width="660px"
           :append-to-body="true"
           :close-on-click-modal="false"
@@ -469,7 +469,7 @@
         <!-- 文件导入 -->
         <el-dialog
           title="导入"
-          :visible.sync="importDialogVisible"
+          v-model="importDialogVisible"
           :append-to-body="true"
           :close-on-click-modal="false"
           width="500px"
@@ -499,7 +499,7 @@
               >下载模板</el-button
             >
           </div>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <el-button class="footer-btn" @click="importDialogVisible = false"
               >取 消</el-button
             >
@@ -509,7 +509,7 @@
               @click="uploadFile"
               >确 定</el-button
             >
-          </div>
+          </div></template>
         </el-dialog>
       </div>
       <div class="drawer_footer">
@@ -764,11 +764,7 @@ export default {
               (item) => item.id == 'transformRuleConfig'
             )
             if (data.length > 0) {
-              this.$set(
-                this.transformRuleData,
-                'data',
-                data[0].value.transformRules || []
-              )
+              this.transformRuleData.data = data[0].value.transformRules || []
             }
 
             resolve((res && res.data) || [])
@@ -1053,7 +1049,7 @@ export default {
       // 重复性判断提示
       if (concatArr.length != setArr.size) {
         let htmlStr = `<div class="el-message-box__content">
-                    <div class="el-message-box__status el-icon-warning" style="top:24px;"></div>
+                    <div class="el-message-box__status" style="top:24px;"><svg viewBox="0 0 1024 1024" width="1em" height="1em" style="vertical-align: -0.125em; fill: var(--el-color-warning);"><path d="M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896zm0 192a58.432 58.432 0 0 0-58.24 63.744l23.36 256.384a35.072 35.072 0 0 0 69.76 0l23.296-256.384A58.432 58.432 0 0 0 512 256zm0 512a51.2 51.2 0 1 0 0-102.4 51.2 51.2 0 0 0 0 102.4z" fill="currentColor"></path></svg></div>
                     <div class="el-message-box__message">本次操作即将导入${
                       this.fileList.length
                     }共条记录，其中有${
@@ -1109,8 +1105,8 @@ export default {
         )
         if (data.length > 0) {
           data.forEach((dataItem) => {
-            this.$set(dataItem, 'src', item.src)
-            this.$set(dataItem, 'dst', item.dst)
+            dataItem.src = item.src
+            dataItem.dst = item.dst
           })
         } else {
           addArr.push(item)

@@ -14,7 +14,6 @@
       class="add-content"
       v-loading="loadingSelect"
       element-loading-text="拼命加载中"
-      element-loading-spinner="el-icon-loading"
       element-loading-background="rgba(0, 0, 0, 0.1)"
     >
       <el-row>
@@ -393,7 +392,7 @@
               label="对应标准字段"
               min-width="120"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-select
                   v-model="scope.row.toStandardField"
                   size="mini"
@@ -413,10 +412,10 @@
                 </el-select>
               </template>
             </el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -467,10 +466,10 @@
               show-overflow-tooltip
             ></el-table-column>
             <!--                <el-table-column prop="fieldLen" label="字段长度" min-width="80" show-overflow-tooltip></el-table-column>-->
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -512,16 +511,14 @@
             style="margin-top: 5px; width: 116px"
             >字段序号对标</el-button
           >
-          <el-button
-            v-else
+          <el-button v-else
             plain
-            class="el-icon-arrow-left"
+            
             size="small"
             @click="handleCopyTable"
             :disabled="
               dataItemTable.length == 0 || objectStoreFieldInfos.length != 0
-            "
-          ></el-button>
+            "><el-icon><ArrowLeft /></el-icon></el-button>
         </el-col>
         <el-col :span="12">
           <div class="header-title">标准数据项</div>
@@ -582,10 +579,10 @@
               min-width="80"
               show-overflow-tooltip
             ></el-table-column>
-            <template slot="empty">
+            <template #empty>
               <el-empty
                 :image-size="200"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
           </el-table>
@@ -596,6 +593,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import {
   getStandardDataSet,
@@ -744,6 +742,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     async getParam() {
       if (this.$route.query.tableInfo != undefined) {
         this.queryValue = Object.assign(
@@ -1107,15 +1106,15 @@ export default {
         })
           .then(() => {
             this.objectStoreFieldInfos.forEach((item, index) => {
-              this.$set(item, 'toStandardField', '')
-              this.$set(item, 'isStandardField', 0)
+              item.toStandardField = ''
+              item.isStandardField = 0
             })
           })
           .catch(() => {})
       } else {
         this.objectStoreFieldInfos.forEach((item, index) => {
-          this.$set(item, 'toStandardField', '')
-          this.$set(item, 'isStandardField', 0)
+          item.toStandardField = ''
+          item.isStandardField = 0
         })
       }
     },
@@ -1150,8 +1149,8 @@ export default {
               dataItem.columnName && dataItem.columnName.toUpperCase()
           return valPhtsical == valStandard
         })
-        this.$set(item, 'toStandardField', flag ? columnName : '')
-        this.$set(item, 'isStandardField', flag ? 1 : 0)
+        item.toStandardField = flag ? columnName : ''
+        item.isStandardField = flag ? 1 : 0
       })
       if (
         this.objectStoreFieldInfos.length > 0 &&
@@ -1165,11 +1164,11 @@ export default {
         let arr = this.standardFieldList.filter(
           (item) => item.valValue == val
         )[0]
-        this.$set(row, 'toStandardField', arr.valText)
-        this.$set(row, 'isStandardField', 1)
+        row.toStandardField = arr.valText
+        row.isStandardField = 1
       } else {
-        this.$set(row, 'toStandardField', '')
-        this.$set(row, 'isStandardField', 0)
+        row.toStandardField = ''
+        row.isStandardField = 0
       }
     },
 
@@ -1268,7 +1267,7 @@ export default {
               dataItem.columnName && dataItem.columnName.toUpperCase()
             return fieldName == columnName
           }) || []
-        this.$set(item, 'isStandardField', arr.length > 0 ? 1 : 0)
+        item.isStandardField = arr.length > 0 ? 1 : 0
         let obj = {}
         // 从仓库获取
         obj.recno = item.no
@@ -1309,7 +1308,7 @@ export default {
               this.$message.success('保存成功！')
               // 关闭页面，返回建表信息管理
               setTimeout(() => {
-                this.$bus.$emit('closeSelectedTag', this.$route)
+                this.$bus.emit('closeSelectedTag', this.$route)
                 this.$router.push({
                   name: 'tableBuildingManage',
                   uuid: uuidv1(),
@@ -1358,8 +1357,8 @@ export default {
             this.objectStoreFieldInfos.forEach((item) => {
               data.objectStoreFieldInfos.forEach((obj) => {
                 if (item.fieldName == obj.columnName) {
-                  this.$set(item, 'toStandardField', obj.toStandardField)
-                  this.$set(item, 'isStandardField', 1)
+                  item.toStandardField = obj.toStandardField
+                  item.isStandardField = 1
                 }
               })
             })
@@ -1395,7 +1394,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

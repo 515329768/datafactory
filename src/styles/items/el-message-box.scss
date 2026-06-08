@@ -1,0 +1,45 @@
+// 二次确认弹框
+.el-message-box {
+    .el-message-box__header {
+        height: 40px;
+        padding: 10px 15px;
+        background-color: #f3f5f7;
+        border-bottom: 1px solid #e9e9ee;
+
+        .el-message-box__title {
+            line-height: 20px;
+            font-size: 14px;
+            color: #141736;
+            font-weight: 700;
+        }
+
+        .el-message-box__title:before {
+            content: "";
+            display: inline-block;
+            height: 16px;
+            width: 4px;
+            background-color: #00c2de;
+            vertical-align: sub;
+            margin-right: 8px;
+        }
+
+        .el-message-box__headerbtn {
+            top: 12px;
+        }
+    }
+
+    .el-message-box__content {
+        padding: 20px 20px 30px;
+    }
+
+    .el-message-box__btns {
+        padding-bottom: 5px;
+
+        .el-button {
+            width: 80px;
+            height: 32px;
+            padding: 0;
+            border-radius: 4px;
+        }
+    }
+}

@@ -71,7 +71,7 @@
         label="接入及时性"
         min-width="100"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-checkbox
             v-model="scope.row.inceptRealTime"
             :disabled="scope.row.inceptRealTimeDis"
@@ -80,14 +80,14 @@
       </el-table-column>
 
       <el-table-column align="center" width="130px" prop="attributeCompletion">
-        <template slot="header" slot-scope="scope">
+        <template #header="scope">
           <el-checkbox
             v-model="attributeCompletionSelectAll"
             @change="selectAllCompletion"
           />
           属性完整性<simple-tooltip message="即非空的判断"></simple-tooltip>
         </template>
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-checkbox v-model="scope.row.attributeCompletion"></el-checkbox>
         </template>
       </el-table-column>
@@ -98,7 +98,7 @@
         label="元素检测规则"
         width="140px"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-select
             filterable
             clearable
@@ -133,7 +133,7 @@
         label="格式有效性"
         min-width="120"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-popover
             placement="top"
             width="400"
@@ -158,11 +158,10 @@
               placeholder="空内容"
               v-model="scope.row.formatValidityMemo"
             />
-            <span
-              style="overflow: hidden; white-space: nowrap"
-              slot="reference"
-              >{{ scope.row.formatValidity }}</span
-            >
+            <template #reference><span
+ style="overflow: hidden; white-space: nowrap"
+>{{ scope.row.formatValidity }}</span
+            ></template>
           </el-popover>
           <span v-else style="overflow: hidden; white-space: nowrap">{{
             scope.row.formatValidity
@@ -176,7 +175,7 @@
         label="值域有效性"
         min-width="120"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-popover
             placement="top"
             width="400"
@@ -202,11 +201,10 @@
               v-model="scope.row.rangeValidityMemo"
             />
 
-            <span
-              style="overflow: hidden; white-space: nowrap"
-              slot="reference"
-              >{{ scope.row.rangeValidity }}</span
-            >
+            <template #reference><span
+ style="overflow: hidden; white-space: nowrap"
+>{{ scope.row.rangeValidity }}</span
+            ></template>
           </el-popover>
           <span v-else style="overflow: hidden; white-space: nowrap">{{
             scope.row.rangeValidity
@@ -220,7 +218,7 @@
         label="逻辑有效性"
         min-width="120"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-popover
             placement="top"
             width="400"
@@ -246,11 +244,10 @@
               v-model="scope.row.logicValidityMemo"
             />
 
-            <span
-              style="overflow: hidden; white-space: nowrap"
-              slot="reference"
-              >{{ scope.row.logicValidity }}</span
-            >
+            <template #reference><span
+ style="overflow: hidden; white-space: nowrap"
+>{{ scope.row.logicValidity }}</span
+            ></template>
           </el-popover>
           <span v-else style="overflow: hidden; white-space: nowrap">{{
             scope.row.logicValidity
@@ -264,7 +261,7 @@
         align="center"
         label="码值表"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-select
             filterable
             clearable
@@ -297,7 +294,7 @@
           </el-select>
         </template>
 
-        <!-- <template slot-scope="scope">
+        <!-- <template #default="scope">
                       <span >{{scope.row.codeValueTable}}</span>
                   </template> -->
       </el-table-column>
@@ -582,7 +579,7 @@ export default {
       //全选 or 全不选
       this.fieldList.forEach((e) => {
         e.attributeCompletion = this.attributeCompletionSelectAll //选中属性完整性
-        this.$set(this.fieldListtableData, e.seq - 1, e)
+        this.fieldListtableData[e.seq - 1] = e
       })
       this.pageAvai.currentPage = 1
       this.fieldListtableData = this.fieldList.slice(
@@ -594,7 +591,7 @@ export default {
     // selectAllInceptRealTime(){
     //   this.fieldList.forEach(e => {
     //       e.inceptRealTime=this.inceptRealTimeSelectAll;
-    //       this.$set(this.fieldListtableData,e.seq-1,e);
+    //       this.fieldListtableData[e.seq-1] = e;
     //   })
     // },
     clear() {
@@ -653,7 +650,7 @@ export default {
           ? !element.attributeCompletion
           : true
       }
-      this.$set(this.fieldList, element.seq - 1, element)
+      this.fieldList[element.seq - 1] = element
       this.$forceUpdate()
     },
     /*有效性list 检测规则名*/
@@ -684,7 +681,7 @@ export default {
           row.rangeValidityMemo = response.data.rangeValidityMemo
           row.codeValueTable = response.data.codeValueTable
           row.ruleConfigID = response.data.ruleConfigID
-          _this.$set(_this.fieldList, row.seq - 1, row)
+          _this.fieldList[row.seq - 1] = row
         }
       )
     },

@@ -133,7 +133,7 @@
               align="center"
               label="属性完整性(%)"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifAttributeCompletenessRateException == true"
                   style="color: red"
@@ -154,12 +154,12 @@
               column-key="formatValidityRateStr"
               align="center"
             >
-              <template slot="header" slot-scope="scope"
+              <template #header="scope"
                 >格式有效性(%)<simple-tooltip
                   message="非法记录数不包含空值记录"
                 ></simple-tooltip>
               </template>
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifFormatValidityRateException == true"
                   style="color: red"
@@ -180,13 +180,13 @@
               column-key="logicValidityRateStr"
               align="center"
             >
-              <template slot="header" slot-scope="scope"
+              <template #header="scope"
                 >逻辑有效性(%)<simple-tooltip
                   message="非法记录数不包含空值记录"
                 ></simple-tooltip>
               </template>
 
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifLogicValidityRateException == true"
                   style="color: red"
@@ -207,13 +207,13 @@
               column-key="rangeValidityRateStr"
               align="center"
             >
-              <template slot="header" slot-scope="scope"
+              <template #header="scope"
                 >值域有效性(%)<simple-tooltip
                   message="非法记录数不包含空值记录"
                 ></simple-tooltip>
               </template>
 
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifRangeValidityRateException == true"
                   style="color: red"
@@ -239,7 +239,7 @@
               align="center"
               label="码值检测(%)"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span @click="handleDictionaryValues(scope.row)">{{
                   scope.row.hitRateStr
                 }}</span>
@@ -294,7 +294,7 @@
               align="center"
               label="属性完整性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="
                     scope.row.ifAttributeCompletenessNumberException == true
@@ -318,7 +318,7 @@
               align="center"
               label="格式有效性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifFormatValidityNumberException == true"
                   style="color: red"
@@ -340,7 +340,7 @@
               align="center"
               label="逻辑有效性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifLogicValidityNumberException == true"
                   style="color: red"
@@ -362,7 +362,7 @@
               align="center"
               label="值域有效性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   v-if="scope.row.ifRangeValidityNumberException == true"
                   style="color: red"
@@ -386,8 +386,8 @@
               align="center"
               label="码值检测"
             >
-              <template slot-scope="scope">
-                <div slot="content">{{ scope.row.hitNumber }}</div>
+              <template #default="scope">
+                <span @click="handleDictionaryValues(scope.row)">{{ scope.row.hitNumber }}</span>
               </template>
             </el-table-column>
           </el-table>
@@ -397,7 +397,7 @@
 
     <el-dialog
       title="新增码值"
-      :visible.sync="handleDictionaryValuesDialog"
+      v-model="handleDictionaryValuesDialog"
       :close-on-click-modal="false"
       height="500px;"
       width="58%"
@@ -427,8 +427,7 @@
               label="检测表名"
             ></el-table-column>
             <el-table-column
-              prop="fieldName
-              ZH"
+              prop="fieldNameZH"
               show-overflow-tooltip
               align="center"
               label="检测字段名"
@@ -454,6 +453,7 @@
 <script>
 //按需加载echarts
 import echarts from '@/plugins/echarts.js'
+import { export_json_to_excel } from '@/plugins/Export2Excel'
 import simpleToolTip from '@/components/commons/tooltip'
 import { getPreDays } from '@/utils/validate.js'
 import SimpleButton from '@/components/commons/simplebutton'
@@ -665,23 +665,18 @@ export default {
         })
     },
     exportExcel() {
-      require.ensure([], () => {
-        const {
-          export_json_to_excel,
-        } = require('../../../../plugins/Export2Excel')
-        const tHeader = ['检测表名', '检测字段名', '元素编码', '新增字典项']
-        // 上面设置Excel的表格第一行的标题
-        const filterVal = [
-          'tableNameEN',
-          'fieldNameZH',
-          'fieldID',
-          'dictionaryValues',
-        ]
-        // 上面的index、nickName、name是tableData里对象的属性
-        const list = this.dictionaryValueList //把data里的tableData存到list
-        const data = this.formatJson(filterVal, list)
-        export_json_to_excel(tHeader, data, '新增码表值')
-      })
+      const tHeader = ['检测表名', '检测字段名', '元素编码', '新增字典项']
+      // 上面设置Excel的表格第一行的标题
+      const filterVal = [
+        'tableNameEN',
+        'fieldNameZH',
+        'fieldID',
+        'dictionaryValues',
+      ]
+      // 上面的index、nickName、name是tableData里对象的属性
+      const list = this.dictionaryValueList //把data里的tableData存到list
+      const data = this.formatJson(filterVal, list)
+      export_json_to_excel(tHeader, data, '新增码表值')
     },
     formatJson(filterVal, jsonData) {
       return jsonData.map((v) => filterVal.map((j) => v[j]))

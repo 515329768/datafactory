@@ -44,7 +44,7 @@ export default {
   display: flex;
   width: 26rem;
   height: 2.125rem;
-  background: url('~@/assets/dataAssetScreen/images/titleBg.png') no-repeat;
+  background: url('@/assets/dataAssetScreen/images/titleBg.png') no-repeat;
   color: #fff;
   font-family: PangMenZhengDao;
   font-size: 1.375rem;

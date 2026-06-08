@@ -117,7 +117,7 @@
               min-width="110"
               label="检测任务名称"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i @click="linkToTaskConfig(scope.row)" class="dataNameClass">{{
                   scope.row.dataName
                 }}</i>
@@ -130,7 +130,7 @@
               label="记录完整性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.recordCompletion"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -142,7 +142,7 @@
               label="接入及时性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.inceptRealTime"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -154,7 +154,7 @@
               label="属性完整性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.attributeCompleteness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -166,7 +166,7 @@
               label="值域有效性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.rangeValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -179,7 +179,7 @@
               label="格式有效性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.formatValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -192,7 +192,7 @@
               label="逻辑有效性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.logicValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -205,7 +205,7 @@
               width="150px"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon class="checkTask active"><el-icon-view /></el-icon>
                 <el-icon class="checkTask"><el-icon-view /></el-icon>
               </template>
@@ -290,7 +290,7 @@
               align="center"
               label="检测任务名称"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <i @click="linkToTaskConfig(scope.row)" class="dataNameClass">{{
                   scope.row.dataName
                 }}</i>
@@ -303,7 +303,7 @@
               label="数据唯一性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.fieldUniqueness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -315,7 +315,7 @@
               label="主键唯一性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.primaykeyUniqueness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -328,7 +328,7 @@
               label="属性完整性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.attributeCompleteness"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -341,7 +341,7 @@
               label="值域有效性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.rangeValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -354,7 +354,7 @@
               label="格式有效性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.formatValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -367,7 +367,7 @@
               label="逻辑有效性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.logicValidity"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -380,7 +380,7 @@
               label="业务合理性异常"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon v-if="scope.row.businessRationality"><el-icon-check /></el-icon>
                 <i v-else> - </i>
               </template>
@@ -393,7 +393,7 @@
               width="150px"
               show-overflow-tooltip
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon class="checkTask active"><el-icon-view /></el-icon>
                 <el-icon class="checkTask"><el-icon-view /></el-icon>
               </template>
@@ -428,7 +428,7 @@
         <div class="my-dialog">
           <el-dialog
             title="导出设置"
-            :visible.sync="exportDialogVisible"
+            v-model="exportDialogVisible"
             :modal-append-to-body="false"
             :close-on-click-modal="false"
             style="width: 700px; margin: 0px auto"
@@ -448,7 +448,7 @@
                 </el-radio-group>
               </el-form-item>
             </el-form>
-            <div slot="footer" class="dialog-footer">
+            <template #footer><div class="dialog-footer">
               <el-button
                 class="footer-btn-submit"
                 type="primary"
@@ -458,7 +458,7 @@
               <el-button class="footer-btn" @click="cancelDialog"
                 >取 消</el-button
               >
-            </div>
+            </div></template>
           </el-dialog>
         </div>
       </div>

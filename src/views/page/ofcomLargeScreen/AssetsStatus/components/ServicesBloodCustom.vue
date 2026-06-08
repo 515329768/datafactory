@@ -1,7 +1,7 @@
 <template>
   <div class="detail-box">
     <div class="blood-box">
-      <img src="~@/assets/assetsbigscreen_images/blood-new.png" alt />
+      <img src="@/assets/assetsbigscreen_images/blood-new.png" alt />
       <div class="content">
         <div class="text2">{{ dataResult.accessCount }}</div>
         <div class="text3">{{ dataResult.standardCount }}</div>

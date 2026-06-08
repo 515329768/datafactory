@@ -12,13 +12,14 @@
       <el-empty
         description="暂无报告"
         :image-size="300"
-        :image="require(`@/assets/image/nodata.png`)"
+        :image="getImageUrl('@/assets/image/nodata.png')"
       ></el-empty>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 export default {
   name: 'DataQualityPane',
   props: {
@@ -52,7 +53,8 @@ export default {
         this.tableNameEn
     }
   },
-  methods: {},
+  methods: {
+    getImageUrl,},
   computed: {
     iframeHeight: function () {
       return window.innerHeight - 150

@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       title="创建数据映射"
-      :visible.sync="isShow"
+      v-model="isShow"
       width="700px"
       top="4vh"
       @close="closeDialog"
@@ -89,7 +89,7 @@
           </el-form-item>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="closeDialog">取 消</el-button>
         <el-button
           class="footer-btn-submit"
@@ -98,7 +98,7 @@
           @click="confirm"
           >建立映射</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>

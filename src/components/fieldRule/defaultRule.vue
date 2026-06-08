@@ -17,8 +17,8 @@
               style="width: 100%"
               @select="handleSelect"
             >
-              <el-icon class="el-input__icon"><el-icon-edit /></el-icon>
-              <template slot-scope="{ item }">
+              <template #suffix><el-icon class="el-input__icon"><el-icon-edit /></el-icon></template>
+              <template #default="{ item }">
                 <div class="name">{{ item.value }}</div>
               </template>
             </el-autocomplete>
@@ -89,7 +89,7 @@ export default {
       }
       Object.entries(properties).forEach(([key, defaultValue]) => {
         if (!(key in this.ruleData)) {
-          this.$set(this.ruleData, key, defaultValue)
+          this.ruleData[key] = defaultValue
         }
       })
     },

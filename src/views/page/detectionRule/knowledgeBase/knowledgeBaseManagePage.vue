@@ -121,7 +121,7 @@
                 show-overflow-tooltip
                 label="关联任务"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span
                     class="link-class"
                     v-if="scope.row.linkTaskNumber > 0"
@@ -136,7 +136,7 @@
                 show-overflow-tooltip
                 label="告警设置"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span
                     v-if="scope.row.alarmId == null || scope.row.alarmId == ''"
                     >配置</span
@@ -155,7 +155,7 @@
                 min-width="130"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-icon
                     class="link-class"
                     style="margin-left: 10px; cursor: pointer"
@@ -226,7 +226,7 @@
     <div class="my-dialog">
       <el-dialog
         title="告警设置"
-        :visible.sync="alarmDialogVisible"
+        v-model="alarmDialogVisible"
         :close-on-click-modal="false"
         width="60%"
       >
@@ -247,7 +247,7 @@
     >
       <el-dialog
         title="检测信息"
-        :visible.sync="listDialogVisible"
+        v-model="listDialogVisible"
         :close-on-click-modal="false"
         @close="closeListDialogVisible"
       >
@@ -275,6 +275,7 @@ import {
   View as ElIconView,
   More as ElIconMore,
 } from '@element-plus/icons'
+import { export_json_to_excel } from '@/plugins/Export2Excel'
 import SimpleSearch from '@/components/commons/simplesearch'
 import SimpleButton from '@/components/commons/simplebutton'
 import BaseUrl from '@/utils/baseUrl'
@@ -788,13 +789,10 @@ export default {
       let list = response.data
       if (list.length == 0) {
       } else {
-        require.ensure([], () => {
-          const { export_json_to_excel } = require('@/plugins/Export2Excel')
-          const tHeader = ['键', '内容']
-          const filterVal = ['key', 'valueStr']
-          const data = _this.formatJson(filterVal, list)
-          //export_json_to_excel(tHeader, data, "导入失败的数据");
-        })
+        const tHeader = ['键', '内容']
+        const filterVal = ['key', 'valueStr']
+        const data = _this.formatJson(filterVal, list)
+        //export_json_to_excel(tHeader, data, "导入失败的数据");
       }
 
       this.getDataQualityKonwledgeList()
@@ -832,7 +830,7 @@ export default {
     openAlarmSettingDialog(row) {
       this.alarmDialogVisible = true
       this.$nextTick(() => {
-        this.$bus.$emit('alarmId', row.alarmId)
+        this.$bus.emit('alarmId', row.alarmId)
       })
     },
     /** 过滤 */
@@ -932,7 +930,7 @@ export default {
     },
   },
   beforeDestroy() {
-    this.$bus.$off('alarmId')
+    this.$bus.off('alarmId')
   },
 }
 </script>

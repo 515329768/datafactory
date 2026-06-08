@@ -292,7 +292,7 @@ export default {
   .bg-div {
     width: 95%;
     height: 100%;
-    background: url(~@/assets/assetsbigscreen_images/storage-bg.png) no-repeat
+    background: url(@/assets/assetsbigscreen_images/storage-bg.png) no-repeat
       bottom;
     background-size: 100% 160%;
     opacity: 0.5;
@@ -303,7 +303,7 @@ export default {
   .circle {
     width: 2.85rem;
     height: 1.175rem;
-    background: url(~@/assets/assetsbigscreen_images/storage-bottom.png)
+    background: url(@/assets/assetsbigscreen_images/storage-bottom.png)
       no-repeat center;
     background-size: 100% 100%;
     position: absolute;
@@ -405,7 +405,7 @@ export default {
     width: 2.52rem;
     height: 1.25rem;
     padding: 0.105rem 0rem;
-    background: url(~@/assets/assetsbigscreen_images/storage-content.png)
+    background: url(@/assets/assetsbigscreen_images/storage-content.png)
       no-repeat center center;
     background-size: 100% 100%;
     position: absolute;

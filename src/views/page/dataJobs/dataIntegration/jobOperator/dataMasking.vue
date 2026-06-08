@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>数据脱敏</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -309,7 +309,7 @@
                     label="脱敏字段"
                     min-width="100px"
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span>{{
                         preOperatorField.find(
                           (item) => item.value == scope.row.selectedField
@@ -323,12 +323,12 @@
                     min-width="120px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span>{{ getRuleLabel(scope.row) }}</span>
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="90px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <img
                         @click="handleDelete(scope.row, scope.$index)"
                         src="@/assets/image/jobCanvas/-.png"
@@ -501,11 +501,7 @@ export default {
             let ruleConfig = contentDisplay.find(
               (item) => item.id == 'dataMaskingRuleConfig'
             )
-            this.$set(
-              this.ruleTableData,
-              'data',
-              (ruleConfig && ruleConfig.value) || []
-            )
+            this.ruleTableData.data = (ruleConfig && ruleConfig.value) || []
             // 回显输出参数
             let outputData = contentDisplay.find(
               (item) => item.id == 'outputtable'

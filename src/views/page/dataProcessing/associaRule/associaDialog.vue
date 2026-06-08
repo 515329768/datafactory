@@ -319,12 +319,12 @@
           </div>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="isShow = false">取 消</el-button>
         <el-button type="primary" @click="confrim('associaForm')"
           >保 存</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -829,19 +829,19 @@ export default {
 }
 
 .add {
-  background-image: url('~@/assets/image/dataProcessing/new.png');
+  background-image: url('@/assets/image/dataProcessing/new.png');
   background-repeat: no-repeat;
 
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/newactive.png');
+    background-image: url('@/assets/image/dataProcessing/newactive.png');
     background-repeat: no-repeat;
   }
 }
 .delete {
-  background-image: url('~@/assets/image/dataProcessing/delelte.png');
+  background-image: url('@/assets/image/dataProcessing/delelte.png');
   background-repeat: no-repeat;
   &:hover {
-    background-image: url('~@/assets/image/dataProcessing/delelteactive.png');
+    background-image: url('@/assets/image/dataProcessing/delelteactive.png');
     background-repeat: no-repeat;
   }
 }

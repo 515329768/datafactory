@@ -35,7 +35,7 @@
       <slot name="table_oper" />
       <!-- 增加操作列 -->
       <el-table-column v-if="rowEditable || rowDeletable" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-icon class="my-icon" style="color: #409eff; font-size: 16px"
             ><el-icon-edit
           /></el-icon>

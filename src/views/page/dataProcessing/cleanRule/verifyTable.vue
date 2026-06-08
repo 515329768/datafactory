@@ -57,7 +57,7 @@
 
     <el-dialog
       title="校验规则"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="500px"
       @close="closeDialog"
       :close-on-click-modal="this.$store.state.dialogClose"
@@ -311,12 +311,12 @@
           </el-form-item>
         </div>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="closeDialog">取 消</el-button>
         <el-button type="primary" @click="submitForm('verifyForm')"
           >保 存</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -554,10 +554,10 @@ export default {
     },
     deleteRule() {
       this.showRule = false
-      this.$set(this.verifyForm.regex, 1, {
+      this.verifyForm.regex[1] = {
         op: '',
         value: '',
-      })
+      }
     },
 
     // 保存表单验证

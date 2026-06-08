@@ -66,7 +66,7 @@
               align="center"
               label="格式有效性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-popover
                   placement="top"
                   width="400"
@@ -78,7 +78,7 @@
                 >
                   <div class="tips-div">{{ scope.row.formatValidity }}</div>
                   <div class="tips-div">{{ scope.row.formatValidityMemo }}</div>
-                  <div slot="reference">
+                  <template #reference><div>
                     <span
                       style="
                         overflow: hidden;
@@ -89,7 +89,7 @@
                       "
                       >{{ scope.row.formatValidity }}</span
                     >
-                  </div>
+                  </div></template>
                 </el-popover>
                 <span v-else style="overflow: hidden; white-space: nowrap">{{
                   scope.row.formatValidity
@@ -102,7 +102,7 @@
               align="center"
               label="值域有效性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-popover
                   placement="top"
                   width="400"
@@ -114,7 +114,7 @@
                 >
                   <div class="tips-div">{{ scope.row.rangeValidity }}</div>
                   <div class="tips-div">{{ scope.row.rangeValidityMemo }}</div>
-                  <div slot="reference">
+                  <template #reference><div>
                     <span
                       style="
                         overflow: hidden;
@@ -125,7 +125,7 @@
                       "
                       >{{ scope.row.rangeValidity }}</span
                     >
-                  </div>
+                  </div></template>
                 </el-popover>
                 <span v-else style="overflow: hidden; white-space: nowrap">{{
                   scope.row.rangeValidity
@@ -137,7 +137,7 @@
               align="center"
               label="逻辑有效性"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-popover
                   placement="top"
                   width="400"
@@ -149,7 +149,7 @@
                 >
                   <div class="tips-div">{{ scope.row.logicValidity }}</div>
                   <div class="tips-div">{{ scope.row.logicValidityMemo }}</div>
-                  <div slot="reference">
+                  <template #reference><div>
                     <span
                       style="
                         overflow: hidden;
@@ -160,7 +160,7 @@
                       "
                       >{{ scope.row.logicValidity }}</span
                     >
-                  </div>
+                  </div></template>
                 </el-popover>
                 <span v-else style="overflow: hidden; white-space: nowrap">{{
                   scope.row.logicValidity
@@ -173,7 +173,7 @@
               align="center"
               label="码值表"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span>{{ scope.row.codeValueTable }}</span>
               </template>
             </el-table-column>
@@ -185,7 +185,7 @@
             label="关联数据个数"
             sortable="custom"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span
                 class="relevancy"
                 v-if="scope.row.linkNum > 0"
@@ -196,7 +196,7 @@
             </template>
           </el-table-column>
           <el-table-column label="操作" width="80" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-icon class="relevancy"><el-icon-edit /></el-icon>
               <el-icon class="relevancy" style="margin-left: 10px"
                 ><el-icon-delete
@@ -222,7 +222,7 @@
         <el-dialog
           top="30px"
           :title="title"
-          :visible.sync="dialogFormVisible"
+          v-model="dialogFormVisible"
           @close="closeDialog('ruleLabForm')"
           :close-on-click-modal="false"
           style="width: 700px; margin: 0px auto"
@@ -330,7 +330,7 @@
                 width="100px"
               />
               <el-table-column prop="rule" label="检测规则" align="center">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-form-item
                     :prop="'assessData.' + scope.$index + '.rule'"
                     :rules="formRules.rule"
@@ -348,7 +348,7 @@
               </el-table-column>
 
               <el-table-column prop="rulememo" label="描述" align="center">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-form-item
                     :prop="'assessData.' + scope.$index + '.rulememo'"
                     :rules="formRules.rulememo"
@@ -366,7 +366,7 @@
               </el-table-column>
             </el-table>
           </el-form>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <el-button
               class="footer-btn-submit"
               :disabled="saveDisabled"
@@ -374,7 +374,7 @@
               @click="submit('ruleLabForm')"
               >保 存</el-button
             >
-          </div>
+          </div></template>
         </el-dialog>
       </div>
     </div>
@@ -383,6 +383,7 @@
 
 <script>
 import { Edit as ElIconEdit, Delete as ElIconDelete } from '@element-plus/icons'
+import { export_json_to_excel } from '@/plugins/Export2Excel'
 import simpleToolTip from '@/components/commons/tooltip'
 import SearchInp from '@/components/SearchInp'
 import BaseUrl from '@/utils/baseUrl'
@@ -625,12 +626,7 @@ export default {
       let list = response.data
       if (list.length == 0) {
       } else {
-        require.ensure([], () => {
-          const {
-            export_json_to_excel,
-            // } = require("../../../plugins/Export2Excel");
-          } = require('@/plugins/Export2Excel')
-          const tHeader = [
+        const tHeader = [
             '规则名',
             '中文语义名称',
             '格式有效性',
@@ -656,7 +652,6 @@ export default {
           ]
           const data = _this.formatJson(filterVal, list)
           export_json_to_excel(tHeader, data, '导入失败的数据')
-        })
       }
 
       this.search(this.currentInputVal)
@@ -806,7 +801,7 @@ export default {
           rulememo: '',
         },
       ]
-      this.$set(this.form, 'assessData', this.assessData)
+      this.form.assessData = this.assessData
     },
     addRulelab() {
       this.editData = {}
@@ -855,7 +850,7 @@ export default {
           rulememo: rowData.logicValidityMemo,
         },
       ]
-      this.$set(this.form, 'assessData', tabledata)
+      this.form.assessData = tabledata
     },
     submit(formName) {
       let _this = this

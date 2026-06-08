@@ -8,7 +8,12 @@ router.beforeEach((to, from, next) => {
   next()
 })
 
-/* eslint-disable-end */
 router.afterEach(() => {
   NProgress.done() // 结束Progress
+})
+
+// Catch navigation errors to prevent unhandled promise rejections
+router.onError((error) => {
+  console.warn('Router navigation error:', error.message || error)
+  NProgress.done()
 })

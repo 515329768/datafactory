@@ -2,13 +2,13 @@
   <el-dialog
     class="base-time-dialog"
     title="基线设置"
-    :visible.sync="dialogVisible"
+    v-model="dialogVisible"
     width="400px"
     @closed="toggleDialog(false)"
   >
-    <div slot="title">
+    <template #title><div>
       <span>{{ !multiple ? '基线设置' : '批量设置' }}</span>
-    </div>
+    </div></template>
     <div class="dialog-content">
       <div class="dialog-content-inner">
         <div class="form-inner" v-if="!multiple">
@@ -90,7 +90,7 @@
         </div>
       </div>
     </div>
-    <div slot="footer" class="dialog-footer">
+    <template #footer><div class="dialog-footer">
       <el-button @click="toggleDialog(false)" size="small">取 消</el-button>
       <el-button
         class="el-button-submit"
@@ -99,7 +99,7 @@
         size="small"
         >确 定</el-button
       >
-    </div>
+    </div></template>
   </el-dialog>
 </template>
 

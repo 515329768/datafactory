@@ -60,7 +60,7 @@
     <el-empty
       v-if="Object.keys(optionData).length == 0"
       :image-size="300"
-      :image="require(`@/assets/image/nodata.png`)"
+      :image="getImageUrl('@/assets/image/nodata.png')"
     ></el-empty>
 
     <div class="sub-title cur-pointer" @click="showRecordDialog">
@@ -120,18 +120,18 @@
           align="center"
           min-width="140px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span class="table-font-red" v-if="`${scope.row.passRatio}` === '0'"
               >0</span
             >
             <span v-else>{{ scope.row.passRatio }}</span>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <div style="width: inherit; height: 100%; margin: 0px auto">
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
         </template>
@@ -140,7 +140,7 @@
 
     <el-dialog
       title="记录完整性指标信息"
-      :visible.sync="recordVisible"
+      v-model="recordVisible"
       :append-to-body="true"
       width="58%"
       class="my-rule"
@@ -185,11 +185,11 @@
             align="center"
             min-width="130px"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <div style="width: inherit; height: 100%; margin: 0px auto">
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </div>
           </template>
@@ -199,7 +199,7 @@
 
     <el-dialog
       title="接入及时性指标信息"
-      :visible.sync="receiverVisible"
+      v-model="receiverVisible"
       :append-to-body="true"
       width="58%"
       class="my-rule"
@@ -244,11 +244,11 @@
             align="center"
             min-width="130px"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <div style="width: inherit; height: 100%; margin: 0px auto">
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </div>
           </template>
@@ -259,6 +259,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { getRealTimeHistoryPassRatio } from '@/api/dataQuality/qualityManage'
 import commonChart from '@/components/commonChart/index.vue'
 import { RECEIVE_ARR, RECORD_ARR } from './config'
@@ -304,6 +305,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     showRecordDialog() {
       this.recordVisible = true
     },

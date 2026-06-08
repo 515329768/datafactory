@@ -30,9 +30,9 @@
             {{ item.label }}
           </el-checkbox>
         </el-checkbox-group>
-        <el-button plain size="small" slot="reference" class="ml-10"
-          >列筛选器</el-button
-        >
+        <template #reference><el-button plain size="small" class="ml-10"
+>列筛选器</el-button
+        ></template>
       </el-popover>
     </data-form>
 
@@ -150,7 +150,7 @@
           column-key="accSuccessRatio"
           v-if="columnList.indexOf('accSuccessRatio') > -1"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span :class="getRatioClassName(scope.row.accSuccessRatio)"
               >{{ scope.row.accSuccessRatio || 0 }}%</span
             >
@@ -185,7 +185,7 @@
           column-key="acpRatio"
           v-if="columnList.indexOf('acpRatio') > -1"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span :class="getRatioClassName(scope.row.acpRatio)"
               >{{ scope.row.acpRatio || 0 }}%</span
             >
@@ -226,7 +226,7 @@
           width="160"
           v-if="columnList.indexOf('reReportSuccessRatio') > -1"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span :class="getRatioClassName(scope.row.rereportSuccessRatio)"
               >{{ scope.row.rereportSuccessRatio || 0 }}%</span
             >
@@ -260,7 +260,7 @@
           sortable="custom"
           v-if="columnList.indexOf('cancelRatio') > -1"
           column-key="cancelRatio"
-          ><template slot-scope="scope">
+          ><template #default="scope">
             <span :class="getRatioClassName(scope.row.cancelRatio)"
               >{{ scope.row.cancelRatio || 0 }}%</span
             >
@@ -284,7 +284,7 @@
         align="center"
         width="120"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-link
             type="primary"
             class="mr-10"
@@ -302,7 +302,7 @@
           >
         </template>
       </el-table-column>
-      <template slot="empty">
+      <template #empty>
         <el-empty :image-size="300" :image="emptyImage"></el-empty>
       </template>
     </el-table>
@@ -322,6 +322,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { DataForm } from './components/index'
 import {
   getAnalyseProviderBillList,
@@ -396,7 +397,7 @@ export default {
       loading: false, // 加载标志
 
       diffHeight: 265, //calc(100vh - 265px)
-      emptyImage: require(`@/assets/image/nodata.png`),
+      emptyImage: getImageUrl('@/assets/image/nodata.png'),
       defaultFormData: {},
       dataOrgFilters: [],
 

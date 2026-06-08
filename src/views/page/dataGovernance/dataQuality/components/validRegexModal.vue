@@ -3,7 +3,7 @@
     title="正则校验"
     width="500px"
     custom-class="regx-dialog"
-    :visible.sync="regexModal"
+    v-model="regexModal"
     :close-on-click-modal="false"
     @close="resetRegxFn"
   >

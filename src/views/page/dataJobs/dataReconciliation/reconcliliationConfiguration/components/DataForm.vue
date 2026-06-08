@@ -76,11 +76,11 @@
               ><el-icon-arrow-down
             /></el-icon>
           </el-button>
-          <el-dropdown-menu slot="dropdown">
+          <template #dropdown><el-dropdown-menu>
             <el-dropdown-item command="enable">启用</el-dropdown-item>
             <el-dropdown-item command="disable">禁用</el-dropdown-item>
             <el-dropdown-item command="del">删除</el-dropdown-item>
-          </el-dropdown-menu>
+          </el-dropdown-menu></template>
         </el-dropdown>
       </el-form-item>
     </el-form>

@@ -43,7 +43,7 @@ export default {
 <style lang="scss" scoped>
 .quality-wrap {
   padding: 20px 20px 0;
-  background: url('~@/assets/quality-home/top-bg.png') no-repeat top center;
+  background: url('@/assets/quality-home/top-bg.png') no-repeat top center;
   background-size: contain;
 }
 .mb-20px {

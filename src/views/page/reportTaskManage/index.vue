@@ -74,7 +74,7 @@
                 { text: '执行失败', value: 'fail' },
               ]"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-tooltip
                   placement="top"
                   v-if="
@@ -83,7 +83,7 @@
                     scope.row.reportExceptionInfo !== ''
                   "
                 >
-                  <div slot="content">
+                  <template #content><div>
                     <span
                       v-if="
                         scope.row.reportExceptionInfo.ifBusinessInfoException
@@ -121,7 +121,7 @@
                       >解析程序执行失败：{{ scope.row.reportExceptionInfo.parse
                       }}<br
                     /></span>
-                  </div>
+                  </div></template>
                   <span style="color: #f47171">执行失败</span>
                 </el-tooltip>
                 <span
@@ -163,7 +163,7 @@
                 { text: '文件', value: 'online' },
               ]"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span>{{
                   scope.row.taskType === 'offline' ? '数据库' : '文件'
                 }}</span>
@@ -210,7 +210,7 @@
                 { text: '未处置', value: 'isNull' },
               ]"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <span
                   :style="{
                     color:
@@ -236,7 +236,7 @@
               label="报告链接"
               width="80"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon class="checkTask active"><el-icon-view /></el-icon>
                 <el-icon class="checkTask"><el-icon-view /></el-icon>
               </template>
@@ -247,7 +247,7 @@
               width="80"
               align="center"
             >
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-icon class="my-icon"><el-icon-edit /></el-icon>
                 <el-icon class="my-icon" style="margin-left: 10px"
                   ><el-icon-delete
@@ -274,17 +274,17 @@
     <!-- 确认删除dialog 本地数据表格和接入数据表格可以复用 -->
     <el-dialog
       title="确认删除"
-      :visible.sync="deleteDialogVisible"
+      v-model="deleteDialogVisible"
       :close-on-click-modal="false"
       width="30%"
     >
       <span>确定删除</span>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="deleteDialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="handleOneRowDelete(currentRow)"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </el-card>
 </template>
@@ -606,7 +606,7 @@ export default {
             if (e.taskID == e2.taskID) {
               e.taskStatus = e2.taskStatus //将e中状态修改掉.
               e.reportCreateTimeStr = e2.reportCreateTimeStr
-              this.$set(this.taskTableData, e.seq - 1, e)
+              this.taskTableData[e.seq - 1] = e
             }
           })
         })

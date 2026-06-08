@@ -185,12 +185,12 @@ export default {
       position: absolute;
       bottom: 0;
       &.left {
-        background-image: url(~@/assets/bigscreen_images/pie-bg.gif);
+        background-image: url(@/assets/bigscreen_images/pie-bg.gif);
         background-size: 100% 100%;
         float: left;
       }
       &.right {
-        background-image: url(~@/assets/bigscreen_images/pie-bg1.gif);
+        background-image: url(@/assets/bigscreen_images/pie-bg1.gif);
         background-size: 100% 100%;
         float: left;
       }

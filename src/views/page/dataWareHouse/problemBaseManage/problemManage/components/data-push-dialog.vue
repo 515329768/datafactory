@@ -90,10 +90,9 @@
               :content="content"
               popper-class="problem-popover"
             >
-              <i
-                class="iconfont icon-question-circle-fill cursor-pointer"
-                slot="reference"
-              ></i>
+              <template #reference><i
+ class="iconfont icon-question-circle-fill cursor-pointer"
+></i></template>
             </el-popover>
           </div>
         </el-form-item>

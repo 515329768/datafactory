@@ -16,7 +16,7 @@
             <el-empty
               v-else
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
         </el-col>
@@ -34,7 +34,7 @@
             <el-empty
               v-else
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
         </el-col>
@@ -82,7 +82,7 @@
           :filter-method="filterMethod"
           min-width="120px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               :class="
                 scope.row.levelName == '一般'
@@ -124,7 +124,7 @@
           min-width="160px"
         ></el-table-column>
         <el-table-column label="操作" align="center" width="110px">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-button
               type="text"
               size="mini"
@@ -134,10 +134,10 @@
             >
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="180"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -157,6 +157,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import echarts from 'echarts'
 import commonChart from '@/components/commonChart/index.vue'
 import SimpleSearch from '@/components/commons/simplesearch'
@@ -220,6 +221,7 @@ export default {
     this.getAlarmList()
   },
   methods: {
+    getImageUrl,
     sortChangeTable(data) {
       // 点击的排序的字段
       let column = data.prop

@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>关联算子</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -87,7 +87,7 @@
                           align="center"
                           min-width="120px"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <el-form-item
                               v-if="isOracle"
                               :prop="`inputTable.${scope.$index}.key`"
@@ -123,7 +123,7 @@
                           align="center"
                           min-width="120"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <el-form-item
                               :prop="`inputTable.${scope.$index}.value`"
                               :rules="[
@@ -157,7 +157,7 @@
                           width="80"
                           v-if="isOracle"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <img
                               v-if="associationRule.inputTable.length != 1"
                               @click="removeInput(scope.$index)"
@@ -178,10 +178,10 @@
                           </template>
                         </el-table-column>
                       </el-table-column>
-                      <template slot="empty">
+                      <template #empty>
                         <el-empty
                           :image-size="150"
-                          :image="require(`@/assets/image/nodata.png`)"
+                          :image="getImageUrl('@/assets/image/nodata.png')"
                         ></el-empty>
                       </template>
                     </el-table>
@@ -205,7 +205,7 @@
                           align="center"
                           min-width="120px"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <el-form-item
                               v-if="isOracle"
                               :prop="`targetTable.${scope.$index}.key`"
@@ -240,7 +240,7 @@
                           align="center"
                           min-width="120"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <el-form-item
                               :prop="`targetTable.${scope.$index}.value`"
                               :rules="[
@@ -274,7 +274,7 @@
                           min-width="100"
                           v-if="isOracle"
                         >
-                          <template slot-scope="scope">
+                          <template #default="scope">
                             <img
                               v-if="associationRule.targetTable.length != 1"
                               @click="removeTarget(scope.$index)"
@@ -295,10 +295,10 @@
                           </template>
                         </el-table-column>
                       </el-table-column>
-                      <template slot="empty">
+                      <template #empty>
                         <el-empty
                           :image-size="150"
-                          :image="require(`@/assets/image/nodata.png`)"
+                          :image="getImageUrl('@/assets/image/nodata.png')"
                         ></el-empty>
                       </template>
                     </el-table>
@@ -345,6 +345,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Close as ElIconClose } from '@element-plus/icons'
 import { associateRule1, associateRule2 } from './rule.js'
 import {
@@ -462,6 +463,7 @@ export default {
     window.remoteMethodFun = this.remoteMethodFun
   },
   methods: {
+    getImageUrl,
     // 回显算子信息
     getOperatorBackFillFun() {
       let params = {
@@ -540,30 +542,22 @@ export default {
               contentDisplay.filter((item) => item.id == 'associationRule') ||
               []
             if (data.length > 0) {
-              this.$set(
-                this.associationRule,
-                'inputTable',
-                data[0].value.inputTable
-              )
-              this.$set(
-                this.associationRule,
-                'targetTable',
-                data[0].value.targetTable
-              )
+              this.associationRule.inputTable = data[0].value.inputTable
+              this.associationRule.targetTable = data[0].value.targetTable
             } else {
               if (this.isOracle) {
-                this.$set(this.associationRule, 'inputTable', [
+                this.associationRule.inputTable = [
                   {
                     key: '',
                     value: '',
                   },
-                ])
-                this.$set(this.associationRule, 'targetTable', [
+                ]
+                this.associationRule.targetTable = [
                   {
                     key: '',
                     value: '',
                   },
-                ])
+                ]
               }
             }
 
@@ -677,18 +671,18 @@ export default {
     getTableFieldsFun(type) {
       if (type == 'clear') {
         // 先重置关联规则数据
-        this.$set(this.associationRule, 'inputTable', [
+        this.associationRule.inputTable = [
           {
             key: '',
             value: '',
           },
-        ])
-        this.$set(this.associationRule, 'targetTable', [
+        ]
+        this.associationRule.targetTable = [
           {
             key: '',
             value: '',
           },
-        ])
+        ]
       }
       let params = {
         resTypes:
@@ -716,7 +710,7 @@ export default {
     },
     getRedisTableKeyInfo() {
       // 先重置关联规则数据
-      this.$set(this.associationRule, 'inputTable', [])
+      this.associationRule.inputTable = []
       let obj = this.linkedEdpendentData
       let params = {
         dataResourceId:
@@ -739,7 +733,7 @@ export default {
                 value: '',
               })
             })
-            this.$set(this.associationRule, 'inputTable', arr)
+            this.associationRule.inputTable = arr
             resolve(res)
           })
           .catch((error) => {
@@ -749,7 +743,7 @@ export default {
     },
     getRedisTableValueInfo() {
       // 先重置关联规则数据
-      this.$set(this.associationRule, 'targetTable', [])
+      this.associationRule.targetTable = []
       let obj = this.linkedEdpendentData
       let params = {
         dataResourceId:
@@ -772,7 +766,7 @@ export default {
                 value: '',
               })
             })
-            this.$set(this.associationRule, 'targetTable', arr)
+            this.associationRule.targetTable = arr
 
             resolve(res)
           })

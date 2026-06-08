@@ -614,7 +614,7 @@
                 </el-popover>
               </el-form-item>
               <!-- <el-form-item>
-                            <template slot="label">
+                            <template #label>
                               <el-button size="small" @click="createSql">查看sql</el-button>
                             </template>
                             <el-input type="textarea" v-model="sqlData" readonly style="width: calc(100% - 50px)"></el-input>
@@ -905,7 +905,7 @@
             align="center"
             min-width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -942,7 +942,7 @@
             label="规则描述"
             min-width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -1013,7 +1013,7 @@
             align="center"
             min-width="100px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -1034,7 +1034,7 @@
             </template>
           </el-table-column>
           <el-table-column label="操作" width="100" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -1050,10 +1050,10 @@
               </div>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -1070,7 +1070,7 @@
       </div>
       <el-dialog
         title="规则内容"
-        :visible.sync="dialogVisible"
+        v-model="dialogVisible"
         width="700px"
         :close-on-click-modal="false"
       >
@@ -1124,6 +1124,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   QuestionFilled as ElIconQuestion,
   View as ElIconView,
@@ -1370,6 +1371,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     initPage() {
       // 存储数据 OFFLINE，过程数据 ONLINE
       this.configData.taskType = this.$route.query.taskType
@@ -1696,8 +1698,8 @@ export default {
                 : item.codeId) === val
           )[0] || {}
       }
-      this.$set(row.quotas[quotaIndex], 'codeId', ruleObj.codeId || null)
-      this.$set(row.quotas[quotaIndex], 'codetext', ruleObj.codetext || null)
+      row.quotas[quotaIndex].codeId = ruleObj.codeId || null
+      row.quotas[quotaIndex].codetext = ruleObj.codetext || null
     },
     handleView(row) {
       this.dialogVisible = true
@@ -1828,7 +1830,7 @@ export default {
         this.taskCommonConfig.dataUniqueFields.length > 0
           ? this.taskCommonConfig.dataUniqueFields.join(',')
           : ''
-      this.$set(params.taskCommonConfig, 'dataUniqueFields', dataUniqueFields)
+      params.taskCommonConfig.dataUniqueFields = dataUniqueFields
 
       return new Promise((resolve, reject) => {
         saveOrUpdateTemplate(params)
@@ -2201,16 +2203,16 @@ export default {
                 if (!indexItem) return
                 // 中文字段名
                 if (!item.fieldNameCh) {
-                  this.$set(item, 'fieldNameCh', indexItem.fieldNameCh)
+                  item.fieldNameCh = indexItem.fieldNameCh
                 }
                 // 字段语义
                 if (!item.sameName) {
-                  this.$set(item, 'sameName', indexItem.sameName)
-                  this.$set(item, 'sameId', indexItem.sameId)
+                  item.sameName = indexItem.sameName
+                  item.sameId = indexItem.sameId
                 }
                 // fieldCode
                 if (!item.fieldCode) {
-                  this.$set(item, 'fieldCode', indexItem.fieldCode)
+                  item.fieldCode = indexItem.fieldCode
                 }
                 // 指标、规则描述、权重
                 let quotasArr = indexItem.quotas.filter((quotasIndexItem) => {
@@ -2295,7 +2297,7 @@ export default {
         this.taskCommonConfig.dataUniqueFields.length > 0
           ? this.taskCommonConfig.dataUniqueFields.join(',')
           : ''
-      this.$set(params.taskCommonConfig, 'dataUniqueFields', dataUniqueFields)
+      params.taskCommonConfig.dataUniqueFields = dataUniqueFields
 
       const { updateRealTimes } = this.taskCommonConfig
       const updateArr = updateRealTimes.map((item) => {
@@ -2303,11 +2305,7 @@ export default {
         return resetParmas
       })
 
-      this.$set(
-        params.taskCommonConfig,
-        'updateRealTimes',
-        JSON.stringify(updateArr)
-      )
+      params.taskCommonConfig.updateRealTimes = JSON.stringify(updateArr)
 
       // 告警设置
       Object.assign(params, {
@@ -2348,7 +2346,7 @@ export default {
             this.$message.success('保存成功')
             // 关闭页面，返回任务列表
             setTimeout(() => {
-              this.$bus.$emit('closeSelectedTag', this.$route)
+              this.$bus.emit('closeSelectedTag', this.$route)
               this.$router.push({
                 name: 'task',
                 query: {
@@ -2399,7 +2397,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

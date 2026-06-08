@@ -49,8 +49,8 @@
                 <div class="dataPhysicsFour" v-if="item.tableCount">
                   <p style="font-size: 14px">
                     <b class="left-name">记录数： </b
-                    ><font class="right-name"
-                      >{{ item.tableCount }}&nbsp;亿条</font
+                    ><span class="right-name"
+                      >{{ item.tableCount }}&nbsp;亿条</span
                     >
                   </p>
                 </div>
@@ -62,16 +62,16 @@
                 >
                   <p style="font-size: 14px">
                     <b class="left-name">已使用物理存储： </b
-                    ><font class="right-name"
-                      >{{ item.usedCapacity }}&nbsp;{{ item.usedUnit }}</font
+                    ><span class="right-name"
+                      >{{ item.usedCapacity }}&nbsp;{{ item.usedUnit }}</span
                     >
                   </p>
                 </div>
                 <div class="dataPhysicsThree">
                   <p style="font-size: 14px">
                     <b class="left-name">总物理储存： </b
-                    ><font class="right-name"
-                      >{{ item.bareCapacity }}&nbsp;{{ item.bareUnit }}</font
+                    ><span class="right-name"
+                      >{{ item.bareCapacity }}&nbsp;{{ item.bareUnit }}</span
                     >
                   </p>
                 </div>
@@ -213,7 +213,7 @@
         style="height: 80%; width: 100%"
         :options="swiperOption"
       >
-        <swiper-slide
+        <SwiperSlide
           v-for="(item, key) in importantOrganization"
           v-bind:key="key"
         >
@@ -322,19 +322,17 @@
               </div>
             </div>
           </div>
-        </swiper-slide>
-        <div
-          @mouseenter="swiperButtonPrevEnter($event)"
-          @mouseleave="swiperButtonPrevLeave($event)"
-          class="swiper-button-prev"
-          slot="button-prev"
-        ></div>
-        <div
-          @mouseenter="swiperButtonNextEnter($event)"
-          @mouseleave="swiperButtonNextLeave($event)"
-          class="swiper-button-next"
-          slot="button-next"
-        ></div>
+        </SwiperSlide>
+        <template #button-prev><div
+ @mouseenter="swiperButtonPrevEnter($event)"
+ @mouseleave="swiperButtonPrevLeave($event)"
+ class="swiper-button-prev"
+></div></template>
+        <template #button-next><div
+ @mouseenter="swiperButtonNextEnter($event)"
+ @mouseleave="swiperButtonNextLeave($event)"
+ class="swiper-button-next"
+></div></template>
       </swiper>
     </div>
 
@@ -402,7 +400,7 @@
     <br />
     <el-dialog
       title="添加重点分类监控"
-      :visible.sync="organizationDialogVisible"
+      v-model="organizationDialogVisible"
       width="50%"
       :before-close="cleanOrganizationDialog"
       class="organizationDialogDiv"
@@ -455,7 +453,7 @@
           </div>
         </el-col>
       </el-row>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button
           @click="organizationDialogVisible = false; classItemList = []"
           class="organizationButton"
@@ -467,11 +465,11 @@
           class="organizationButton"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
     <el-dialog
       title="分析型数据库实时监控"
-      :visible.sync="adsRealTableDialogVisible"
+      v-model="adsRealTableDialogVisible"
       width="50%"
       :close-on-click-modal="false"
       @close="clearAllForm"
@@ -586,7 +584,7 @@
                     width="210"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form :model="scope.row" @submit.native.prevent>
                         <el-form-item size="mini">
                           <el-input
@@ -646,7 +644,7 @@
                     width="50"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <span v-if="scope.row.isStandard === '1'">是</span>
                       <span v-if="scope.row.isStandard !== '1'">否</span>
                     </template>
@@ -669,10 +667,10 @@
           </el-tabs>
         </div>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <!--<el-button @click="adsRealTableDialogVisible = false;"-->
         <!--class="organizationButton">取 消</el-button>-->
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
@@ -683,7 +681,14 @@ import preHoverPic from '../../../assets/image/tableOrganizationIndex/形状21�
 import prePic from '../../../assets/image/tableOrganizationIndex/形状21拷贝2.png'
 import nextHoverPic from '../../../assets/image/tableOrganizationIndex/形状21.png'
 import nextPic from '../../../assets/image/tableOrganizationIndex/形状21拷贝3.png'
+import odpsPhysicsImg from '../../../assets/image/tableOrganizationIndex/odpsPhysics.png'
+import settingImg from '../../../assets/image/tableOrganizationIndex/setting.png'
+import adsPhysicsImg from '../../../assets/image/tableOrganizationIndex/adsPhysics.png'
+import other1PhysicsImg from '../../../assets/image/tableOrganizationIndex/other1Physics.png'
+import other2PhysicsImg from '../../../assets/image/tableOrganizationIndex/other2Physics.png'
 import { formatGB } from '@/utils/index'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 import {
   getDataBaseStatus,
   getDataQualitySummary,
@@ -705,6 +710,10 @@ import {
 } from '@/api/tableOrganization/dataStorageMonitoring'
 
 export default {
+  components: {
+    Swiper,
+    SwiperSlide,
+  },
   data() {
     return {
       AliVersion: window.AliVersion,
@@ -843,41 +852,31 @@ export default {
       ],
       backOdpsImg: {
         backgroundImage:
-          'url(' +
-          require('../../../assets/image/tableOrganizationIndex/odpsPhysics.png') +
-          ' )',
+          'url(' + odpsPhysicsImg + ' )',
         backgroundRepeat: 'no-repeat',
         backgroundSize: '100% 100%',
       },
       organizationSettingImg: {
         backgroundImage:
-          'url(' +
-          require('../../../assets/image/tableOrganizationIndex/setting.png') +
-          ' )',
+          'url(' + settingImg + ' )',
         backgroundRepeat: 'no-repeat',
         backgroundSize: '100% 100%',
       },
       backAdsImg: {
         backgroundImage:
-          'url(' +
-          require('../../../assets/image/tableOrganizationIndex/adsPhysics.png') +
-          ' )',
+          'url(' + adsPhysicsImg + ' )',
         backgroundRepeat: 'no-repeat',
         backgroundSize: '100% 100%',
       },
       backOther1Img: {
         backgroundImage:
-          'url(' +
-          require('../../../assets/image/tableOrganizationIndex/other1Physics.png') +
-          ' )',
+          'url(' + other1PhysicsImg + ' )',
         backgroundRepeat: 'no-repeat',
         backgroundSize: '100% 100%',
       },
       backOther2Img: {
         backgroundImage:
-          'url(' +
-          require('../../../assets/image/tableOrganizationIndex/other2Physics.png') +
-          ' )',
+          'url(' + other2PhysicsImg + ' )',
         backgroundRepeat: 'no-repeat',
         backgroundSize: '100% 100%',
       },
@@ -964,15 +963,15 @@ export default {
         },
       },
       dataQualityAllTablesSum:
-        window.dataQualitySummaryDict.dataQualityAllTablesSum,
+        (window.dataQualitySummaryDict || {}).dataQualityAllTablesSum || '0',
       dataQualityAllColumnsSum:
-        window.dataQualitySummaryDict.dataQualityAllColumnsSum,
+        (window.dataQualitySummaryDict || {}).dataQualityAllColumnsSum || '0',
       nationalStandardTablesSum:
-        window.dataQualitySummaryDict.nationalStandardTablesSum,
-      liveTableRote: window.dataQualitySummaryDict.liveTableRote,
-      abnormalModelsSum: window.dataQualitySummaryDict.abnormalModelsSum,
-      abnormalBillsSum: window.dataQualitySummaryDict.abnormalBillsSum,
-      landMarkTablesSum: window.dataQualitySummaryDict.landMarkTablesSum,
+        (window.dataQualitySummaryDict || {}).nationalStandardTablesSum || '0',
+      liveTableRote: (window.dataQualitySummaryDict || {}).liveTableRote || '0',
+      abnormalModelsSum: (window.dataQualitySummaryDict || {}).abnormalModelsSum || '0',
+      abnormalBillsSum: (window.dataQualitySummaryDict || {}).abnormalBillsSum || '0',
+      landMarkTablesSum: (window.dataQualitySummaryDict || {}).landMarkTablesSum || '0',
       ElIconSearch,
     }
   },

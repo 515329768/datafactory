@@ -8,7 +8,7 @@
             <div slot>
               根据某个字段内容或实体文件内容判断整条记录是否垃圾数据，对垃圾数据进行过滤，支持post过滤、字段内容过滤、模糊匹配、精确匹配等。
             </div>
-            <span slot="reference" class="sjcl-tooltip-1"></span>
+            <template #reference><span class="sjcl-tooltip-1"></span></template>
           </el-popover>
         </div>
         <div>
@@ -60,7 +60,7 @@
           ></el-table-column>
 
           <el-table-column label="过滤方式" width="120">
-            <template slot-scope="scope">
+            <template #default="scope">
               <span>{{
                 scope.row.matchType == 2 || scope.row.matchType == 3
                   ? '规则过滤'
@@ -81,7 +81,7 @@
             width="120"
           ></el-table-column>
           <el-table-column label="过滤内容" show-overflow-tooltip>
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(item, index) in scope.row.filterContentList.length > 3
                   ? scope.row.filterContentList.slice(0, 3)
@@ -93,10 +93,10 @@
               <div v-if="scope.row.filterContentList.length > 3">...</div>
             </template>
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -105,7 +105,7 @@
 
     <el-dialog
       title="过滤规则"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="870px"
       :close-on-click-modal="this.$store.state.dialogClose"
     >
@@ -250,17 +250,18 @@
           </div>
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="dialogFormVisible = false">取 消</el-button>
         <el-button type="primary" @click="submitForm('filterForm')"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Delete as ElIconDelete,
   Plus as ElIconPlus,
@@ -393,6 +394,7 @@ export default {
     console.log(this.resourceId)
   },
   methods: {
+    getImageUrl,
     filterTypeChange() {
       this.filterForm.matchType = ''
       this.filterForm.filterContent = ''

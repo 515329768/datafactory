@@ -28,7 +28,8 @@
           :filter-node-method="filterNode"
           @node-click="handleNodeClick"
         >
-          <span slot-scope="{ node, data }">
+          <template #default="{ node, data }">
+            <span>
             <span
               :title="node.label"
               :class="data.isDetect == 2 ? 'mark-detected' : ''"
@@ -43,7 +44,8 @@
               ></i>
               {{ node.label }}
             </span>
-          </span>
+            </span>
+          </template>
         </el-tree>
       </div>
       <div class="content-right" v-if="fileInfoVisible">
@@ -103,7 +105,7 @@
                 label="序号"
                 width="80"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span>{{
                     (currentPage - 1) * pageSize + scope.$index + 1
                   }}</span>
@@ -117,7 +119,7 @@
                 column-key="dataNameCN"
                 label="数据名称"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span
                     class="handler-btn"
                     @click="detailViewHandle(scope.row)"
@@ -138,14 +140,14 @@
                 show-overflow-tooltip
                 label="数据探查"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.detectedType == 2">已探查</span>
                   <span v-else>未探查</span>
                 </template>
               </el-table-column>
 
               <el-table-column label="操作" width="150" align="center">
-                <template slot-scope="scope">
+                <template #default="scope">
                   <i
                     :class="[
                       'el-icon-edit-outline',
@@ -183,10 +185,10 @@
                   />
                 </template>
               </el-table-column>
-              <template slot="empty">
+              <template #empty>
                 <el-empty
                   :image-size="300"
-                  :image="require(`@/assets/image/nodata.png`)"
+                  :image="getImageUrl('@/assets/image/nodata.png')"
                 ></el-empty>
               </template>
             </el-table>
@@ -208,7 +210,7 @@
         <el-dialog
           :title="dialogTitle"
           @close="closeNewData()"
-          :visible.sync="newDataDialogVisible"
+          v-model="newDataDialogVisible"
           :close-on-click-modal="false"
         >
           <div class="handle-btns">
@@ -551,7 +553,7 @@
                       label="序号"
                       width="60"
                     >
-                      <template slot-scope="scope">
+                      <template #default="scope">
                         <span>{{ scope.$index + 1 }}</span>
                       </template>
                     </el-table-column>
@@ -562,7 +564,7 @@
                       min-width="120"
                       show-overflow-tooltip
                     >
-                      <template slot-scope="scope">
+                      <template #default="scope">
                         <el-form-item
                           :prop="'structureList.' + scope.$index + '.fieldName'"
                           :rules="structureForm.rules.fieldName"
@@ -583,7 +585,7 @@
                       min-width="120"
                       show-overflow-tooltip
                     >
-                      <template slot-scope="scope">
+                      <template #default="scope">
                         <el-form-item
                           :prop="'structureList.' + scope.$index + '.comments'"
                         >
@@ -601,7 +603,7 @@
                       min-width="105"
                       show-overflow-tooltip
                     >
-                      <template slot-scope="scope">
+                      <template #default="scope">
                         <el-form-item
                           :prop="'structureList.' + scope.$index + '.type'"
                           :rules="structureForm.rules.type"
@@ -629,7 +631,7 @@
                       min-width="120"
                       show-overflow-tooltip
                     >
-                      <template slot-scope="scope">
+                      <template #default="scope">
                         <el-form-item
                           :prop="
                             'structureList.' + scope.$index + '.fieldFormat'
@@ -652,10 +654,10 @@
                         </el-form-item>
                       </template>
                     </el-table-column>
-                    <template slot="empty">
+                    <template #empty>
                       <el-empty
                         :image-size="300"
-                        :image="require(`@/assets/image/nodata.png`)"
+                        :image="getImageUrl('@/assets/image/nodata.png')"
                       ></el-empty>
                     </template>
                   </el-table>
@@ -676,7 +678,7 @@
               >
             </div>
           </div>
-          <div slot="footer" class="dialog-footer" v-if="!detailReadOnly">
+          <template #footer><div class="dialog-footer" v-if="!detailReadOnly">
             <el-button size="small" @click="closeNewData()">取 消</el-button>
             <el-button
               size="small"
@@ -699,14 +701,14 @@
               v-if="stepShow === 'stepThree'"
               >提 交</el-button
             >
-          </div>
+          </div></template>
         </el-dialog>
       </div>
       <div class="my-dialog">
         <el-dialog
           title="提示"
           @click="closeImportDialog"
-          :visible.sync="importDialogVisible"
+          v-model="importDialogVisible"
           :close-on-click-modal="false"
           style="width: 700px; margin: 0px auto"
         >
@@ -735,13 +737,12 @@
                 :on-exceed="uploadExceed"
                 :auto-upload="false"
               >
-                <el-button
-                  slot="trigger"
-                  type="primary"
-                  size="small"
-                  style="width: 80px"
-                  >打开</el-button
-                >
+                <template #trigger><el-button
+ type="primary"
+ size="small"
+ style="width: 80px"
+>打开</el-button
+                ></template>
                 <el-button
                   type="default"
                   style="margin-left: 10px"
@@ -752,7 +753,7 @@
               </el-upload>
             </el-col>
           </el-row>
-          <div slot="footer" class="dialog-footer">
+          <template #footer><div class="dialog-footer">
             <el-button class="footer-btn" @click="cancelImportDialog"
               >取 消</el-button
             >
@@ -762,23 +763,23 @@
               @click="uploadFile"
               >确 定</el-button
             >
-          </div>
+          </div></template>
         </el-dialog>
       </div>
       <div class="my-dialog">
         <el-dialog
           title="关联文件列表"
           @close="closeFileDialog"
-          :visible.sync="fileDialogVisible"
+          v-model="fileDialogVisible"
           :close-on-click-modal="false"
           style="width: 900px; margin: 0px auto"
         >
           <div class="file-list" v-loading="loadingFileList">
             <p v-for="(item, index) in readFileList" :key="index">{{ item }}</p>
           </div>
-          <div slot="footer" class="dialog-footer" style="text-align: center">
+          <template #footer><div class="dialog-footer" style="text-align: center">
             <el-button size="small" @click="closeFileDialog()">关 闭</el-button>
-          </div>
+          </div></template>
         </el-dialog>
       </div>
     </div>
@@ -786,6 +787,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   RefreshLeft as ElIconRefreshLeft,
   QuestionFilled as ElIconQuestion,
@@ -1065,6 +1067,7 @@ export default {
     this.initSerialFormatList()
   },
   methods: {
+    getImageUrl,
     // 导出
     exportSampleData() {
       const params = {
@@ -1881,8 +1884,8 @@ export default {
     },
     // 重选文件
     uploadExceed(files, fileList) {
-      this.$set(fileList[0], 'raw', files[0])
-      this.$set(fileList[0], 'name', files[0].name)
+      fileList[0].raw = files[0]
+      fileList[0].name = files[0].name
       this.$refs['fieldUpload'].clearFiles()
       this.$refs['fieldUpload'].handleStart(files[0])
     },
@@ -2228,21 +2231,21 @@ export default {
           margin-right: 2px;
         }
         .tree-icon-directory {
-          background: url(~@/assets/image/icon-directory.png) center center
+          background: url(@/assets/image/icon-directory.png) center center
             no-repeat;
           background-size: 100% 100%;
         }
         .tree-icon-directory-detected {
-          background: url(~@/assets/image/icon-directory-detected.png) center
+          background: url(@/assets/image/icon-directory-detected.png) center
             center no-repeat;
           background-size: 100% 100%;
         }
         .tree-icon-file {
-          background: url(~@/assets/image/icon-file.png) center center no-repeat;
+          background: url(@/assets/image/icon-file.png) center center no-repeat;
           background-size: 100% 100%;
         }
         .tree-icon-file-detected {
-          background: url(~@/assets/image/icon-file-selected.png) center center
+          background: url(@/assets/image/icon-file-selected.png) center center
             no-repeat;
           background-size: 100% 100%;
         }
@@ -2251,7 +2254,7 @@ export default {
         }
         .is-current > div:first-child {
           i.tree-icon-file {
-            //background: url(~@/assets/image/icon-file-selected.png) center center no-repeat;
+            //background: url(@/assets/image/icon-file-selected.png) center center no-repeat;
             //background-size: 100% 100%;
           }
         }
@@ -2325,7 +2328,7 @@ export default {
         display: inline-block;
         width: 14px;
         height: 16px;
-        background: url(~@/assets/image/icon-file-selected.png) center no-repeat;
+        background: url(@/assets/image/icon-file-selected.png) center no-repeat;
         background-size: 100% 100%;
       }
     }
@@ -2350,7 +2353,7 @@ export default {
     .el-icon-row-add {
       width: 24px;
       height: 24px;
-      background: url(~@/assets/image/icon-row-add.png) center center no-repeat;
+      background: url(@/assets/image/icon-row-add.png) center center no-repeat;
       cursor: pointer;
       position: absolute;
       right: 10px;
@@ -2359,7 +2362,7 @@ export default {
     .el-icon-row-delete {
       width: 24px;
       height: 24px;
-      background: url(~@/assets/image/icon-row-delete.png) center center
+      background: url(@/assets/image/icon-row-delete.png) center center
         no-repeat;
       cursor: pointer;
       position: absolute;
@@ -2400,7 +2403,7 @@ export default {
   width: 16px;
   height: 16px;
   vertical-align: middle;
-  background: url(~@/assets/image/icon-detect.png) no-repeat;
+  background: url(@/assets/image/icon-detect.png) no-repeat;
 }
 .warehouse-data-ftp .el-input .el-input__inner {
   border-top-right-radius: 4px;

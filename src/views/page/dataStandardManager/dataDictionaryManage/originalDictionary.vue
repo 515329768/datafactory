@@ -11,14 +11,8 @@
           :prefix-icon="ElIconSearch"
           style="width: 180px"
         ></el-input>
-        <i
-          title="新增字典"
-          :class="[
-            'el-icon-plus',
-            { 'cursor-not-allow': disabledAdd, 'cursor-point': !disabledAdd },
-          ]"
-          @click="addDictionary"
-        ></i>
+        <el-icon :class="{ 'cursor-not-allow': disabledAdd, 'cursor-point': !disabledAdd }" title="新增字典"
+          @click="addDictionary"><Plus /></el-icon>
       </div>
       <el-tree
         ref="nodeTree"
@@ -34,7 +28,8 @@
         :expand-on-click-node="false"
         :filter-node-method="filterNode"
       >
-        <div slot-scope="{ node }" :title="node.label" class="tree-content">
+        <template #default="{ node }">
+          <div :title="node.label" class="tree-content">
           <img
             v-if="node.level == 1"
             src="@/assets/image/icon-datacenter.png"
@@ -44,7 +39,8 @@
           <span :class="['tree-text', node.level == 2 ? 'second-text' : '']">{{
             node.label
           }}</span>
-        </div>
+          </div>
+        </template>
       </el-tree>
     </div>
     <div class="dictionary-content" v-loading="loading" v-if="showContent">
@@ -260,28 +256,22 @@
             min-width="120px"
           ></el-table-column>
           <el-table-column label="操作" width="100" align="center">
-            <template slot-scope="scope">
-              <i
-                :class="[
-                  'el-icon-edit-outline',
-                  {
-                    'my-icon': !disabledEdit,
-                    'cursor-not-allow': disabledEdit,
-                  },
-                ]"
+            <template #default="scope">
+              <el-icon
+                :class="{
+                  'my-icon': !disabledEdit,
+                  'cursor-not-allow': disabledEdit,
+                }"
                 title="编辑"
                 :disabled="disabledEdit"
                 @click="handleEdit(scope.row)"
-              />
-              <i
-                :class="[
-                  'el-icon-delete',
-                  { 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel },
-                ]"
+              ><el-icon-edit-outline /></el-icon>
+              <el-icon
+                :class="{ 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel }"
                 :disabled="disabledDel"
                 title="删除"
                 @click="handleDeleteRow(scope.row)"
-              />
+              ><el-icon-delete /></el-icon>
             </template>
           </el-table-column>
         </el-table>
@@ -301,14 +291,14 @@
     <div class="dictionary-content" v-if="!showContent">
       <el-empty
         :image-size="500"
-        :image="require(`@/assets/image/nocard.png`)"
+        :image="getImageUrl('@/assets/image/nocard.png')"
       ></el-empty>
     </div>
 
     <!-- 新增/编辑字典代码 -->
     <el-dialog
       :title="dialogTitle"
-      :visible.sync="dialogVisible"
+      v-model="dialogVisible"
       :close-on-click-modal="false"
       @close="closeDialogVisible"
       width="500px"
@@ -384,18 +374,18 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialogVisible">取 消</el-button>
         <el-button type="primary" @click="submitForm('dialogForm')"
           >保 存</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!-- 导入 -->
     <el-dialog
       title="导入设置"
-      :visible.sync="importDialogVisible"
+      v-model="importDialogVisible"
       :close-on-click-modal="false"
       width="560px"
     >
@@ -421,19 +411,20 @@
           >模板下载</el-button
         >
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="cancelImportDialog"
           >取 消</el-button
         >
         <el-button class="footer-btn-submit" type="primary" @click="uploadFile"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import {
   originalDictionaryTree,
@@ -532,6 +523,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     // 获取左侧树
     getTreeData(id) {
       originalDictionaryTree().then((response) => {
@@ -1071,7 +1063,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

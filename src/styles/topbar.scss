@@ -2,7 +2,7 @@
     width: 100%;
     background-color: #383d41;
     position: fixed;
-    background-image: url(~@/assets/image/nav/top-bg.png);
+    background-image: url(@/assets/image/nav/top-bg.png);
     background-size: cover;
     top: 0;
     left: 0;
@@ -22,7 +22,7 @@
         cursor: pointer;
 
         span {
-            font-family: 'FZLTZH-GBK';
+            font-family: 'SourceHanSansCN-Bold', 'PingFang SC', 'Microsoft YaHei', sans-serif;
             margin-left: 12px;
             letter-spacing: 2px;
             background: linear-gradient(to bottom, #fff, #e6f5ff);
@@ -109,7 +109,7 @@
                     height: 60px;
                     text-align: center;
 
-                    // background: url(~@/assets/image/nav/left-bg.png) no-repeat 0px center;
+                    // background: url(@/assets/image/nav/left-bg.png) no-repeat 0px center;
                     &:hover {
                         background-color: transparent !important;
                     }
@@ -125,7 +125,7 @@
                     }
 
                     &.is-active {
-                        background: url(~@/assets/image/nav/top-active.png) no-repeat 3px -2px;
+                        background: url(@/assets/image/nav/top-active.png) no-repeat 3px -2px;
                         background-size: 100%;
 
                         &:after {
@@ -137,30 +137,30 @@
                         display: inline-block;
                         width: 18px;
                         height: 18px;
-                        background: url(~@/assets/image/nav/dataStorageMonitoring.png) no-repeat 0px center;
+                        background: url(@/assets/image/nav/dataStorageMonitoring.png) no-repeat 0px center;
 
                         &.dataJobs {
-                            background: url(~@/assets/image/nav/dataJobs.png) no-repeat 0px center;
+                            background: url(@/assets/image/nav/dataJobs.png) no-repeat 0px center;
                         }
 
                         &.dataOrgnization {
-                            background: url(~@/assets/image/nav/dataOrgnization.png) no-repeat 0px center;
+                            background: url(@/assets/image/nav/dataOrgnization.png) no-repeat 0px center;
                         }
 
                         &.dataGovernance {
-                            background: url(~@/assets/image/nav/dataGovernance.png) no-repeat 0px center;
+                            background: url(@/assets/image/nav/dataGovernance.png) no-repeat 0px center;
                         }
 
                         &.dataStandardManager {
-                            background: url(~@/assets/image/nav/dataStandardManager.png) no-repeat 0px center;
+                            background: url(@/assets/image/nav/dataStandardManager.png) no-repeat 0px center;
                         }
 
                         &.dataWareHouse {
-                            background: url(~@/assets/image/nav/dataWareHouse.png) no-repeat 0px center;
+                            background: url(@/assets/image/nav/dataWareHouse.png) no-repeat 0px center;
                         }
 
                         &.assetsLargeScreen {
-                            background: url(~@/assets/image/nav/assetsLargeScreen.png) no-repeat 0px center;
+                            background: url(@/assets/image/nav/assetsLargeScreen.png) no-repeat 0px center;
                         }
                     }
                 }
@@ -196,7 +196,7 @@
             width: 24px;
             height: 24px;
             cursor: pointer;
-            background: url(~@/assets/image/nav/avator.png) no-repeat;
+            background: url(@/assets/image/nav/avator.png) no-repeat;
             border: none;
         }
 

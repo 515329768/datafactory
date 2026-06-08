@@ -51,6 +51,7 @@
 
 <script>
 import SimpleButton from '@/components/commons/simplebutton'
+import { export_json_to_excel } from '@/plugins/Export2Excel'
 import BaseUrl from '@/utils/baseUrl'
 import { transformArrayToStr } from '@/utils/dqcUtil'
 import { ElMessage as Message } from 'element-plus'
@@ -100,14 +101,11 @@ export default {
 
   methods: {
     exportExcel() {
-      require.ensure([], () => {
-        const { export_json_to_excel } = require('@/plugins/Export2Excel')
-        const tHeader = this.dirtyDataCols.map((e) => e.label)
-        const props = this.dirtyDataCols.map((e) => e.prop)
-        const list = this.dirtyData
-        const data = this.formatJson(props, list)
-        export_json_to_excel(tHeader, data, '数据质量-错误数据')
-      })
+      const tHeader = this.dirtyDataCols.map((e) => e.label)
+      const props = this.dirtyDataCols.map((e) => e.prop)
+      const list = this.dirtyData
+      const data = this.formatJson(props, list)
+      export_json_to_excel(tHeader, data, '数据质量-错误数据')
     },
     formatJson(filterVal, jsonData) {
       return jsonData.map((v) => filterVal.map((j) => v[j]))

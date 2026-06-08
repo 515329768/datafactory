@@ -95,7 +95,7 @@ export default {
   position: relative;
   .count-div {
     height: 2.613rem;
-    background: url(~@/assets/assetsbigscreen_images/kuang.png) no-repeat top
+    background: url(@/assets/assetsbigscreen_images/kuang.png) no-repeat top
       center;
     background-size: 100% 100%;
     .title {
@@ -109,14 +109,14 @@ export default {
         font-stretch: normal;
         letter-spacing: 0rem;
         color: #ffffff;
-        background: url(~@/assets/assetsbigscreen_images/data-assets.png)
+        background: url(@/assets/assetsbigscreen_images/data-assets.png)
           no-repeat center;
       }
     }
     .content-bg {
       width: 100%;
       height: 2.05rem;
-      background: url(~@/assets/assetsbigscreen_images/juxing.png) no-repeat;
+      background: url(@/assets/assetsbigscreen_images/juxing.png) no-repeat;
       background-size: 100% 100%;
       position: absolute;
       z-index: -1;

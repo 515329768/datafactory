@@ -72,12 +72,12 @@
           align="center"
           min-width="100px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             {{ scope.row.select ? '启用' : '禁用' }}
           </template>
         </el-table-column>
         <el-table-column label="操作" width="180" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon class="my-icon"><el-icon-view /></el-icon>
             <i
               :class="[
@@ -129,16 +129,16 @@
                 title="启用"
                 @click="startNotifyStandDataInfo(scope.row)"
               />
-              <template slot="reference">
+              <template #reference>
                 <el-icon class="my-icon ml-s"><el-icon-more /></el-icon>
               </template>
             </el-popover>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -157,7 +157,7 @@
       <!-- 新增标准 -->
       <el-dialog
         title="新增标准"
-        :visible.sync="addVisible"
+        v-model="addVisible"
         width="800px"
         :close-on-click-modal="false"
       >
@@ -214,7 +214,7 @@
               min-width="120px"
             ></el-table-column>
             <el-table-column label="操作" width="140" align="center">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-link
                   type="primary"
                   :underline="false"
@@ -251,16 +251,16 @@
             >
           </div>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="addVisible = false">取 消</el-button>
           <el-button type="primary" @click="addConfirm">提 交</el-button>
-        </span>
+        </span></template>
       </el-dialog>
 
       <!-- 查看、编辑 -->
       <el-dialog
         :title="detailTitle"
-        :visible.sync="detailVisible"
+        v-model="detailVisible"
         width="840px"
         :close-on-click-modal="false"
       >
@@ -329,7 +329,7 @@
               min-width="120px"
             ></el-table-column>
             <el-table-column label="操作" width="120" align="center">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-link
                   :type="scope.$index == 0 ? 'info' : 'primary'"
                   :underline="false"
@@ -359,20 +359,20 @@
             </el-table-column>
           </el-table>
         </div>
-        <span
-          slot="footer"
-          class="dialog-footer"
-          v-if="detailTitle == '编辑标准信息'"
-        >
+        <template #footer><span
+ class="dialog-footer"
+ v-if="detailTitle == '编辑标准信息'"
+>
           <el-button @click="detailVisible = false">取 消</el-button>
           <el-button type="primary" @click="saveDetail">提 交</el-button>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { View as ElIconView, More as ElIconMore } from '@element-plus/icons'
 import {
   getNotifyStandInfo,
@@ -434,6 +434,7 @@ export default {
     this.getNotifyStandInfo()
   },
   methods: {
+    getImageUrl,
     searchHandle(val) {
       this.currentInputVal = val
       this.page.currentpage = 1
@@ -773,9 +774,9 @@ export default {
       this.detailTableData.forEach((item) => {
         if (item.fieldName == row.fieldName) {
           if (row.select) {
-            this.$set(item, 'select', false)
+            item.select = false
           } else {
-            this.$set(item, 'select', true)
+            item.select = true
           }
         }
       })
@@ -783,9 +784,9 @@ export default {
     handleSelectAll(selection) {
       this.detailTableData.forEach((item) => {
         if (selection.length == 0) {
-          this.$set(item, 'select', false)
+          item.select = false
         } else {
-          this.$set(item, 'select', true)
+          item.select = true
         }
       })
     },

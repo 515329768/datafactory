@@ -135,7 +135,7 @@
       ></el-pagination>
     </div>
 
-    <div slot="footer" class="dialog-footer">
+    <div class="dialog-footer">
       <el-button plain @click="closeDialog">取 消</el-button>
       <el-button @click="clearFn" type="warning">清 空</el-button>
       <el-button type="primary" @click="saveDialog">提 交</el-button>
@@ -143,7 +143,7 @@
     <!-- 查看字典 -->
     <el-dialog
       :title="dictionaryTitle"
-      :visible.sync="dictionaryVisible"
+      v-model="dictionaryVisible"
       width="660px"
       :append-to-body="true"
       :close-on-click-modal="false"

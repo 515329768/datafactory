@@ -57,21 +57,21 @@
           show-overflow-tooltip
         />
         <el-table-column align="center" width="130px" prop="primaryKey">
-          <template slot="header" slot-scope="scope">主键唯一性</template>
-          <template slot-scope="scope">
+          <template #header="scope">主键唯一性</template>
+          <template #default="scope">
             <el-checkbox v-model="scope.row.primaryKey" />
           </template>
         </el-table-column>
 
         <el-table-column align="center" width="150px" prop="fieldUniqueness">
-          <template slot="header" slot-scope="scope">
+          <template #header="scope">
             <el-checkbox
               v-model="fieldUniquenessSelectAll"
               @change="selectAllFieldUniqueness"
             />
             数据唯一性检测
           </template>
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox v-model="scope.row.fieldUniqueness" />
           </template>
         </el-table-column>
@@ -81,14 +81,14 @@
           width="130px"
           prop="attributeCompletion"
         >
-          <template slot="header" slot-scope="scope">
+          <template #header="scope">
             <el-checkbox
               v-model="attributeCompletionSelectAll"
               @change="selectAllCompletion"
             />
             属性完整性
           </template>
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-checkbox v-model="scope.row.attributeCompletion" />
           </template>
         </el-table-column>
@@ -98,7 +98,7 @@
           label="元素检测规则"
           width="200px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               filterable
               clearable
@@ -134,7 +134,7 @@
           min-width="120"
           label="格式有效性"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="top"
               width="400"
@@ -160,17 +160,16 @@
                 placeholder="空内容"
                 v-model="scope.row.formatValidityMemo"
               />
-              <span
-                style="
-                  overflow: hidden;
-                  white-space: nowrap;
-                  width: 100%;
-                  display: inline-block;
-                  text-overflow: ellipsis;
-                "
-                slot="reference"
-                >{{ scope.row.formatValidity }}</span
-              >
+              <template #reference><span
+ style="
+ overflow: hidden;
+ white-space: nowrap;
+ width: 100%;
+ display: inline-block;
+ text-overflow: ellipsis;
+ "
+>{{ scope.row.formatValidity }}</span
+              ></template>
             </el-popover>
             <span v-else style="overflow: hidden; white-space: nowrap">{{
               scope.row.formatValidity
@@ -185,7 +184,7 @@
           min-width="120"
           label="值域有效性"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="top"
               width="400"
@@ -211,17 +210,16 @@
                 v-model="scope.row.rangeValidityMemo"
               />
 
-              <span
-                style="
-                  overflow: hidden;
-                  white-space: nowrap;
-                  width: 100%;
-                  display: inline-block;
-                  text-overflow: ellipsis;
-                "
-                slot="reference"
-                >{{ scope.row.rangeValidity }}</span
-              >
+              <template #reference><span
+ style="
+ overflow: hidden;
+ white-space: nowrap;
+ width: 100%;
+ display: inline-block;
+ text-overflow: ellipsis;
+ "
+>{{ scope.row.rangeValidity }}</span
+              ></template>
             </el-popover>
             <span v-else style="overflow: hidden; white-space: nowrap">{{
               scope.row.rangeValidity
@@ -236,7 +234,7 @@
           min-width="120"
           label="逻辑有效性"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-popover
               placement="top"
               width="400"
@@ -262,17 +260,16 @@
                 v-model="scope.row.logicValidityMemo"
               />
 
-              <span
-                style="
-                  overflow: hidden;
-                  white-space: nowrap;
-                  width: 100%;
-                  display: inline-block;
-                  text-overflow: ellipsis;
-                "
-                slot="reference"
-                >{{ scope.row.logicValidity }}</span
-              >
+              <template #reference><span
+ style="
+ overflow: hidden;
+ white-space: nowrap;
+ width: 100%;
+ display: inline-block;
+ text-overflow: ellipsis;
+ "
+>{{ scope.row.logicValidity }}</span
+              ></template>
             </el-popover>
             <span v-else style="overflow: hidden; white-space: nowrap">{{
               scope.row.logicValidity
@@ -286,7 +283,7 @@
           width="150px"
           label="码值表"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-select
               filterable
               clearable
@@ -319,7 +316,7 @@
             </el-select>
           </template>
 
-          <!-- <template slot-scope="scope">
+          <!-- <template #default="scope">
                           <span>{{scope.row.codeValueTable}}</span>
                       </template> -->
         </el-table-column>
@@ -535,13 +532,13 @@ export default {
     },
     selectAllCompletion() {
       this.fieldList.forEach((e) => {
-        this.$set(e, 'attributeCompletion', this.attributeCompletionSelectAll)
+        e.attributeCompletion = this.attributeCompletionSelectAll
       })
       this.$forceUpdate()
     },
     selectAllFieldUniqueness() {
       this.fieldList.forEach((e) => {
-        this.$set(e, 'fieldUniqueness', this.fieldUniquenessSelectAll)
+        e.fieldUniqueness = this.fieldUniquenessSelectAll
       })
       this.$forceUpdate()
     },
@@ -594,7 +591,7 @@ export default {
           element.primaryKey = true
         }
       }
-      this.$set(this.fieldList, element.seq - 1, element)
+      this.fieldList[element.seq - 1] = element
       this.$forceUpdate()
     },
     pagingFieldList(rawFieldList) {
@@ -713,7 +710,7 @@ export default {
             row.rangeValidity = response.data.rangeValidity
             row.rangeValidityMemo = response.data.rangeValidityMemo
             row.ruleConfigId = response.data.ruleConfigId
-            _this.$set(_this.fieldList, row.seq - 1, row)
+            _this.fieldList[row.seq - 1] = row
           }
         )
       })

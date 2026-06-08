@@ -81,7 +81,7 @@
           width="120"
           label="序号"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span>{{ scope.$index + (pageIndex - 1) * pageSize + 1 }}</span>
           </template>
         </el-table-column>
@@ -113,7 +113,7 @@
           min-width="120"
           label="对账环节"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <div>
               {{ scope.row.linkType | linkTypeFormat(scope.row.linkType) }}
             </div>
@@ -162,10 +162,10 @@
         >
         </el-table-column>
 
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -186,6 +186,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { ElMessage as Message } from 'element-plus'
 import { getReconciliationAnalysisInfo } from "@/api/analysis";
@@ -248,6 +249,7 @@ mounted() {
 this.queryButtonClick(true);
 },
 methods: {
+    getImageUrl,
 sortChange(column) {
 this.sortColumn = column.prop;
 if (column.order === "ascending") {

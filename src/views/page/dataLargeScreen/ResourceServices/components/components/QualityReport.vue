@@ -237,7 +237,7 @@ export default {
 .item-box {
   width: 2.775rem;
   height: 2.583333rem;
-  background: url(~@/assets/bigscreen_images/report.png) no-repeat center;
+  background: url(@/assets/bigscreen_images/report.png) no-repeat center;
   background-size: 100% 100%;
   margin: 0 auto;
   h3 {

@@ -198,7 +198,7 @@
     <!-- 命名规则设置 -->
     <el-dialog
       title="压缩文件命名规则"
-      :visible.sync="compressDialogVisible"
+      v-model="compressDialogVisible"
       width="550px"
       :close-on-click-modal="false"
     >
@@ -278,18 +278,18 @@
         <H6><br />样例：</H6>
         <br />&nbsp;&nbsp;&nbsp;010000170000_010000210000_1547086210_00001_CAR.zip
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="compressConfigCancle">取 消</el-button>
         <el-button type="primary" @click="compressConfigConfirm()"
           >确 定</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
 
     <!-- 文本命名规则设置 -->
     <el-dialog
       title="文本文件命名规则"
-      :visible.sync="fileNameVisible"
+      v-model="fileNameVisible"
       width="550px"
       :close-on-click-modal="false"
     >
@@ -444,10 +444,10 @@
           </el-col>
         </el-row>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="fileNameCancle">取 消</el-button>
         <el-button type="primary" @click="fileNameConfirm">确 定</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>

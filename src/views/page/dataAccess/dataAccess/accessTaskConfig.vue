@@ -99,7 +99,7 @@ export default {
     this.loadFlag = true
   },
   beforeDestory() {
-    this.$bus.$off('pushStandardizeMetaInfo')
+    this.$bus.off('pushStandardizeMetaInfo')
   },
   methods: {
     // 数据处理
@@ -184,7 +184,7 @@ export default {
     },
 
     bindTaskHandleQuery() {
-      this.$bus.$on('emitTaskHandleQuery', () => {
+      this.$bus.on('emitTaskHandleQuery', () => {
         this.emitTaskHandleQuery()
       })
     },
@@ -193,7 +193,7 @@ export default {
       if (!data) return
       const res = await this.taskHandleSaveTask(data)
       if (res.data.taskId) {
-        this.$bus.$emit('pushStandardizeMetaInfo', res.data.taskId)
+        this.$bus.emit('pushStandardizeMetaInfo', res.data.taskId)
       }
     },
     // 保存

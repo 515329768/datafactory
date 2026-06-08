@@ -230,11 +230,11 @@
             数据接收对账单
             <el-popover placement="right" trigger="hover" width="200">
               <span>读取的来源数据生成的接收方对账单</span>
-              <i
-                slot="reference"
-                class="el-icon-question"
-                style="color: #999999; margin-left: 8px"
-              ></i>
+              <template #reference>
+                <el-icon
+                  style="color: #999999; margin-left: 8px"
+                ><el-icon-question /></el-icon>
+              </template>
             </el-popover>
           </el-checkbox>
           <el-checkbox
@@ -247,11 +247,9 @@
               <span
                 >输出目标生成的提供方对账单，输出数据自动增加两个对账字段：inceptDataId、inceptDataTime，用来与下一接收环节对账</span
               >
-              <i
-                slot="reference"
-                class="el-icon-question"
-                style="color: #999999; margin-left: 8px"
-              ></i>
+              <el-icon slot="reference"
+                
+                style="color: #999999; margin-left: 8px"><QuestionFilled /></el-icon>
             </el-popover>
           </el-checkbox> -->
       </el-form-item>
@@ -500,23 +498,23 @@ export default {
       this.getTaskCreateDefaultConfig()
     }
 
-    this.$bus.$on('processDisable', (val) => {
+    this.$bus.on('processDisable', (val) => {
       this.processDisable(val)
     })
 
     // 读取数据源是oracle、odps、mysql时，增加”数据名称”只读显示。数据名称非空时，基本信息中的任务名称默认为来源数据名称
-    this.$bus.$on('getTableNameCN', (val) => {
+    this.$bus.on('getTableNameCN', (val) => {
       if (val && !this.baseConfigData.jobName) {
-        this.$set(this.baseConfigData, 'jobName', val)
+        this.baseConfigData.jobName = val
       }
     })
 
-    this.$bus.$on('processDisable', (val) => {
+    this.$bus.on('processDisable', (val) => {
       console.log(val, 'processDisableprocessDisable')
       this.processDisable(val)
     })
     // 对账标识字段：
-    this.$bus.$on('fieldRelationChange', (val) => {
+    this.$bus.on('fieldRelationChange', (val) => {
       this.getReadFieldInfo(val.inputTable)
     })
   },
@@ -561,7 +559,7 @@ export default {
       handler(newVal) {
         const { len, outputDataSourceType, nodeType } = newVal
         if (len > 0 || outputDataSourceType === 'clickhouse' || nodeType == 2) {
-          this.$set(this.baseConfigData, 'nodeSize', '1')
+          this.baseConfigData.nodeSize = '1'
         } else {
           let num = this.oldNodeSize
           this.baseConfigData.nodeSize = num
@@ -600,7 +598,7 @@ export default {
       if (type === 'receiveAndOutput') {
         console.info('启用输出对账单，发送增加字段信号')
         outputCheckFlag = true
-        this.$bus.$emit('baseConfigChange', this.baseConfigData)
+        this.$bus.emit('baseConfigChange', this.baseConfigData)
       }
 
       this.showLastFailBillNo = outputCheckFlag
@@ -612,13 +610,13 @@ export default {
     changeChecked(val) {
       const arr = val ? ['receiveCheck', 'outputCheck'] : []
 
-      this.$set(this.baseConfigData, 'checkOptions', arr)
+      this.baseConfigData.checkOptions = arr
 
       var outputCheckFlag = false
       var type = this.baseConfigData.accountConfig.checkType
       if (type === 'receiveAndOutput') {
         outputCheckFlag = true
-        this.$bus.$emit('baseConfigChange', this.baseConfigData)
+        this.$bus.emit('baseConfigChange', this.baseConfigData)
       }
 
       this.showLastFailBillNo = outputCheckFlag
@@ -646,7 +644,7 @@ export default {
       if (val == 'append') {
         this.processDisabled = false
       } else {
-        this.$set(this.baseConfigData, 'nodeSize', '1')
+        this.baseConfigData.nodeSize = '1'
 
         this.processDisabled = true
       }
@@ -661,7 +659,7 @@ export default {
       this.nodeType = !baseData.nodeInfo ? '1' : '2'
       this.oldNodeSize = ''
 
-      this.$set(this.baseConfigData, 'checkOptions', baseData.checkOptions)
+      this.baseConfigData.checkOptions = baseData.checkOptions
 
       setTimeout(() => {
         this.oldNodeSize = baseData.nodeSize
@@ -753,7 +751,7 @@ export default {
       })
     },
     changeSelected() {
-      this.$bus.$emit('baseConfigChange', this.baseConfigData)
+      this.$bus.emit('baseConfigChange', this.baseConfigData)
     },
   },
 }

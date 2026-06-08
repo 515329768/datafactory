@@ -63,7 +63,7 @@
                 column-key="type"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.type == 'offline'">离线表</span>
                   <span v-else-if="scope.row.type == 'online'">实时状态</span>
                 </template>
@@ -136,7 +136,7 @@
                 column-key="governProcessStatus"
                 align="center"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.governProcessStatus == 'UNCONFIRMED'"
                     >待治理</span
                   >
@@ -165,7 +165,7 @@
                 filter-placement="bottom-end"
                 column-key="auditStatus"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span v-if="scope.row.governProcessStatus === 'ING'">
                     <span v-if="scope.row.auditStatus == 'PASS'">通过</span>
                     <span v-else-if="scope.row.auditStatus == 'MISS'"
@@ -202,7 +202,7 @@
                 align="center"
                 label="治理跟踪"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <el-icon class="viewFormButton"><el-icon-view /></el-icon>
                 </template>
               </el-table-column>
@@ -229,7 +229,7 @@
           <div class="my-dialog">
             <el-dialog
               title="导出设置"
-              :visible.sync="exportDialogVisible"
+              v-model="exportDialogVisible"
               :modal-append-to-body="false"
               :close-on-click-modal="false"
               style="width: 700px; margin: 0px auto"
@@ -251,7 +251,7 @@
                   </el-radio-group>
                 </el-form-item>
               </el-form>
-              <div slot="footer" class="dialog-footer">
+              <template #footer><div class="dialog-footer">
                 <el-button
                   class="footer-btn-submit"
                   type="primary"
@@ -261,7 +261,7 @@
                 <el-button class="footer-btn" @click="cancelDialog"
                   >取 消</el-button
                 >
-              </div>
+              </div></template>
             </el-dialog>
           </div>
         </div>
@@ -274,7 +274,7 @@
     >
       <el-dialog
         title="审核"
-        :visible.sync="statusDialogVisible"
+        v-model="statusDialogVisible"
         top="0"
         :modal="false"
         center
@@ -317,7 +317,7 @@
               @change="setDialogIsFixed(isFixedSwitchValue)"
             ></el-switch>
           </el-tooltip>-->
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button
             type="primary"
             @click="submitStatusInfo('auditForm', 'PASS')"
@@ -328,7 +328,7 @@
             @click="submitStatusInfo('auditForm', 'MISS')"
             >不通过</el-button
           >
-        </span>
+        </span></template>
         <div
           class="fixed-btn"
           @click="fixedHandle()"
@@ -725,12 +725,12 @@ export default {
   width: 20px;
   left: 20px;
   height: 20px;
-  background-image: url(~@/assets/image/fix.png);
+  background-image: url(@/assets/image/fix.png);
   background-size: 100%;
   cursor: pointer;
 }
 .fixed-btn.fixd {
-  background-image: url(~@/assets/image/fixed.png);
+  background-image: url(@/assets/image/fixed.png);
 }
 .dataNameClass {
   color: $mainColor;

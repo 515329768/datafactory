@@ -18,7 +18,7 @@
                 :name="item.value"
                 :lazy="true"
               >
-                <span slot="label">
+                <template #label><span>
                   <el-checkbox
                     :indeterminate="item.indeterminate"
                     v-model="item.selected"
@@ -36,7 +36,7 @@
                     ]"
                     @click="handleTabShow($event, item)"
                   ></i>
-                </span>
+                </span></template>
                 <!-- 二级多选 -->
                 <transition name="fade" appear>
                   <el-checkbox-group
@@ -220,7 +220,7 @@
           width="180px"
         ></el-table-column>
         <el-table-column label="操作" width="100" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-edit-outline my-icon',
@@ -240,10 +240,10 @@
             />
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -262,7 +262,7 @@
       <!-- 新增、编辑弹框 -->
       <el-dialog
         title="指标信息"
-        :visible.sync="dialogVisible"
+        v-model="dialogVisible"
         width="700px"
         @close="closeDialog()"
         :close-on-click-modal="false"
@@ -420,16 +420,17 @@
             </el-row>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeDialog()">取 消</el-button>
           <el-button type="primary" @click="submitForm()">保 存</el-button>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Search as ElIconSearch,
   Refresh as ElIconRefresh,
@@ -525,6 +526,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     searchHandle() {
       if (this.disabledQuery) {
         return
@@ -537,9 +539,9 @@ export default {
       this.weightSelected = []
       this.activeName = ''
       this.quotaClassifyList.forEach((item) => {
-        this.$set(item, 'selected', false)
-        this.$set(item, 'indeterminate', false)
-        this.$set(item, 'checkList', [])
+        item.selected = false
+        item.indeterminate = false
+        item.checkList = []
       })
       this.filterStatus = ''
       this.$refs.multipleTable.clearFilter()
@@ -627,9 +629,9 @@ export default {
           .then((response) => {
             let arr = response.data || []
             arr.forEach((item) => {
-              this.$set(item, 'selected', false)
-              this.$set(item, 'indeterminate', false)
-              this.$set(item, 'checkList', [])
+              item.selected = false
+              item.indeterminate = false
+              item.checkList = []
             })
             this.quotaClassifyList = arr
 
@@ -724,7 +726,7 @@ export default {
       Object.assign(this.ruleForm, row)
     },
     firstClassificationChange(val) {
-      this.$set(this.ruleForm, 'secondClassification', '')
+      this.ruleForm.secondClassification = ''
     },
     ruleChange(val) {
       let ruleItem = this.ruleClassifyList.filter(

@@ -30,7 +30,7 @@
           align="center"
           label="对账异常告警通知"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon><el-icon-check /></el-icon>
             <el-icon><el-icon-close /></el-icon>
           </template>
@@ -40,7 +40,7 @@
           align="center"
           label="质量检测异常告警通知"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon><el-icon-check /></el-icon>
             <el-icon><el-icon-close /></el-icon>
           </template>
@@ -70,7 +70,7 @@
       class="phoneNumberDialog"
       style="width: 500px; margin: 0px auto"
       :title="title"
-      :visible.sync="addDialogVisible"
+      v-model="addDialogVisible"
       v-if="addDialogVisible"
       @close="closeDialog()"
       :close-on-click-modal="false"
@@ -111,7 +111,7 @@
           >
         </el-form-item>
       </el-form>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button
           class="footer-btn-submit"
           type="primary"
@@ -121,19 +121,19 @@
         <el-button class="footer-btn" @click="addDialogVisible = false"
           >取 消</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
     <el-dialog
       class="phoneNumberDialog"
       title="确认删除"
-      :visible.sync="deleteDialogVisible"
+      v-model="deleteDialogVisible"
       :close-on-click-modal="false"
       append-to-body
       :modal-append-to-body="true"
       style="width: 500px; margin: 0px auto"
     >
       <span>确定删除吗？</span>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button
           class="footer-btn-submit"
           type="primary"
@@ -143,7 +143,7 @@
         <el-button class="footer-btn" @click="deleteDialogVisible = false"
           >取 消</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>

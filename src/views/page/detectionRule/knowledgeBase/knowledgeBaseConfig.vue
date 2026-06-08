@@ -217,7 +217,7 @@
             ]"
             columnKey="attributeCompletion"
           >
-            <template slot="header" slot-scope="scope">
+            <template #header="scope">
               <span @click="stopProp">
                 <el-checkbox
                   v-model="attributeCompletionSelectAll"
@@ -226,7 +226,7 @@
                 属性完整性</span
               >
             </template>
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox
                 v-model="scope.row.attributeCompletion"
               ></el-checkbox>
@@ -242,7 +242,7 @@
               { text: '未勾选', value: false },
             ]"
           >
-            <template slot="header" slot-scope="scope">
+            <template #header="scope">
               <span @click="stopProp">
                 <el-checkbox
                   v-model="fieldUniquenessSelectAll"
@@ -251,7 +251,7 @@
                 数据唯一性</span
               >
             </template>
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-checkbox v-model="scope.row.fieldUniqueness"></el-checkbox>
             </template>
           </el-table-column>
@@ -267,7 +267,7 @@
               { text: '非空', value: 'notNull' },
             ]"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-select
                 v-model="scope.row.regularName"
                 placeholder="请选择"
@@ -299,7 +299,7 @@
             align="center"
             label="格式有效性"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-popover
                 placement="top"
                 trigger="hover"
@@ -309,11 +309,10 @@
                 "
                 :content="scope.row.formatValidity"
               >
-                <span
-                  style="overflow: hidden; white-space: nowrap"
-                  slot="reference"
-                  >{{ scope.row.formatValidityMemo }}</span
-                >
+                <template #reference><span
+ style="overflow: hidden; white-space: nowrap"
+>{{ scope.row.formatValidityMemo }}</span
+                ></template>
               </el-popover>
               <span v-else style="overflow: hidden; white-space: nowrap">{{
                 scope.row.formatValidityMemo
@@ -326,7 +325,7 @@
             align="center"
             label="值域有效性"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-popover
                 placement="top"
                 width="400"
@@ -352,11 +351,10 @@
                   placeholder="空内容"
                   v-model="scope.row.rangeValidityMemo"
                 />
-                <span
-                  style="overflow: hidden; white-space: nowrap"
-                  slot="reference"
-                  >{{ scope.row.rangeValidityMemo }}</span
-                >
+                <template #reference><span
+ style="overflow: hidden; white-space: nowrap"
+>{{ scope.row.rangeValidityMemo }}</span
+                ></template>
               </el-popover>
               <span v-else style="overflow: hidden; white-space: nowrap">{{
                 scope.row.rangeValidityMemo
@@ -369,7 +367,7 @@
             align="center"
             label="逻辑有效性"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-popover
                 placement="top"
                 width="400"
@@ -395,11 +393,10 @@
                   placeholder="空内容"
                   v-model="scope.row.logicValidityMemo"
                 />
-                <span
-                  style="overflow: hidden; white-space: nowrap"
-                  slot="reference"
-                  >{{ scope.row.logicValidityMemo }}</span
-                >
+                <template #reference><span
+ style="overflow: hidden; white-space: nowrap"
+>{{ scope.row.logicValidityMemo }}</span
+                ></template>
               </el-popover>
               <span v-else style="overflow: hidden; white-space: nowrap">{{
                 scope.row.logicValidityMemo
@@ -413,7 +410,7 @@
             align="center"
             label="码表检测"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <span>{{ scope.row.codeValueTable }}</span>
             </template>
           </el-table-column>
@@ -448,7 +445,7 @@
     <div class="my-dialog">
       <el-dialog
         title="告警设置"
-        :visible.sync="alarmDialogVisible"
+        v-model="alarmDialogVisible"
         :close-on-click-modal="false"
         width="60%"
       >
@@ -470,7 +467,7 @@
       <el-dialog
         top="30px"
         title="编辑"
-        :visible.sync="dialogFormVisible"
+        v-model="dialogFormVisible"
         @close="closeDialog('ruleLabForm')"
         :close-on-click-modal="false"
         style="width: 700px; margin: 0px auto"
@@ -579,7 +576,7 @@
               width="100px"
             />
             <el-table-column prop="rule" label="检测规则" align="center">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-form-item
                   :prop="'assessData.' + scope.$index + '.rule'"
                   :rules="formRules.rule"
@@ -597,7 +594,7 @@
             </el-table-column>
 
             <el-table-column prop="rulememo" label="描述" align="center">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-form-item
                   :prop="'assessData.' + scope.$index + '.rulememo'"
                   :rules="formRules.rulememo"
@@ -615,14 +612,14 @@
             </el-table-column>
           </el-table>
         </el-form>
-        <div slot="footer" class="dialog-footer">
+        <template #footer><div class="dialog-footer">
           <el-button
             class="footer-btn-submit"
             type="primary"
             @click="submit('ruleLabForm')"
             >保 存</el-button
           >
-        </div>
+        </div></template>
       </el-dialog>
     </div>
   </div>
@@ -907,11 +904,7 @@ export default {
                   params.rangeValidityMemo
                 _this.currentEditRow.logicValidityMemo =
                   params.logicValidityMemo
-                _this.$set(
-                  _this.dataQualityConfigList,
-                  _this.currentEditRow.seq - 1,
-                  _this.currentEditRow
-                )
+                _this.dataQualityConfigList[_this.currentEditRow.seq - 1] = _this.currentEditRow
 
                 _this.dialogFormVisible = false
               })
@@ -953,10 +946,10 @@ export default {
             rulememo: rowData.logicValidityMemo,
           },
         ]
-        this.$set(this.form, 'assessData', tabledata)
-        this.$set(this.form, 'codeValueTable', response.data.codeValueTable)
-        this.$set(this.form, 'sameId', response.data.sameId)
-        this.$set(this.form, 'wordName', response.data.wordName)
+        this.form.assessData = tabledata
+        this.form.codeValueTable = response.data.codeValueTable
+        this.form.sameId = response.data.sameId
+        this.form.wordName = response.data.wordName
       })
     },
     remoteMethodCode(value) {
@@ -1225,21 +1218,21 @@ export default {
       getRegularInfoByName({
         regularName: row.regularName,
       }).then((response) => {
-        this.$set(row, 'codeValueTable', response.data.codeValueTable)
-        this.$set(row, 'formatValidity', response.data.formatValidity)
-        this.$set(row, 'formatValidityMemo', response.data.formatValidityMemo)
-        this.$set(row, 'logicValidity', response.data.logicValidity)
-        this.$set(row, 'logicValidityMemo', response.data.logicValidityMemo)
-        this.$set(row, 'rangeValidity', response.data.rangeValidity)
-        this.$set(row, 'rangeValidityMemo', response.data.rangeValidityMemo)
-        this.$set(row, 'ruleConfigId', response.data.ruleConfigId)
+        row.codeValueTable = response.data.codeValueTable
+        row.formatValidity = response.data.formatValidity
+        row.formatValidityMemo = response.data.formatValidityMemo
+        row.logicValidity = response.data.logicValidity
+        row.logicValidityMemo = response.data.logicValidityMemo
+        row.rangeValidity = response.data.rangeValidity
+        row.rangeValidityMemo = response.data.rangeValidityMemo
+        row.ruleConfigId = response.data.ruleConfigId
       })
     },
     /** 点击配置按钮弹出告警设置 */
     openAlarmSettingDialog() {
       this.alarmDialogVisible = true
       this.$nextTick(() => {
-        this.$bus.$emit('alarmId', this.alarmId)
+        this.$bus.emit('alarmId', this.alarmId)
       })
     },
     childrenVisable(childrenVisable) {
@@ -1461,13 +1454,13 @@ export default {
     /** 属性完整性全选 */
     selectAllCompletion() {
       this.dataQualityFilterList.forEach((e) => {
-        this.$set(e, 'attributeCompletion', this.attributeCompletionSelectAll)
+        e.attributeCompletion = this.attributeCompletionSelectAll
       })
     },
     /** 数据唯一性全选  */
     selectAllFieldUniqueness() {
       this.dataQualityFilterList.forEach((e) => {
-        this.$set(e, 'fieldUniqueness', this.fieldUniquenessSelectAll)
+        e.fieldUniqueness = this.fieldUniquenessSelectAll
       })
     },
     /** 有效性检测规则 */
@@ -1507,7 +1500,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})
@@ -1679,7 +1672,7 @@ export default {
     this.loadFlag = true
   },
   beforeDestroy() {
-    this.$bus.$off('alarmId')
+    this.$bus.off('alarmId')
   },
 }
 </script>

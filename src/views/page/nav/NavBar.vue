@@ -3,7 +3,7 @@
     <div class="nav-box">
       <h1 @mouseenter="hideSubNav()">
         <img
-          src="~@/assets/navicon/logo.png"
+          src="@/assets/navicon/logo.png"
           alt
           @click="
             navClick(localUrl, '', defaultUrl, '0', systemName, -1, -1, -1)
@@ -134,7 +134,7 @@
               >确定</el-button
             >
           </div>
-          <el-button class="avator" slot="reference"></el-button>
+          <template #reference><el-button class="avator"></el-button></template>
         </el-popover>
         <div class="username">{{ userName }}</div>
       </div>
@@ -157,7 +157,7 @@
       <el-dialog
         class="tableRegisterDialog"
         :title="dialogTitle"
-        :visible.sync="dialogSetVisible"
+        v-model="dialogSetVisible"
         @close="closeDialog"
         :close-on-click-modal="true"
       >
@@ -508,12 +508,12 @@ h1 img:hover {
 .set-avator .setbtn {
   width: 16px;
   height: 16px;
-  background: url(~@/assets/navicon/set.png) no-repeat;
+  background: url(@/assets/navicon/set.png) no-repeat;
   margin-top: 19px;
 }
 .set-avator .setbtn:hover {
   cursor: pointer;
-  background: url(~@/assets/navicon/set-active.png) no-repeat;
+  background: url(@/assets/navicon/set-active.png) no-repeat;
 }
 .set-avator .question-btn {
   float: left;
@@ -530,12 +530,12 @@ h1 img:hover {
   width: 49px;
   height: 49px;
   margin-top: 2px;
-  background: url(~@/assets/navicon/avator.png) no-repeat;
+  background: url(@/assets/navicon/avator.png) no-repeat;
   border: none;
 }
 .set-avator .avator:hover {
   cursor: pointer;
-  background: url(~@/assets/navicon/avator-active.png) no-repeat;
+  background: url(@/assets/navicon/avator-active.png) no-repeat;
   border: none;
 }
 .username {
@@ -574,73 +574,73 @@ h1 img:hover {
 .nav-item .nav-item-icon {
   width: 22px;
   height: 18px;
-  background: url(~@/assets/navicon/icon1.png) no-repeat;
+  background: url(@/assets/navicon/icon1.png) no-repeat;
   float: left;
   margin: 15px -8px 0px 13px;
 }
 .tips {
   width: 8px;
   height: 4px;
-  background: url(~@/assets/navicon/tip.png) no-repeat;
+  background: url(@/assets/navicon/tip.png) no-repeat;
   position: absolute;
   right: 9px;
   top: 23px;
 }
 .nav-item.active .tips {
-  background: url(~@/assets/navicon/tip-active.png) no-repeat;
+  background: url(@/assets/navicon/tip-active.png) no-repeat;
   transform: rotate(180deg);
   transition: all 0.3s ease 0s;
 }
 .nav-item.click-active .tips {
-  background: url(~@/assets/navicon/tip-active.png) no-repeat;
+  background: url(@/assets/navicon/tip-active.png) no-repeat;
 }
 .nav-item-icon.import {
-  background: url(~@/assets/navicon/icon1.png) no-repeat;
+  background: url(@/assets/navicon/icon1.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.import,
 .nav-item.click-active .nav-item-icon.import {
-  background: url(~@/assets/navicon/icon1-active.png) no-repeat;
+  background: url(@/assets/navicon/icon1-active.png) no-repeat;
 }
 .nav-item-icon.handle {
-  background: url(~@/assets/navicon/icon2.png) no-repeat;
+  background: url(@/assets/navicon/icon2.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.handle,
 .nav-item.click-active .nav-item-icon.handle {
-  background: url(~@/assets/navicon/icon2-active.png) no-repeat;
+  background: url(@/assets/navicon/icon2-active.png) no-repeat;
 }
 .nav-item-icon.govern {
-  background: url(~@/assets/navicon/icon3.png) no-repeat;
+  background: url(@/assets/navicon/icon3.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.govern,
 .nav-item.click-active .nav-item-icon.govern {
-  background: url(~@/assets/navicon/icon3-active.png) no-repeat;
+  background: url(@/assets/navicon/icon3-active.png) no-repeat;
 }
 .nav-item-icon.manage {
-  background: url(~@/assets/navicon/icon4.png) no-repeat;
+  background: url(@/assets/navicon/icon4.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.manage,
 .nav-item.click-active .nav-item-icon.manage {
-  background: url(~@/assets/navicon/icon4-active.png) no-repeat;
+  background: url(@/assets/navicon/icon4-active.png) no-repeat;
 }
 .nav-item-icon.approval {
-  background: url(~@/assets/navicon/icon5.png) no-repeat;
+  background: url(@/assets/navicon/icon5.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.approval,
 .nav-item.click-active .nav-item-icon.approval {
-  background: url(~@/assets/navicon/icon5-active.png) no-repeat;
+  background: url(@/assets/navicon/icon5-active.png) no-repeat;
 }
 .nav-item-icon.organ {
-  background: url(~@/assets/navicon/icon6.png) no-repeat;
+  background: url(@/assets/navicon/icon6.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.organ,
 .nav-item.click-active .nav-item-icon.organ {
-  background: url(~@/assets/navicon/icon6-active.png) no-repeat;
+  background: url(@/assets/navicon/icon6-active.png) no-repeat;
 }
 .nav-item-icon.screen {
-  background: url(~@/assets/navicon/icon7.png) no-repeat;
+  background: url(@/assets/navicon/icon7.png) no-repeat;
 }
 .nav-item.active .nav-item-icon.screen {
-  background: url(~@/assets/navicon/icon7-active.png) no-repeat;
+  background: url(@/assets/navicon/icon7-active.png) no-repeat;
 }
 .sub-nav-bar {
   width: 100%;

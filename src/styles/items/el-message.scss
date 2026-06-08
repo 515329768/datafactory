@@ -1,0 +1,25 @@
+// message通知提示框
+.el-message {
+    justify-content: center;
+
+    .el-message__icon {
+        width: 24px;
+        height: 24px;
+        font-size: 24px;
+    }
+
+    .el-message__content {
+        font-size: 14px;
+        line-height: 21px;
+        color: #818590;
+        text-align: justify;
+    }
+}
+
+.el-message--success,
+.el-message--error,
+.el-message--warning,
+.el-message--info {
+    background-color: #ffffff;
+    border: 1px solid #DCDFE6;
+}

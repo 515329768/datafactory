@@ -34,11 +34,11 @@
                 ><el-icon-arrow-down
               /></el-icon>
             </el-button>
-            <el-dropdown-menu slot="dropdown">
+            <template #dropdown><el-dropdown-menu>
               <el-dropdown-item command="1">导出excel</el-dropdown-item>
               <el-dropdown-item command="2">导出csv</el-dropdown-item>
               <el-dropdown-item command="3">导出word</el-dropdown-item>
-            </el-dropdown-menu>
+            </el-dropdown-menu></template>
           </el-dropdown>
         </div>
       </div>
@@ -105,7 +105,7 @@
           width="120px"
         ></el-table-column>
         <el-table-column label="操作" width="100" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-view',
@@ -116,10 +116,10 @@
             />
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -138,7 +138,7 @@
 
     <el-dialog
       title="数据治理进程"
-      :visible.sync="trackingVisible"
+      v-model="trackingVisible"
       width="800px"
       @close="closeTrack"
       :close-on-click-modal="false"
@@ -279,13 +279,13 @@
           <p>治理进度</p>
           <el-steps :active="activeStep" align-center>
             <el-step title="创建任务">
-              <template slot="description">
+              <template #description>
                 <div>{{ configData.sponsor }}</div>
                 <div>{{ configData.sponsorTime }}</div>
               </template>
             </el-step>
             <el-step title="数据治理">
-              <template slot="description" v-if="activeStep >= 2">
+              <template #description v-if="activeStep >= 2">
                 <div>{{ configData.manager }}</div>
                 <div v-if="activeStep > 2">{{ configData.managerTime }}</div>
                 <el-button v-else type="text" @click="handleReview"
@@ -294,7 +294,7 @@
               </template>
             </el-step>
             <el-step title="治理审核">
-              <template slot="description" v-if="activeStep >= 3">
+              <template #description v-if="activeStep >= 3">
                 <div>{{ configData.sponsor }}</div>
                 <div v-if="activeStep > 3">{{ configData.reviewerTime }}</div>
                 <el-button v-else type="text" @click="handleReview"
@@ -328,16 +328,16 @@
           </el-form-item>
         </el-form>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeTrack">取 消</el-button>
         <el-button type="primary" @click="trackConfirm">保 存</el-button>
-      </span>
+      </span></template>
     </el-dialog>
 
     <el-dialog
       title="审核"
       width="500px"
-      :visible.sync="reviewVisible"
+      v-model="reviewVisible"
       @close="reviewClose"
       :close-on-click-modal="false"
     >
@@ -361,7 +361,7 @@
           ></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="reviewClose">取 消</el-button>
         <el-button type="primary" @click="updateConclusion('不通过')"
           >不 通 过</el-button
@@ -369,12 +369,13 @@
         <el-button type="primary" @click="updateConclusion('通过')"
           >通 过</el-button
         >
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { ArrowDown as ElIconArrowDown } from '@element-plus/icons'
 import isEqual from 'lodash/isEqual'
 import SimpleSearch from '@/components/commons/simplesearch'
@@ -490,6 +491,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     jumpPage() {
       // 从告警中心跳转进来直接新增
       if (this.$route.query.jumpUrl == 'alarmCenter') {

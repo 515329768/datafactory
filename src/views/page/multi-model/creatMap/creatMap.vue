@@ -30,7 +30,7 @@
                 style="width: 100%"
               >
                 <el-table-column width="40" align="center">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-checkbox
                       :model-value="scope.row.id === sourceCheck.id"
                       @click.native.prevent
@@ -61,10 +61,10 @@
                   label="字段中文名"
                   show-overflow-tooltip
                 ></el-table-column>
-                <template slot="empty">
+                <template #empty>
                   <el-empty
                     :image-size="200"
-                    :image="require(`@/assets/image/nodata.png`)"
+                    :image="getImageUrl('@/assets/image/nodata.png')"
                   ></el-empty>
                 </template>
               </el-table>
@@ -98,7 +98,7 @@
                 @row-click="resourceRowClick"
               >
                 <el-table-column width="40" align="center">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-checkbox
                       :model-value="scope.row.id === resourceCheck.id"
                       @click.native.prevent
@@ -129,10 +129,10 @@
                   label="字段中文名"
                   show-overflow-tooltip
                 ></el-table-column>
-                <template slot="empty">
+                <template #empty>
                   <el-empty
                     :image-size="200"
-                    :image="require(`@/assets/image/nodata.png`)"
+                    :image="getImageUrl('@/assets/image/nodata.png')"
                   ></el-empty>
                 </template>
               </el-table>
@@ -151,6 +151,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { debounce } from '../common/debounce'
 import createdTable from './createdTable.vue'
@@ -249,6 +250,7 @@ export default {
     this.loadFlag = true
   },
   methods: {
+    getImageUrl,
     getDstFieldListFn() {
       const { dstTableId } = this.queryValue
       this.dstLoad = true

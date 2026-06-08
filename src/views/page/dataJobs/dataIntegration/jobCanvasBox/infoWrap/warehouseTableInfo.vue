@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       title="数据信息"
-      :visible.sync="isShow"
+      v-model="isShow"
       width="700px"
       @close="closeDialog"
       append-to-body

@@ -45,7 +45,7 @@
       >
         <el-table-column type="selection" align="center"></el-table-column>
         <el-table-column type="index" align="center" label="序号" width="70">
-          <template slot-scope="scope">
+          <template #default="scope">
             <span>{{ (currentPage - 1) * pageSize + scope.$index + 1 }}</span>
           </template>
         </el-table-column>
@@ -57,7 +57,7 @@
           column-key="tableNameEN"
           label="数据表名"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               class="handler-btn"
               @click="detailViewHandle(scope.row)"
@@ -74,7 +74,7 @@
           show-overflow-tooltip
           label="数据名称"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               class="handler-btn"
               @click="detailViewHandle(scope.row)"
@@ -112,7 +112,7 @@
           align="left"
           column-key="isDetected"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.isDetected == 1">未探查</span>
             <span
               v-else-if="scope.row.isDetected == 2"
@@ -137,7 +137,7 @@
           align="left"
           column-key="isStandard"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.isStandard == 1">未对标</span>
             <span
               v-else-if="scope.row.isStandard == 2"
@@ -171,7 +171,7 @@
           align="left"
           column-key="isRegistered"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span v-if="scope.row.isRegistered == 1">未注册</span>
             <span
               v-else-if="scope.row.isRegistered == 2"
@@ -181,7 +181,7 @@
           </template>
         </el-table-column>
         <el-table-column label="操作" width="110" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               v-if="!isDataExchange"
               :class="[
@@ -212,10 +212,10 @@
               -->
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -231,7 +231,7 @@
       ></el-pagination>
       <el-dialog
         title="数据信息"
-        :visible.sync="detailDialogVisible"
+        v-model="detailDialogVisible"
         :modal="true"
         center
         width="70vw"
@@ -371,7 +371,7 @@
 
       <el-dialog
         title="数据资源注册"
-        :visible.sync="registerDialogVisible"
+        v-model="registerDialogVisible"
         :modal="true"
         center
         width="700px"
@@ -404,19 +404,19 @@
             </el-radio>
           </el-col>
         </el-radio-group>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeRegisterDialog">取 消</el-button>
           <el-button type="primary" @click="confirmRegisterDialog"
             >确 定</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
 
       <div class="my-dialog">
         <el-dialog
           title="同步设置"
           @close="closeRefreshSettingDialog"
-          :visible.sync="refreshSettingDialogVisible"
+          v-model="refreshSettingDialogVisible"
           :close-on-click-modal="false"
           style="width: 700px; margin: 0px auto"
         >
@@ -450,32 +450,32 @@
               </el-col>
             </el-row>
           </el-form>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button @click="closeRefreshSettingDialog()">取 消</el-button>
             <el-button
               type="primary"
               @click="submitRefreshSetting(refreshSetting.projects)"
               >确 定</el-button
             >
-          </span>
+          </span></template>
         </el-dialog>
       </div>
       <div class="my-dialog sure-dialog">
         <el-dialog
           title="提示"
           @close="closeConfirmDialog"
-          :visible.sync="confirmDialogVisible"
+          v-model="confirmDialogVisible"
           :close-on-click-modal="false"
           style="width: 700px; margin: 0px auto"
         >
           <div style="text-align: center">
             <p>请先完成当前表"数据对标"操作，再进行注册操作！</p>
           </div>
-          <span slot="footer" class="dialog-footer">
+          <template #footer><span class="dialog-footer">
             <el-button type="primary" @click="sureToStandard()"
               >确 定</el-button
             >
-          </span>
+          </span></template>
         </el-dialog>
       </div>
     </div>
@@ -483,6 +483,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   Refresh as ElIconRefresh,
   Search as ElIconSearch,
@@ -694,6 +695,7 @@ export default {
     this.getRefreshInfo()
   },
   methods: {
+    getImageUrl,
     // 导出
     exportSampleData() {
       const params = {
@@ -1541,36 +1543,36 @@ export default {
   animation: anim-close 0.3s;
 }
 .el-icon-operate-refresh {
-  background: url(~@/assets/image/icon-operate-refresh.png) center center
+  background: url(@/assets/image/icon-operate-refresh.png) center center
     no-repeat;
   width: 15px;
   height: 15px;
 }
 .el-icon-operate-detect {
-  background: url(~@/assets/image/icon-operate-detect.png) center center
+  background: url(@/assets/image/icon-operate-detect.png) center center
     no-repeat;
   width: 15px;
   height: 15px;
 }
 .el-icon-operate-delete {
-  background: url(~@/assets/image/icon-operate-delete.png) center center
+  background: url(@/assets/image/icon-operate-delete.png) center center
     no-repeat;
   width: 15px;
   height: 15px;
 }
 .el-icon-resource-register {
-  background: url(~@/assets/image/icon-resource-register.png) bottom center
+  background: url(@/assets/image/icon-resource-register.png) bottom center
     no-repeat;
   width: 13px;
   height: 15px;
 }
 .el-icon-operate-edit {
-  background: url(~@/assets/image/icon-operate-edit.png) center center no-repeat;
+  background: url(@/assets/image/icon-operate-edit.png) center center no-repeat;
   width: 12px;
   height: 12px;
 }
 .el-icon-operate-view {
-  background: url(~@/assets/image/icon-operate-view.png) center center no-repeat;
+  background: url(@/assets/image/icon-operate-view.png) center center no-repeat;
   width: 16px;
   height: 12px;
 }

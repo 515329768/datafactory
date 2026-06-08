@@ -1,8 +1,10 @@
 <template>
-  <!-- eslint-disable vue/require-component-is -->
-  <component v-bind="linkProps(to)">
+  <router-link v-if="isRouterLink" :to="to" :target="linkTarget">
     <slot />
-  </component>
+  </router-link>
+  <div v-else>
+    <slot />
+  </div>
 </template>
 
 <script>
@@ -11,7 +13,7 @@ import { isExternal } from '@/utils/validate'
 export default {
   props: {
     to: {
-      type: String | Object,
+      type: [String, Object],
       required: true,
     },
     menuLevel: {
@@ -19,34 +21,17 @@ export default {
       default: '',
     },
   },
-  methods: {
-    linkProps(url) {
-      if (typeof url == 'string') {
-        if (isExternal(url)) {
-          return {
-            is: 'router-link',
-            tag: 'a',
-            to: url,
-            target: '_blank',
-          }
-        } else {
-          /**
-           *  一级菜单中除首页和需要跳转的页面(例：isExternal)外，不使用router-link,
-           * 解决点击一级菜单时触发router-link，清除当前正处在编辑情况下的页面所携带的参数
-           */
-          let noLink =
-            this.menuLevel === 'top' && url != '/dataStorageMonitoring'
-          return {
-            is: noLink ? 'div' : 'router-link',
-            to: url,
-          }
-        }
-      } else {
-        return {
-          is: 'router-link',
-          to: url,
-        }
-      }
+  computed: {
+    isRouterLink() {
+      if (typeof this.to !== 'string') return true
+      if (isExternal(this.to)) return true
+      // Top-level menu items (except home page) don't use router-link
+      if (this.menuLevel === 'top' && this.to !== '/dataStorageMonitoring') return false
+      return true
+    },
+    linkTarget() {
+      if (typeof this.to === 'string' && isExternal(this.to)) return '_blank'
+      return undefined
     },
   },
 }

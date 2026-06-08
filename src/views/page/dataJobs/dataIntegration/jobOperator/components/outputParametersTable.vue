@@ -29,7 +29,7 @@
         min-width="120px"
         show-overflow-tooltip
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <!-- 新增字段可编辑 -->
           <el-input
             v-if="scope.row.fieldOrigin == '新增' && editIndex == scope.$index"
@@ -47,7 +47,7 @@
         min-width="120px"
         show-overflow-tooltip
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-input
             v-if="editIndex == scope.$index"
             v-model="scope.row.fieldDescription"
@@ -64,7 +64,7 @@
         width="95px"
         show-overflow-tooltip
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <!-- 新增字段可编辑 -->
           <el-select
             v-if="scope.row.fieldOrigin == '新增' && editIndex == scope.$index"
@@ -89,7 +89,7 @@
         width="95px"
         show-overflow-tooltip
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-input
             v-if="editIndex == scope.$index"
             :ref="`inputComment_${scope.$index}`"
@@ -109,7 +109,7 @@
       >
       </el-table-column>
       <el-table-column label="操作" width="90px">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button
             v-if="editIndex == scope.$index"
             type="primary"
@@ -136,11 +136,12 @@
         </template>
       </el-table-column>
     </el-table>
-    <!-- <el-empty v-else :image-size="200" :image="require(`@/assets/image/nodata.png`)"></el-empty> -->
+    <!-- <el-empty v-else :image-size="200" :image="getImageUrl('@/assets/image/nodata.png')"></el-empty> -->
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 export default {
   name: 'outputParametersTable',
   props: {
@@ -193,6 +194,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     // 来源为系统的字段禁止取消勾选
     selectableFun(row, index) {
       return row.fieldOrigin != '系统'
@@ -206,9 +208,9 @@ export default {
       this.outputTableData.forEach((item) => {
         if (item.fieldName == row.fieldName) {
           if (row.isSelect) {
-            this.$set(item, 'isSelect', false)
+            item.isSelect = false
           } else {
-            this.$set(item, 'isSelect', true)
+            item.isSelect = true
           }
         }
       })
@@ -217,9 +219,9 @@ export default {
     handleSelectAll(selection) {
       this.outputTableData.forEach((item) => {
         if (selection.length == 0) {
-          this.$set(item, 'isSelect', false)
+          item.isSelect = false
         } else {
-          this.$set(item, 'isSelect', true)
+          item.isSelect = true
         }
       })
     },

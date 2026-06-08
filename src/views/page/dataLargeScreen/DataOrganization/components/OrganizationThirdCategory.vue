@@ -7,14 +7,14 @@
       :options="swiperOption"
       ref="carouselList"
     >
-      <swiper-slide v-for="(item, key) in carouselList" :key="key">
+      <SwiperSlide v-for="(item, key) in carouselList" :key="key">
         <div class="content">
           <div class="list-item" v-for="(subitem, i) in item" :key="i">
             <h5>{{ subitem.dataName }}</h5>
             <h4>{{ subitem.typeCount }}</h4>
           </div>
         </div>
-      </swiper-slide>
+      </SwiperSlide>
     </swiper>
   </div>
 </template>
@@ -23,8 +23,14 @@
 import { ElMessage as Message } from 'element-plus'
 import { getThirdClassifyStatistics } from '@/api/dataBigscreen'
 import vueSeamlessScroll from 'vue-seamless-scroll'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 export default {
   name: 'OrganizationThirdCategory',
+  components: {
+    Swiper,
+    SwiperSlide,
+  },
   props: ['intervalTime'],
   data() {
     return {
@@ -57,10 +63,10 @@ export default {
   },
   methods: {
     acceptFromsecond() {
-      this.$bus.$on('setThirdName', (dataName) => {
+      this.$bus.on('setThirdName', (dataName) => {
         this.secondName = dataName
       })
-      this.$bus.$on('setThird', (dataId) => {
+      this.$bus.on('setThird', (dataId) => {
         this.secondDataId = dataId
         this.carouselList = []
         this.carouselLenght = 0
@@ -134,7 +140,7 @@ export default {
     text-align: center;
     margin: 0;
     padding: 0.133333rem 0 0.083333rem 0;
-    background: url(~@/assets/bigscreen_images/third-title.png) no-repeat center
+    background: url(@/assets/bigscreen_images/third-title.png) no-repeat center
       bottom;
   }
   .content {
@@ -143,7 +149,7 @@ export default {
       width: 1rem;
       height: 0.916667rem;
       float: left;
-      background: url(~@/assets/bigscreen_images/third-bg.png) no-repeat center
+      background: url(@/assets/bigscreen_images/third-bg.png) no-repeat center
         bottom;
       background-size: 100% 100%;
       padding: 0.1rem 0.083333rem;

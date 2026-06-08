@@ -15,7 +15,7 @@
     :disabled="disabled"
     @click="handleClick"
   >
-    <i v-if="iconClass" :class="iconClass" style="font-size: 16px" />
+    <el-icon v-if="iconClass" style="font-size: 16px"><component :is="iconClass" /></el-icon>
     {{ buttonValue }}
   </el-button>
 

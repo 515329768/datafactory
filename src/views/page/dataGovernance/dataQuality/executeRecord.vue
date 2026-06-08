@@ -93,7 +93,7 @@
           align="center"
           width="100px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon class="my-icon"><el-icon-view /></el-icon>
           </template>
         </el-table-column>
@@ -104,7 +104,7 @@
           align="center"
           width="100px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <img
               v-if="scope.row.status == 'SUCCESS'"
               src="@/assets/image/dataquality/success.png"
@@ -114,7 +114,7 @@
           </template>
         </el-table-column>
         <el-table-column label="查看报告" width="100" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-icon class="my-icon"><el-icon-view /></el-icon>
           </template>
         </el-table-column>
@@ -134,7 +134,7 @@
     <!-- 检测记录 -->
     <el-dialog
       title="执行记录详情"
-      :visible.sync="detailVisible"
+      v-model="detailVisible"
       width="600px"
       :close-on-click-modal="false"
     >

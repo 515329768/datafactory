@@ -128,7 +128,7 @@ export default {
 
   methods: {
     acceptFromTop() {
-      this.$bus.$on('setSecond', (dataId) => {
+      this.$bus.on('setSecond', (dataId) => {
         this.topDataId = dataId
         this.currentIndex = 0
         this.defaultSecondDataId = ''
@@ -146,8 +146,8 @@ export default {
         item = JSON.parse(event.target.dataset.obj)
         this.defaultSecondDataId = item.dataId
         this.defaultSecondName = item.dataName
-        this.$bus.$emit('setThird', this.defaultSecondDataId)
-        this.$bus.$emit('setThirdName', this.defaultSecondName)
+        this.$bus.emit('setThird', this.defaultSecondDataId)
+        this.$bus.emit('setThirdName', this.defaultSecondName)
       }
     },
     getSecondClassifyStatistics() {
@@ -159,11 +159,11 @@ export default {
           this.listData = response.data
           if (this.defaultSecondDataId == '') {
             this.defaultSecondDataId = this.listData[0].dataId
-            this.$bus.$emit('setThird', this.defaultSecondDataId)
+            this.$bus.emit('setThird', this.defaultSecondDataId)
           }
           if (this.defaultSecondName == '') {
             this.defaultSecondName = this.listData[0].dataName
-            this.$bus.$emit('setThirdName', this.defaultSecondName)
+            this.$bus.emit('setThirdName', this.defaultSecondName)
           }
         })
         .catch((error) => {})

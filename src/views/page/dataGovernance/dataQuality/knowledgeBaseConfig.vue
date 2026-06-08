@@ -349,7 +349,7 @@
             align="center"
             min-width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -387,7 +387,7 @@
             label="规则描述"
             min-width="120px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -458,7 +458,7 @@
             align="center"
             min-width="100px"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -479,7 +479,7 @@
             </template>
           </el-table-column>
           <el-table-column label="操作" width="100" align="center">
-            <template slot-scope="scope">
+            <template #default="scope">
               <div
                 v-for="(quotasItem, quotasIndex) in scope.row.quotas"
                 :key="quotasIndex"
@@ -509,7 +509,7 @@
       </div>
       <el-dialog
         title="规则内容"
-        :visible.sync="dialogVisible"
+        v-model="dialogVisible"
         width="700px"
         :close-on-click-modal="false"
       >
@@ -909,8 +909,8 @@ export default {
               : item.codeId === val
           )[0] || {}
       }
-      this.$set(row.quotas[quotaIndex], 'codeId', ruleObj.codeId || null)
-      this.$set(row.quotas[quotaIndex], 'codetext', ruleObj.codetext || null)
+      row.quotas[quotaIndex].codeId = ruleObj.codeId || null
+      row.quotas[quotaIndex].codetext = ruleObj.codetext || null
     },
 
     handleView(row) {
@@ -1099,7 +1099,7 @@ export default {
             this.$message.success('保存成功')
             // 关闭页面，返回任务列表
             setTimeout(() => {
-              this.$bus.$emit('closeSelectedTag', this.$route)
+              this.$bus.emit('closeSelectedTag', this.$route)
               this.$router.push({
                 name: 'knowledgeBase',
                 query: {
@@ -1126,7 +1126,7 @@ export default {
       })
         .then(() => {
           setTimeout(() => {
-            this.$bus.$emit('closeSelectedTag', this.$route)
+            this.$bus.emit('closeSelectedTag', this.$route)
           }, 100)
         })
         .catch(() => {})

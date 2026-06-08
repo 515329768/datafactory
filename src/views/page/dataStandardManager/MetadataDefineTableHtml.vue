@@ -40,24 +40,23 @@
         @textClickHandle="textClickHandle"
         @sortChangeTable="sortChangeTable"
       >
-        <el-table-column
-          slot="table_oper"
-          width="90"
-          align="center"
-          label="关联表"
-        >
-          <template slot-scope="scope">
+        <template #table_oper><el-table-column
+ width="90"
+ align="center"
+ label="关联表"
+>
+          <template #default="scope">
             <el-icon class="my-icon" style="font-size: 16px"
               ><el-icon-view
             /></el-icon>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
     <div class="my-dialog">
       <el-dialog
         :title="relationTableDialogTitle"
-        :visible.sync="relationTableDialogVisible"
+        v-model="relationTableDialogVisible"
         :close-on-click-modal="false"
         width="60%"
       >
@@ -81,7 +80,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="codeTableDialogTitle"
-        :visible.sync="codeTableDialogVisible"
+        v-model="codeTableDialogVisible"
         @close="cancelCodeTableDialog"
         :close-on-click-modal="false"
         width="60%"

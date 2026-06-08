@@ -84,7 +84,8 @@
           :expand-on-click-node="false"
           :filter-node-method="filterNode"
         >
-          <div slot-scope="{ node }" class="tree-content">
+          <template #default="{ node }">
+            <div class="tree-content">
             <img
               v-if="node.level == 1"
               src="@/assets/image/icon-datacenter.png"
@@ -95,7 +96,8 @@
               :class="['tree-text', node.level == 2 ? 'second-text' : '']"
               >{{ node.label }}</span
             >
-          </div>
+            </div>
+          </template>
         </el-tree>
       </div>
       <div class="content-right" v-loading="loading">
@@ -120,7 +122,7 @@
           <el-empty
             v-else
             :image-size="350"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
           <el-table
             v-if="hasDataSumTable"
@@ -194,7 +196,7 @@
           <el-empty
             v-else
             :image-size="350"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
           <el-table
             v-if="hasTableAbnormal"
@@ -253,6 +255,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import echarts from 'echarts'
 import commonChart from '@/components/commonChart/index.vue'
@@ -336,6 +339,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     // 获取左侧树、页面顶部卡片数据值
     getDataSumMonitor(val) {
       this.loadingTree = true
@@ -692,38 +696,38 @@ export default {
       }
     }
     .sjl {
-      background: url(~@/assets/image/historicalDataMonitor/sjl.png) no-repeat;
+      background: url(@/assets/image/historicalDataMonitor/sjl.png) no-repeat;
       background-size: 100% 100%;
     }
     .sjl-bg {
-      background: url(~@/assets/image/historicalDataMonitor/1.png) no-repeat
+      background: url(@/assets/image/historicalDataMonitor/1.png) no-repeat
         bottom #fff;
       background-size: 100% 40px;
     }
     .sjzl {
-      background: url(~@/assets/image/historicalDataMonitor/sjzl.png) no-repeat;
+      background: url(@/assets/image/historicalDataMonitor/sjzl.png) no-repeat;
       background-size: 100% 100%;
     }
     .sjzl-bg {
-      background: url(~@/assets/image/historicalDataMonitor/2.png) no-repeat
+      background: url(@/assets/image/historicalDataMonitor/2.png) no-repeat
         bottom #fff;
       background-size: 100% 40px;
     }
     .sjhb {
-      background: url(~@/assets/image/historicalDataMonitor/sjhb.png) no-repeat;
+      background: url(@/assets/image/historicalDataMonitor/sjhb.png) no-repeat;
       background-size: 100% 100%;
     }
     .sjhb-bg {
-      background: url(~@/assets/image/historicalDataMonitor/3.png) no-repeat
+      background: url(@/assets/image/historicalDataMonitor/3.png) no-repeat
         bottom #fff;
       background-size: 100% 40px;
     }
     .sjdd {
-      background: url(~@/assets/image/historicalDataMonitor/sjdd.png) no-repeat;
+      background: url(@/assets/image/historicalDataMonitor/sjdd.png) no-repeat;
       background-size: 100% 100%;
     }
     .sjdd-bg {
-      background: url(~@/assets/image/historicalDataMonitor/4.png) no-repeat
+      background: url(@/assets/image/historicalDataMonitor/4.png) no-repeat
         bottom #fff;
       background-size: 100% 40px;
     }

@@ -60,7 +60,7 @@
           align="center"
           min-width="140px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <span class="table-font-red" v-if="`${scope.row.passRatio}` === '0'"
               >0</span
             >
@@ -73,7 +73,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="trendNum" align="center" min-width="140px">
-          <template slot="header" slot-scope="scope">
+          <template #header="scope">
             <span>指标状态(%)</span>
             <el-popover placement="right" trigger="hover">
               <span>以当前字段指标合格率与前一天对比展示状态</span>
@@ -82,7 +82,7 @@
               /></el-icon>
             </el-popover>
           </template>
-          <template slot-scope="scope">
+          <template #default="scope">
             <span
               class="text"
               :class="
@@ -110,14 +110,14 @@
             ></span>
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <div
             style="width: 100%; height: 100%"
             :style="isExport ? {} : { backgroundColor: '#ebeef7' }"
           >
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </div>
         </template>
@@ -137,7 +137,7 @@
 
     <el-dialog
       :title="dialogTitle"
-      :visible.sync="visible"
+      v-model="visible"
       :append-to-body="true"
       width="58%"
       class="my-rule"
@@ -182,11 +182,11 @@
             align="center"
             min-width="130px"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <div style="width: inherit; height: 100%; margin: 0px auto">
               <el-empty
                 :image-size="300"
-                :image="require(`@/assets/image/nodata.png`)"
+                :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </div>
           </template>
@@ -197,6 +197,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import SimpleSearch from '@/components/commons/simplesearch'
 import SimpleButton from '@/components/commons/simplebutton'
@@ -302,6 +303,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     showDialog() {
       this.visible = true
     },

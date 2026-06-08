@@ -212,10 +212,10 @@
             label="对账时间"
           >
           </el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -235,7 +235,7 @@
     <!-- 对账的详情页面-->
     <el-dialog
       :title="title"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="75%"
       class="billModal"
       v-loading="loadingDialog"
@@ -251,6 +251,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   CaretTop as ElIconCaretTop,
   Search as ElIconSearch,
@@ -377,6 +378,7 @@ export default {
     if (this.$route.query.billTache) this.initRoute()
   },
   methods: {
+    getImageUrl,
     // 表单选项初始值
     renderHeader(h, obj) {
       return [
@@ -947,7 +949,7 @@ export default {
   max-width: calc(100% - 60px);
 }
 .marked {
-  background: url(~@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
+  background: url(@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
     no-repeat right top;
   background-size: 30%;
 }

@@ -8,7 +8,7 @@
       @mouseenter.native="mouseEnter"
       @mouseleave.native="mouseLeave"
     >
-      <swiper-slide v-for="(item, key) in tabList" :key="key">
+      <SwiperSlide v-for="(item, key) in tabList" :key="key">
         <div v-if="version == 'dz'" class="content">
           <table
             border="0"
@@ -73,7 +73,7 @@
             </tbody>
           </table>
         </div>
-      </swiper-slide>
+      </SwiperSlide>
     </swiper>
     <div v-show="dialogVisible" class="dialog-div">
       <div class="dialog-title">资源库资产详情</div>
@@ -110,8 +110,14 @@
 </template>
 
 <script>
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 export default {
   name: 'ResourceBase',
+  components: {
+    Swiper,
+    SwiperSlide,
+  },
   props: {
     bigScreenData: Object,
   },
@@ -190,7 +196,7 @@ export default {
       margin-left: 0.15rem;
       margin-top: 0.125rem;
       font-family: MicrosoftYaHei;
-      background: url(~@/assets/assetsbigscreen_images/resource-base-bg.png)
+      background: url(@/assets/assetsbigscreen_images/resource-base-bg.png)
         no-repeat bottom center;
       background-size: 100% 100%;
       tr {
@@ -220,7 +226,7 @@ export default {
       margin-left: 0.15rem;
       margin-top: 0.05rem;
       font-family: MicrosoftYaHei;
-      background: url(~@/assets/assetsbigscreen_images/resource-base-bg-dz.png)
+      background: url(@/assets/assetsbigscreen_images/resource-base-bg-dz.png)
         no-repeat bottom center;
       background-size: 100% 100%;
       tr {
@@ -251,13 +257,13 @@ export default {
     left: 4.35rem;
     padding: 0.125rem 0.263rem 0.25rem 0.263rem;
     z-index: 999;
-    background: url(~@/assets/assetsbigscreen_images/two-column.png) no-repeat
+    background: url(@/assets/assetsbigscreen_images/two-column.png) no-repeat
       center;
     background-size: 108% 104.5%;
     .dialog-title {
       height: 0.513rem;
       margin-bottom: 0.2rem;
-      background: url(~@/assets/assetsbigscreen_images/two-column-title.png)
+      background: url(@/assets/assetsbigscreen_images/two-column-title.png)
         no-repeat center left;
       background-position-x: -0.1rem;
       padding-left: 0.338rem;

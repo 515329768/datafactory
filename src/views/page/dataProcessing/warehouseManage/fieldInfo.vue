@@ -2,7 +2,7 @@
   <div>
     <el-dialog
       :title="`【${rowData.tableName}】输出字段信息`"
-      :visible.sync="isShow"
+      v-model="isShow"
       :close-on-click-modal="false"
       width="800px"
       @close="closeDialog"
@@ -71,22 +71,23 @@
             label="数据元"
             align="left"
           ></el-table-column>
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="200"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
       </div>
-      <span slot="footer" class="dialog-footer">
+      <template #footer><span class="dialog-footer">
         <el-button @click="closeDialog">取消</el-button>
-      </span>
+      </span></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 export default {
   name: 'fieldInfo',
   props: {
@@ -110,6 +111,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     closeDialog() {
       this.isShow = false
       this.$emit('update:dialogVisible', false)

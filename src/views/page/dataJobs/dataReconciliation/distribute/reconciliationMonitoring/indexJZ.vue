@@ -23,7 +23,7 @@
         @sizeChange="sizeChange"
         @filterChange="filterChange"
       >
-        <template slot="row-updateResult" slot-scope="scope">
+        <template #row-updateResult="scope">
           <el-tooltip
             v-if="scope.row.updateResult === 0"
             popper-class="update-result-reason"
@@ -31,11 +31,10 @@
             placement="left"
             effect="light"
           >
-            <div
-              style="font-weight: bold; color: red"
-              slot="content"
-              v-html="scope.row.updateResultReason"
-            ></div>
+            <template #content><div
+ style="font-weight: bold; color: red"
+ v-html="scope.row.updateResultReason"
+></div></template>
             <span class="orange">
               异常
               <el-icon><el-icon-warning /></el-icon>
@@ -46,7 +45,7 @@
           <span v-else-if="scope.row.updateResult === 3">等待执行</span>
         </template>
 
-        <template slot="row-upperTaskState" slot-scope="scope">
+        <template #row-upperTaskState="scope">
           <span v-if="scope.row.upperTaskState === 0" class="orange">
             失败
             <el-icon><el-icon-warning /></el-icon>
@@ -56,7 +55,7 @@
           <span v-else-if="scope.row.upperTaskState === 3">等待执行</span>
         </template>
 
-        <template slot="row-underTaskState" slot-scope="scope">
+        <template #row-underTaskState="scope">
           <span v-if="scope.row.underTaskState === 0" class="orange">
             失败
             <el-icon><el-icon-warning /></el-icon>
@@ -66,7 +65,7 @@
           <span v-else-if="scope.row.underTaskState === 3">等待执行</span>
         </template>
 
-        <template slot="row-settings" slot-scope="scope">
+        <template #row-settings="scope">
           <!-- <el-link type="primary" :underline="false">详情</el-link>
             <el-divider direction="vertical"></el-divider>-->
           <el-link
@@ -80,7 +79,7 @@
       </table-main>
     </div>
     <table-columns-dialog
-      :visible.sync="tableColumnsDialogVisible"
+      v-model="tableColumnsDialogVisible"
       @change="setTableColumns"
     ></table-columns-dialog>
   </div>

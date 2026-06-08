@@ -51,14 +51,13 @@
         @sortChangeTable="sortChangeTable"
         @textClickHandle="textClickHandle"
       >
-        <el-table-column
-          slot="special_oper"
-          fixed="right"
-          align="center"
-          label="操作"
-          min-width="90"
-        >
-          <template slot-scope="scope">
+        <template #special_oper><el-table-column
+ fixed="right"
+ align="center"
+ label="操作"
+ min-width="90"
+>
+          <template #default="scope">
             <div class="blue-box">
               <span title="查看" @click="goToProcess(scope.row)">
                 <i
@@ -77,7 +76,7 @@
               </span>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
   </div>

@@ -77,7 +77,7 @@
           label="规则内容"
           min-width="200px"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             {{ getContent(scope.row) }}
           </template>
         </el-table-column>
@@ -89,7 +89,7 @@
           width="180px"
         ></el-table-column>
         <el-table-column label="操作" width="100" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               :class="[
                 'el-icon-edit-outline my-icon',
@@ -109,10 +109,10 @@
             />
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -131,7 +131,7 @@
       <!-- 新增、编辑弹框 -->
       <el-dialog
         title="规则信息"
-        :visible.sync="dialogVisible"
+        v-model="dialogVisible"
         width="700px"
         @close="closeDialog('ruleForm')"
         :close-on-click-modal="false"
@@ -200,7 +200,7 @@
                 style="width: 100%"
               >
                 <el-table-column prop="type" label="规则分类" min-width="120px">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-form-item
                       :prop="`ruleItems.${scope.$index}.type`"
                       :rules="[
@@ -232,7 +232,7 @@
                   label="规则内容"
                   min-width="200px"
                 >
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <el-form-item
                       :prop="`ruleItems.${scope.$index}.content`"
                       :rules="[
@@ -279,7 +279,7 @@
                   </template>
                 </el-table-column>
                 <el-table-column label="操作" width="100" align="center">
-                  <template slot-scope="scope">
+                  <template #default="scope">
                     <img
                       v-if="ruleForm.ruleItems.length != 1"
                       @click="ruleForm.ruleItems.splice(scope.$index, 1)"
@@ -300,19 +300,20 @@
             </el-form-item>
           </el-form>
         </div>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeDialog('ruleForm')">取 消</el-button>
           <el-button type="primary" @click="submitForm('ruleForm')"
             >保 存</el-button
           >
-        </span>
+        </span></template>
       </el-dialog>
     </div>
-    <valid-regex-modal :visible.sync="regexModal" />
+    <valid-regex-modal v-model="regexModal" />
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import SimpleSearch from '@/components/commons/simplesearch'
 import SimpleButton from '@/components/commons/simplebutton'
@@ -397,6 +398,7 @@ export default {
     this.getTableData()
   },
   methods: {
+    getImageUrl,
     /**
      * @description: 显示隐藏正则校验弹窗
      */

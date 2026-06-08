@@ -186,7 +186,7 @@
             label="操作"
             fixed="right"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-icon class="cursor-pointer"><el-icon-view /></el-icon>
               <el-icon class="cursor-pointer"><el-icon-edit /></el-icon>
               <el-icon class="cursor-pointer"><el-icon-video-pause /></el-icon>
@@ -195,10 +195,10 @@
             </template>
           </el-table-column>
 
-          <template slot="empty">
+          <template #empty>
             <el-empty
               :image-size="300"
-              :image="require(`@/assets/image/nodata.png`)"
+              :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
         </el-table>
@@ -218,7 +218,7 @@
     <!-- 对账的详情页面-->
     <el-dialog
       :title="title"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       width="75%"
       class="billModal"
       v-loading="loadingDialog"
@@ -245,6 +245,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import {
   View as ElIconView,
   Edit as ElIconEdit,
@@ -356,6 +357,7 @@ export default {
     this.searchEvent()
   },
   methods: {
+    getImageUrl,
     handleCloseDialog() {
       this.dialogVisible = false
       this.dialogConfig = {}
@@ -835,7 +837,7 @@ export default {
   max-width: calc(100% - 60px);
 }
 .marked {
-  background: url(~@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
+  background: url(@/assets/image/tableOrganizationIndex/多边形3拷贝5.png)
     no-repeat right top;
   background-size: 30%;
 }

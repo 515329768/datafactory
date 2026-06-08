@@ -11,7 +11,7 @@
       @mouseenter.native="mouseEnter"
       @mouseleave.native="mouseLeave"
     >
-      <swiper-slide v-for="(item, key) in tabList" :key="key">
+      <SwiperSlide v-for="(item, key) in tabList" :key="key">
         <div class="content">
           <div class="list-row" v-for="(subitem, i) in item" :key="i">
             <div class="list-item" v-for="(minitem, i) in subitem" :key="i">
@@ -24,14 +24,20 @@
             </div>
           </div>
         </div>
-      </swiper-slide>
+      </SwiperSlide>
     </swiper>
   </div>
 </template>
 
 <script>
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import 'swiper/css'
 export default {
   name: 'FieldClassify',
+  components: {
+    Swiper,
+    SwiperSlide,
+  },
   props: {
     bigScreenData: Object,
   },
@@ -121,7 +127,7 @@ export default {
       width: 5.4rem;
       height: 0.6rem;
       margin-bottom: 0.05rem;
-      background: url(~@/assets/assetsbigscreen_images/kuang-bg.png) no-repeat
+      background: url(@/assets/assetsbigscreen_images/kuang-bg.png) no-repeat
         center bottom;
       background-size: 100% 100%;
     }

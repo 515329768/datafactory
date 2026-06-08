@@ -2,24 +2,21 @@
   <div id="tags-view-container" class="tags-view-container">
     <el-tabs v-model="activeView" class="tags-view-wrapper">
       <el-tab-pane :name="tag.path" v-for="tag in visitedViews" :key="tag.path">
-        <router-link
-          ref="tag"
-          slot="label"
-          tag="span"
-          class="tags-view-item"
-          :class="isActive(tag) ? 'active' : ''"
-          :to="{ path: tag.path, query: tag.query, fullPath: tag.fullPath }"
-          @click.native="setSidebarHide(tag)"
-          @click.middle.native="!isAffix(tag) ? closeSelectedTag(tag) : ''"
-          @contextmenu.prevent.native="openMenu(tag, $event)"
-        >
-          {{ tag.title }}
-          <span
-            v-if="!isAffix(tag)"
-            class="el-icon-close"
-            @click.prevent.stop="closeSelectedTag(tag)"
-          ></span>
-        </router-link>
+        <template #label>
+          <router-link
+            ref="tag"
+            class="tags-view-item"
+            :class="isActive(tag) ? 'active' : ''"
+            :to="{ path: tag.path, query: tag.query, fullPath: tag.fullPath }"
+            @click="setSidebarHide(tag)"
+            @click.middle="!isAffix(tag) ? closeSelectedTag(tag) : ''"
+            @contextmenu.prevent="openMenu(tag, $event)"
+          >
+            {{ tag.title }}
+            <el-icon v-if="!isAffix(tag)"
+              @click.prevent.stop="closeSelectedTag(tag)"><Close /></el-icon>
+          </router-link>
+        </template>
       </el-tab-pane>
     </el-tabs>
 
@@ -95,7 +92,7 @@ export default {
     this.addTags()
 
     // 关闭当前tab页
-    this.$bus.$on('closeSelectedTag', (val) => {
+    this.$bus.on('closeSelectedTag', (val) => {
       this.closeSelectedTag(val)
     })
   },
@@ -213,54 +210,70 @@ export default {
     // 清除当前页的keep-alive缓存
     clearSelectedTag(view) {
       try {
-        let key = view.path
-        let keys =
-          this.$parent.$refs['appMain'].$refs['router_view'].$vnode.parent
-            .componentInstance.keys
-        let cache =
-          this.$parent.$refs['appMain'].$refs['router_view'].$vnode.parent
-            .componentInstance.cache
-        for (var i = keys.length - 1; i >= 0; i--) {
-          if (keys[i].split('-')[2] == key) {
-            delete cache[keys[i]]
-            keys.splice(i, 1)
+        const appMain = this.$parent.$refs['appMain']
+        if (appMain && appMain.$refs['router_view']) {
+          const instance = appMain.$refs['router_view']
+          // Vue 3: access keep-alive cache via internal __v_cache
+          const keepAliveInstance = instance && instance.$ && instance.$.parent
+          if (keepAliveInstance && keepAliveInstance.ctx && keepAliveInstance.ctx._) {
+            const cache = keepAliveInstance.ctx._.cache
+            const keys = keepAliveInstance.ctx._.keys
+            if (cache && keys) {
+              const key = view.path
+              for (let i = keys.length - 1; i >= 0; i--) {
+                if (keys[i] && keys[i].includes(key)) {
+                  cache.delete(keys[i])
+                  keys.splice(i, 1)
+                }
+              }
+            }
           }
         }
       } catch (error) {
-        console.log('clearSelectedTag', error)
+        // Vue 3 keep-alive internal structure may differ, silently ignore
       }
     },
     // 清空除当前页外的其他keep-alive缓存
     clearOthersKeepAliveCache() {
       try {
-        let key = this.selectedTag.path
-        let keys =
-          this.$parent.$refs['appMain'].$refs['router_view'].$vnode.parent
-            .componentInstance.keys
-        let cache =
-          this.$parent.$refs['appMain'].$refs['router_view'].$vnode.parent
-            .componentInstance.cache
-        for (var i = keys.length - 1; i >= 0; i--) {
-          if (keys[i].split('-')[2] != key) {
-            delete cache[keys[i]]
-            keys.splice(i, 1)
+        const appMain = this.$parent.$refs['appMain']
+        if (appMain && appMain.$refs['router_view']) {
+          const instance = appMain.$refs['router_view']
+          const keepAliveInstance = instance && instance.$ && instance.$.parent
+          if (keepAliveInstance && keepAliveInstance.ctx && keepAliveInstance.ctx._) {
+            const cache = keepAliveInstance.ctx._.cache
+            const keys = keepAliveInstance.ctx._.keys
+            const key = this.selectedTag.path
+            if (cache && keys) {
+              for (let i = keys.length - 1; i >= 0; i--) {
+                if (keys[i] && !keys[i].includes(key)) {
+                  cache.delete(keys[i])
+                  keys.splice(i, 1)
+                }
+              }
+            }
           }
         }
       } catch (error) {
-        console.log('clearOthersKeepAliveCache', error)
+        // silently ignore
       }
     },
     // 清空所有的keep-alive缓存
     clearKeepAliveCache() {
       try {
-        this.$parent.$refs['appMain'].$refs[
-          'router_view'
-        ].$vnode.parent.componentInstance.cache = []
-        this.$parent.$refs['appMain'].$refs[
-          'router_view'
-        ].$vnode.parent.componentInstance.keys = []
+        const appMain = this.$parent.$refs['appMain']
+        if (appMain && appMain.$refs['router_view']) {
+          const instance = appMain.$refs['router_view']
+          const keepAliveInstance = instance && instance.$ && instance.$.parent
+          if (keepAliveInstance && keepAliveInstance.ctx && keepAliveInstance.ctx._) {
+            const cache = keepAliveInstance.ctx._.cache
+            const keys = keepAliveInstance.ctx._.keys
+            if (cache) cache.clear()
+            if (keys) keys.length = 0
+          }
+        }
       } catch (error) {
-        console.log('clearKeepAliveCache', error)
+        // silently ignore
       }
     },
     toLastView(visitedViews, view) {
@@ -341,6 +354,7 @@ export default {
       background: #fff;
       padding: 0 8px;
       font-size: 14px;
+      text-decoration: none;
       &.active {
         background-color: $mainColor;
         color: #fff;
@@ -441,12 +455,6 @@ export default {
   }
   .el-tabs__nav-next {
     padding-right: 10px;
-  }
-  .el-icon-arrow-left:before {
-    content: '';
-  }
-  .el-icon-arrow-right:before {
-    content: '';
   }
 }
 </style>

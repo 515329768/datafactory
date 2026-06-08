@@ -46,7 +46,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="dialogTitle"
-        :visible.sync="dataAccumulationVisible"
+        v-model="dataAccumulationVisible"
         :close-on-click-modal="false"
         width="800px"
         @close="closeDialog"
@@ -125,7 +125,7 @@
             <el-input type="textarea" v-model="form.message"></el-input>
           </el-form-item>
         </el-form>
-        <span slot="footer" class="dialog-footer">
+        <template #footer><span class="dialog-footer">
           <el-button @click="closeDialog">取 消</el-button>
           <template>
             <el-button
@@ -141,7 +141,7 @@
               >保 存</el-button
             >
           </template>
-        </span>
+        </span></template>
       </el-dialog>
     </div>
   </div>

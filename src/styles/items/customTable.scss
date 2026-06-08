@@ -144,3 +144,67 @@
     border-color: white;
   }
  }
+
+//  《设计规范》线框式表格 （使用时 只需在el-table 上加上 border属性 和 my-table类名）
+.my-table.el-table.el-table--border {
+    border-bottom: 1px solid #c3c8d3;
+
+    td,
+    th {
+        height: 36px !important;
+        padding: 0 !important;
+        font-size: 14px;
+    }
+}
+
+// 表格操作列图表样式
+.el-table .my-icon {
+    color: #333 !important;
+    cursor: pointer;
+
+    &+.my-icon {
+        margin-left: 10px;
+    }
+
+    &:hover {
+        color: #00c2de;
+    }
+}
+
+.el-table__fixed-right-patch {
+    background-color: #DCDFE6;
+}
+
+.multiple-table thead.is-group th {
+    background-color: rgb(245, 245, 247);
+    text-align: center;
+}
+
+.multiple.el-table.el-table--border {
+    border: none;
+}
+
+.multiple-table.el-table--border td,
+.multiple-table.el-table--border th {
+    border-top: 1px solid #ddd;
+}
+
+.multiple-table .cell {
+    white-space: normal !important;
+}
+
+.el-table--border td {
+    color: #484848;
+}
+
+.el-table--border th {
+    border-top: 1px solid #ddd;
+    color: #333;
+    background-color: #edf4f7 !important;
+}
+
+.el-table--small{
+    th,td{
+        font-size: 14px;
+    }
+}

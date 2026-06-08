@@ -7,7 +7,7 @@
           ? '编辑模板'
           : '保存模板'
       "
-      :visible.sync="isShow"
+      v-model="isShow"
       width="700px"
       @close="closeDialog"
       :close-on-click-modal="false"
@@ -57,12 +57,12 @@
           </el-row>
         </el-form>
       </div>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="closeDialog">取 消</el-button>
         <el-button class="footer-btn-submit" type="primary" @click="confirm"
           >确 定</el-button
         >
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
@@ -140,7 +140,7 @@ export default {
           .then((response) => {
             resolve(response)
             this.treeData = response.data || []
-            this.$bus.$emit('templateTree', this.treeData)
+            this.$bus.emit('templateTree', this.treeData)
           })
           .catch((error) => {
             reject(error)

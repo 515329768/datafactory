@@ -1,10 +1,10 @@
 <template>
-  <el-dialog title="过滤条件" :visible.sync="dialogVisible" width="500px" @close="hideDialog">
+  <el-dialog title="过滤条件" :model-value="dialogVisible" @update:model-value="$emit('update:dialogVisible', $event)" width="500px" @close="hideDialog">
     <div>过滤配置</div>
-    <span slot="footer">
+    <template #footer><span>
       <el-button @click="hideDialog">取消</el-button>
       <el-button type="primary" @click="hideDialog">确定</el-button>
-    </span>
+    </span></template>
   </el-dialog>
 </template>
 

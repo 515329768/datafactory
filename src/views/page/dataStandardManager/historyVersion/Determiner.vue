@@ -52,14 +52,13 @@
         @textClickHandle="textClickHandle"
         :disabled-query="disabledQuery"
       >
-        <el-table-column
-          slot="special_oper"
-          fixed="right"
-          align="center"
-          label="操作"
-          min-width="90"
-        >
-          <template slot-scope="scope">
+        <template #special_oper><el-table-column
+ fixed="right"
+ align="center"
+ label="操作"
+ min-width="90"
+>
+          <template #default="scope">
             <div class="blue-box">
               <span
                 title="查看"
@@ -82,7 +81,7 @@
               </span>
             </div>
           </template>
-        </el-table-column>
+        </el-table-column></template>
       </baseTable>
     </div>
 
@@ -90,7 +89,7 @@
     <div class="my-dialog">
       <el-dialog
         :title="fieldDeterminerTitle"
-        :visible.sync="fieldDeterminerDialogVisible"
+        v-model="fieldDeterminerDialogVisible"
         :close-on-click-modal="false"
         width="800px"
         @close="closeDeterminerDialog"

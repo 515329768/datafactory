@@ -87,7 +87,7 @@
           width="180px"
         ></el-table-column>
         <el-table-column label="操作" width="100" align="center">
-          <template slot-scope="scope">
+          <template #default="scope">
             <i
               v-if="scope.row.isCreated == 1"
               :class="[
@@ -118,10 +118,10 @@
             />
           </template>
         </el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="300"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
@@ -141,6 +141,7 @@
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import isEqual from 'lodash/isEqual'
 import SimpleSearch from '@/components/commons/simplesearch'
 import SimpleButton from '@/components/commons/simplebutton'
@@ -216,6 +217,7 @@ export default {
     },
   },
   methods: {
+    getImageUrl,
     searchHandle(val) {
       this.currentInputVal = val
       this.page.currentpage = 1

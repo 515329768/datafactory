@@ -16,9 +16,9 @@
             :label="item.ruleName"
             :name="item.ruleId"
           >
-            <span slot="label" class="slot-label-rule">{{
+            <template #label><span class="slot-label-rule">{{
               item.ruleName
-            }}</span>
+            }}</span></template>
             <div style="padding: 12px 0; text-align: right">
               <!-- 暂时注释:disabled="disabledEdit" -->
 
@@ -113,24 +113,23 @@
                 label="优先等级"
                 width="110"
               ></el-table-column>
-              <template slot="empty">
+              <template #empty>
                 <el-empty
                   :image-size="300"
-                  :image="require(`@/assets/image/nodata.png`)"
+                  :image="getImageUrl('@/assets/image/nodata.png')"
                 ></el-empty>
               </template>
             </el-table>
           </el-tab-pane>
 
           <el-tab-pane label="编辑新规则" name="add">
-            <span
-              slot="label"
-              @click.stop="addNewRule"
-              :disabled="disabledAdd"
-              :class="['slot-label-rule', { 'disabled-cursor': disabledAdd }]"
-            >
+            <template #label><span
+ @click.stop="addNewRule"
+ :disabled="disabledAdd"
+ :class="['slot-label-rule', { 'disabled-cursor': disabledAdd }]"
+>
               <el-icon><el-icon-plus /></el-icon> 编辑新规则
-            </span>
+            </span></template>
           </el-tab-pane>
         </el-tabs>
         <div
@@ -154,7 +153,7 @@
     <el-dialog
       class="dialog-width"
       title="提取规则导入"
-      :visible.sync="dialogFormVisible"
+      v-model="dialogFormVisible"
       :close-on-click-modal="this.$store.state.dialogClose"
     >
       <div class="search-wrap">
@@ -183,18 +182,17 @@
             :suffix-icon="ElIconSearch"
             @input.native="keyWordHandle"
           >
-            <el-select
-              v-model="fieldType"
-              slot="prepend"
-              placeholder="请选择字段类型"
-              style="width: 160px"
-            >
+            <template #prepend><el-select
+ v-model="fieldType"
+ placeholder="请选择字段类型"
+ style="width: 160px"
+>
               <!-- 0:所有 1.源协议元素编码 2.源协议英文名 3.目标协议元素编码 4.目标协议英文名 -->
               <el-option label="源字段数据元" :value="1"></el-option>
               <el-option label="源字段英文名" :value="2"></el-option>
               <el-option label="目标字段数据元" :value="3"></el-option>
               <el-option label="目标字段英文名" :value="4"></el-option>
-            </el-select>
+            </el-select></template>
           </el-input>
         </div>
       </div>
@@ -252,23 +250,24 @@
           label="处理规则"
           show-overflow-tooltip
         ></el-table-column>
-        <template slot="empty">
+        <template #empty>
           <el-empty
             :image-size="200"
-            :image="require(`@/assets/image/nodata.png`)"
+            :image="getImageUrl('@/assets/image/nodata.png')"
           ></el-empty>
         </template>
       </el-table>
-      <div slot="footer" class="dialog-footer">
+      <template #footer><div class="dialog-footer">
         <el-button plain @click="jumpOut">跳过</el-button>
         <el-button plain @click="dialogFormVisible = false">取消</el-button>
         <el-button type="primary" @click="saveExtract">保存</el-button>
-      </div>
+      </div></template>
     </el-dialog>
   </div>
 </template>
 
 <script>
+import { getImageUrl } from '@/utils/images'
 import { Plus as ElIconPlus, Search as ElIconSearch } from '@element-plus/icons'
 import { debounce } from '../common/debounce'
 import mixinPage from '../mixins/pagination.vue'
@@ -361,6 +360,7 @@ export default {
   },
   mounted() {},
   methods: {
+    getImageUrl,
     async initFn() {
       await this.getDefaultOrFixedValueEnumFn()
       this.queryValue = Object.assign({}, this.$route.query)

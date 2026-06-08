@@ -5,17 +5,17 @@
       :size="760"
       :modal="false"
       :show-close="false"
-      :visible.sync="drawerVisible"
+      v-model="drawerVisible"
       :before-close="toClose"
       @close="closeDrawer"
     >
-      <div slot="title">
+      <template #title><div>
         <div>
           <span>字段合并</span>
           <span>{{ this.operatorID.displayName }}</span>
         </div>
         <el-icon style="cursor: pointer"><el-icon-close /></el-icon>
-      </div>
+      </div></template>
       <div class="drawer_content">
         <el-form
           :model="ruleForm"
@@ -150,7 +150,7 @@
                     width="120px"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-select
                         v-model="scope.row.outPattern"
                         size="mini"
@@ -171,7 +171,7 @@
                     :render-header="addRedStar"
                     show-overflow-tooltip
                   >
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <el-form-item
                         v-if="scope.row.outPattern == '选择'"
                         :prop="`data.${scope.$index}.outField`"
@@ -203,7 +203,7 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="90px">
-                    <template slot-scope="scope">
+                    <template #default="scope">
                       <img
                         @click="handleDelete(scope.row, scope.$index)"
                         src="@/assets/image/jobCanvas/-.png"
@@ -403,11 +403,7 @@ export default {
             let mergeRule = contentDisplay.find(
               (item) => item.id == 'fieldCombineConfig'
             )
-            this.$set(
-              this.mergeTableData,
-              'data',
-              (mergeRule && mergeRule.value) || []
-            )
+            this.mergeTableData.data = (mergeRule && mergeRule.value) || []
             // 回显输出参数
             let outputData = contentDisplay.find(
               (item) => item.id == 'outputtable'
@@ -478,17 +474,17 @@ export default {
     sortClickHandler(event, Item) {
       this.mergeList.forEach((item) => {
         if (item.isdelete) {
-          this.$set(item, 'isdelete', false)
+          item.isdelete = false
         }
       })
-      this.$set(Item, 'isdelete', true)
+      Item.isdelete = true
       document.addEventListener('click', this.removeListener)
     },
     // 清除可删除状态
     removeListener() {
       this.mergeList.forEach((item) => {
         if (item.isdelete) {
-          this.$set(item, 'isdelete', false)
+          item.isdelete = false
         }
       })
       document.removeEventListener('click', this.removeListener)
@@ -496,7 +492,7 @@ export default {
     // 双击自定义合并项进行编辑
     sortdblclickHandler(item, index) {
       if (item.type == 'input') {
-        this.$set(item, 'isEdit', true)
+        item.isEdit = true
         this.$nextTick(() => {
           this.$refs[`input_${index}`][0].focus()
           this.$refs[`input_${index}`][0].select()
@@ -510,8 +506,8 @@ export default {
     // 自定义字符串失焦事件
     sortBlurHandler(item, index) {
       if (item.value != '') {
-        this.$set(item, 'isEdit', false)
-        this.$set(item, 'label', item.value)
+        item.isEdit = false
+        item.label = item.value
       }
     },
 
@@ -546,7 +542,7 @@ export default {
       if (val == '新增') {
         // 新增字段命名为时间戳
         let fieldName = 'concat_' + new Date().getTime()
-        this.$set(row, 'outField', fieldName)
+        row.outField = fieldName
         // 新增字段添加到输出参数列表中
         let maxSeq =
           this.outputTableData.length == 0
@@ -568,7 +564,7 @@ export default {
             (item) => item.fieldName != row.outField
           )
         }
-        this.$set(row, 'outField', '')
+        row.outField = ''
       }
     },
     handleDelete(row, index) {
@@ -593,7 +589,7 @@ export default {
     fieldNameChange(oldName, newName) {
       this.mergeTableData.data.forEach((item) => {
         if (item.outField == oldName) {
-          this.$set(item, 'outField', newName)
+          item.outField = newName
         }
       })
     },

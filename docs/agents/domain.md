@@ -1,14 +1,20 @@
-# 领域文档
+# 领域上下文结构
 
-## 上下文结构
+> 本项目使用多上下文结构管理不同维度的项目知识。当前仅 `frontend` 上下文。
 
-- **类型:** 多上下文 (multi-context)
-- **映射文件:** `CONTEXT-MAP.md` (根目录)
-- **上下文列表:**
-  - `frontend` → `./CONTEXT.md`
+## 上下文列表
 
-## 消费规则
+| 上下文 | 说明 | 入口文档 |
+|--------|------|---------|
+| `frontend` | Vue 3 + Element Plus 前端项目 | `CONTEXT.md` |
 
-- 所有技能在读取领域信息时，先读 `CONTEXT-MAP.md` 了解上下文分布
-- 再根据当前工作范围读对应上下文的 `CONTEXT.md`
-- 架构决策记录 (ADR) 放在对应上下文下的 `docs/adr/`
+## 参考文档
+
+| 文档 | 内容 |
+|------|------|
+| `docs/frontend-patterns.md` | 前端开发模式（搜索栏、弹框、图标、分页等） |
+| `docs/vue2-to-vue3-migration-checklist.md` | Vue 2→3 迁移对照清单 |
+
+## 扩展上下文
+
+如需新增上下文（如 `backend` Java 后端），创建对应 `CONTEXT.md` 并在本文件登记。

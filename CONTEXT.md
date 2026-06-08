@@ -26,3 +26,11 @@
 - `src/plugins/` — 插件注册
 - `src/utils/` — 工具函数
 - `src/styles/` — 全局样式
+
+## 参考文档
+
+- [前端开发模式](./docs/frontend-patterns.md) — 搜索栏、弹框、图标、分页、form-create 等模式
+- [领域上下文](./docs/agents/domain.md) — 多上下文结构说明
+- [迁移对照单](./docs/vue2-to-vue3-migration-checklist.md) — Vue 2→3 逐项对照
+- [Issue 追踪器](./docs/agents/issue-tracker.md) — GitHub Issues 操作说明
+- [Triage 标签](./docs/agents/triage-labels.md) — 分类标签规范

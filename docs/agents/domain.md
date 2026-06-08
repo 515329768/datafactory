@@ -20,6 +20,7 @@
 | `docs/knowledge/component-recipes.md` | 组件配方（弹框、树、表格图标等） |
 | `docs/knowledge/vue2-migration-checklist.md` | Vue 2→3 迁移对照清单 |
 | `docs/knowledge/vue3-completed-checklist.md` | Vue 2→3 已完成修复清单 |
+| `docs/tool/` | Vue 2→3 迁移工具脚本存档（历史参考） |
 
 ## 扩展上下文
 

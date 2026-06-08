@@ -26,6 +26,9 @@
 - `src/plugins/` — 插件注册
 - `src/utils/` — 工具函数
 - `src/styles/` — 全局样式
+- `docs/knowledge/` — 开发知识库
+- `docs/tool/` — Vue 2→3 迁移脚本（历史存档）
+- `docs/agents/` — Agent 运行配置
 
 ## 参考文档
 

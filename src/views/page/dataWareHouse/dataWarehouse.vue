@@ -975,6 +975,8 @@ export default {
     width: 230px;
     height: 100%;
     float: left;
+    padding: 3px;
+    box-sizing: border-box;
     border-right: 1px solid #ece9f0;
     .content-left-inner {
       background-color: #fff;
@@ -1005,9 +1007,13 @@ export default {
   .content-right {
     float: left;
     background-color: #fcfbfd;
-    padding: 15px 20px;
+    padding: 3px;
+    box-sizing: border-box;
     .content-right-inner {
       background-color: #fff;
+      height: 100%;
+      padding: 15px 20px;
+      box-sizing: border-box;
     }
     .card-div {
       margin-top: 20px;

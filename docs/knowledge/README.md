@@ -6,10 +6,8 @@
 
 | 文档 | 内容 |
 |------|------|
-| [frontend-patterns.md](./frontend-patterns.md) | 搜索栏布局、图标使用、form-create 守卫、分页、数据仓库布局等前端模式 |
-| [component-recipes.md](./component-recipes.md) | 弹框、树组件、表格操作图标替换、form-create 接入等组件配方 |
-| [global-styles.md](./global-styles.md) | 全局 CSS 变量/工具类速查、items/ 文件索引、SCSS 规范 |
-| [ui-standards.md](./ui-standards.md) | 项目级前端控件样式规范（强约束，不可覆盖） |
+| [frontend-patterns.md](./frontend-patterns.md) | 搜索栏/图标/form-create/分页/弹框/树等开发模式及组件配方 |
+| [ui-standards.md](./ui-standards.md) | 项目级前端控件样式规范 + 全局样式速查 + SCSS 规范 |
 | [layout-framework.md](./layout-framework.md) | 主框架布局说明：Layout/Sidebar/Topbar/TagsView/AppMain 组件结构、数据流、状态管理 |
 | [vue2-migration-checklist.md](./vue2-migration-checklist.md) | Vue 2→3 未修复遗留问题对照单 |
 | [vue3-completed-checklist.md](./vue3-completed-checklist.md) | Vue 2→3 已完成的修复清单 |

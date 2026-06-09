@@ -16,8 +16,8 @@
 |------|------|
 | `docs/knowledge/README.md` | 前端知识库总索引 |
 | `docs/knowledge/frontend-patterns.md` | 前端开发模式（搜索栏、图标、分页等） |
-| `docs/knowledge/global-styles.md` | 全局样式速查 |
-| `docs/knowledge/component-recipes.md` | 组件配方（弹框、树、表格图标等） |
+| `docs/knowledge/ui-standards.md` | 前端控件样式规范 + 全局样式速查 |
+| `docs/knowledge/frontend-patterns.md` | 前端开发模式 + 组件配方 |
 | `docs/knowledge/ui-standards.md` | 前端控件样式规范（强约束） |
 | `docs/knowledge/vue2-migration-checklist.md` | Vue 2→3 迁移对照清单 |
 | `docs/knowledge/vue3-completed-checklist.md` | Vue 2→3 已完成修复清单 |

@@ -71,8 +71,8 @@
 
           <el-row
             v-for="(item, index) of formCreateRule"
-            :key="item.field"
-            v-if="!item.hidden"
+            :key="item?.field ?? index"
+            v-if="item && !item.hidden"
           >
             <el-col class="info-label">{{ item.title }}：</el-col>
             <el-col :span="15" class="info-value">{{

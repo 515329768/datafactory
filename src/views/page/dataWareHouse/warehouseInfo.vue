@@ -226,14 +226,15 @@ export default {
       width: 100px;
       margin-left: 0px;
       padding: 14px 0px;
-      border: none;
-      border-radius: 0;
-      background-color: #ebeef7;
+      border: none !important;
+      border-radius: 0 !important;
+      background-color: #ebeef7 !important;
       font-size: 14px;
     }
     .tab-btn-active {
-      color: $mainColor;
-      border-bottom: 2px solid $mainColor;
+      color: $mainColor !important;
+      border-bottom: 2px solid $mainColor !important;
+      background-color: transparent !important;
     }
     .back-btn {
       position: absolute;

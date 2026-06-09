@@ -154,3 +154,35 @@ Layout/index.vue                           ← 顶层容器
   点击遮罩层关闭侧边栏
   Topbar 调整布局
 ```
+
+### 内容区双栏布局（content-left + content-right）
+
+```
+┌──────────────┬──────────────────────────────────────┐
+│  content-left │  content-right                        │
+│  （230px 树）  │  ┌─────────────────────────────────┐ │
+│  #fcfbfd      │  │  search-groups  hand-box btn-groups │
+│              │  ├─────────────────────────────────┤ │
+│  <el-tree>   │  │  卡片列表 / 表格 / 详情           │ │
+│              │  │  #fff                            │ │
+│              │  │                                  │ │
+│              │  │                                  │ │
+└──────────────┴──────────────────────────────────────┘
+```
+
+| 区域 | 宽度 | 背景 | 用途 |
+|------|------|------|------|
+| `AppMain` | 100% | `#fcfbfd` | 全局页面底色 |
+| `.content-left` | 230px | `#fcfbfd` | 左侧树（可滚动） |
+| `.content-right` | `calc(100% - 230px)` | `#fff` | 右侧内容（全局样式锁定） |
+
+**适用场景：** 左侧树导航 + 右侧列表/详情的页面。
+
+**全局定义：** `src/styles/index.scss` 中的 `.content-right` 已锁定 `width`、`overflow`、`padding`、`background-color`，页面局部**不应覆盖**这些属性。
+
+**使用页面：**
+- `dataWareHouse/datawarehouse.vue` — 数据仓库树 + 卡片/表格视图
+- `dataWareHouse/warehouseData*.vue` — 数据列表详情
+- `dataStandardManager/synlteElementManage/index.vue` — 同步元素管理
+- `dataStandardManager/resourceTagManage/index.vue` — 资源标签管理
+- `dataGovernance/` 下多个监控页面

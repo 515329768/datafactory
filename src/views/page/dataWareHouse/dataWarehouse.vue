@@ -69,6 +69,7 @@
       </el-tree>
     </div>
     <div class="content-right">
+      <div class="content-right-inner">
       <div v-if="!infoVisible">
         <div class="hand-box mb-m">
           <div class="search-groups">
@@ -245,15 +246,16 @@
         ></WarehouseInfo>
       </div>
     </div>
+  </div>
 
-    <el-dialog
-      class="detail-dialog"
-      :title="title"
-      v-model="dialogVisible"
-      :close-on-click-modal="false"
-      @close="closeDialog"
-    >
-      <WarehouseType
+  <el-dialog
+    class="detail-dialog"
+    :title="title"
+    v-model="dialogVisible"
+    :close-on-click-modal="false"
+    @close="closeDialog"
+  >
+    <WarehouseType
         v-if="dialogVisible && stepOne"
         ref="typeSelected"
         @nextStep="nextStep"
@@ -998,6 +1000,9 @@ export default {
     float: left;
     background-color: #fcfbfd;
     padding: 15px 20px;
+    .content-right-inner {
+      background-color: #fff;
+    }
     .card-div {
       margin-top: 20px;
       // 卡片本身还有个15的边距

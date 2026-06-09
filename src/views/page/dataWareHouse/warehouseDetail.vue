@@ -263,7 +263,7 @@ export default {
     // change事件监听
     mountChangeEvent() {
       if (this.resType == 'kafka') {
-        this.formCreate.on('linktype-change', this.linkTypeChange)
+        this.$refs.createdForm?.$f?.on('linktype-change', this.linkTypeChange)
       }
     },
     // 选择文件
@@ -363,7 +363,9 @@ export default {
               if (null != connectInfo) {
                 this.handleDesdecode(connectInfo)
               }
-              _this.formCreate.setValue(connectInfo)
+              _this.$nextTick(() => {
+                _this.$refs.createdForm?.$f?.setValue(connectInfo)
+              })
               _this.handleIsLocal(_this.form.resType)
               if (_this.form.resType == 'kafka') {
                 _this.$nextTick(() => {
@@ -415,7 +417,9 @@ export default {
             if (null != connectInfo) {
               this.handleDesdecode(connectInfo)
             }
-            this.formCreate.setValue(connectInfo)
+            this.$nextTick(() => {
+              this.$refs.createdForm?.$f?.setValue(connectInfo)
+            })
             this.handleIsLocal(this.form.resType)
             if (this.form.resType == 'kafka') {
               this.$nextTick(() => {
@@ -521,20 +525,20 @@ export default {
     },
     // 验证方式选择
     linkTypeChange() {
-      if (this.formCreate.form.linkType == '1') {
-        this.formCreate.hidden(false, 'userName')
-        this.formCreate.hidden(false, 'saslKerberosServiceName')
-        this.formCreate.hidden(false, 'userKeytabPath_showInput')
-        this.formCreate.hidden(false, 'userKeytabPath')
-        this.formCreate.hidden(false, 'krb5ConfPath_showInput')
-        this.formCreate.hidden(false, 'krb5ConfPath')
+      if (this.formCreate.linkType == '1') {
+        this.$refs.createdForm?.$f?.hidden(false, 'userName')
+        this.$refs.createdForm?.$f?.hidden(false, 'saslKerberosServiceName')
+        this.$refs.createdForm?.$f?.hidden(false, 'userKeytabPath_showInput')
+        this.$refs.createdForm?.$f?.hidden(false, 'userKeytabPath')
+        this.$refs.createdForm?.$f?.hidden(false, 'krb5ConfPath_showInput')
+        this.$refs.createdForm?.$f?.hidden(false, 'krb5ConfPath')
       } else {
-        this.formCreate.hidden(true, 'userName')
-        this.formCreate.hidden(true, 'saslKerberosServiceName')
-        this.formCreate.hidden(true, 'userKeytabPath_showInput')
-        this.formCreate.hidden(true, 'userKeytabPath')
-        this.formCreate.hidden(true, 'krb5ConfPath_showInput')
-        this.formCreate.hidden(true, 'krb5ConfPath')
+        this.$refs.createdForm?.$f?.hidden(true, 'userName')
+        this.$refs.createdForm?.$f?.hidden(true, 'saslKerberosServiceName')
+        this.$refs.createdForm?.$f?.hidden(true, 'userKeytabPath_showInput')
+        this.$refs.createdForm?.$f?.hidden(true, 'userKeytabPath')
+        this.$refs.createdForm?.$f?.hidden(true, 'krb5ConfPath_showInput')
+        this.$refs.createdForm?.$f?.hidden(true, 'krb5ConfPath')
       }
     },
     // 测试连接
@@ -567,8 +571,7 @@ export default {
         this.resType.indexOf('hive') != -1 ||
         this.resType.indexOf('hbase-huawei') != -1 ||
         (this.resType.indexOf('kafka') != -1 &&
-          this.formCreate.form &&
-          this.formCreate.form.linkType != '0')
+          this.formCreate.linkType != '0')
       ) {
         this.getConnectInfoByFile(params, 'test')
       } else {
@@ -655,8 +658,7 @@ export default {
         this.resType.indexOf('hive') != -1 ||
         this.resType.indexOf('hbase-huawei') != -1 ||
         (this.resType.indexOf('kafka') != -1 &&
-          this.formCreate.form &&
-          this.formCreate.form.linkType != '0')
+          this.formCreate.linkType != '0')
       ) {
         this.getConnectInfoByFile(params, 'save')
       } else {
@@ -668,7 +670,7 @@ export default {
       // 基本信息
       let params = { ...this.form }
       // 连接信息
-      let connectInfo = { ...this.formCreate.form }
+      let connectInfo = { ...this.formCreate }
       // jdbcUrl处理
       if (
         null != connectInfo &&
@@ -697,8 +699,7 @@ export default {
         this.resType.indexOf('hive') != -1 ||
         this.resType.indexOf('hbase-huawei') != -1 ||
         (this.resType.indexOf('kafka') != -1 &&
-          this.formCreate.form &&
-          this.formCreate.form.linkType != '0')
+          this.formCreate.linkType != '0')
       ) {
         let formData = new FormData()
         let fileList = []

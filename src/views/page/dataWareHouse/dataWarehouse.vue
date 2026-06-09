@@ -1,6 +1,7 @@
 <template>
   <div class="warehouse-content">
     <div class="content-left">
+      <div class="content-left-inner">
       <div class="search-wrap">
         <el-input
           class="search-input"
@@ -67,6 +68,7 @@
           </span>
         </template>
       </el-tree>
+      </div>
     </div>
     <div class="content-right">
       <div class="content-right-inner">
@@ -974,6 +976,10 @@ export default {
     height: 100%;
     float: left;
     border-right: 1px solid #ece9f0;
+    .content-left-inner {
+      background-color: #fff;
+      height: 100%;
+    }
     .search-wrap {
       margin: 25px 0px 15px 0px;
       text-align: center;

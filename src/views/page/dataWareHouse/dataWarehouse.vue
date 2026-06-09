@@ -975,7 +975,7 @@ export default {
     width: 230px;
     height: 100%;
     float: left;
-    padding: 3px;
+    padding: 5px;
     box-sizing: border-box;
     border-right: 1px solid #ece9f0;
     .content-left-inner {
@@ -1007,7 +1007,7 @@ export default {
   .content-right {
     float: left;
     background-color: #fcfbfd;
-    padding: 3px;
+    padding: 5px;
     box-sizing: border-box;
     .content-right-inner {
       background-color: #fff;

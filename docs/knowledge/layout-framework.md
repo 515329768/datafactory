@@ -155,33 +155,57 @@ Layout/index.vue                           ← 顶层容器
   Topbar 调整布局
 ```
 
-### 内容区双栏布局（content-left + content-right）
+### 内容区双栏布局（content-left-inner + content-right-inner）
 
 ```
-┌──────────────┬──────────────────────────────────────┐
-│  content-left │  content-right（#fcfbfd 透明融于 AppMain）      │
-│  （230px 树）  │  ┌─────────────────────────────────┐ │
-│  #fcfbfd      │  │  content-right-inner（#fff 白底）   │ │
-│  border-right │  │  ┌─────────────────────────────┐ │ │
-│  1px #ece9f0  │  │  │  hand-box                  │ │ │
-│              │  │  │  search-groups + btn-groups │ │ │
-│  <el-tree>   │  │  ├─────────────────────────────┤ │ │
-│              │  │  │  卡片列表 / 表格 / 详情       │ │ │
-│              │  │  └─────────────────────────────┘ │ │
-│              │  └─────────────────────────────────┘ │
-└──────────────┴──────────────────────────────────────┘
+┌──────────────┬──────────────────────────────────────────────────┐
+│  content-left│  content-right                                    │
+│  （padding:6）│  （padding:6）                                     │
+│  ┌───────────┐│  ┌──────────────────────────────────────────────┐│
+│  │ left-inner││  │ right-inner（#fff 白底，border-radius:6）      ││
+│  │ #fff      ││  │  ┌──────────────────────────────────────────┐││
+│  │ border-r:6││  │  │  hand-box                                │││
+│  │ padding-t ││  │  │  search-groups + btn-groups              │││
+│  │ :15       ││  │  ├──────────────────────────────────────────┤││
+│  │           ││  │  │  卡片列表 / 表格 / 详情                    │││
+│  │ <el-tree> ││  │  │  padding: 15px 20px                      │││
+│  │           ││  │  └──────────────────────────────────────────┘││
+│  └───────────┘│  └──────────────────────────────────────────────┘│
+│  border-right │                                                    │
+│  1px #ece9f0  │                                                    │
+└──────────────┴──────────────────────────────────────────────────┘
+           ↑ AppMain 底色 #F5F5F5 透出在 6px padding 间隙中 ↑
 ```
 
-| 区域 | 宽度 | 背景 | 定义位置 | 说明 |
-|------|------|------|----------|------|
-| `AppMain` | 100% | `#fcfbfd` | `AppMain.vue` | 全局页面底色 |
-| `.content-left` | 230px | 透明（继承 AppMain） | 页面 scoped | 左侧树，右侧边框 `#ece9f0` |
-| `.content-right` | `calc(100% - 230px)` | 透明（继承 AppMain） | `index.scss` | 全局锁 width/overflow/padding |
-| `.content-right-inner` | 100% | `#fff` | 页面 scoped | 实际内容容器，白底 |
+| 区域 | 宽度 | 背景 | 内距/辅助 | 定义位置 |
+|------|------|------|-----------|----------|
+| `AppMain` | 100% | `#F5F5F5` | — | `AppMain.vue` |
+| `.content-left` | 230px | 透明（继承 AppMain） | `padding: 6px`，`border-right: 1px #ece9f0` | 页面 scoped |
+| `.content-left-inner` | 100% | `#fff` | `border-radius: 6px`，`padding-top: 15px` | 页面 scoped |
+| `.content-right` | `calc(100% - 230px)` | 透明（继承 AppMain） | `padding: 6px`，全局 `index.scss` 锁 width/overflow | `index.scss` + 页面 scoped |
+| `.content-right-inner` | 100% | `#fff` | `border-radius: 6px`，`padding: 15px 20px`，`box-sizing: border-box` | 页面 scoped |
 
 **适用场景：** 左侧树导航 + 右侧列表/详情的页面。
 
-**设计原则：** 多层背景色形成视觉层次——AppMain 底色 `#fcfbfd` → content-right 透明穿透 → content-right-inner 白底 `#fff`。页面局部不应重定义这三层的 `background-color`。
+**设计原则：** 三层背景形成视觉层次—— `AppMain #F5F5F5` → `content-left/right` 透明的 6px 间隙透出底色 → `-inner` 白色圆角卡片 `#fff`。`.content-right` 的 `width`、`overflow` 由全局样式（`index.scss`）锁定，页面 scoped 仅追加 `padding`、`box-sizing`；`background-color` 不应在三层中重复定义。
+
+**标准页面模板：**
+```html
+<div class="warehouse-content">
+  <div class="content-left">
+    <div class="content-left-inner">
+      <div class="search-wrap">…</div>
+      <el-tree … />
+    </div>
+  </div>
+  <div class="content-right">
+    <div class="content-right-inner">
+      <div class="hand-box">…</div>
+      <div class="card-div">…</div>
+    </div>
+  </div>
+</div>
+```
 
 **使用页面：**
 - `dataWareHouse/datawarehouse.vue` — 数据仓库树 + 卡片/表格视图

@@ -983,7 +983,6 @@ export default {
       height: 100%;
     }
     .search-wrap {
-      margin: 25px 0px 15px 0px;
       text-align: center;
     }
     .filter-tree {

@@ -159,26 +159,29 @@ Layout/index.vue                           ← 顶层容器
 
 ```
 ┌──────────────┬──────────────────────────────────────┐
-│  content-left │  content-right                        │
+│  content-left │  content-right（#fcfbfd 透明融于 AppMain）      │
 │  （230px 树）  │  ┌─────────────────────────────────┐ │
-│  #fcfbfd      │  │  search-groups  hand-box btn-groups │
-│              │  ├─────────────────────────────────┤ │
-│  <el-tree>   │  │  卡片列表 / 表格 / 详情           │ │
-│              │  │  #fff                            │ │
-│              │  │                                  │ │
-│              │  │                                  │ │
+│  #fcfbfd      │  │  content-right-inner（#fff 白底）   │ │
+│  border-right │  │  ┌─────────────────────────────┐ │ │
+│  1px #ece9f0  │  │  │  hand-box                  │ │ │
+│              │  │  │  search-groups + btn-groups │ │ │
+│  <el-tree>   │  │  ├─────────────────────────────┤ │ │
+│              │  │  │  卡片列表 / 表格 / 详情       │ │ │
+│              │  │  └─────────────────────────────┘ │ │
+│              │  └─────────────────────────────────┘ │
 └──────────────┴──────────────────────────────────────┘
 ```
 
-| 区域 | 宽度 | 背景 | 用途 |
-|------|------|------|------|
-| `AppMain` | 100% | `#fcfbfd` | 全局页面底色 |
-| `.content-left` | 230px | `#fcfbfd` | 左侧树（可滚动） |
-| `.content-right` | `calc(100% - 230px)` | `#fff` | 右侧内容（全局样式锁定） |
+| 区域 | 宽度 | 背景 | 定义位置 | 说明 |
+|------|------|------|----------|------|
+| `AppMain` | 100% | `#fcfbfd` | `AppMain.vue` | 全局页面底色 |
+| `.content-left` | 230px | 透明（继承 AppMain） | 页面 scoped | 左侧树，右侧边框 `#ece9f0` |
+| `.content-right` | `calc(100% - 230px)` | 透明（继承 AppMain） | `index.scss` | 全局锁 width/overflow/padding |
+| `.content-right-inner` | 100% | `#fff` | 页面 scoped | 实际内容容器，白底 |
 
 **适用场景：** 左侧树导航 + 右侧列表/详情的页面。
 
-**全局定义：** `src/styles/index.scss` 中的 `.content-right` 已锁定 `width`、`overflow`、`padding`、`background-color`，页面局部**不应覆盖**这些属性。
+**设计原则：** 多层背景色形成视觉层次——AppMain 底色 `#fcfbfd` → content-right 透明穿透 → content-right-inner 白底 `#fff`。页面局部不应重定义这三层的 `background-color`。
 
 **使用页面：**
 - `dataWareHouse/datawarehouse.vue` — 数据仓库树 + 卡片/表格视图

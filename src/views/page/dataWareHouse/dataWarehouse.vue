@@ -971,7 +971,6 @@ export default {
     width: 230px;
     height: 100%;
     float: left;
-    background-color: #fcfbfd;
     border-right: 1px solid #ece9f0;
     .search-wrap {
       margin: 25px 0px 15px 0px;
@@ -997,7 +996,7 @@ export default {
   }
   .content-right {
     float: left;
-    background-color: #fff;
+    background-color: #fcfbfd;
     padding: 15px 20px;
     .card-div {
       margin-top: 20px;

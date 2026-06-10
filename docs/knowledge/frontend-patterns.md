@@ -229,6 +229,52 @@ SCSS 写法（直接放页面 scoped 中）：
 - headerbtn 高度同步 50px 使关闭按钮垂直居中
 - `absolute` + `translate` 垂直居中
 
+### 项目规范：`.detail-dialog`
+
+项目级弹框模板（来源：`dataWarehouse.vue` 新增/编辑仓库弹框，全局非 scoped 样式）。
+
+**标准结构：**
+```html
+<el-dialog class="detail-dialog" title="标题" v-model="visible" :close-on-click-modal="false" @close="handleClose">
+  <el-form label-width="auto" style="padding-top: 10px">
+    <el-form-item label="字段名：" prop="name">
+      <el-input v-model="form.name" />
+    </el-form-item>
+  </el-form>
+  <template #footer>
+    <div class="dialog-footer">
+      <el-button size="small" @click="handleClose">取 消</el-button>
+      <el-button size="small" type="primary" @click="handleSubmit">确 定</el-button>
+    </div>
+  </template>
+</el-dialog>
+```
+
+**样式特征：**
+- `padding: 0` — 消除 el-dialog 默认内边距，header 背景**从边缘到边缘全覆盖**
+- `display: flex; flex-direction: column` — header / body / footer 竖向排列
+- `.el-dialog__header` — `padding: 0 20px; height: 50px; line-height: 50px`
+- `.el-dialog__headerbtn` — `height: 50px`（关闭按钮垂直居中）
+- `.el-dialog__body` — `flex: 1; overflow-y: auto; padding: 20px`
+- `.el-dialog__footer` — `padding: 16px 24px; border-top: 1px solid #F0F2F5`
+
+**尺寸覆盖：**
+各页面按需覆盖 `width`/`height`：
+
+```scss
+// 小表单弹框（单字段，如同步设置）
+.my-dialog .detail-dialog { width: 520px; min-width: 520px; height: auto; }
+
+// 标准表单弹框（多字段 + 测试按钮）
+.detail-dialog { width: 600px; min-width: 600px; height: 620px; }
+```
+
+**注意事项：**
+- footer 按钮统一 `size="small"`
+- 弹框内表单用 `label-width="auto"` 自适应中文标签宽度
+- 无需包裹 `el-row > el-col :span="24"`，直接写 `el-form-item`
+- 全局 `.detail-dialog` 样式已在 `dataWarehouse.vue` 非 scoped 块中定义
+
 ---
 
 ## 6. 数据仓库树结构（content-left + content-right）

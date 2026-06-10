@@ -425,6 +425,7 @@
             :model="refreshSetting"
             :rules="refreshSettingRules"
             label-width="auto"
+            style="padding-top: 10px"
           >
             <el-form-item label="同步项目空间：" prop="projects">
                   <el-select
@@ -1526,6 +1527,12 @@ export default {
 }
 .detail-dialog {
   padding: 0;
+}
+
+.warehouse-data .my-dialog .detail-dialog {
+  width: 520px;
+  min-width: 520px;
+  height: auto;
 }
 
 .warehouse-data .dialog-fade-enter-active .el-dialog.detail-dialog {

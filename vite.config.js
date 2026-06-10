@@ -47,9 +47,7 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       host: true,
-      hmr: {
-        overlay: false // 在这里禁用错误遮罩层
-      },
+      hmr: true,
       proxy: {
         '/factorygateway': {
           target: backendUrl,

@@ -522,6 +522,9 @@ export default {
 </style>
 
 <style lang="scss">
+#baseTable {
+  width: 100%;
+}
 .base-table-checkbox {
   margin: 15px 0;
   float: left;

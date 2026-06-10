@@ -6,7 +6,6 @@
           class="search-input"
           placeholder="请输入仓库名称查询"
           size="small"
-          size="small"
           @keyup.enter.native="inputVal(inputValSearch)"
           v-model.trim="inputValSearch"
         >
@@ -880,7 +879,7 @@ export default {
       }
     },
     refreshResourceTreeNode() {
-      console.info(this.currentNode)
+      // console.info(this.currentNode)
       for (let i = 0; i < this.treeData.length; i++) {
         if (this.treeData[i].children.length == 0) {
           continue

@@ -100,6 +100,7 @@ import warehouseDataRabbitmq from './warehouseDataRabbitmq'
 import { isDataExchange } from '@/api/dataWarehouse/dataWarehouse'
 
 export default {
+  emits: ['refreshResourceTree', 'editDataResource'],
   data() {
     return {
       isSurvey: true,

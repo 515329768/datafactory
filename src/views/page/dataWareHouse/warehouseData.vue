@@ -417,17 +417,15 @@
           @close="closeRefreshSettingDialog"
           v-model="refreshSettingDialogVisible"
           :close-on-click-modal="false"
-          style="width: 700px; margin: 0px auto"
+          class="sync-setting-dialog"
         >
           <el-form
             ref="refreshSetting"
             :model="refreshSetting"
             :rules="refreshSettingRules"
-            label-width="125px"
+            label-width="auto"
           >
-            <el-row>
-              <el-col :span="24">
-                <el-form-item label="同步项目空间：" prop="projects">
+            <el-form-item label="同步项目空间：" prop="projects">
                   <el-select
                     v-model="refreshSetting.projects"
                     multiple
@@ -446,12 +444,11 @@
                     ></el-option>
                   </el-select>
                 </el-form-item>
-              </el-col>
-            </el-row>
           </el-form>
           <template #footer><span class="dialog-footer">
-            <el-button @click="closeRefreshSettingDialog()">取 消</el-button>
+            <el-button size="small" @click="closeRefreshSettingDialog()">取 消</el-button>
             <el-button
+              size="small"
               type="primary"
               @click="submitRefreshSetting(refreshSetting.projects)"
               >确 定</el-button
@@ -1586,5 +1583,10 @@ export default {
   position: absolute;
   left: 20px;
   bottom: 20px;
+}
+
+.sync-setting-dialog {
+  width: 520px;
+  margin: 0 auto;
 }
 </style>

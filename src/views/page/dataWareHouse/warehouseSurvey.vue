@@ -18,35 +18,35 @@
     <div class="info-wrapper">
       <div class="info-div">
         <div class="info-left">
-          <el-row
-            ><span class="info-label">托管标识：</span
-            ><span class="info-value">{{
+          <div class="info-row">
+            <span class="info-label">托管标识</span>
+            <span class="info-value">{{
               formInfo.isLocal === 0
                 ? ''
                 : formInfo.isLocal === 1
                 ? '未托管'
                 : '托管'
-            }}</span></el-row
-          >
-          <el-row
-            ><span class="info-label">仓库类型：</span
-            ><span class="info-value">{{ formInfo.resType }}</span></el-row
-          >
-          <el-row
-            ><span class="info-label">仓库名称：</span
-            ><span class="info-value">{{ formInfo.resName }}</span></el-row
-          >
-          <el-row
-            ><span class="info-label">数据中心：</span
-            ><span class="info-value">{{ formInfo.centerName }}</span></el-row
-          >
-          <el-row
-            ><span class="info-label">管理单位：</span
-            ><span class="info-value">{{ formInfo.manageUnit }}</span></el-row
-          >
-          <el-row class="connect-status-row">
-            <span class="info-label">连通状态：</span>
-            <span class="info-value">
+            }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">仓库类型</span>
+            <span class="info-value">{{ formInfo.resType }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">仓库名称</span>
+            <span class="info-value">{{ formInfo.resName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">数据中心</span>
+            <span class="info-value">{{ formInfo.centerName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">管理单位</span>
+            <span class="info-value">{{ formInfo.manageUnit }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">连通状态</span>
+            <div class="info-value connect-status-strip">
               {{
                 formInfo.status === 0
                   ? ''
@@ -54,38 +54,38 @@
                   ? '正常'
                   : '异常'
               }}
-              <el-icon-loading v-if="formInfo.status === 0" class="connect-status" />
-              <i v-if="formInfo.status === 1" class="connect-status el-icon-status-normal"></i>
-              <i v-if="formInfo.status === 2" class="connect-status el-icon-status-abnormal"></i>
+              <el-icon-loading v-if="formInfo.status === 0" class="status-icon" />
+              <i v-if="formInfo.status === 1" class="status-icon status-dot-normal"></i>
+              <i v-if="formInfo.status === 2" class="status-icon status-dot-abnormal"></i>
               <el-button
                 class="customBtn"
                 size="small"
                 @click="testConnect"
                 ><el-icon><Edit /></el-icon>测试</el-button
               >
-            </span>
-          </el-row>
+            </div>
+          </div>
 
           <template
             v-for="(item, index) of formCreateRule"
             :key="item?.field ?? index"
           >
-            <el-row v-if="item && !item.hidden">
-              <el-col class="info-label">{{ item.title }}：</el-col>
-              <el-col :span="15" class="info-value">{{
+            <div class="info-row" v-if="item && !item.hidden">
+              <span class="info-label">{{ item.title }}</span>
+              <span class="info-value">{{
                 connectInfo[item.field] &&
                 (item.field.toLowerCase().indexOf('password') != -1 ||
                   item.field.toLowerCase().indexOf('accesskey') != -1)
                   ? connectInfo[item.field].replace(new RegExp('\.', 'g'), '•')
                   : connectInfo[item.field]
-              }}</el-col>
-            </el-row>
+              }}</span>
+            </div>
           </template>
 
-          <el-row
-            ><span class="info-label">仓库描述：</span
-            ><span class="info-value">{{ formInfo.remark }}</span></el-row
-          >
+          <div class="info-row">
+            <span class="info-label">仓库描述</span>
+            <span class="info-value">{{ formInfo.remark }}</span>
+          </div>
         </div>
         <div class="info-right">
           <div class="info-chart">
@@ -718,31 +718,50 @@ export default {
     padding: 0px 20px;
     .info-left {
       width: 40%;
-      padding: 0px 36px;
+      padding: 4px 32px 4px 28px;
       border-right: 1px solid #E6EAEE;
-      .info-value {
-        display: inline-block;
-        width: calc(100% - 120px);
+    }
+    .info-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 14px;
+      min-height: 24px;
+    }
+    .info-label {
+      flex-shrink: 0;
+      width: 96px;
+      color: #909399;
+      font-size: 13px;
+      &::after {
+        content: '：';
       }
-      .connect-status-row {
-        line-height: 28px;
-      }
-      .connect-status {
-        margin: 0 20px 0 5px;
-        vertical-align: middle;
-      }
-      .el-icon-status-normal {
-        background: url(@/assets/image/icon-status-normal.png) center center
-          no-repeat;
-        width: 18px;
-        height: 18px;
-      }
-      .el-icon-status-abnormal {
-        background: url(@/assets/image/icon-status-abnormal.png) center center
-          no-repeat;
-        width: 18px;
-        height: 18px;
-      }
+    }
+    .info-value {
+      flex: 1;
+      min-width: 0;
+      color: #303133;
+      font-size: 13px;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+    .connect-status-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-icon {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .status-dot-normal {
+      background: url(@/assets/image/icon-status-normal.png) center center no-repeat;
+      background-size: 100% 100%;
+    }
+    .status-dot-abnormal {
+      background: url(@/assets/image/icon-status-abnormal.png) center center no-repeat;
+      background-size: 100% 100%;
     }
     .info-right {
       width: 60%;
@@ -827,25 +846,22 @@ export default {
         }
       }
     }
-    .el-row {
+    .info-right .el-row {
       margin-bottom: 20px;
-    }
-    .info-label {
-      width: 120px;
-      display: inline-block;
-      color: #666666;
-    }
-    .info-value {
-      word-break: break-all;
-      color: #141736;
     }
     .info-right .info-label {
       display: inline-block;
       text-align-last: justify;
       width: 84px;
+      color: #909399;
+      font-size: 13px;
     }
     .info-right .info-value {
       margin-left: 15px;
+      color: #303133;
+      font-size: 13px;
+      word-break: break-word;
+      overflow-wrap: break-word;
     }
   }
   .info-div {

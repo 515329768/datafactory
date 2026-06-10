@@ -69,7 +69,7 @@
     </div>
     <div class="content-right">
       <div v-if="!infoVisible">
-        <div class="search-div">
+        <div class="hand-box">
           <div class="search-groups">
             <el-date-picker
               style="width: 356px"
@@ -120,50 +120,21 @@
           v-loading="loadingTree"
           v-if="showType === 'card'"
         >
-          <el-row class="warehouse-box" >
-            <el-col :span="6" v-for="item in listData">
-              <el-card
-                class="warehouse-box-card"
-                style="background-color: #fff; cursor: pointer"
-                @click.native="textClickHandle(null, item)"
-              >
-                <div class="card-left" @click="textClickHandle(null, item)">
-                  <img :src="imgUrl + item.image" />
-                </div>
-                <div class="card-right" @click="textClickHandle(null, item)">
-                  <el-row class="cardContent">
-                    <el-col :span="24" class="cardSpan">
-                      <div
-                        v-if="item.status == 2"
-                        class="connect-status connect-status-error"
-                      ></div>
-                    </el-col>
-                  </el-row>
-                  <el-row class="cardContent">
-                    <el-col
-                      :span="24"
-                      class="cardSpan card-span-heavy"
-                      style="
-                        margin-bottom: 14px;
-                        margin-top: 25px;
-                        color: #00c2de;
-                      "
-                      >{{ item.label }}</el-col
-                    >
-                  </el-row>
-                  <el-row class="cardContent">
-                    <el-col
-                      :span="24"
-                      class="cardSpan card-span-medium"
-                      style="color: #999"
-                      >{{ item.centerName }}</el-col
-                    >
-                  </el-row>
-                </div>
-                <div class="clearfix"></div>
-              </el-card>
-            </el-col>
-          </el-row>
+          <div class="warehouse-box">
+            <el-card
+              v-for="item in listData"
+              :key="item.id"
+              class="warehouse-box-card"
+              style="background-color: #fff; cursor: pointer"
+              @click="textClickHandle(null, item)"
+            >
+              <div class="status-dot" :class="'status-' + (item.status ?? 0)"></div>
+              <div class="card-image">
+                <img :src="imgUrl + item.image" />
+              </div>
+              <div class="card-label">{{ item.label }}</div>
+              <div class="card-center">{{ item.centerName }}</div>
+            </el-card>
           <div class="pagination">
             <el-pagination
               @size-change="handleSizeChange"
@@ -967,12 +938,12 @@ export default {
   font-size: 14px;
   background-color: #fff;
   .content-left {
-    width: 230px;
+    width: 240px;
     height: 100%;
     float: left;
-    padding: 15px 5px;
+    padding: 16px;
     box-sizing: border-box;
-    border-right: 1px solid #ece9f0;
+    border-right: 1px solid #e8ecf0;
     .search-wrap {
       text-align: center;
       .search-input{
@@ -998,60 +969,64 @@ export default {
     }
   }
   .content-right {
-    float: left;
-    padding: 15px 15px;
+    flex: 1;
+    padding: 20px 24px;
     box-sizing: border-box;
-    /**
-      border: 1px solid #f5300d;
-    **/
-    .search-div {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-start;
-      height: 32px;
-      padding-top: 0px;
-      /**
-      background-color: aqua;
-      **/
-    }
     .card-div {
       font-size: 14px;
       height: calc(100% - 32px);
-      /**
-        border: 1px solid #134deb; 
-        background-color: #196be6;
-      **/
       overflow-y: auto;
-      .card-left {
-        width: 150px;
-        height: 100px;
-        float: left;
+    }
+    .warehouse-box {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+    .warehouse-box-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      .card-image {
+        margin-bottom: 12px;
+        img { display: block; width: 48px; height: 48px; }
       }
-      .card-right {
-        width: calc(100% - 160px);
-        float: right;
-        position: relative;
-        .connect-status {
-          width: 17px;
-          height: 17px;
-          position: absolute;
-          right: 0;
-        }
-        .card-span-heavy {
-          font-weight: bold;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          word-break: break-all;
-        }
-        .card-span-medium {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          word-break: break-all;
-        }
+      .card-label {
+        font-weight: 600;
+        font-size: 15px;
+        color: #00c2de;
+        margin-bottom: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
       }
+      .card-center {
+        font-size: 13px;
+        color: #909399;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+      }
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      }
+    }
+    .status-dot {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      &.status-1 { background: #67c23a; }
+      &.status-2 { background: #f56c6c; }
+      &.status-0,
+      &.status-undefined { background: #e6a23c; }
     }
     .card-div.el-loading-parent--relative {
       position: static !important;
@@ -1089,12 +1064,7 @@ export default {
   }
 }
 
-.warehouse-box {
-  height: calc(100% - 40px);
-   border: 1px solid #d9ddd9;
-}
-
-:deep(.warehouse-box .warehouse-box-card:hover){
+:deep(.warehouse-box-card:hover){
   transform: scale(1.01);
 }
 </style>
@@ -1165,13 +1135,12 @@ export default {
 }
 
 .warehouse-box .el-card {
-  margin: 5px;
   border-radius: 8px;
+  overflow: hidden;
 }
 
 .warehouse-box .el-card__body {
-  padding: 4%;
-  background-color: #fff;
+  padding: 0;
 }
 
 .warehouse-content .search-wrap .el-input--small .el-input__inner {

@@ -226,7 +226,7 @@ export default {
       padding: 14px 0px;
       border: none !important;
       border-radius: 0 !important;
-      background-color: #ebeef7 !important;
+      background-color: transparent !important;
       font-size: 14px;
     }
     .tab-btn-active {

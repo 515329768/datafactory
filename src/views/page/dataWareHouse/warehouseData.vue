@@ -440,9 +440,9 @@
                   >
                     <el-option
                       v-for="item in refreshSettingProjectList"
-                      :key="item"
-                      :label="item"
-                      :value="item"
+                      :key="item.value"
+                      :label="item.label"
+                      :value="item.value"
                     ></el-option>
                   </el-select>
                 </el-form-item>

@@ -5,42 +5,38 @@
       class="search-autocomplete"
       size="small"
       :placeholder="placehodlerContent"
-      :prefix-icon="ElIconSearch"
       @keyup.enter.native="search"
       v-model="inputVal"
-    ></el-input>
+    >
+      <template #prefix><el-icon><Search /></el-icon></template>
+    </el-input>
     <!-- 与input分开的单独的搜索按钮 -->
     <el-button
       v-if="isSingleBtn"
       class="searchBtn"
       plain
-      :icon="ElIconSearch"
       size="small"
       @click="search"
       :disabled="disabled"
-      >搜索</el-button
+      ><el-icon><Search /></el-icon>搜索</el-button
     >
     <!-- 和input结合在一起的搜索按钮 -->
     <el-button
       v-else
       class="iconBtn"
       type="primary"
-      :icon="ElIconSearch"
       size="small"
       @click="search"
       :disabled="disabled"
-    ></el-button>
+    ><el-icon><Search /></el-icon></el-button>
   </div>
 </template>
 
 <script>
-import { markRaw } from 'vue'
-import { Search as ElIconSearch } from '@element-plus/icons'
 export default {
   data() {
     return {
       inputVal: '',
-      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'simplesearch',

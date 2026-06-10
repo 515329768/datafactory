@@ -86,7 +86,7 @@
         <div class="info-right">
           <div class="info-chart">
             <div class="statistics-content">
-              <el-row
+              <div class="info-row"
                 v-if="
                   classify.indexOf('文本') == -1 &&
                   classify.indexOf('队列') == -1 &&
@@ -94,15 +94,13 @@
                 "
               >
                 <span class="info-label">当前数据总数</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.dataSum }}</span>
-              </el-row>
-              <el-row>
+              </div>
+              <div class="info-row">
                 <span class="info-label">当前探查数据</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.detectNum }}</span>
-              </el-row>
-              <el-row
+              </div>
+              <div class="info-row"
                 v-if="
                   classify.indexOf('文本') == -1 &&
                   classify.indexOf('队列') == -1 &&
@@ -110,10 +108,9 @@
                 "
               >
                 <span class="info-label">当前对标资源</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.standNum }}</span>
-              </el-row>
-              <el-row
+              </div>
+              <div class="info-row"
                 v-if="
                   classify.indexOf('文本') == -1 &&
                   classify.indexOf('队列') == -1 &&
@@ -122,9 +119,8 @@
                 "
               >
                 <span class="info-label">当前注册资源</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.registerNum }}</span>
-              </el-row>
+              </div>
             </div>
             <div class="statistics-chart">
               <div class="chart-item">
@@ -183,21 +179,18 @@
             "
           >
             <div class="storage-box">
-              <el-row>
+              <div class="info-row">
                 <span class="info-label">容量</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.totalSpace }}TB</span>
-              </el-row>
-              <el-row>
+              </div>
+              <div class="info-row">
                 <span class="info-label">存储</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.usedSpace }}TB</span>
-              </el-row>
-              <el-row>
+              </div>
+              <div class="info-row">
                 <span class="info-label">占用率</span>
-                <span>：</span>
                 <span class="info-value">{{ overviewInfo.employRate }}</span>
-              </el-row>
+              </div>
             </div>
             <div class="water-ball-box">
               <div class="water-ball" id="water-ball"></div>
@@ -766,99 +759,106 @@ export default {
     .info-right {
       width: 60%;
       height: 100%;
-      padding: 0 30px;
-      & > div {
-        height: 37%;
-      }
+      padding: 4px 28px 4px 32px;
+
       .info-chart {
-        width: 100%;
-        height: 240px;
         display: flex;
         align-items: center;
-        margin-bottom: 30px;
+        gap: 24px;
+        height: 240px;
+        margin-bottom: 24px;
+
         .statistics-content {
-          width: 58%;
-          padding: 55px 0 0 50px;
+          flex: 1;
+          .info-row {
+            margin-bottom: 12px;
+          }
+          .info-label {
+            width: 96px;
+          }
         }
+
         .statistics-chart {
-          width: 205px;
-          flex-shrink: 0;
           display: flex;
-          gap: 30px;
-        }
-        .chart-item .item-outside {
-          width: 35px;
-          height: 160px;
-          position: relative;
-          margin: 18px 0px 10px 0px;
-          background-color: #e8e5e9;
+          gap: 28px;
+          flex-shrink: 0;
         }
 
-        .chart-item h5 {
+        .chart-item {
           text-align: center;
-        }
+          h5 { margin: 0 0 14px; font-size: 15px; font-weight: 600; }
+          & > span { color: #909399; font-size: 12px; }
 
-        .chart-item .item-inner {
-          width: 100%;
-          height: 100%;
-          left: 0px;
-          bottom: 0px;
-          position: absolute;
-          &.item-inner-one {
-            background-image: linear-gradient(0deg, #afebf5 0%, #00c2de 100%);
+          .item-outside {
+            width: 36px;
+            height: 148px;
+            position: relative;
+            background: #EDEDF2;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 auto 8px;
           }
-          &.item-inner-two {
-            background-image: linear-gradient(0deg, #aef4e0 0%, #02df7e 100%);
+
+          .item-inner {
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 100%;
+            border-radius: 4px 4px 0 0;
+            transition: height 0.6s ease;
+            &.item-inner-one { background: linear-gradient(0deg, #00c2de, #7fe4f5); }
+            &.item-inner-two { background: linear-gradient(0deg, #02df7e, #80f2c0); }
+            &.item-inner-three { background: linear-gradient(0deg, #f2ab47, #f9d89c); }
           }
-          &.item-inner-three {
-            background-image: linear-gradient(0deg, #f5ddae 0%, #f2ab47 100%);
-          }
-        }
-        .chart-item span {
-          color: #666666;
         }
       }
+
       .info-box {
         border-top: 1px solid #E6EAEE;
-        padding: 0px 55px;
-        height: 240px;
         display: flex;
         flex-direction: row;
+        align-items: center;
+        height: 200px;
+        padding: 0 32px;
+
         .storage-box {
-          width: 58%;
-          margin-top: 60px;
+          flex: 1;
+          .info-row {
+            margin-bottom: 12px;
+          }
+          .info-label {
+            width: 96px;
+          }
         }
+
         .water-ball-box {
-          width: 42%;
-          margin-top: 20px;
-          position: relative;
+          width: 170px;
+          height: 170px;
+          flex-shrink: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
           .water-ball {
             width: 170px;
             height: 170px;
-            position: absolute;
-            top: 0;
-            left: 50%;
-            margin-left: -85px;
           }
         }
       }
     }
-    .info-right .el-row {
-      margin-bottom: 20px;
-    }
+
+    // 右栏 info-row / label / value 复用左栏体系
     .info-right .info-label {
-      display: inline-block;
-      text-align-last: justify;
-      width: 84px;
-      color: #909399;
       font-size: 13px;
+      color: #909399;
+      width: 84px;
+      flex-shrink: 0;
+      &::after { content: '：'; }
     }
     .info-right .info-value {
-      margin-left: 15px;
-      color: #303133;
+      flex: 1;
+      min-width: 0;
       font-size: 13px;
+      color: #303133;
       word-break: break-word;
-      overflow-wrap: break-word;
     }
   }
   .info-div {

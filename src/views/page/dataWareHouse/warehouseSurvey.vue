@@ -85,6 +85,43 @@
         </div>
         <div class="info-right">
           <div class="info-chart">
+            <div class="statistics-content">
+              <div class="info-row"
+                v-if="
+                  classify.indexOf('文本') == -1 &&
+                  classify.indexOf('队列') == -1 &&
+                  resourceType != 'redis'
+                "
+              >
+                <span class="info-label">数据总数</span>
+                <span class="info-value">{{ overviewInfo.dataSum }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">探查数据</span>
+                <span class="info-value">{{ overviewInfo.detectNum }}</span>
+              </div>
+              <div class="info-row"
+                v-if="
+                  classify.indexOf('文本') == -1 &&
+                  classify.indexOf('队列') == -1 &&
+                  resourceType != 'redis'
+                "
+              >
+                <span class="info-label">对标资源</span>
+                <span class="info-value">{{ overviewInfo.standNum }}</span>
+              </div>
+              <div class="info-row"
+                v-if="
+                  classify.indexOf('文本') == -1 &&
+                  classify.indexOf('队列') == -1 &&
+                  resourceType != 'redis' &&
+                  formInfo.isLocal == 2
+                "
+              >
+                <span class="info-label">注册资源</span>
+                <span class="info-value">{{ overviewInfo.registerNum }}</span>
+              </div>
+            </div>
             <div class="statistics-chart">
               <div class="chart-item">
                 <h5 style="color: #00c2de">{{ overviewInfo.detectRate }}</h5>
@@ -130,43 +167,6 @@
                   ></div>
                 </div>
                 <span>注册</span>
-              </div>
-            </div>
-            <div class="statistics-content">
-              <div class="info-row"
-                v-if="
-                  classify.indexOf('文本') == -1 &&
-                  classify.indexOf('队列') == -1 &&
-                  resourceType != 'redis'
-                "
-              >
-                <span class="info-label">当前数据总数</span>
-                <span class="info-value">{{ overviewInfo.dataSum }}</span>
-              </div>
-              <div class="info-row">
-                <span class="info-label">当前探查数据</span>
-                <span class="info-value">{{ overviewInfo.detectNum }}</span>
-              </div>
-              <div class="info-row"
-                v-if="
-                  classify.indexOf('文本') == -1 &&
-                  classify.indexOf('队列') == -1 &&
-                  resourceType != 'redis'
-                "
-              >
-                <span class="info-label">当前对标资源</span>
-                <span class="info-value">{{ overviewInfo.standNum }}</span>
-              </div>
-              <div class="info-row"
-                v-if="
-                  classify.indexOf('文本') == -1 &&
-                  classify.indexOf('队列') == -1 &&
-                  resourceType != 'redis' &&
-                  formInfo.isLocal == 2
-                "
-              >
-                <span class="info-label">当前注册资源</span>
-                <span class="info-value">{{ overviewInfo.registerNum }}</span>
               </div>
             </div>
           </div>
@@ -706,7 +706,7 @@ export default {
     height: 100%;
     padding: 0px 20px;
     .info-left {
-      width: 40%;
+      width: 55%;
       padding: 4px 32px 4px 28px;
       border-right: 1px solid #E6EAEE;
     }
@@ -757,7 +757,7 @@ export default {
       background-size: 100% 100%;
     }
     .info-right {
-      width: 60%;
+      width: 45%;
       height: 100%;
       padding: 4px 28px 4px 32px;
 

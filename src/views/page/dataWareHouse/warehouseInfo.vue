@@ -166,7 +166,7 @@ export default {
       let _this = this
       const fn = function (treeData, node, parentNodes) {
         if (!treeData || node.type == 1) {
-          console.log('祖父节点==', node)
+          // console.log('祖父节点==', node)
           return
         }
         _this.getParentNode(treeData, node, parentNodes)

@@ -5,7 +5,6 @@
         <div class="search-div">
           <div class="input-div">
             <el-input
-              :prefix-icon="ElIconSearch"
               class="el-input"
               @keyup.enter.native="searchEvent"
               style="margin-left: 10px; width: 170px"
@@ -13,7 +12,9 @@
               placeholder="主题搜索"
               size="small"
               clearable
-            ></el-input>
+            >
+              <template #prefix><el-icon><Search /></el-icon></template>
+            </el-input>
             <el-icon><el-icon-refresh-left /></el-icon>
           </div>
         </div>
@@ -113,18 +114,20 @@
             <el-input
               size="small"
               placeholder="模糊检索（数据名称）"
-              :prefix-icon="ElIconSearch"
               style="width: 200px"
               @keyup.enter.native="query"
               v-model="dataName"
-            ></el-input>
+            >
+              <template #prefix><el-icon><Search /></el-icon></template>
+            </el-input>
             <el-button
               class="iconBtn"
               type="primary"
-              :icon="ElIconSearch"
               size="small"
               @click="query"
-            ></el-button>
+            >
+              <el-icon><Search /></el-icon>
+            </el-button>
           </div>
           <div class="serial-div" v-if="currentRow.serialFormat">
             数据序列化格式
@@ -146,17 +149,15 @@
           <div class="operate-div">
             <el-button
               size="small"
-              :icon="ElIconPlus"
               @click="downDataFormExcelFile"
-              >下载数据结构文件</el-button
+              ><el-icon><Plus /></el-icon>下载数据结构文件</el-button
             >
             <el-button
               size="small"
-              :icon="ElIconPlus"
               :disabled="disabledAdd"
               plain
               @click="newData('tabOne')"
-              >新增数据</el-button
+              ><el-icon><Plus /></el-icon>新增数据</el-button
             >
           </div>
         </div>
@@ -613,19 +614,21 @@
                   <el-input
                     size="small"
                     placeholder="模糊搜索(字段名称/描述)"
-                    :prefix-icon="ElIconSearch"
                     style="width: 200px"
                     clearable
                     @keyup.enter.native="queryStructure"
                     v-model="queryName"
-                  ></el-input>
+                  >
+                    <template #prefix><el-icon><Search /></el-icon></template>
+                  </el-input>
                   <el-button
                     class="iconBtn"
                     type="primary"
-                    :icon="ElIconSearch"
                     size="small"
                     @click="queryStructure"
-                  ></el-button>
+                  >
+                    <el-icon><Search /></el-icon>
+                  </el-button>
                 </div>
                 <div class="operate-div" v-if="!detailReadOnly">
                   <el-button
@@ -953,8 +956,8 @@ import {
   QuestionFilled as ElIconQuestion,
   Plus as ElIconRowAdd,
   Delete as ElIconRowDelete,
-  Search as ElIconSearch,
-  Plus as ElIconPlus,
+  Search,
+  Plus,
 } from '@element-plus/icons'
 import { compare, escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
@@ -1222,13 +1225,7 @@ export default {
         recordSeparator: '',
         recordSeparatorOther: '',
       },
-      serialFormatList: [
-        { label: '字符串（单消息体多记录）', value: 'txt' },
-        { label: '字符串（单消息体单记录）', value: 'txtSingle' },
-        { label: 'Json（单层结构）', value: 'json' },
-      ],
-      ElIconSearch,
-      ElIconPlus,
+
     }
   },
   components: {

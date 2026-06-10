@@ -20,11 +20,10 @@
         >
         <el-button
           size="small"
-          :icon="ElIconRefresh"
           plain
           @click="refresh"
           :title="'最近同步时间:' + lastestUpdateTime"
-          >同步</el-button
+          ><el-icon><Refresh /></el-icon>同步</el-button
         >
       </div>
     </div>
@@ -313,19 +312,19 @@
                 <el-input
                   size="small"
                   placeholder="模糊搜索(字段名称)"
-                  :prefix-icon="ElIconSearch"
                   style="width: 200px"
                   clearable
                   @keyup.enter.native="queryStructure"
                   v-model="queryName"
-                ></el-input>
+                >
+                  <template #prefix><el-icon><Search /></el-icon></template>
+                </el-input>
                 <el-button
                   class="iconBtn"
                   type="primary"
-                  :icon="ElIconSearch"
                   size="small"
                   @click="queryStructure"
-                ></el-button>
+                ><el-icon><Search /></el-icon></el-button>
               </div>
               <baseTable
                 :frontPagination="true"
@@ -484,11 +483,6 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import { markRaw } from 'vue'
-import {
-  Refresh as ElIconRefresh,
-  Search as ElIconSearch,
-} from '@element-plus/icons'
 import { formatDate } from '@/utils/index'
 import SimpleSearch from '@/components/commons/simplesearch'
 import baseTable from '@/components/baseTable/index'
@@ -673,8 +667,6 @@ export default {
       ],
       registerOptions: [],
       registerValue: '',
-      ElIconRefresh: markRaw(ElIconRefresh),
-      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'warehouseData',

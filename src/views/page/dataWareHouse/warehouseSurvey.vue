@@ -4,17 +4,15 @@
       <el-button
         class="customBtn"
         size="small"
-        :icon="ElIconEdit"
         @click="editDataResource"
         :disabled="disabledEdit"
-        >编辑</el-button
+        ><el-icon><Edit /></el-icon>编辑</el-button
       >
       <el-button
         type="primary"
         size="small"
-        :icon="ElIconRefresh"
         @click="refreshDataResource"
-        >同步</el-button
+        ><el-icon><Refresh /></el-icon>同步</el-button
       >
     </div>
     <div class="info-wrapper">
@@ -62,9 +60,8 @@
               <el-button
                 class="customBtn"
                 size="small"
-                :icon="ElIconEdit"
                 @click="testConnect"
-                >测试</el-button
+                ><el-icon><Edit /></el-icon>测试</el-button
               >
             </span>
           </el-row>
@@ -219,13 +216,10 @@
 </template>
 
 <script>
-import { markRaw } from 'vue'
 import {
   Loading as ElIconLoading,
   CircleCheckFilled as ElIconStatusNormal,
   WarningFilled as ElIconStatusAbnormal,
-  Edit as ElIconEdit,
-  Refresh as ElIconRefresh,
 } from '@element-plus/icons'
 import SimpleButton from '@/components/commons/simplebutton'
 import { NumberMul } from '@/utils/index'
@@ -273,8 +267,6 @@ export default {
       testLoading: false,
       linkTypeOptions: [],
       ftpModelOptions: [],
-      ElIconEdit: markRaw(ElIconEdit),
-      ElIconRefresh: markRaw(ElIconRefresh),
     }
   },
   components: {
@@ -308,10 +300,6 @@ export default {
     },
   },
   mounted() {
-    console.log(this.resourceId)
-    console.log(this.resourceType)
-    console.log(this.version)
-    console.log(this.classify)
     this.getResourcePluginConfigJson(this.resourceType)
   },
   methods: {

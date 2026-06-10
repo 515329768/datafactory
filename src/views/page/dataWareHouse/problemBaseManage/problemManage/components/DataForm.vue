@@ -54,16 +54,14 @@
       <el-form-item>
         <el-button
           class="ml-10"
-          :icon="ElIconSearch"
           type="primary"
           @click="searchForm('search')"
-          >查询</el-button
+          ><el-icon><Search /></el-icon>查询</el-button
         >
         <el-button
           class="ml-10"
-          :icon="ElIconRefresh"
           @click="searchForm('reset')"
-          >重置</el-button
+          ><el-icon><Refresh /></el-icon>重置</el-button
         >
       </el-form-item>
       <div class="right">
@@ -75,8 +73,8 @@
 
 <script>
 import {
-  Search as ElIconSearch,
-  Refresh as ElIconRefresh,
+  Search,
+  Refresh,
 } from '@element-plus/icons'
 import { parseObj } from '@/utils/index'
 import { getShortcuts, getDisabledDate } from '@/utils/picker-options'
@@ -101,8 +99,6 @@ export default {
         queryKey: '', // 检索关键字
         queryType: null,
       },
-      ElIconSearch,
-      ElIconRefresh,
     }
   },
   name: 'DataForm',

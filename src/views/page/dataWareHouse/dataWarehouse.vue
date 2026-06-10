@@ -6,10 +6,12 @@
           class="search-input"
           placeholder="请输入仓库名称查询"
           size="small"
-          :prefix-icon="ElIconSearch"
+          size="small"
           @keyup.enter.native="inputVal(inputValSearch)"
           v-model.trim="inputValSearch"
-        ></el-input>
+        >
+          <template #prefix><el-icon><Search /></el-icon></template>
+        </el-input>
       </div>
       <el-tree
         class="filter-tree custom-tree"
@@ -97,11 +99,10 @@
 
             <el-button
               plain
-              :icon="ElIconSearch"
               size="small"
               :disabled="disabledQuery"
               @click="searchWarehouse"
-              >搜索</el-button
+              ><el-icon><Search /></el-icon>搜索</el-button
             >
           </div>
 
@@ -299,8 +300,7 @@
 </template>
 
 <script>
-import { markRaw } from 'vue'
-import { Search as ElIconSearch, Loading as ElIconLoading } from '@element-plus/icons'
+import { Loading as ElIconLoading } from '@element-plus/icons'
 import isEqual from 'lodash/isEqual'
 import '@/assets/iconfont/iconfont.css'
 import BaseUrl from '@/utils/baseUrl'
@@ -459,7 +459,6 @@ export default {
         prop: 'createTime',
         order: 'desc',
       },
-      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'dataWarehouse',

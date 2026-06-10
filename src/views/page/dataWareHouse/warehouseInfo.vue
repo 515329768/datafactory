@@ -17,10 +17,9 @@
       >
       <el-button
         class="back-btn customBtn"
-        :icon="ElIconBack"
         size="small"
         @click="backCard"
-        >返回</el-button
+        ><el-icon><Back /></el-icon>返回</el-button
       >
     </div>
     <div class="info-div">
@@ -90,8 +89,6 @@
 </template>
 
 <script>
-import { markRaw } from 'vue'
-import { Back as ElIconBack } from '@element-plus/icons'
 import WarehouseSurvey from './warehouseSurvey'
 import WarehouseData from './warehouseData'
 import WarehouseDataFtp from './warehouseDataFtp'
@@ -110,7 +107,6 @@ export default {
       centerId: '',
       isLocal: 0,
       isDataExchange: false,
-      ElIconBack: markRaw(ElIconBack),
     }
   },
   name: 'warehouseInfo',

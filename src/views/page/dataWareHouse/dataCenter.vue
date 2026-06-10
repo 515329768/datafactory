@@ -26,11 +26,10 @@
         </el-date-picker>
         <el-button
           plain
-          :icon="ElIconSearch"
           size="small"
           :disabled="disabledQuery"
           @click="getDataCenterList"
-          >搜索</el-button
+          ><el-icon><Search /></el-icon>搜索</el-button
         >
       </div>
       <div class="btn-groups">
@@ -143,8 +142,6 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import { markRaw } from 'vue'
 import SimpleButton from '@/components/commons/simplebutton'
 import baseTable from '@/components/baseTable/index'
 import {
@@ -236,7 +233,6 @@ export default {
       userId: '',
       userName: '',
       viewFlag: false,
-      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'dataCenter',

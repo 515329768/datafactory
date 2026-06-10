@@ -5,7 +5,6 @@
         <div class="search-div">
           <div class="input-div">
             <el-input
-              :prefix-icon="ElIconSearch"
               class="el-input"
               @keyup.enter.native="getFileSystemTree"
               style="margin-left: 10px; width: 170px"
@@ -13,7 +12,9 @@
               placeholder="文件(夹)搜索"
               size="small"
               clearable
-            ></el-input>
+            >
+              <template #prefix><el-icon><Search /></el-icon></template>
+            </el-input>
             <el-icon><el-icon-refresh-left /></el-icon>
           </div>
         </div>
@@ -80,28 +81,29 @@
             <el-input
               size="small"
               placeholder="模糊检索（数据名称）"
-              :prefix-icon="ElIconSearch"
               style="width: 200px"
               @keyup.enter.native="query"
               v-model="dataName"
-            ></el-input>
+            >
+              <template #prefix><el-icon><Search /></el-icon></template>
+            </el-input>
             <el-button
               class="iconBtn"
               type="primary"
-              :icon="ElIconSearch"
               size="small"
               @click="query"
-            ></el-button>
+            >
+              <el-icon><Search /></el-icon>
+            </el-button>
           </div>
           <div class="operate-div">
             <el-button
               v-if="!fileInfoVisible"
               size="small"
               plain
-              :icon="ElIconPlus"
               @click="newData('tabOne')"
               :disabled="disabledAdd"
-              >新增数据</el-button
+              ><el-icon><Plus /></el-icon>新增数据</el-button
             >
           </div>
           <div style="width: 100%" v-if="fileInfoVisible">
@@ -257,9 +259,8 @@
               <p>该文件没有关联的数据信息，建议先新增数据！</p>
               <el-button
                 size="small"
-                :icon="ElIconPlus"
                 @click="newData('tabOne')"
-                >新增数据</el-button
+                ><el-icon><Plus /></el-icon>新增数据</el-button
               >
             </div>
             <div v-else>
@@ -310,9 +311,8 @@
               <p>该文件没有关联的数据信息，建议先新增数据！</p>
               <el-button
                 size="small"
-                :icon="ElIconPlus"
                 @click="newData('tabOne')"
-                >新增数据</el-button
+                ><el-icon><Plus /></el-icon>新增数据</el-button
               >
             </div>
             <div v-else>
@@ -555,19 +555,21 @@
                   <el-input
                     size="small"
                     placeholder="模糊搜索(字段名称/描述)"
-                    :prefix-icon="ElIconSearch"
                     style="width: 200px"
                     clearable
                     @keyup.enter.native="queryStructure"
                     v-model="queryName"
-                  ></el-input>
+                  >
+                    <template #prefix><el-icon><Search /></el-icon></template>
+                  </el-input>
                   <el-button
                     class="iconBtn"
                     type="primary"
-                    :icon="ElIconSearch"
                     size="small"
                     @click="queryStructure"
-                  ></el-button>
+                  >
+                    <el-icon><Search /></el-icon>
+                  </el-button>
                 </div>
                 <div class="operate-div">
                   <el-button
@@ -897,8 +899,8 @@ import {
   QuestionFilled as ElIconQuestion,
   Plus as ElIconRowAdd,
   Delete as ElIconRowDelete,
-  Search as ElIconSearch,
-  Plus as ElIconPlus,
+  Search,
+  Plus,
   Edit,
   Document,
   View,
@@ -1161,8 +1163,6 @@ export default {
         resourceId: '',
         tableNameEn: '',
       },
-      ElIconSearch,
-      ElIconPlus,
     }
   },
   components: {

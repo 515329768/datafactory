@@ -10,33 +10,31 @@
             <el-input
               size="small"
               placeholder="模糊检索（数据名称）"
-              :prefix-icon="ElIconSearch"
               style="width: 200px"
               @keyup.enter.native="query"
               v-model="dataName"
-            ></el-input>
+            >
+              <template #prefix><el-icon><Search /></el-icon></template>
+            </el-input>
             <el-button
               class="iconBtn"
               type="primary"
-              :icon="ElIconSearch"
               size="small"
               @click="query"
-            ></el-button>
+            ><el-icon><Search /></el-icon></el-button>
           </div>
           <div class="operate-div">
             <el-button
               size="small"
-              :icon="ElIconPlus"
               @click="downDataFormExcelFile"
-              >下载数据结构文件</el-button
+              ><el-icon><Plus /></el-icon>下载数据结构文件</el-button
             >
             <el-button
               size="small"
-              :icon="ElIconPlus"
               :disabled="disabledAdd"
               plain
               @click="newData('tabOne')"
-              >新增数据</el-button
+              ><el-icon><Plus /></el-icon>新增数据</el-button
             >
           </div>
         </div>
@@ -411,19 +409,19 @@
                   <el-input
                     size="small"
                     placeholder="模糊搜索(字段名称/描述)"
-                    :prefix-icon="ElIconSearch"
                     style="width: 200px"
                     clearable
                     @keyup.enter.native="queryStructure"
                     v-model="queryName"
-                  ></el-input>
+                  >
+                    <template #prefix><el-icon><Search /></el-icon></template>
+                  </el-input>
                   <el-button
                     class="iconBtn"
                     type="primary"
-                    :icon="ElIconSearch"
                     size="small"
                     @click="queryStructure"
-                  ></el-button>
+                  ><el-icon><Search /></el-icon></el-button>
                 </div>
                 <div class="operate-div">
                   <el-button
@@ -757,8 +755,8 @@ import {
   View as ElIconView,
   Plus as ElIconRowAdd,
   Delete as ElIconRowDelete,
-  Search as ElIconSearch,
-  Plus as ElIconPlus,
+  Search,
+  Plus,
 } from '@element-plus/icons'
 import { escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
@@ -982,8 +980,6 @@ export default {
         resourceId: '',
         tableNameEn: '',
       },
-      ElIconSearch,
-      ElIconPlus,
     }
   },
   components: {

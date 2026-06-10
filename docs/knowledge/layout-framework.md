@@ -256,7 +256,7 @@ AppMain 背景色 `#F5F5F5`，内容区本身为白色容器，在其上方渲�
 
 **注意事项：**
 - `.hand-box` 和 `.search-groups` 是全局工具类（`src/styles/index.scss`），页面**不应重定义**它们的 display/flex 属性。
-- 搜索按钮用 `plain` 不带动画图标（`:icon="ElIconSearch"`），需 `markRaw` 注册。
+- 按钮图标用 `<el-icon><Xxx /></el-icon>` 内嵌，无需 `markRaw`。仅动态切换图标时用 `:icon` prop。
 - 这是 CRUD 管理列表页的标准模式，没有左侧导航。
 
 **标准页面模板：**
@@ -266,7 +266,7 @@ AppMain 背景色 `#F5F5F5`，内容区本身为白色容器，在其上方渲�
     <div class="search-groups">
       <el-input v-model="searchForm.name" placeholder="名称" size="small" style="width: 180px" />
       <el-date-picker style="width: 356px" v-model="searchForm.time" type="datetimerange" size="small" />
-      <el-button plain :icon="ElIconSearch" size="small" @click="handleSearch">搜索</el-button>
+      <el-button plain size="small" @click="handleSearch"><el-icon><Search /></el-icon>搜索</el-button>
     </div>
     <div class="btn-groups">
       <el-button plain size="small" @click="handleAdd">新增</el-button>

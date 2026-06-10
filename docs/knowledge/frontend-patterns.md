@@ -11,7 +11,7 @@
   <div class="search-groups">
     <el-input v-model="searchForm.name" placeholder="名称" size="small" style="width: 180px" />
     <el-date-picker style="width: 356px" v-model="searchForm.dataTime" type="datetimerange" size="small" />
-    <el-button plain :icon="ElIconSearch" size="small" @click="handleSearch">搜索</el-button>
+    <el-button plain size="small" @click="handleSearch"><el-icon><Search /></el-icon>搜索</el-button>
   </div>
   <div class="btn-groups">
     <el-button plain size="small" @click="openAdd">
@@ -32,41 +32,55 @@
 - 输入框用 `style="width: 180px"` 内联控制，不写死到全局
 - 搜索按钮用 `plain` 而非 `type="primary"`
 - 日期范围选择器固定 `width: 356px`
-- 搜索按钮的图标通过 `:icon="ElIconSearch"` 传入，需在 `data()` 中 `markRaw(ElIconSearch)`
+- 按钮图标优先用 `<el-icon><Xxx /></el-icon>` 内嵌，无需 import 和 markRaw
 
 ---
 
-## 2. 图标使用（兼容层）
+## 2. 图标使用
 
-Vue 3 中 Element UI 图标改用 `<el-icon>` 组件包裹，项目内置了兼容层。
+Element Plus 图标优先用 `<el-icon>` 组件包裹，项目内置全局兼容层，常用图标无需 import。
 
-### 方式一：模板内直接使用
+### 首选：`<el-icon>` 内嵌（推荐）
 
 ```html
-<el-icon><CirclePlus /></el-icon>
-<el-icon><Menu /></el-icon>
+<!-- el-button 内嵌 -->
+<el-button plain size="small" @click="handleSearch"><el-icon><Search /></el-icon>搜索</el-button>
+<el-button plain size="small" @click="handleAdd"><el-icon><CirclePlus /></el-icon>新增</el-button>
+
+<!-- 独立使用 -->
+<el-icon class="my-icon"><Edit /></el-icon>
+<el-icon class="my-icon"><Delete /></el-icon>
 ```
 
-全局注册的图标见 `src/plugins/icon-compat.js`，无需在每个页面 import。
+全局注册的图标见 `src/plugins/icon-compat.js`，无需在每个页面 import，也不进 `data()`，**零 markRaw**。
 
-### 方式二：动态图标（搜索按钮等）
+### 例外：动态图标切换（仅 Loading 态等场景）
+
+当按钮图标需要在运行时**动态切换**（如点击测试连接时 icon 变为 loading），才使用 `:icon` prop + `markRaw`：
 
 ```javascript
-import { Search as ElIconSearch, Loading as ElIconLoading } from '@element-plus/icons'
+import { Loading as ElIconLoading } from '@element-plus/icons'
 import { markRaw } from 'vue'
 
 export default {
   data() {
-    return { ElIconSearch: markRaw(ElIconSearch), ElIconLoading: markRaw(ElIconLoading) }
-  }
+    return { testIcon: null }
+  },
+  methods: {
+    testConnect() {
+      this.testIcon = ElIconLoading
+    },
+  },
 }
 ```
 
 ```html
-<el-button :icon="ElIconSearch" plain>搜索</el-button>
+<el-button :icon="testIcon" @click="testConnect">测试</el-button>
 ```
 
-### 方式三：旧 i 标签替换
+> ⚠️ 静态图标一律用 `<el-icon><Xxx /></el-icon>`，不要用 `:icon` prop + `markRaw`。只有运行时切换才是合法例外。
+
+### 旧 i 标签替换
 
 ```diff
 -<i class="el-icon-search"></i>

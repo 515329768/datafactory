@@ -510,15 +510,15 @@ export default {
 @import 'src/styles/index.scss';
 
 .content-container {
-  padding: 20px 24px;
+  padding: 15px;
   width: 100%;
   height: 100%;
   background-color: #fff;
   .hand-box {
     .btn-groups {
       .el-button.is-plain {
-        color: #909399;
-        border-color: #dcdfe6;
+        color: rgb(170, 170, 170);
+        border-color: rgb(170, 170, 170);
         .el-icon { margin-right: 4px; }
         &:hover {
           color: $mainColor;

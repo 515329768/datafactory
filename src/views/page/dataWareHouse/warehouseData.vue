@@ -484,6 +484,7 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
+import { markRaw } from 'vue'
 import {
   Refresh as ElIconRefresh,
   Search as ElIconSearch,
@@ -672,8 +673,8 @@ export default {
       ],
       registerOptions: [],
       registerValue: '',
-      ElIconRefresh,
-      ElIconSearch,
+      ElIconRefresh: markRaw(ElIconRefresh),
+      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'warehouseData',

@@ -1,5 +1,5 @@
 <template>
-  <div class="dataCenter-table-container">
+  <div class="content-container">
     <div class="hand-box mb-m">
       <div class="search-groups">
         <el-input
@@ -509,11 +509,12 @@ export default {
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';
 
-.dataCenter-table-container {
+.content-container {
   padding: 15px;
-
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
   .hand-box {
-
     .btn-groups {
       .el-button.is-plain {
         color: rgb(170, 170, 170);
@@ -536,7 +537,7 @@ export default {
 <style lang="scss">
 @import 'src/styles/index.scss';
 
-.dataCenter-table-container {
+.content-container {
   .el-table th.gutter {
     display: table-cell !important;
   }

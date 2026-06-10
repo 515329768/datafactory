@@ -1,14 +1,12 @@
 <template>
   <div class="warehouse-content">
     <div class="content-left">
-      <div class="content-left-inner">
       <div class="search-wrap">
         <el-input
           class="search-input"
-          placeholder="请输入关键字"
+          placeholder="请输入仓库名称查询"
           size="small"
           :prefix-icon="ElIconSearch"
-          style="width: 91%; vertical-align: middle"
           @keyup.enter.native="inputVal(inputValSearch)"
           v-model.trim="inputValSearch"
         ></el-input>
@@ -68,12 +66,10 @@
           </span>
         </template>
       </el-tree>
-      </div>
     </div>
     <div class="content-right">
-      <div class="content-right-inner">
       <div v-if="!infoVisible">
-        <div class="hand-box mb-m">
+        <div class="search-div">
           <div class="search-groups">
             <el-date-picker
               style="width: 356px"
@@ -119,13 +115,12 @@
               @click="toggleShow"><el-icon><Menu /></el-icon>{{ showType === 'card' ? ' 表格' : ' 卡片' }}</el-button>
           </div>
         </div>
-
         <div
           class="card-div"
           v-loading="loadingTree"
           v-if="showType === 'card'"
         >
-          <el-row class="warehouse-box">
+          <el-row class="warehouse-box" >
             <el-col :span="6" v-for="item in listData">
               <el-card
                 class="warehouse-box-card"
@@ -173,7 +168,7 @@
             <el-pagination
               @size-change="handleSizeChange"
               @current-change="handleCurrentChange"
-              style="justify-content: flex-end; margin: 10px 0"
+              style="justify-content: flex-end; margin: 0px"
               :current-page="pager.pageNo"
               :page-size="pager.limit"
               :page-sizes="pager.sizes"
@@ -200,10 +195,10 @@
             @sortChangeTable="sortChangeTable"
           >
             <template #special_oper><el-table-column
- align="center"
- min-width="90px"
- label="操作"
->
+              align="center"
+              min-width="90px"
+              label="操作"
+              >
               <template #default="scope">
                 <el-icon
                   :class="[
@@ -248,9 +243,8 @@
         ></WarehouseInfo>
       </div>
     </div>
-  </div>
 
-  <el-dialog
+    <el-dialog
     class="detail-dialog"
     :title="title"
     v-model="dialogVisible"
@@ -971,23 +965,23 @@ export default {
   -ms-flex-direction: row;
   flex-direction: row;
   font-size: 14px;
+  background-color: #fff;
   .content-left {
     width: 230px;
     height: 100%;
     float: left;
-    padding: 5px;
+    padding: 15px 5px;
     box-sizing: border-box;
     border-right: 1px solid #ece9f0;
-    .content-left-inner {
-      background-color: #fff;
-      height: 100%;
-    }
     .search-wrap {
       text-align: center;
+      .search-input{
+        width: 90%; 
+        vertical-align: middle
+      }
     }
     .filter-tree {
       height: calc(100% - 75px);
-      background: #fcfbfd;
       overflow: auto;
       .tree-icon {
         display: inline-block;
@@ -1005,21 +999,29 @@ export default {
   }
   .content-right {
     float: left;
-    background-color: #fcfbfd;
-    padding: 5px;
+    padding: 15px 15px;
     box-sizing: border-box;
-    .content-right-inner {
-      background-color: #fff;
-      height: 100%;
-      padding: 15px 20px;
-      box-sizing: border-box;
+    /**
+      border: 1px solid #f5300d;
+    **/
+    .search-div {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 32px;
+      padding-top: 0px;
+      /**
+      background-color: aqua;
+      **/
     }
     .card-div {
-      margin-top: 20px;
-      // 卡片本身还有个15的边距
-      padding: 0px 15px;
       font-size: 14px;
-      height: calc(100% - 155px);
+      height: calc(100% - 32px);
+      /**
+        border: 1px solid #134deb; 
+        background-color: #196be6;
+      **/
       overflow-y: auto;
       .card-left {
         width: 150px;
@@ -1055,10 +1057,8 @@ export default {
       position: static !important;
     }
     .pagination {
-      padding: 0px 20px;
-      position: absolute;
-      right: 0px;
-      bottom: 0px;
+      height: 32px;
+      margin-top: 6px;
     }
     .list-div {
       padding: 15px 20px 0px 20px;
@@ -1089,8 +1089,13 @@ export default {
   }
 }
 
+.warehouse-box {
+  height: calc(100% - 40px);
+   border: 1px solid #d9ddd9;
+}
+
 :deep(.warehouse-box .warehouse-box-card:hover){
-  transform: scale(1.03);
+  transform: scale(1.01);
 }
 </style>
 

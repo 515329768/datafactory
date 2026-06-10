@@ -1,5 +1,5 @@
 <template>
-  <div class="app-container" style="padding: 0px">
+  <div class="cpo-container" style="padding: 0px">
     <el-select
       :ref="selectRef"
       v-model="selectValue"
@@ -223,7 +223,7 @@ export default {
 </script>
 
 <style scoped>
-.app-container {
+.cpo-container {
   width: 100%;
   box-sizing: border-box;
 }

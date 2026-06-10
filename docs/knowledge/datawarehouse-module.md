@@ -217,14 +217,6 @@ dataCenter.vue ─── 数据中心管理
 3. `$emit('getProjects', info)` 向父组件传递项目列表（用于数据列表页下拉选项）
 4. 编辑/同步/测试 → `$emit` 事件到 `warehouseInfo` → 再向上冒泡
 
-### 已知问题
-
-- [ ] 连通状态三个 icon 同时渲染，应改为 `v-if` 条件显示
-- [ ] `<el-icon><el-icon-loading /></el-icon>` 双层嵌套
-- [ ] `.handle-btn` CSS 定义无对应模板引用（死代码）
-- [ ] `.info-div > div { float: left }` + `.clearfix` 组合，应改为 flex
-- [ ] 分割线颜色 `#dcdef3` 与项目边框体系 `#E6EAEE` 不一致
-
 ---
 
 ## 5. warehouseDetail — 新增/编辑仓库表单

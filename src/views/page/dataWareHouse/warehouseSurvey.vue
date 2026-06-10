@@ -783,10 +783,8 @@ export default {
         .statistics-chart {
           width: 205px;
           flex-shrink: 0;
-        }
-        .statistics-chart > div {
-          float: left;
-          margin-right: 30px;
+          display: flex;
+          gap: 30px;
         }
         .chart-item .item-outside {
           width: 35px;
@@ -824,9 +822,8 @@ export default {
         border-top: 1px solid #E6EAEE;
         padding: 0px 55px;
         height: 240px;
-        & > div {
-          float: left;
-        }
+        display: flex;
+        flex-direction: row;
         .storage-box {
           width: 58%;
           margin-top: 60px;

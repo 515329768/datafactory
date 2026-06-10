@@ -34,12 +34,13 @@
 </template>
 
 <script>
+import { markRaw } from 'vue'
 import { Search as ElIconSearch } from '@element-plus/icons'
 export default {
   data() {
     return {
       inputVal: '',
-      ElIconSearch,
+      ElIconSearch: markRaw(ElIconSearch),
     }
   },
   name: 'simplesearch',

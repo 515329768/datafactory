@@ -131,18 +131,18 @@
                   <img :src="imgUrl + item.image" />
                 </div>
                 <div class="card-right" @click="textClickHandle(null, item)">
-                  <el-row class="cardContent">
-                    <el-col :span="24" class="cardSpan">
+                  <el-row>
+                    <el-col :span="24">
                       <div
                         v-if="item.status == 2"
                         class="connect-status connect-status-error"
                       ></div>
                     </el-col>
                   </el-row>
-                  <el-row class="cardContent">
+                  <el-row>
                     <el-col
                       :span="24"
-                      class="cardSpan card-span-heavy"
+                      class="card-span-heavy"
                       style="
                         margin-bottom: 14px;
                         margin-top: 25px;
@@ -151,10 +151,10 @@
                       >{{ item.label }}</el-col
                     >
                   </el-row>
-                  <el-row class="cardContent">
+                  <el-row>
                     <el-col
                       :span="24"
-                      class="cardSpan card-span-medium"
+                      class="card-span-medium"
                       style="color: #999"
                       >{{ item.centerName }}</el-col
                     >
@@ -1001,9 +1001,6 @@ export default {
     float: left;
     padding: 15px 15px;
     box-sizing: border-box;
-    /**
-      border: 1px solid #f5300d;
-    **/
     .search-div {
       display: flex;
       flex-direction: row;
@@ -1011,17 +1008,10 @@ export default {
       align-items: flex-start;
       height: 32px;
       padding-top: 0px;
-      /**
-      background-color: aqua;
-      **/
     }
     .card-div {
       font-size: 14px;
       height: calc(100% - 32px);
-      /**
-        border: 1px solid #134deb; 
-        background-color: #196be6;
-      **/
       overflow-y: auto;
       .card-left {
         width: 150px;
@@ -1143,14 +1133,6 @@ export default {
 }
 .warehouse-content
   > .content-left
-  .el-tree--highlight-current
-  .el-tree-node.is-current
-  > .el-tree-node__content {
-  color: #818590;
-  background-color: #f1f1fb;
-}
-.warehouse-content
-  > .content-right
   .el-tree--highlight-current
   .el-tree-node.is-current
   > .el-tree-node__content {

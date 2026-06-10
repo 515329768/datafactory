@@ -42,7 +42,7 @@
         ><el-icon><CirclePlus /></el-icon> 新增</el-button>
       </div>
     </div>
-    <div class="table-list">
+    <div>
       <baseTable
         :frontPagination="true"
         :isIndex="true"

@@ -292,3 +292,12 @@ el-dialog .detail-dialog (600px × 620px)
 | `warehouseDataRedis.vue` | ~2080 | Redis 数据列表 |
 | `warehouseDataRabbitmq.vue` | ~2440 | RabbitMQ 数据列表 |
 | `ResourceRegister.vue` | ~1350 | 资源注册 |
+
+---
+
+## 相关笔记
+
+- [[Frontend Patterns]] — 搜索栏/图标/form-create 等模式
+- [[UI Standards]] — 样式规范
+- [[Layout Framework]] — 主框架布局
+- [[Vue3 Completed Checklist]] — Vue 3 迁移记录

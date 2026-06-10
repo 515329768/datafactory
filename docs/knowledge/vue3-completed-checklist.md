@@ -187,4 +187,14 @@ export function getImageFromMap(path) {
 
 ---
 
+## 相关笔记
+
+- [[Frontend Patterns]] — 开发模式
+- [[UI Standards]] — 样式规范
+- [[Layout Framework]] — 主框架布局
+- [[Datawarehouse Module]] — 数据仓库模块
+- [[Vue2 Migration Checklist]] — 未修复遗留问题
+
+---
+
 最后更新：2026-06-04

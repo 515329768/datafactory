@@ -286,3 +286,11 @@ SCSS 写法（直接放页面 scoped 中）：
 - [Element Plus 中文文档](https://element-plus.org/zh-CN/)
 - [Vue 3 迁移指南](https://v3-migration.vuejs.org/zh/)
 - [form-create 文档](http://www.form-create.com/)
+
+---
+
+## 相关笔记
+
+- [[UI Standards]] — 样式规范
+- [[Layout Framework]] — 主框架布局
+- [[Datawarehouse Module]] — 数据仓库模块

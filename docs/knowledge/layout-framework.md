@@ -281,3 +281,11 @@ AppMain 背景色 `#F5F5F5`，内容区本身为白色容器，在其上方渲�
 **使用页面：**
 - `dataWareHouse/dataCenter.vue` — 数据中心管理（搜索 + 表格 + 弹框）
 - 后续同类 CRUD 管理页面推荐采用此模式
+
+---
+
+## 相关笔记
+
+- [[Frontend Patterns]] — 搜索栏/图标等模式
+- [[UI Standards]] — 样式规范
+- [[Datawarehouse Module]] — 数据仓库模块详解

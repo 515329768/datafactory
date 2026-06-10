@@ -247,5 +247,15 @@ props: {
 
 ---
 
+## 相关笔记
+
+- [[Frontend Patterns]] — 开发模式
+- [[UI Standards]] — 样式规范
+- [[Layout Framework]] — 主框架布局
+- [[Datawarehouse Module]] — 数据仓库模块
+- [[Vue3 Completed Checklist]] — Vue 3 已修复清单
+
+---
+
 *生成时间：2024-01-24*
 *生成方式：通过 grep 源码精确扫描*

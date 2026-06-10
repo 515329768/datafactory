@@ -317,3 +317,11 @@ src/styles/
 | `src/views/page/dataWareHouse/dataCenter.vue` | 搜索栏布局参考 |
 | `src/views/page/dataWareHouse/dataWarehouse.vue` | 树+列表布局 + 弹框参考 |
 | `src/views/page/dataWareHouse/warehouseDetail.vue` | 弹框 + form-create 表单参考 |
+
+---
+
+## 相关笔记
+
+- [[Frontend Patterns]] — 开发模式
+- [[Layout Framework]] — 主框架布局
+- [[Datawarehouse Module]] — 数据仓库模块

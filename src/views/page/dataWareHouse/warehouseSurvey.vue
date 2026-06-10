@@ -47,13 +47,9 @@
           <div class="info-row">
             <span class="info-label">连通状态</span>
             <div class="info-value connect-status-strip">
-              {{
-                formInfo.status === 0
-                  ? ''
-                  : formInfo.status === 1
-                  ? '正常'
-                  : '异常'
-              }}
+              <span class="status-text">{{
+                formInfo.status === 0 ? '\u00A0' : formInfo.status === 1 ? '正常' : '异常'
+              }}</span>
               <el-icon-loading v-if="formInfo.status === 0" class="status-icon" />
               <i v-if="formInfo.status === 1" class="status-icon status-dot-normal"></i>
               <i v-if="formInfo.status === 2" class="status-icon status-dot-abnormal"></i>
@@ -748,6 +744,10 @@ export default {
       display: flex;
       align-items: center;
       gap: 6px;
+      > .status-text {
+        display: inline-block;
+        min-width: 2.5em;
+      }
     }
     .status-icon {
       display: inline-block;

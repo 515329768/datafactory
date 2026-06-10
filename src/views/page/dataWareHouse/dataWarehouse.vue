@@ -972,7 +972,7 @@ export default {
     float: left;
     padding: 15px 5px;
     box-sizing: border-box;
-    border-right: 1px solid #ece9f0;
+    border-right: 1px solid #E6EAEE;
     .search-wrap {
       text-align: center;
       .search-input{
@@ -1091,7 +1091,8 @@ export default {
 
 .warehouse-box {
   height: calc(100% - 40px);
-   border: 1px solid #d9ddd9;
+   border: 1px solid #EDF0F3;
+  border-radius: 8px;
 }
 
 :deep(.warehouse-box .warehouse-box-card:hover){
@@ -1213,7 +1214,7 @@ export default {
 
   .el-dialog__footer {
     padding: 16px 24px;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid #F0F2F5;
   }
 }
 </style>

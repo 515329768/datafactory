@@ -218,6 +218,7 @@
 </template>
 
 <script>
+import { markRaw } from 'vue'
 import {
   Loading as ElIconLoading,
   CircleCheckFilled as ElIconStatusNormal,
@@ -270,8 +271,8 @@ export default {
       testLoading: false,
       linkTypeOptions: [],
       ftpModelOptions: [],
-      ElIconEdit,
-      ElIconRefresh,
+      ElIconEdit: markRaw(ElIconEdit),
+      ElIconRefresh: markRaw(ElIconRefresh),
     }
   },
   components: {

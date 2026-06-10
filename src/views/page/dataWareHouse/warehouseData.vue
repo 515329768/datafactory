@@ -94,7 +94,6 @@
           :filter-multiple="true"
           filter-placement="bottom-end"
         ></el-table-column>
-
         <el-table-column
           v-if="!isDataExchange"
           width="120"
@@ -215,24 +214,23 @@
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="justify-content: flex-end; margin: 10px 0"
+        style="justify-content: flex-end; margin: 5px 0"
         :current-page="currentPage"
         :page-size="pageSize"
         :page-sizes="pageSizes"
         :total="totalCount"
         layout="total, sizes,prev, pager, next, jumper"
       ></el-pagination>
+
       <el-dialog
         title="数据信息"
         v-model="detailDialogVisible"
-        :modal="true"
-        center
-        width="70vw"
-        class="custom-dialog"
+        class="detail-dialog"
+        :close-on-click-modal="false"
+        style="width: 900px"
         @close="closeDetailDialog"
       >
-        <div class="dialog-wrapper">
-          <div style="padding: 10px 0">
+          <div style="padding-top: 10px">
             <el-tabs v-model="tabShow">
               <el-tab-pane label="基本信息" name="info"></el-tab-pane>
               <el-tab-pane label="数据结构" name="structure"></el-tab-pane>
@@ -240,7 +238,7 @@
               <el-tab-pane label="分区信息" name="partition"></el-tab-pane>
             </el-tabs>
           </div>
-          <div class="dialog-content" v-loading="detailLoading">
+          <div v-loading="detailLoading">
             <div class="tab-info" v-show="tabShow == 'info'">
               <el-row>
                 <span class="info-label">数据表名：</span>
@@ -359,16 +357,14 @@
               ></baseTable>
             </div>
           </div>
-        </div>
       </el-dialog>
 
       <el-dialog
         title="数据资源注册"
         v-model="registerDialogVisible"
-        :modal="true"
-        center
-        width="700px"
-        class="custom-dialog"
+        class="detail-dialog"
+        :close-on-click-modal="false"
+        style="width: 700px"
         @close="closeRegisterDialog"
       >
         <el-radio-group v-model="registerRadio">
@@ -398,8 +394,8 @@
           </el-col>
         </el-radio-group>
         <template #footer><span class="dialog-footer">
-          <el-button @click="closeRegisterDialog">取 消</el-button>
-          <el-button type="primary" @click="confirmRegisterDialog"
+          <el-button size="small" @click="closeRegisterDialog">取 消</el-button>
+          <el-button size="small" type="primary" @click="confirmRegisterDialog"
             >确 定</el-button
           >
         </span></template>
@@ -1443,59 +1439,15 @@ export default {
   }
   .content-div {
     position: relative;
+    height: 100%;
     .el-table--border {
       border-bottom: 1px solid #dcdfe6;
     }
     .detail-wrapper {
       height: 100%;
     }
-    .dialog-content {
-      width: 100%;
-      padding: 0px 20px;
-      height: calc(100% - 21px);
-      overflow-y: auto;
-      .tab-info {
-        padding: 20px;
-      }
-      .el-row {
-        margin: 12px 0px;
-        span {
-          display: table-cell;
-        }
-      }
-      .info-label {
-        width: 170px;
-        text-align: right;
-        font-weight: 700;
-      }
-      .el-table--border {
-        border-bottom: 1px solid #dcdfe6;
-      }
-
-      .search-input-div {
-        padding-top: 8px;
-        margin-bottom: 8px;
-        .el-input {
-          vertical-align: top;
-        }
-        :deep(.el-input input){
-          border-top-right-radius: 0;
-          border-bottom-right-radius: 0;
-        }
-        .iconBtn {
-          width: 46px;
-          border-top-left-radius: 0;
-          border-bottom-left-radius: 0;
-          padding: 5px 12px;
-          :deep(.el-icon-search:before){
-            font-size: 20px;
-          }
-        }
-      }
-    }
   }
 }
-// }
 </style>
 
 <style lang="scss">
@@ -1561,17 +1513,6 @@ export default {
   height: 12px;
 }
 
-.custom-dialog .el-dialog__body {
-  padding: 10px 25px 30px !important;
-}
-
-.custom-dialog .el-dialog__header {
-  text-align: left;
-}
-
-.dialog-wrapper {
-  height: 500px;
-}
 
 .pt-btn {
   position: absolute;

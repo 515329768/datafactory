@@ -181,20 +181,20 @@
         </el-table-column>
         <el-table-column label="操作" width="110" align="center">
           <template #default="scope">
-            <el-icon
+            <el-icon-view
               v-if="!isDataExchange"
-              :class="{ 'my-middle': true, 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd }"
+              :class="['my-middle', { 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
               title="数据探查"
               @click="detect(scope.row)"
-            ><el-icon-view /></el-icon>
+            />
 
-            <el-icon
+            <el-icon-edit-outline
               v-if="isLocal == 2 && !isDataExchange"
-              :class="{ 'my-middle': true, 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd }"
+              :class="['my-middle', { 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
               title="资源注册"
               style="margin-left: 10px"
               @click="openRegister(scope.row)"
-            ><el-icon-edit-outline /></el-icon>
+            />
 
             <!--            <i
                 :class="['el-icon-refresh-right', { 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery }]"

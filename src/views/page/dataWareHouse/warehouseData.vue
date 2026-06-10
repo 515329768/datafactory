@@ -417,7 +417,8 @@
           @close="closeRefreshSettingDialog"
           v-model="refreshSettingDialogVisible"
           :close-on-click-modal="false"
-          class="sync-setting-dialog"
+          class="detail-dialog"
+          style="width: 520px"
         >
           <el-form
             ref="refreshSetting"
@@ -1519,13 +1520,14 @@ export default {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   height: calc(100% - 90px);
   overflow: hidden;
-  .detail-dialog {
-    height: 100%;
-  }
 }
 .warehouse-data .content-div .sure-dialog .el-dialog .el-dialog__footer {
   text-align: center;
 }
+.detail-dialog {
+  padding: 0;
+}
+
 .warehouse-data .dialog-fade-enter-active .el-dialog.detail-dialog {
   animation: anim-open 0.3s;
 }
@@ -1585,8 +1587,4 @@ export default {
   bottom: 20px;
 }
 
-.sync-setting-dialog {
-  width: 520px;
-  margin: 0 auto;
-}
 </style>

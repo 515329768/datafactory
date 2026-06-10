@@ -155,61 +155,129 @@ Layout/index.vue                           ← 顶层容器
   Topbar 调整布局
 ```
 
-### 内容区双栏布局（content-left-inner + content-right-inner）
+## 内容区布局模板
+
+AppMain 背景色 `#F5F5F5`，内容区本身为白色容器，在其上方渲染。项目有两套内容区布局模板。
+
+---
+
+### 模板 A：双栏布局（左侧树 + 右侧内容）— dataWarehouse 模式
 
 ```
-┌──────────────┬──────────────────────────────────────────────────┐
-│  content-left│  content-right                                    │
-│  （padding:6）│  （padding:6）                                     │
-│  ┌───────────┐│  ┌──────────────────────────────────────────────┐│
-│  │ left-inner││  │ right-inner（#fff 白底，border-radius:6）      ││
-│  │ #fff      ││  │  ┌──────────────────────────────────────────┐││
-│  │ border-r:6││  │  │  hand-box                                │││
-│  │ padding-t ││  │  │  search-groups + btn-groups              │││
-│  │ :15       ││  │  ├──────────────────────────────────────────┤││
-│  │           ││  │  │  卡片列表 / 表格 / 详情                    │││
-│  │ <el-tree> ││  │  │  padding: 15px 20px                      │││
-│  │           ││  │  └──────────────────────────────────────────┘││
-│  └───────────┘│  └──────────────────────────────────────────────┘│
-│  border-right │                                                    │
-│  1px #ece9f0  │                                                    │
-└──────────────┴──────────────────────────────────────────────────┘
-           ↑ AppMain 底色 #F5F5F5 透出在 6px padding 间隙中 ↑
+┌──────────────────┬──────────────────────────────────────────┐
+│ .content-left    │ .content-right                            │
+│ w:230px          │ w:calc(100%-230px) [global index.scss]   │
+│ padding:15px 5px │ padding:15px 15px [scoped overrides]     │
+│ border-right:    │ ┌──────────────────────────────────────┐ │
+│   1px #ece9f0    │ │ .search-div (flex, space-between)    │ │
+│ ┌──────────────┐ │ │   search-groups + btn-groups        │ │
+│ │ .search-wrap │ │ ├──────────────────────────────────────┤ │
+│ ├──────────────┤ │ │ .card-div / .list-div / <Warehouse> │ │
+│ │ <el-tree>    │ │ │   height:calc(100% - 32px)          │ │
+│ │              │ │ └──────────────────────────────────────┘ │
+│ └──────────────┘ │ .content-right > div {                   │
+└──────────────────┤   height:100%; overflow-y:auto }         │
+                   └──────────────────────────────────────────┘
+       ↑ .warehouse-content (display:flex, flex-direction:row, bg:#fff) ↑
 ```
 
-| 区域 | 宽度 | 背景 | 内距/辅助 | 定义位置 |
-|------|------|------|-----------|----------|
-| `AppMain` | 100% | `#F5F5F5` | — | `AppMain.vue` |
-| `.content-left` | 230px | 透明（继承 AppMain） | `padding: 6px`，`border-right: 1px #ece9f0` | 页面 scoped |
-| `.content-left-inner` | 100% | `#fff` | `border-radius: 6px`，`padding-top: 15px` | 页面 scoped |
-| `.content-right` | `calc(100% - 230px)` | 透明（继承 AppMain） | `padding: 6px`，全局 `index.scss` 锁 width/overflow | `index.scss` + 页面 scoped |
-| `.content-right-inner` | 100% | `#fff` | `border-radius: 6px`，`padding: 15px 20px`，`box-sizing: border-box` | 页面 scoped |
+| 区域 | 宽度 | 背景 | 关键样式 | 定义位置 |
+|------|------|------|----------|----------|
+| `.warehouse-content` | 100% | `#fff` | `display: flex; flex-direction: row` | 页面 scoped |
+| `.content-left` | 230px | `#fff`（继承父容器） | `padding: 15px 5px; border-right: 1px solid #ece9f0` | 页面 scoped |
+| `.search-wrap` | 100% | 透明 | `text-align: center; input { width: 90% }` | 页面 scoped |
+| `.content-right` | `calc(100% - 230px)` | 继承父容器 | `padding: 15px 15px; box-sizing: border-box` | 页面 scoped + `index.scss` 全局宽度 |
+| `.search-div` | 100% | 透明 | `display: flex; justify-content: space-between; height: 32px` | 页面 scoped |
+| `.card-div` / `.list-div` | 100% | 透明 | `height: calc(100% - 32px); overflow-y: auto` | 页面 scoped |
+| `.pagination` | — | 透明 | `height: 32px; margin-top: 6px` | 页面 scoped |
 
-**适用场景：** 左侧树导航 + 右侧列表/详情的页面。
-
-**设计原则：** 三层背景形成视觉层次—— `AppMain #F5F5F5` → `content-left/right` 透明的 6px 间隙透出底色 → `-inner` 白色圆角卡片 `#fff`。`.content-right` 的 `width`、`overflow` 由全局样式（`index.scss`）锁定，页面 scoped 仅追加 `padding`、`box-sizing`；`background-color` 不应在三层中重复定义。
+**注意事项：**
+- 全局 `src/styles/index.scss` 定义 `.content-right { width: calc(100% - 230px); overflow: auto; padding: 0 10px; background-color: #fff }`，页面 scoped 中的 `padding: 15px 15px` 会覆盖（Vue 3 scoped 优先级更高）。
+- 搜索栏使用 `.search-div`（flex 自定），而非全局 `.hand-box` 工具类。
+- `.content-right > div` 锁定 `height: 100%; overflow-y: auto` 确保滚动容器。
 
 **标准页面模板：**
 ```html
 <div class="warehouse-content">
   <div class="content-left">
-    <div class="content-left-inner">
-      <div class="search-wrap">…</div>
-      <el-tree … />
+    <div class="search-wrap">
+      <el-input v-model="filterText" placeholder="搜索" size="small" class="search-input" />
     </div>
+    <el-tree class="filter-tree" :data="treeData" :props="defaultProps" @node-click="handleNodeClick" />
   </div>
   <div class="content-right">
-    <div class="content-right-inner">
-      <div class="hand-box">…</div>
-      <div class="card-div">…</div>
+    <div class="search-div">
+      <div class="search-groups">
+        <el-input v-model="queryKey" placeholder="名称" size="small" />…
+        <el-button plain size="small" @click="handleSearch">搜索</el-button>
+      </div>
+      <div class="btn-groups">
+        <el-button plain size="small" @click="handleAdd">新增</el-button>
+      </div>
+    </div>
+    <div class="card-div">
+      <el-card v-for="item in listData">…</el-card>
     </div>
   </div>
 </div>
 ```
 
 **使用页面：**
-- `dataWareHouse/datawarehouse.vue` — 数据仓库树 + 卡片/表格视图
-- `dataWareHouse/warehouseData*.vue` — 数据列表详情
-- `dataStandardManager/synlteElementManage/index.vue` — 同步元素管理
-- `dataStandardManager/resourceTagManage/index.vue` — 资源标签管理
-- `dataGovernance/` 下多个监控页面
+- `dataWareHouse/dataWarehouse.vue` — 数据仓库树 + 卡片/表格视图
+- `dataWareHouse/warehouseData.vue` — 数据列表
+- `dataWareHouse/warehouseDataFtp.vue` — FTP 数据列表
+- `dataWareHouse/warehouseDataKafka.vue` — Kafka 数据列表
+- `dataWareHouse/warehouseDataRabbitmq.vue` — RabbitMQ 数据列表
+- `dataWareHouse/warehouseDataRedis.vue` — Redis 数据列表
+
+---
+
+### 模板 B：单栏全宽布局（搜索栏 + 表格）— dataCenter 模式
+
+```
+┌──────────────────────────────────────────────────────────┐
+│ .content-container (padding:15px, bg:#fff, w/h:100%)      │
+│ ┌──────────────────────────────────────────────────────┐ │
+│ │ .hand-box (global: flex, space-between, align-center) │ │
+│ │   .search-groups (global: flex row)                  │ │
+│ │   .btn-groups                                        │ │
+│ ├──────────────────────────────────────────────────────┤ │
+│ │ .table-list (或 .my-table、baseTable)                  │ │
+│ └──────────────────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────┘
+```
+
+| 区域 | 背景 | 关键样式 | 定义位置 |
+|------|------|----------|----------|
+| `.content-container` | `#fff` | `padding: 15px; width: 100%; height: 100%` | 页面 scoped |
+| `.hand-box` | 透明 | 全局：`display: flex; justify-content: space-between; align-items: center` | `src/styles/index.scss` |
+| `.search-groups` | 透明 | 全局：`display: flex; & > div { margin-right: 10px }` | `src/styles/index.scss` |
+| `.btn-groups` | 透明 | 页面 scoped 中自定义按钮样式 | 页面 scoped |
+
+**注意事项：**
+- `.hand-box` 和 `.search-groups` 是全局工具类（`src/styles/index.scss`），页面**不应重定义**它们的 display/flex 属性。
+- 搜索按钮用 `plain` 不带动画图标（`:icon="ElIconSearch"`），需 `markRaw` 注册。
+- 这是 CRUD 管理列表页的标准模式，没有左侧导航。
+
+**标准页面模板：**
+```html
+<div class="content-container">
+  <div class="hand-box mb-m">
+    <div class="search-groups">
+      <el-input v-model="searchForm.name" placeholder="名称" size="small" style="width: 180px" />
+      <el-date-picker style="width: 356px" v-model="searchForm.time" type="datetimerange" size="small" />
+      <el-button plain :icon="ElIconSearch" size="small" @click="handleSearch">搜索</el-button>
+    </div>
+    <div class="btn-groups">
+      <el-button plain size="small" @click="handleAdd">新增</el-button>
+    </div>
+  </div>
+  <div class="table-list">
+    <baseTable :columns="columns" :data="tableList" />
+  </div>
+</div>
+```
+
+**使用页面：**
+- `dataWareHouse/dataCenter.vue` — 数据中心管理（搜索 + 表格 + 弹框）
+- 后续同类 CRUD 管理页面推荐采用此模式

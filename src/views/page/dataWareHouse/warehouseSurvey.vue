@@ -238,6 +238,7 @@ import {
 import { desDecode } from '@/plugins/crypopjs'
 
 export default {
+  emits: ['getProjects', 'editDataResource', 'refreshResourceTree', 'refreshIsLocal'],
   data() {
     return {
       formInfo: {

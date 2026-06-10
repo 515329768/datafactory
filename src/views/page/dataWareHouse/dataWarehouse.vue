@@ -135,6 +135,7 @@
               <div class="card-label">{{ item.label }}</div>
               <div class="card-center">{{ item.centerName }}</div>
             </el-card>
+          </div>
           <div class="pagination">
             <el-pagination
               @size-change="handleSizeChange"
@@ -981,9 +982,12 @@ export default {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      padding-bottom: 12px;
+      padding-bottom: 0;
+      height: calc(100% - 38px);
+      overflow-y: auto;
     }
     .warehouse-box-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;

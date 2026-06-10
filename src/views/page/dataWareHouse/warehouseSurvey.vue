@@ -69,20 +69,21 @@
             </span>
           </el-row>
 
-          <el-row
+          <template
             v-for="(item, index) of formCreateRule"
             :key="item?.field ?? index"
-            v-if="item && !item.hidden"
           >
-            <el-col class="info-label">{{ item.title }}：</el-col>
-            <el-col :span="15" class="info-value">{{
-              connectInfo[item.field] &&
-              (item.field.toLowerCase().indexOf('password') != -1 ||
-                item.field.toLowerCase().indexOf('accesskey') != -1)
-                ? connectInfo[item.field].replace(new RegExp('\.', 'g'), '•')
-                : connectInfo[item.field]
-            }}</el-col>
-          </el-row>
+            <el-row v-if="item && !item.hidden">
+              <el-col class="info-label">{{ item.title }}：</el-col>
+              <el-col :span="15" class="info-value">{{
+                connectInfo[item.field] &&
+                (item.field.toLowerCase().indexOf('password') != -1 ||
+                  item.field.toLowerCase().indexOf('accesskey') != -1)
+                  ? connectInfo[item.field].replace(new RegExp('\.', 'g'), '•')
+                  : connectInfo[item.field]
+              }}</el-col>
+            </el-row>
+          </template>
 
           <el-row
             ><span class="info-label">仓库描述：</span

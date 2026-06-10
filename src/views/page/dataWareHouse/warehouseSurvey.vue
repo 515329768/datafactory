@@ -54,9 +54,9 @@
                   ? '正常'
                   : '异常'
               }}
-              <el-icon class="connect-status"><el-icon-loading /></el-icon>
-              <i class="connect-status el-icon-status-normal"></i>
-              <i class="connect-status el-icon-status-abnormal"></i>
+              <el-icon-loading v-if="formInfo.status === 0" class="connect-status" />
+              <i v-if="formInfo.status === 1" class="connect-status el-icon-status-normal"></i>
+              <i v-if="formInfo.status === 2" class="connect-status el-icon-status-abnormal"></i>
               <el-button
                 class="customBtn"
                 size="small"
@@ -206,10 +206,8 @@
             <div class="water-ball-box">
               <div class="water-ball" id="water-ball"></div>
             </div>
-            <div class="clearfix"></div>
           </div>
         </div>
-        <div class="clearfix"></div>
       </div>
     </div>
   </div>
@@ -218,8 +216,6 @@
 <script>
 import {
   Loading as ElIconLoading,
-  CircleCheckFilled as ElIconStatusNormal,
-  WarningFilled as ElIconStatusAbnormal,
 } from '@element-plus/icons'
 import SimpleButton from '@/components/commons/simplebutton'
 import { NumberMul } from '@/utils/index'
@@ -271,9 +267,6 @@ export default {
   },
   components: {
     'simple-button': SimpleButton,
-    ElIconLoading,
-    ElIconStatusNormal,
-    ElIconStatusAbnormal,
   },
   name: 'warehouseSurvey',
   props: {
@@ -709,15 +702,9 @@ export default {
 .warehouse-survey {
   width: 100%;
   height: 100%;
-  /*padding: 0px 20px;*/
   .tab-div {
-    /*margin: 20px 0px;*/
     text-align: right;
     padding: 0px 18px;
-  }
-  .handle-btn {
-    border: 1px solid $mainColor;
-    margin-right: 10px;
   }
   .info-wrapper {
     width: 100%;
@@ -732,7 +719,7 @@ export default {
     .info-left {
       width: 40%;
       padding: 0px 36px;
-      border-right: 1px solid #dcdef3;
+      border-right: 1px solid #E6EAEE;
       .info-value {
         display: inline-block;
         width: calc(100% - 120px);
@@ -815,7 +802,7 @@ export default {
         }
       }
       .info-box {
-        border-top: 1px solid #dcdef3;
+        border-top: 1px solid #E6EAEE;
         padding: 0px 55px;
         height: 240px;
         & > div {
@@ -861,8 +848,9 @@ export default {
       margin-left: 15px;
     }
   }
-  .info-div > div {
-    float: left;
+  .info-div {
+    display: flex;
+    flex-direction: row;
   }
 }
 </style>

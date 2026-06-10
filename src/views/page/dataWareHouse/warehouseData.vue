@@ -215,7 +215,7 @@
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="text-align: right; margin: 10px 0 0 0"
+        style="justify-content: flex-end; margin: 10px 0"
         :current-page="currentPage"
         :page-size="pageSize"
         :page-sizes="pageSizes"
@@ -1416,8 +1416,7 @@ export default {
   height: 100%;
   padding: 0px 18px;
   .search-div {
-    height: 50px;
-    background-color: #fff;
+    height: 42px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -1444,17 +1443,9 @@ export default {
   }
   .content-div {
     position: relative;
-    background-color: #fff;
-    margin-top: 10px;
-    padding: 5px 5px 0px 5px;
     .el-table--border {
       border-bottom: 1px solid #dcdfe6;
     }
-    // .detail-div {
-    //   position: absolute;
-    //   top: 0;
-    //   right: 0;
-    //   width: 700px;
     .detail-wrapper {
       height: 100%;
     }

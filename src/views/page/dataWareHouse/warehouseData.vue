@@ -264,8 +264,7 @@
                   >{{ detailInfo.storeCycle }}天</span
                 >
               </div>
-              <div class="info-row">
-                <span class="info-label">是否分区表</span>
+              <div class="info-row full-row">
                 <span class="info-value">{{
                   detailInfo.isPartitioned === 2 ? '是' : '否'
                 }}</span>
@@ -311,8 +310,8 @@
                   <template #prefix><el-icon><Search /></el-icon></template>
                 </el-input>
                 <el-button
-                  class="iconBtn"
-                  type="primary"
+                  class="search-btn"
+                  plain
                   size="small"
                   @click="queryStructure"
                 ><el-icon><Search /></el-icon></el-button>
@@ -1448,28 +1447,33 @@ export default {
   }
   .detail-dialog {
     .tabs-header {
-      padding: 12px 20px 0;
+      padding: 4px 12px 0;
     }
     .tab-content {
-      padding: 0 20px 20px;
-      height: 500px;
+      padding: 0 12px 12px;
+      height: 460px;
       overflow-y: auto;
     }
     .tab-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 40px;
+      row-gap: 12px;
+      padding: 4px 4px 0;
       .info-row {
         display: flex;
         align-items: baseline;
-        margin-bottom: 14px;
-        min-height: 24px;
+        min-height: 22px;
+      }
+      .info-row.full-row {
+        grid-column: 1 / -1;
       }
       .info-label {
         flex-shrink: 0;
-        width: 120px;
+        width: 108px;
         color: #909399;
         font-size: 13px;
-        &::after {
-          content: '：';
-        }
+        &::after { content: '：'; }
       }
       .info-value {
         flex: 1;
@@ -1483,10 +1487,10 @@ export default {
       height: 100%;
       display: flex;
       flex-direction: column;
-      > .el-table,
-      > .base-table {
-        flex: 1;
-        min-height: 0;
+      .el-table,
+      .base-table :deep(.el-table) {
+        border: 1px solid #E6EAEE;
+        border-radius: 4px;
       }
     }
     .panel-search {
@@ -1494,11 +1498,23 @@ export default {
       align-items: center;
       gap: 0;
       margin-bottom: 10px;
+      .el-input {
+        width: 220px;
+        .el-input__wrapper {
+          border-top-right-radius: 0;
+          border-bottom-right-radius: 0;
+        }
+      }
+      .search-btn {
+        height: 32px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
     }
     .panel-footer {
       display: flex;
       justify-content: flex-end;
-      padding-top: 10px;
+      padding-top: 8px;
     }
   }
 }

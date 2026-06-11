@@ -270,14 +270,14 @@
         >
         <el-button
           size="small"
-          type="primary"
+          plain
           @click="lastStep()"
           v-if="!stepOne && title == '新增仓库'"
           >上一步</el-button
         >
         <el-button
           size="small"
-          type="primary"
+          plain
           @click="testConnect()"
           v-if="!stepOne"
           :icon="testIcon"

@@ -1,0 +1,64 @@
+// 页面/区块标题 · 从 index.scss 提取 + 追加新命名
+// 备份见 src/styles/legacy/index.scss
+// 新命名：.page-title（原 .header-title），.page-section-title（原 .modelTitle）
+// 旧名保留为别名，过渡期后移除
+
+// 区块标题（弹框内/列表内小标题）
+.modelTitle,
+.page-section-title {
+    font-size: 16px;
+    color: #333;
+    border-left: 4px solid $mainColor;
+    padding-left: 10px;
+    margin-bottom: 5px;
+    display: inline-block;
+}
+
+// 页面标题（带下划线 + 左侧竖条）
+.header-title,
+.page-title {
+    height: 44px;
+    line-height: 24px;
+    color: #141736;
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #eeeded;
+    padding: 10px 0px;
+    margin-bottom: 20px;
+
+    &::before {
+        content: '';
+        width: 2px;
+        height: 24px;
+        background-color: #00c2de;
+        display: inline-block;
+        vertical-align: middle;
+        margin: 0 20px 0px 0px;
+    }
+}
+
+// 树节点标题（表格 header-cell 类名，用于 el-table :header-cell-class-name）
+.SJXTitleClass,
+.cell-header {
+    background-color: #edf4f7 !important;
+    font-weight: bold;
+    font-size: 12px;
+    border-bottom: 1px solid #d0d3d9 !important;
+    border-right: 0px solid #d0d3d9 !important;
+}
+
+// 树节点数据（表格 cell 类名，用于 el-table :cell-class-name）
+.SJXCellClass,
+.cell-data {
+    border-bottom: 1px solid #d0d3d9 !important;
+    border-right: 0px solid #d0d3d9 !important;
+    height: 30px;
+    color: #606266;
+    font-size: 12px;
+}
+
+// 表头单元格高度（用于 el-table :header-cell-style）
+.headerCellStyle {
+    height: 38px;
+    padding: 0px 0;
+}

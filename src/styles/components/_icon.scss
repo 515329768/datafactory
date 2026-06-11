@@ -1,0 +1,22 @@
+// 操作图标 · 从 index.scss 提取 + 追加新命名
+// 备份见 src/styles/legacy/index.scss
+// 新命名：.icon-op（原 .my-icon）
+// 旧名保留为别名，过渡期后移除
+
+.my-icon,
+.icon-op {
+    display: inline-block;
+    vertical-align: middle;
+    font-size: 14px;
+    margin-top: -3px;
+    cursor: pointer;
+
+    &:hover {
+        color: $mainColor;
+    }
+
+    &+ .my-icon,
+    &+ .icon-op {
+        margin-left: 8px;
+    }
+}

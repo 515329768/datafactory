@@ -1,0 +1,55 @@
+// 布局工具类 · 从 index.scss 提取
+// 备份见 src/styles/legacy/index.scss
+
+.search-div-con {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.search-groups {
+  display: flex;
+
+  & > div {
+    margin-right: 10px;
+  }
+}
+
+.hand-box {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clearfix {
+    &:after {
+        visibility: hidden;
+        display: block;
+        font-size: 0;
+        content: " ";
+        clear: both;
+        height: 0;
+    }
+}
+
+.app-container {
+    padding: 20px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.cursor-not-allow {
+    cursor: not-allowed !important;
+    color: rgba(89, 89, 89, 0.3) !important;
+}
+
+.cursor-pointer {
+    cursor: pointer !important;
+}

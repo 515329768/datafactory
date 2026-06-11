@@ -125,7 +125,7 @@
               size="small"
               @click="query"
             >
-              <el-icon><Search /></el-icon>
+              <el-icon><Search /></el-icon>搜索
             </el-button>
           </div>
           <div class="serial-div" v-if="currentRow.serialFormat">
@@ -625,7 +625,7 @@
                     size="small"
                     @click="queryStructure"
                   >
-                    <el-icon><Search /></el-icon>
+                    <el-icon><Search /></el-icon>搜索
                   </el-button>
                 </div>
                 <div class="operate-div" v-if="!detailReadOnly">

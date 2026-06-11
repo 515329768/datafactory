@@ -20,7 +20,7 @@
               plain
               size="small"
               @click="query"
-            ><el-icon><Search /></el-icon></el-button>
+            ><el-icon><Search /></el-icon>搜索</el-button>
           </div>
           <div class="operate-div">
             <el-button
@@ -419,7 +419,7 @@
                     plain
                     size="small"
                     @click="queryStructure"
-                  ><el-icon><Search /></el-icon></el-button>
+                  ><el-icon><Search /></el-icon>搜索</el-button>
                 </div>
                 <div class="operate-div">
                   <el-button

@@ -298,8 +298,8 @@
                 <span class="info-value">{{ detailInfo.lastDMLTime }}</span>
               </div>
             </div>
-            <div class="tab-structure" v-show="tabShow == 'structure'">
-              <div class="search-input-div">
+            <div class="tab-panel" v-show="tabShow == 'structure'">
+              <div class="panel-search">
                 <el-input
                   size="small"
                   placeholder="模糊搜索(字段名称)"
@@ -332,7 +332,7 @@
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
               ></baseTable>
             </div>
-            <div class="tab-data" v-show="tabShow == 'sample'">
+            <div class="tab-panel" v-show="tabShow == 'sample'">
               <baseTable
                 :frontPagination="true"
                 :columns="sampleColumns"
@@ -341,11 +341,11 @@
                 :height="detailTableHeight"
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
               ></baseTable>
-              <el-button @click="exportSampleData" v-if="sampleData.length > 0"
-                >导出</el-button
-              >
+              <div class="panel-footer" v-if="sampleData.length > 0">
+                <el-button size="small" @click="exportSampleData">导出</el-button>
+              </div>
             </div>
-            <div class="tab-partition" v-show="tabShow == 'partition'">
+            <div class="tab-panel" v-show="tabShow == 'partition'">
               <baseTable
                 :frontPagination="true"
                 :isIndex="true"
@@ -1452,7 +1452,7 @@ export default {
     }
     .tab-content {
       padding: 0 20px 20px;
-      height: 480px;
+      height: 500px;
       overflow-y: auto;
     }
     .tab-info {
@@ -1478,6 +1478,27 @@ export default {
         font-size: 13px;
         word-break: break-word;
       }
+    }
+    .tab-panel {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      > .el-table,
+      > .base-table {
+        flex: 1;
+        min-height: 0;
+      }
+    }
+    .panel-search {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 10px;
+    }
+    .panel-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding-top: 10px;
     }
   }
 }

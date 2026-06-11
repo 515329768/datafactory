@@ -1,6 +1,13 @@
 <template>
   <div class="warehouse-info">
     <div class="tab-div" :class="isSurvey ? 'tab-div-mg20' : 'tab-div-mg10'">
+      <el-link
+        plain
+        class="back-btn"
+        size="small"
+        @click="backCard"
+        ><el-icon><Back /></el-icon>返回</el-link
+      >
       <el-button
         class="tab-btn"
         :class="isSurvey ? 'tab-btn-active' : ''"
@@ -14,12 +21,6 @@
         size="small"
         @click="isSurvey = false"
         >数据列表</el-button
-      >
-      <el-button
-        plain
-        size="small"
-        @click="backCard"
-        ><el-icon><Back /></el-icon>返回</el-button
       >
     </div>
     <div class="info-div">
@@ -211,7 +212,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import 'src/styles/index.scss';
 .warehouse-info {
   width: 100%;
   height: 100%;
@@ -220,8 +220,8 @@ export default {
     border-bottom: 1px solid #ddd;
     position: relative;
     .tab-btn {
-      width: 100px;
-      margin-left: 0px;
+      width: 70px;
+      margin-left: 20px;
       padding: 14px 0px;
       border: none !important;
       border-radius: 0 !important;
@@ -234,9 +234,23 @@ export default {
       background-color: transparent !important;
     }
     .back-btn {
-      position: absolute;
-      right: 10px;
-      top: 5px;
+      margin-right: 32px;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+
+      .el-icon {
+        margin-right: 4px;
+        font-size: 15px;
+        transition: transform 0.2s;
+      }
+
+      &:hover {
+        color: $mainColor;
+        border-color: $mainColor;
+        .el-icon {
+          transform: translateX(-2px);
+        }
+      }
     }
   }
   .tab-div-mg10 {

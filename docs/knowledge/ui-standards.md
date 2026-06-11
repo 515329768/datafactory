@@ -90,6 +90,46 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 禁用态已全局覆盖：`opacity: 0.3`（操作栏图标）→ 见 `items/el-button.scss`。
 
+### 按钮选型决策表（按场景）
+
+| 场景 | type | size | 图标方式 | 示例 |
+|------|------|------|---------|------|
+| 弹框主操作（保存/确定/提交） | `primary` | `small` | 无 | `<el-button type="primary" size="small">保 存</el-button>` |
+| 弹框次操作（取消/上一步/关闭） | 无 | `small` | 无 | `<el-button size="small">取 消</el-button>` |
+| 弹框辅助操作（测试连接/验证） | `plain` | `small` | `:icon` prop | `<el-button plain size="small" :icon="iconVar">测试</el-button>` |
+| 搜索栏查询按钮 | `plain` | `small` | `<el-icon>` 内嵌 | `<el-button plain size="small"><el-icon><Search /></el-icon>搜索</el-button>` |
+| 搜索栏重置按钮 | 无 | `small` | 无 | `<el-button size="small">重置</el-button>` |
+| 模块操作栏（新增/导出/批量） | `plain` | `small` | `<el-icon>` 内嵌 | `<el-button plain size="small"><el-icon><CirclePlus /></el-icon>新增</el-button>` |
+| 表格行操作（编辑/删除/查看） | — | — | `<el-icon class="icon-op">` | `<el-icon class="icon-op"><Edit /></el-icon>` |
+| 表格内文字按钮（详情/跳转） | `text` | `small` | `<el-icon>` 内嵌 | `<el-button text size="small"><el-icon><View /></el-icon>详情</el-button>` |
+| 危险操作（删除确认） | `danger` | `small` | 无 | `<el-button type="danger" size="small">删除</el-button>` |
+
+### 按钮视觉特征速查
+
+| 属性 | `primary` | `plain` | 默认（无 type） | `text` | `danger` |
+|------|-----------|---------|----------------|--------|----------|
+| 背景色 | `#00c2de` | `#fff` | `#fff` | 透明 | `#FF5959` |
+| 边框色 | `#00c2de` | `#ccc` | `#dcdfe6` | 无 | `#FF5959` |
+| 字色 | `#fff` | `#606266` | `#606266` | `#606266` | `#fff` |
+| Hover | 背景→`#32cde4` | 边框/字→`#06c3df` | 边框/字→`#06c3df` | 字→`#00c2de` | 背景→`#f58989` |
+| 尺寸 | 高32px / 最小宽84px | 同左 | 同左 | 无最小宽 | 同左 |
+
+### 图标使用规范
+
+| 方式 | 场景 | 语法 |
+|------|------|------|
+| `<el-icon>` 内嵌 | **静态图标**（99% 场景） | `<el-button plain size="small"><el-icon><Search /></el-icon>搜索</el-button>` |
+| `:icon` prop + `markRaw` | **运行时切换**（如 loading 态） | `<el-button :icon="iconVar">测试</el-button>` + `data() { iconVar: null }` |
+| `<el-icon class="icon-op">` | 表格操作列（纯图标无文字） | `<el-icon class="icon-op"><Edit /></el-icon>` |
+
+### 核心约束
+
+- **每个弹框 footer 最多一个 `type="primary"` 按钮**（主操作），其余用 `plain` 或无 type
+- 取消/上一步/测试/重置 都不是主操作，禁止使用 `primary`
+- 搜索栏查询按钮统一用 `plain`，禁止 `primary`
+- `size="small"` 是项目中所有按钮的默认规格，不使用 large/default 尺寸
+- 禁止页面 scoped 覆盖按钮的背景色/边框色/字色（依赖全局 `items/el-button.scss`）
+
 ---
 
 ## 3. 弹框（`src/styles/items/el-dialog.scss`）

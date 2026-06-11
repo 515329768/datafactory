@@ -54,12 +54,14 @@
       <el-form-item>
         <el-button
           class="ml-10"
-          type="primary"
+          plain
+          size="small"
           @click="searchForm('search')"
           ><el-icon><Search /></el-icon>查询</el-button
         >
         <el-button
           class="ml-10"
+          size="small"
           @click="searchForm('reset')"
           ><el-icon><Refresh /></el-icon>重置</el-button
         >

@@ -785,8 +785,8 @@
         </el-row>
       </el-form>
       <template #footer><span class="dialog-footer">
-        <el-button @click="closeSaveTemplate">取 消</el-button>
-        <el-button type="primary" @click="saveTemplate('saveTemplateForm')"
+        <el-button size="small" @click="closeSaveTemplate">取 消</el-button>
+        <el-button size="small" type="primary" @click="saveTemplate('saveTemplateForm')"
           >确 定</el-button
         >
       </span></template>
@@ -829,8 +829,9 @@
         </el-form-item>
       </el-form>
       <template #footer><span class="dialog-footer">
-        <el-button @click="closeQuoteTemplate">取 消</el-button>
+        <el-button size="small" @click="closeQuoteTemplate">取 消</el-button>
         <el-button
+          size="small"
           type="primary"
           @click="quoteTemplate(quoteTemplateForm.templateName)"
           >确 定</el-button

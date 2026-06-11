@@ -121,8 +121,7 @@
               <template #prefix><el-icon><Search /></el-icon></template>
             </el-input>
             <el-button
-              class="iconBtn"
-              type="primary"
+              plain
               size="small"
               @click="query"
             >
@@ -622,8 +621,7 @@
                     <template #prefix><el-icon><Search /></el-icon></template>
                   </el-input>
                   <el-button
-                    class="iconBtn"
-                    type="primary"
+                    plain
                     size="small"
                     @click="queryStructure"
                   >
@@ -844,14 +842,14 @@
             <el-button size="small" @click="closeNewData()">取 消</el-button>
             <el-button
               size="small"
-              type="primary"
+              plain
               @click="lastStep()"
               v-if="stepShow != 'stepOne'"
               >上一步</el-button
             >
             <el-button
               size="small"
-              type="primary"
+              plain
               @click="nextStep()"
               v-if="stepShow != 'stepThree'"
               >下一步</el-button
@@ -922,6 +920,7 @@
             <el-button
               class="footer-btn-submit"
               type="primary"
+              size="small"
               @click="uploadFile"
               >确 定</el-button
             >

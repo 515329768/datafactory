@@ -459,7 +459,7 @@
             <p>请先完成当前表"数据对标"操作，再进行注册操作！</p>
           </div>
           <template #footer><span class="dialog-footer">
-            <el-button type="primary" @click="sureToStandard()"
+            <el-button type="primary" size="small" @click="sureToStandard()"
               >确 定</el-button
             >
           </span></template>

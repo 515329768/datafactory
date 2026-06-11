@@ -2,14 +2,13 @@
   <div class="warehouse-survey">
     <div class="tab-div">
       <el-button
-        class="customBtn"
         size="small"
         @click="editDataResource"
         :disabled="disabledEdit"
         ><el-icon><Edit /></el-icon>编辑</el-button
       >
       <el-button
-        type="primary"
+        plain
         size="small"
         @click="refreshDataResource"
         ><el-icon><Refresh /></el-icon>同步</el-button
@@ -54,7 +53,6 @@
               <i v-if="formInfo.status === 1" class="status-icon status-dot-normal"></i>
               <i v-if="formInfo.status === 2" class="status-icon status-dot-abnormal"></i>
               <el-button
-                class="customBtn"
                 size="small"
                 @click="testConnect"
                 ><el-icon><Edit /></el-icon>测试</el-button

@@ -16,7 +16,7 @@
         >数据列表</el-button
       >
       <el-button
-        class="back-btn customBtn"
+        plain
         size="small"
         @click="backCard"
         ><el-icon><Back /></el-icon>返回</el-button

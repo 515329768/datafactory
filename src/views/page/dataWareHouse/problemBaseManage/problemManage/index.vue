@@ -5,10 +5,10 @@
         :default-data="defaultFormData"
         @updateValue="updateValueByForm"
       >
-        <el-button type="primary" size="small" @click="openStoreDialog"
+        <el-button plain size="small" @click="openStoreDialog"
           >存储配置</el-button
         >
-        <el-button type="primary" size="small" @click="openPushDialog"
+        <el-button plain size="small" @click="openPushDialog"
           >推送配置</el-button
         >
         <el-button

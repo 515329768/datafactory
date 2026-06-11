@@ -2195,17 +2195,6 @@ export default {
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
       }
-
-      .iconBtn {
-        width: 46px;
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-        padding: 5px 12px;
-
-        :deep(.el-icon-search:before){
-          font-size: 20px;
-        }
-      }
     }
 
     .input-div .el-input {

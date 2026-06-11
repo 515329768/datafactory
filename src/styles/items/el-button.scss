@@ -2,7 +2,7 @@
 .el-button--small {
     padding: 8px 10px;
     font-size: 14px;
-    min-width: 84px;
+    min-width: 56px;
     box-sizing: border-box;
 }
 
@@ -18,7 +18,7 @@
         color: #FFF;
     }
 
-    &:focus {
+    &:focus-visible {
         background: #00b8d3;
         border-color: #00b8d3;
         color: #FFF;
@@ -36,7 +36,7 @@
         border-color: #32cde4;
     }
 
-    &:focus {
+    &:focus-visible {
         background: #00b8d3;
         border-color: #00b8d3;
     }
@@ -53,7 +53,7 @@
         border-color: #32e496;
     }
 
-    &:focus {
+    &:focus-visible {
         background: #00cc73;
         border-color: #00cc73;
     }
@@ -70,7 +70,7 @@
         border-color: #f58989;
     }
 
-    &:focus {
+    &:focus-visible {
         background: #fa6b6b;
         border-color: #fa6b6b;
     }
@@ -87,7 +87,7 @@
         border-color: #f2b55e;
     }
 
-    &:focus {
+    &:focus-visible {
         background: #d9993f;
         border-color: #d9993f;
     }
@@ -97,7 +97,7 @@
     background: #fff;
     border-color: #ccc;
 
-    &:focus,
+    &:focus-visible,
     &:hover {
         border-color: #06c3df;
         color: #06c3df;

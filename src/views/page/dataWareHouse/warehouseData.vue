@@ -1449,6 +1449,9 @@ export default {
   .detail-dialog {
     .tabs-header {
       padding: 4px 12px 0;
+      :deep(.el-tabs__nav-wrap) {
+        justify-content: center;
+      }
     }
     .tab-content {
       padding: 0 12px 12px;

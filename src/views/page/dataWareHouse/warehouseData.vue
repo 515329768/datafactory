@@ -1456,7 +1456,8 @@ export default {
       overflow-y: auto;
     }
     .tab-info {
-      padding: 12px 20px 0;
+      max-width: 560px;
+      margin: 20px auto 0;
       .info-row {
         display: flex;
         align-items: baseline;

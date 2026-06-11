@@ -202,9 +202,8 @@
               <template #default="scope">
                 <el-icon
                   :class="[
-                    'my-middle',
+                    'icon-op',
                     {
-                      'icon-op': !disabledEdit,
                       'cursor-not-allow': disabledEdit,
                     },
                   ]"
@@ -213,14 +212,12 @@
                 ><el-icon-edit-outline /></el-icon>
                 <el-icon
                   :class="[
-                    'my-middle',
+                    'icon-op',
                     {
-                      'icon-op': !disabledDel,
                       'cursor-not-allow': disabledDel,
                     },
                   ]"
                   title="删除"
-                  style="margin-left: 10px"
                   @click="handleOneRowDelete(scope.row)"
                 ><el-icon-delete /></el-icon>
               </template>
@@ -306,7 +303,6 @@ import BaseUrl from '@/utils/baseUrl'
 import WarehouseInfo from './warehouseInfo'
 import WarehouseDetail from './warehouseDetail'
 import WarehouseType from './warehouseType'
-import SimpleButton from '@/components/commons/simplebutton'
 import baseTable from '@/components/baseTable/index'
 import {
   getResourceTree,
@@ -465,7 +461,6 @@ export default {
     WarehouseType,
     WarehouseDetail,
     WarehouseInfo,
-    'simple-button': SimpleButton,
     baseTable: baseTable,
   },
   mounted() {
@@ -949,7 +944,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import 'src/styles/index.scss';
+@import '@/assets/iconfont/iconfont.css';
 
 .warehouse-content {
   width: 100%;
@@ -1089,7 +1084,6 @@ export default {
 </style>
 
 <style lang="scss">
-@import 'src/styles/index.scss';
 .warehouse-content .warehouse-success {
   width: 17px;
   height: 17px;
@@ -1114,35 +1108,8 @@ export default {
   min-width: 100%;
 }
 
-.warehouse-content
-  > .content-left
-  .el-tree--highlight-current.el-tree
-  > .el-tree-node.is-current
-  > .el-tree-node__content,
-.warehouse-content
-  > .content-left
-  .el-tree--highlight-current.el-tree
-  > .el-tree-node
-  > .el-tree-node__children
-  > .el-tree-node.is-current
-  > .el-tree-node__content {
-  background: url(@/assets/image/icon-root-bg.png) no-repeat bottom left;
-  background-color: #fff;
-}
-.warehouse-content
-  > .content-left
-  .el-tree--highlight-current
-  .el-tree-node.is-current
-  > .el-tree-node__content {
-  color: #818590;
-  background-color: #f1f1fb;
-}
 .warehouse-content .el-table th.gutter {
   display: table-cell !important;
-}
-.filter-tree .el-tree-node__expand-icon {
-  position: absolute;
-  right: 4%;
 }
 
 .warehouse-box .el-card {

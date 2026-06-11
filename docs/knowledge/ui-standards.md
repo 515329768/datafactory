@@ -174,15 +174,15 @@ $mainColor: #00c2de;                // SCSS 变量别名
 ### 表格操作列图标
 
 ```html
-<!-- 使用 my-icon 类 -->
-<el-icon class="my-icon"><Edit /></el-icon>
-<el-icon class="my-icon"><Delete /></el-icon>
+<!-- 使用 icon-op 类（原 my-icon） -->
+<el-icon class="icon-op"><Edit /></el-icon>
+<el-icon class="icon-op"><Delete /></el-icon>
 ```
 
 | 属性 | 全局值 |
 |------|--------|
 | 图标颜色 | `#333` |
-| 图标间距 | `.my-icon + .my-icon { margin-left: 10px }` |
+| 图标间距 | `.icon-op + .icon-op { margin-left: 10px }` |
 | 悬停色 | `#00c2de` |
 | 光标 | `pointer` |
 
@@ -190,7 +190,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 | 类名 | 用途 |
 |------|------|
-| `.my-table` | 设计规范线框式表格（36px 高，14px 字） |
+| `.table-lined`（原 `.my-table`） | 设计规范线框式表格（36px 高，14px 字） |
 | `.customTableClass` | 小表格（28px 行高，12px 字） |
 | `.multiple-table` | 多级表头表格（无边线风格） |
 | `.cursor-not-allow` | 表格操作禁用光标样式 |
@@ -317,7 +317,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 | 类名 | 用途 |
 |------|------|
-| `.my-icon` | 表格操作图标（见上节） |
+| `.icon-op`（原 `.my-icon`） | 表格操作图标（见上节） |
 | `.cursor-not-allow` | 禁用光标 |
 | `.modelTitle` | 弹框/区块标题 |
 | `.header-title` | 页面标题 |
@@ -332,7 +332,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 当页面确实需要偏离全局样式时：
 
-1. **优先使用全局类名组合** — 如 `small-custom-dialog`、`custom-tree`、`my-table`
+1. **优先使用全局类名组合** — 如 `dialog-common`（原 `my-dialog`）、`custom-tree`、`table-lined`（原 `my-table`）
 2. **其次 `:deep()` 穿透** — 仅修改非规范属性（如业务专属 width/height）
 3. **禁止**在局部 scoped 中重新定义全局已锁定的关键属性（color/background/border/height/padding）
 
@@ -467,7 +467,7 @@ src/styles/
 | 8px spacing | `padding: 8px`（工具类） | `index.scss` |
 | 12px spacing | 表单上下间距 `18px` | `items/el-form.scss` |
 | 20px safe margin | 页面 `padding: 0 20px` | 常见模式 |
-| 10px gutter | `ml-s`/`mr-s` 5px / `.my-icon + .my-icon { margin-left: 10px }` | `index.scss` |
+| 10px gutter | `ml-s`/`mr-s` 5px / `.icon-op + .icon-op { margin-left: 10px }` | `index.scss` |
 
 ---
 

@@ -256,7 +256,7 @@ el-dialog .detail-dialog (600px × 620px)
 │ └──────────────────────────┴──────────────────────────────────────┘│
 │ .content-div (h:100%)                                              │
 │ ┌──────────────────────────────────────────────────────────────────┐│
-│ │ el-table .my-table (border, h:tableHeight=innerH-259)            ││
+│ │ el-table .table-lined (原 .my-table, h:tableHeight=innerH-259)    ││
 │ │ ☐ 序号 数据表名(clickable) 数据名称(clickable) 项目空间           ││
 │ │        数据探查 数据对标 资源注册 操作                             ││
 │ │ （操作列：数据探查 icon + 资源注册 icon，条件渲染）                ││
@@ -354,7 +354,7 @@ el-dialog .detail-dialog (600px × 620px)
 | `.warehouse-survey` | 页面 scoped | 仓库概况容器 |
 | `.warehouse-info` | 页面 scoped | 详情 Tab 容器 |
 | `.customBtn` | 全局 `index.scss` | 自定义按钮样式 |
-| `.my-icon` / `.cursor-not-allow` | 全局 `index.scss` | 操作图标状态 |
+| `.icon-op`（原 `.my-icon`）/ `.cursor-not-allow` | 全局 `index.scss` | 操作图标状态 |
 
 **icon 规则（本模块已统一）：**
 - 静态图标：`<el-icon><Xxx /></el-icon>` 模板内嵌，零 markRaw

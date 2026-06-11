@@ -48,8 +48,8 @@ Element Plus 图标优先用 `<el-icon>` 组件包裹，项目内置全局兼容
 <el-button plain size="small" @click="handleAdd"><el-icon><CirclePlus /></el-icon>新增</el-button>
 
 <!-- 独立使用 -->
-<el-icon class="my-icon"><Edit /></el-icon>
-<el-icon class="my-icon"><Delete /></el-icon>
+<el-icon class="icon-op"><Edit /></el-icon>
+<el-icon class="icon-op"><Delete /></el-icon>
 ```
 
 全局注册的图标见 `src/plugins/icon-compat.js`，无需在每个页面 import，也不进 `data()`，**零 markRaw**。
@@ -263,7 +263,7 @@ SCSS 写法（直接放页面 scoped 中）：
 
 ```scss
 // 小表单弹框（单字段，如同步设置）
-.my-dialog .detail-dialog { width: 520px; min-width: 520px; height: auto; }
+.dialog-common .detail-dialog { width: 520px; min-width: 520px; height: auto; }
 
 // 标准表单弹框（多字段 + 测试按钮）
 .detail-dialog { width: 600px; min-width: 600px; height: 620px; }

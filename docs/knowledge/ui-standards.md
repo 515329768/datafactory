@@ -26,6 +26,38 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | `--el-table-text-color` | `#484848` | 表格数据文字 |
 | `--el-table-header-bg-color` | `#edf4f7` | 表格表头背景 |
 
+### 完整色彩体系（设计规范 p4 来源）
+
+| Spec 色值 | CSS/SCSS 变量 | 定义文件 |
+|-----------|--------------|---------|
+| `#00c2de` | `--el-color-primary` / `$mainColor` | `element-variables.scss` / `variables.scss` |
+| `#32cde4` | `--el-color-primary-light-3` | `element-variables.scss` |
+| `#00b8d3` | `--el-color-primary-dark-2` | `element-variables.scss` |
+| `#c3c8d3` | `--el-border-color`（el-plus 默认） | — |
+| `#FF5959` | `--el-color-danger`（el-plus 默认） | — |
+| `#00de7d` | `--el-color-success`（el-plus 默认） | — |
+| `#f2ab46` | `--el-color-warning`（el-plus 默认） | — |
+
+**文字色系**
+
+| Spec | 用途 | CSS/SCSS |
+|------|------|----------|
+| `#333` | 列表表头/按钮重要文字 | `--el-table-header-text-color` |
+| `#484848` | 表格数据文字 | `--el-table-text-color` |
+| `#595959` | 表单 label 等正文 | `items/el-form.scss` |
+| `#818590` | 辅助提示 | — |
+| `#c0c4cc` | 占位符/禁用文字 | 默认 |
+
+**背景色系**
+
+| Spec | 用途 | 代码位置 |
+|------|------|---------|
+| `#f3f5f7` | 弹框 header | `items/el-dialog.scss` |
+| `#edf4f7` | 表头背景 | `element-variables.scss` |
+| `#ebeef7` | 主内容区 | — |
+| `#efeff3` | 斑马线底色 | — |
+| `#f0f0f0` | 搜索栏背景 | 页面 scoped 定义 |
+
 ---
 
 ## 2. 按钮（`src/styles/items/el-button.scss`）
@@ -45,6 +77,17 @@ $mainColor: #00c2de;                // SCSS 变量别名
 <el-button size="small" type="primary">保存</el-button>
 <el-button size="small" plain>取消</el-button>
 ```
+
+### 按钮状态色一览（设计规范 p4/p8-9）
+
+| 状态 | Primary | Danger | Success | Warning |
+|------|---------|--------|---------|---------|
+| 可用 | `#00c2de` | `#FF5959` | `#00de7d` | `#f2ab46` |
+| Hover | `#32cde4` | `#f58989` | `#32e496` | `#f2b55e` |
+| Press | `#00b8d3` | `#fa6b6b` | `#00cc73` | `#d9993f` |
+| 禁用 | 可用态 → 30% opacity | 同左 | 同左 | 同左 |
+
+禁用态已全局覆盖：`opacity: 0.3`（操作栏图标）→ 见 `items/el-button.scss`。
 
 ---
 
@@ -93,12 +136,24 @@ $mainColor: #00c2de;                // SCSS 变量别名
 </span></template>
 ```
 
-| 属性 | 全局值 |
-|------|--------|
-| 按钮宽度 | `80px` |
-| 按钮高度 | `32px` |
+| 属性     | 全局值       |
+| ------ | --------- |
+| 按钮宽度   | `80px`    |
+| 按钮高度   | `32px`    |
 | 默认按钮字色 | `#00c2de` |
 | 默认按钮边框 | `#00c2de` |
+
+### 二次确认 / 提示弹框（设计规范 p27-28）
+
+```html
+<el-dialog title="提示" class="sure-dialog" width="700px">
+  <p>删除成功后数据不可恢复，确定要继续操作吗？</p>
+  <template #footer>
+    <el-button @click="cancel">取 消</el-button>
+    <el-button type="primary" @click="confirm">确 定</el-button>
+  </template>
+</el-dialog>
+```
 
 ---
 
@@ -139,6 +194,17 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | `.multiple-table` | 多级表头表格（无边线风格） |
 | `.cursor-not-allow` | 表格操作禁用光标样式 |
 
+### 斑马纹表格（设计规范 p13）
+
+| Spec | 代码 |
+|------|------|
+| 斑马纹底色 `#efeff3` | `var(--el-table-row-hover-bg-color)` + `stripe` |
+| 条纹行背景 `#f5f5f7` | 未单独覆盖，使用 el-plus stripe 默认 |
+| 行高 36px | 同线框式 |
+
+> **Spec 偏差**：设计规范标注表头背景 `#efeff3`，代码实际为 `#edf4f7`（同色系）。
+> 表格数据文字 Spec 为 `#595959`，CSS 变量 `--el-table-text-color` 为 `#484848`（略亮）。
+
 ---
 
 ## 5. 表单（`src/styles/items/el-form.scss`）
@@ -156,6 +222,13 @@ $mainColor: #00c2de;                // SCSS 变量别名
   </el-form-item>
 </el-form>
 ```
+
+### 多级下拉级联（设计规范 p16）
+
+支持作业名称模糊检索 + 三级级联选择，使用 Element Plus `el-cascader` 组件，
+样式在 `items/el-cascader.scss` 中定义。
+
+> **Spec 偏差**：设计规范表单上下间距 12px，代码为 `margin-bottom: 18px`（更宽松）。
 
 ---
 
@@ -182,6 +255,17 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | 滚动 | `overflow: scroll` | 不可覆盖 |
 | 节点内容缩进 | `padding-left: 20px`（`.tree-content`） | 不可覆盖 |
 
+### 树 + 搜索组合（设计规范 p24）
+
+```html
+<div class="search-wrap">
+  <el-input v-model="filterText" placeholder="搜索" size="small" :prefix-icon="ElIconSearch" />
+</div>
+<el-tree class="custom-tree" :data="treeData" @node-click="handleClick" />
+```
+
+参考 `src/views/page/dataWareHouse/dataWarehouse.vue`。
+
 ---
 
 ## 7. 分页（`src/styles/items/el-pagination.scss`）
@@ -191,6 +275,14 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | 总数文字 | `color: #333333; font-weight: bold` | 不可覆盖 |
 
 右对齐使用 `justify-content: flex-end`（在 `baseTable` 组件中定义），分页文字已通过 Element Plus locale 配置为中文。
+
+### 简洁分页器（设计规范 p25）
+
+空间受限时使用简洁分页：
+
+```html
+<el-pagination :total="totalCount" layout="prev, pager, next" small />
+```
 
 ---
 
@@ -270,6 +362,18 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | 自定义分页文本 | 已全局 `zhCn` 中文化 |
 | 搜索栏自定义 flex 容器 | 用 `.hand-box` + `.search-groups` |
 
+### Spec 与代码差异记录
+
+| # | Spec 值 | 代码值 | 说明 |
+|---|---------|--------|------|
+| 1 | 表头背景 `#efeff3` | `#edf4f7` | 同色系 |
+| 2 | 表格数据文字 `#595959` | `#484848`（CSS var） | 略亮于 spec |
+| 3 | 表单上下间距 12px | `margin-bottom: 18px` | 更宽松 |
+| 4 | 搜索栏背景 `#f0f0f0` | 未全局锁定 | 页面 scoped 自行定义 |
+| 5 | 树三级字号 12px | 未显式区分 | 后续可按 spec 对齐 |
+| 6 | Large 按钮 34px | 使用 el-plus 默认 | 未特殊覆盖 |
+| 7 | 数字字体 DIN Pro | 未引入 | 随中文使用微软雅黑 |
+
 ---
 
 ## 10. 目录结构
@@ -317,6 +421,80 @@ src/styles/
 | `src/views/page/dataWareHouse/dataCenter.vue` | 搜索栏布局参考 |
 | `src/views/page/dataWareHouse/dataWarehouse.vue` | 树+列表布局 + 弹框参考 |
 | `src/views/page/dataWareHouse/warehouseDetail.vue` | 弹框 + form-create 表单参考 |
+| `src/styles/sidebar.scss` | 侧边导航样式 |
+| `src/styles/topbar.scss` | 顶部导航栏样式 |
+| `src/styles/variables.scss` | SCSS 变量定义（侧边栏/导航高度） |
+
+---
+
+## 12. 文字字号（设计规范 p3）
+
+### Spec 定义
+
+| 字号 | 字体 | 行高 | 使用场景 |
+|------|------|------|---------|
+| 32px | 微软雅黑 / DIN Pro | 34px | 突出显示的数字 |
+| 20px | 微软雅黑 / DIN Pro | 32px | 文章标题 |
+| 16px | 微软雅黑 | 24px | 一级标题 |
+| 14px | 微软雅黑 | 22px | 正文/表单字段/二级标题 |
+| 12px | 微软雅黑 | 20px | 表格内文字/文字按钮/辅助提示 |
+
+### 代码映射
+
+| 场景 | font-size | 定义位置 |
+|------|-----------|---------|
+| 页面标题 `.header-title` | 16px | `index.scss` |
+| 弹框/区块标题 `.modelTitle` | 14px、bold | `index.scss` |
+| 弹框标题 `.el-dialog__title` | 14px | `items/el-dialog.scss` |
+| 表格表头/数据 | 14px | `items/customTable.scss` |
+| 表格小号 `.customTableClass` | 12px | `items/customTable.scss` |
+| 按钮 | 14px | `--el-button-font-size-small` |
+| 树节点（一级） | 14px | `items/el-tree.scss` |
+| 树节点（三级） | 12px | `items/el-tree.scss` |
+
+> 项目未引入 DIN Pro 数字字体，数字随中文使用微软雅黑。
+
+---
+
+## 13. 栅格与间距（设计规范 p5-6）
+
+### Spec
+
+- 设计尺寸：**1440×900**
+- 安全边距：**20px**（两侧）
+- 最小原子：**4px**
+- 常用间距：**8px / 12px / 20px / 32px**
+
+### 代码映射
+
+| 概念 | 代码实现 | 位置 |
+|------|----------|------|
+| 4px 原子 | 所有间距基于 4 的倍数 | 全局约定 |
+| 8px spacing | `padding: 8px`（工具类） | `index.scss` |
+| 12px spacing | 表单上下间距 `18px` | `items/el-form.scss` |
+| 20px safe margin | 页面 `padding: 0 20px` | 常见模式 |
+| 10px gutter | `ml-s`/`mr-s` 5px / `.my-icon + .my-icon { margin-left: 10px }` | `index.scss` |
+
+---
+
+## 14. 导航（设计规范 p7/p24）
+
+### 顶部导航
+
+| Spec | 代码 |
+|------|------|
+| 高度 60px | `$topBarHeight: 60px`，`src/styles/topbar.scss` |
+| 文字 14px | 默认继承 |
+| 退出二次确认 | `el-message-box` confirm |
+
+### 侧边导航
+
+| Spec | 代码 |
+|------|------|
+| 宽度 170-220px | `$sideBarWidth: 220px`，`src/styles/sidebar.scss` |
+| 选中背景 `#41485b` | `$leftmenuBg: #41485b` |
+| 二级选中 `#157c8f` | `--el-menu-hover-bg-color: #157c8f` |
+| 滚动条宽 8px，色 `#c8cddd` | `sidebar.scss` |
 
 ---
 

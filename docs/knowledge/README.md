@@ -5,8 +5,7 @@
 ## 文档索引（[[wikilinks]]）
 
 - [[Frontend Patterns]] — 搜索栏/图标/form-create/分页/弹框/树等开发模式及组件配方
-- [[UI Standards]] — 项目级前端控件样式规范 + 全局样式速查 + SCSS 规范
-- [[Design System]] — 设计规范（32页）→ Element Plus 代码映射参考
+- [[UI Standards]] — 项目级前端控件样式规范（含设计规范→代码映射）
 - [[Layout Framework]] — 主框架布局说明：Layout/Sidebar/Topbar/TagsView/AppMain 组件结构、数据流、状态管理
 - [[Datawarehouse Module]] — 数据仓库模块：页面地图、布局结构、数据流、样式规范
 - [[Vue2 Migration Checklist]] — Vue 2→3 未修复遗留问题对照单

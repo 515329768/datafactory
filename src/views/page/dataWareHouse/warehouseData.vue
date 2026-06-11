@@ -264,7 +264,8 @@
                   >{{ detailInfo.storeCycle }}天</span
                 >
               </div>
-              <div class="info-row full-row">
+              <div class="info-row">
+                <span class="info-label">是否分区表</span>
                 <span class="info-value">{{
                   detailInfo.isPartitioned === 2 ? '是' : '否'
                 }}</span>
@@ -1455,22 +1456,16 @@ export default {
       overflow-y: auto;
     }
     .tab-info {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 40px;
-      row-gap: 12px;
-      padding: 4px 4px 0;
+      padding: 12px 20px 0;
       .info-row {
         display: flex;
         align-items: baseline;
-        min-height: 22px;
-      }
-      .info-row.full-row {
-        grid-column: 1 / -1;
+        margin-bottom: 16px;
+        min-height: 24px;
       }
       .info-label {
         flex-shrink: 0;
-        width: 108px;
+        width: 130px;
         color: #909399;
         font-size: 13px;
         &::after { content: '：'; }

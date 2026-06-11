@@ -1,6 +1,7 @@
 # 前端控件样式规范
 
-> 项目级强制规范。以下所有控件样式已通过 `src/styles/items/` 全局锁定，
+> **布局/骨架参考**：[[Layout Framework]] — 页面组件树、路由数据流、布局模式 A/B。
+> **项目级强制规范**：以下所有控件样式已通过 `src/styles/items/` 全局锁定，
 > **页面局部不应重复定义或覆盖**，必须引用全局样式。
 
 ---
@@ -302,14 +303,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 ### 布局
 
-| 类名 | 用途 |
-|------|------|
-| `.search-div-con` | flex 行内对齐容器（旧，推荐用 `search-groups`） |
-| `.search-groups` | 搜索控件组 flex 容器 |
-| `.hand-box` | 搜索栏 flex 容器（左右分栏） |
-| `.btn-groups` | 操作按钮组容器 |
-| `.clearfix` | 清除浮动 |
-| `.full-width` | width: 100% |
+全局布局类（`.hand-box`、`.search-groups`、`.btn-groups`）的详细用法和模板见 [[Layout Framework]] §「布局模式 B — 搜索栏 + 表格列表页」。
 
 ### 背景/颜色
 

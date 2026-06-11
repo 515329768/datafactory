@@ -3,7 +3,7 @@
     <div class="search-div">
       <div class="input-div">
         <simple-search
-          ref="simpleSearch"
+          detached
           placehodlerContent="数据搜索(表名、中文名)"
           @search="querySearch"
           :disabled="disabledQuery"
@@ -182,14 +182,14 @@
           <template #default="scope">
             <el-icon-view
               v-if="!isDataExchange"
-              :class="['my-middle', { 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
+              :class="{ 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd }"
               title="数据探查"
               @click="detect(scope.row)"
             />
 
             <el-icon-edit-outline
               v-if="isLocal == 2 && !isDataExchange"
-              :class="['my-middle', { 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
+              :class="{ 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd }"
               title="资源注册"
               style="margin-left: 10px"
               @click="openRegister(scope.row)"
@@ -300,22 +300,10 @@
             </div>
             <div class="tab-panel" v-show="tabShow == 'structure'">
               <div class="panel-search">
-                <el-input
-                  size="small"
-                  placeholder="模糊搜索(字段名称)"
-                  style="width: 200px"
-                  clearable
-                  @keyup.enter.native="queryStructure"
-                  v-model="queryName"
-                >
-                  <template #prefix><el-icon><Search /></el-icon></template>
-                </el-input>
-                <el-button
-                  class="search-btn"
-                  plain
-                  size="small"
-                  @click="queryStructure"
-                ><el-icon><Search /></el-icon></el-button>
+                <simple-search
+                  placehodlerContent="模糊搜索(字段名称)"
+                  @search="queryStructure"
+                ></simple-search>
               </div>
               <baseTable
                 :frontPagination="true"
@@ -342,7 +330,7 @@
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
               ></baseTable>
               <div class="panel-footer" v-if="sampleData.length > 0">
-                <el-button size="small" @click="exportSampleData">导出</el-button>
+                <el-button plain size="small" @click="exportSampleData">导出</el-button>
               </div>
             </div>
             <div class="tab-panel" v-show="tabShow == 'partition'">
@@ -393,7 +381,7 @@
           </el-col>
         </el-radio-group>
         <template #footer><span class="dialog-footer">
-          <el-button size="small" @click="closeRegisterDialog">取 消</el-button>
+          <el-button plain size="small" @click="closeRegisterDialog">取 消</el-button>
           <el-button size="small" type="primary" @click="confirmRegisterDialog"
             >确 定</el-button
           >
@@ -437,7 +425,7 @@
                 </el-form-item>
           </el-form>
           <template #footer><span class="dialog-footer">
-            <el-button size="small" @click="closeRefreshSettingDialog()">取 消</el-button>
+            <el-button plain size="small" @click="closeRefreshSettingDialog()">取 消</el-button>
             <el-button
               size="small"
               type="primary"
@@ -636,7 +624,6 @@ export default {
         ],
       },
       refreshSettingProjectList: [],
-      queryName: '',
       confirmDialogVisible: false,
       toStandardObject: {},
       registerDialogVisible: false,
@@ -765,12 +752,12 @@ export default {
       })
     },
     // 搜索数据结构
-    queryStructure() {
-      if (this.queryName) {
+    queryStructure(val) {
+      if (val) {
         let temp = this.structureData.filter(
           (i) =>
             i.fieldName &&
-            i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
+            i.fieldName.toUpperCase().indexOf(val.toUpperCase()) !=
               -1
         )
         this.structureDataFiltered = temp
@@ -1405,7 +1392,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import 'src/styles/index.scss';
 .warehouse-data {
   width: 100%;
   height: 100%;
@@ -1520,7 +1506,6 @@ export default {
 </style>
 
 <style lang="scss">
-@import 'src/styles/index.scss';
 .warehouse-data .detail-div.isControlStyle .el-dialog__wrapper {
   width: 700px;
   left: auto;

@@ -1,13 +1,13 @@
 <template>
   <div class="warehouse-info">
     <div class="tab-div" :class="isSurvey ? 'tab-div-mg20' : 'tab-div-mg10'">
-      <el-link
+      <el-button
         plain
         class="back-btn"
         size="small"
         @click="backCard"
-        ><el-icon><Back /></el-icon>返回</el-link
-      >
+        ><el-icon><Back /></el-icon>返回
+      </el-button>
       <el-button
         class="tab-btn"
         :class="isSurvey ? 'tab-btn-active' : ''"
@@ -238,7 +238,7 @@ export default {
       font-size: 14px;
       transition: border-color 0.2s, color 0.2s;
 
-      .el-icon {
+      :deep(.el-icon) {
         margin-right: 4px;
         font-size: 15px;
         transition: transform 0.2s;
@@ -247,7 +247,7 @@ export default {
       &:hover {
         color: $mainColor;
         border-color: $mainColor;
-        .el-icon {
+        :deep(.el-icon) {
           transform: translateX(-2px);
         }
       }

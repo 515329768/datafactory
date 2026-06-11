@@ -125,6 +125,7 @@
         </el-form>
         <template #footer><span class="dialog-footer">
           <el-button
+            plain
             size="small"
             @click="cancelAddDataCenter('dataCenterForm')"
             v-if="!viewFlag"

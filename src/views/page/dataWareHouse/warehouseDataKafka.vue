@@ -6,7 +6,7 @@
           <div class="input-div">
             <el-input
               class="el-input"
-              @keyup.enter.native="searchEvent"
+              @keyup.enter="searchEvent"
               style="margin-left: 10px; width: 170px"
               v-model="searchName"
               placeholder="主题搜索"
@@ -110,24 +110,10 @@
           <span>数据信息</span>
         </div>
         <div class="search-div" style="padding: 0 10px; margin: 20px 0px 10px">
-          <div class="search-input-button">
-            <el-input
-              size="small"
-              placeholder="模糊检索（数据名称）"
-              style="width: 200px"
-              @keyup.enter.native="query"
-              v-model="dataName"
-            >
-              <template #prefix><el-icon><Search /></el-icon></template>
-            </el-input>
-            <el-button
-              plain
-              size="small"
-              @click="query"
-            >
-              <el-icon><Search /></el-icon>搜索
-            </el-button>
-          </div>
+          <simple-search
+            placehodlerContent="模糊检索（数据名称）"
+            @search="query"
+          ></simple-search>
           <div class="serial-div" v-if="currentRow.serialFormat">
             数据序列化格式
             <el-popover placement="right" width="350" trigger="hover">
@@ -609,25 +595,10 @@
             </div>
             <div class="step-two-div" v-show="stepShow === 'stepTwo'">
               <div class="search-div">
-                <div class="search-input-button">
-                  <el-input
-                    size="small"
-                    placeholder="模糊搜索(字段名称/描述)"
-                    style="width: 200px"
-                    clearable
-                    @keyup.enter.native="queryStructure"
-                    v-model="queryName"
-                  >
-                    <template #prefix><el-icon><Search /></el-icon></template>
-                  </el-input>
-                  <el-button
-                    plain
-                    size="small"
-                    @click="queryStructure"
-                  >
-                    <el-icon><Search /></el-icon>搜索
-                  </el-button>
-                </div>
+                <simple-search
+                  placehodlerContent="模糊搜索(字段名称/描述)"
+                  @search="queryStructure"
+                ></simple-search>
                 <div class="operate-div" v-if="!detailReadOnly">
                   <el-button
                     size="small"
@@ -833,13 +804,13 @@
                 :pager="samplePager"
                 :height="detailTableHeight"
               ></baseTable>
-              <el-button @click="exportSampleData" v-if="sampleList.length > 0"
+              <el-button plain @click="exportSampleData" v-if="sampleList.length > 0"
                 >导出</el-button
               >
             </div>
           </div>
           <template #footer><div class="dialog-footer" v-if="!detailReadOnly">
-            <el-button size="small" @click="closeNewData()">取 消</el-button>
+            <el-button plain size="small" @click="closeNewData()">取 消</el-button>
             <el-button
               size="small"
               plain
@@ -898,23 +869,14 @@
                 :auto-upload="false"
               >
                 <template #trigger><el-button
- type="primary"
- size="small"
- style="width: 80px"
->打开</el-button
+ plain size="small">打开</el-button
                 ></template>
-                <el-button
-                  type="default"
-                  style="margin-left: 10px"
-                  size="small"
-                  @click="downloadTemplate()"
-                  >下载模板</el-button
-                >
+                <el-button plain size="small" style="margin-left: 10px" @click="downloadTemplate()">下载模板</el-button>
               </el-upload>
             </el-col>
           </el-row>
           <template #footer><div class="dialog-footer">
-            <el-button class="footer-btn" @click="cancelImportDialog"
+            <el-button class="footer-btn" plain @click="cancelImportDialog"
               >取 消</el-button
             >
             <el-button
@@ -939,7 +901,7 @@
             <p v-for="(item, index) in readFileList" :key="index">{{ item }}</p>
           </div>
           <template #footer><div class="dialog-footer" style="text-align: center">
-            <el-button size="small" @click="closeFileDialog()">关 闭</el-button>
+            <el-button plain size="small" @click="closeFileDialog()">关 闭</el-button>
           </div></template>
         </el-dialog>
       </div>
@@ -961,6 +923,7 @@ import {
 import { compare, escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
 import SimpleButton from '@/components/commons/simplebutton'
+import simpleSearch from '@/components/commons/simplesearch'
 import baseTable from '@/components/baseTable/index'
 import {
   uploadFile,
@@ -1229,6 +1192,7 @@ export default {
   },
   components: {
     'simple-button': SimpleButton,
+    'simple-search': simpleSearch,
     baseTable: baseTable,
     ElIconRefreshLeft,
     ElIconInfo,
@@ -2296,8 +2260,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import 'src/styles/index.scss';
-
 .warehouse-data {
   width: 100%;
   height: 100%;
@@ -2316,16 +2278,6 @@ export default {
       vertical-align: middle;
       &:hover {
         color: $mainColor;
-      }
-    }
-
-    .search-input-button {
-      .el-input {
-        vertical-align: top;
-      }
-      :deep(.el-input input){
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
       }
     }
 
@@ -2535,7 +2487,6 @@ export default {
 </style>
 
 <style lang="scss">
-@import 'src/styles/index.scss';
 .warehouse-data
   .el-tree--highlight-current
   .el-tree-node.is-current

@@ -2,6 +2,7 @@
   <div class="warehouse-survey">
     <div class="tab-div">
       <el-button
+        plain
         size="small"
         @click="editDataResource"
         :disabled="disabledEdit"
@@ -53,6 +54,7 @@
               <i v-if="formInfo.status === 1" class="status-icon status-dot-normal"></i>
               <i v-if="formInfo.status === 2" class="status-icon status-dot-abnormal"></i>
               <el-button
+                plain
                 size="small"
                 @click="testConnect"
                 ><el-icon><Edit /></el-icon>测试</el-button
@@ -204,7 +206,6 @@
 import {
   Loading as ElIconLoading,
 } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
 import { NumberMul } from '@/utils/index'
 import {
   getResourceById,
@@ -252,9 +253,7 @@ export default {
       ftpModelOptions: [],
     }
   },
-  components: {
-    'simple-button': SimpleButton,
-  },
+  components: {},
   name: 'warehouseSurvey',
   props: {
     resourceId: String,
@@ -684,8 +683,6 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import 'src/styles/index.scss';
-
 .warehouse-survey {
   width: 100%;
   height: 100%;

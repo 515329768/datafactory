@@ -2,15 +2,12 @@
   <div class="warehouse-content">
     <div class="content-left">
       <div class="search-wrap">
-        <el-input
-          class="search-input"
-          placeholder="请输入仓库名称查询"
-          size="small"
-          @keyup.enter.native="inputVal(inputValSearch)"
-          v-model.trim="inputValSearch"
-        >
-          <template #prefix><el-icon><Search /></el-icon></template>
-        </el-input>
+        <simple-search
+          inputWidth="160px"
+          placehodlerContent="请输入仓库名称查询"
+          @input="handleTreeInput"
+          @search="handleTreeSearch"
+        ></simple-search>
       </div>
       <el-tree
         class="filter-tree custom-tree"
@@ -265,7 +262,7 @@
         @setIsLocalDetail="setIsLocalDetail"
       ></WarehouseDetail>
       <template #footer><div v-if="dialogVisible" class="dialog-footer">
-        <el-button size="small" @click="closeDialog()" v-if="!stepOne"
+        <el-button plain size="small" @click="closeDialog()" v-if="!stepOne"
           >取 消</el-button
         >
         <el-button
@@ -304,6 +301,7 @@ import WarehouseInfo from './warehouseInfo'
 import WarehouseDetail from './warehouseDetail'
 import WarehouseType from './warehouseType'
 import baseTable from '@/components/baseTable/index'
+import SimpleSearch from '@/components/commons/simplesearch'
 import {
   getResourceTree,
   deleteDataResource,
@@ -314,7 +312,7 @@ export default {
     return {
       dataTime: '',
       imgUrl: BaseUrl.dataresourceImgUrl,
-      inputValSearch: '',
+
       treeData: [],
       defaultProps: {
         children: 'children',
@@ -462,6 +460,7 @@ export default {
     WarehouseDetail,
     WarehouseInfo,
     baseTable: baseTable,
+    'simple-search': SimpleSearch,
   },
   mounted() {
     if (this.$route.query.centerId && this.$route.query.centerName) {
@@ -629,11 +628,13 @@ export default {
         this.pager.total = this.tableList.length
       }
     },
-    // 树形图点击搜索按钮
-    inputVal(inputVal) {
-      this.inputValSearch = inputVal
-      // 前端过滤
-      this.$refs.dataSourceTree.filter(this.inputValSearch)
+    // 树形图搜索 — 实时键入
+    handleTreeInput(val) {
+      this.$refs.dataSourceTree.filter(val)
+    },
+    // 树形图搜索 — 回车提交
+    handleTreeSearch(val) {
+      this.$refs.dataSourceTree.filter(val)
     },
     // 树节点过滤
     filterNode(value, data) {
@@ -936,9 +937,6 @@ export default {
     tableList() {
       this.pager.pageNo = 1
     },
-    inputValSearch(val) {
-      this.inputVal(val)
-    },
   },
 }
 </script>
@@ -968,10 +966,6 @@ export default {
     border-right: 1px solid #E6EAEE;
     .search-wrap {
       text-align: center;
-      .search-input{
-        width: 90%; 
-        vertical-align: middle
-      }
     }
     .filter-tree {
       height: calc(100% - 75px);
@@ -1120,11 +1114,6 @@ export default {
 .warehouse-box .el-card__body {
   padding: 4%;
   background-color: #fff;
-}
-
-.warehouse-content .search-wrap .el-input--small .el-input__inner {
-  border-top-right-radius: 4px;
-  border-bottom-right-radius: 4px;
 }
 
 .detail-dialog {

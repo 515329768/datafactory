@@ -57,19 +57,18 @@
           <template #default="scope">
             <el-icon
               :class="[
-                'my-middle',
-                { 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit },
+                'icon-op',
+                { 'cursor-not-allow': disabledEdit },
               ]"
               title="编辑"
               @click="handleOneRowEdit(scope.row)"
             ><el-icon-edit-outline /></el-icon>
             <el-icon
               :class="[
-                'my-middle',
-                { 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel },
+                'icon-op',
+                { 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
-              style="margin-left: 10px"
               @click="handleOneRowDelete(scope.row)"
             ><el-icon-delete /></el-icon>
           </template>
@@ -126,11 +125,13 @@
         </el-form>
         <template #footer><span class="dialog-footer">
           <el-button
+            size="small"
             @click="cancelAddDataCenter('dataCenterForm')"
             v-if="!viewFlag"
             >取 消</el-button
           >
           <el-button
+            size="small"
             type="primary"
             @click="addDataCenter('dataCenterForm')"
             v-if="!viewFlag"
@@ -142,7 +143,6 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
 import baseTable from '@/components/baseTable/index'
 import {
   getDataCenterList,
@@ -237,7 +237,6 @@ export default {
   },
   name: 'dataCenter',
   components: {
-    'simple-button': SimpleButton,
     baseTable: baseTable,
   },
   mounted() {
@@ -503,36 +502,15 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-@import 'src/styles/index.scss';
-
 .content-container {
   padding: 15px;
   width: 100%;
   height: 100%;
   background-color: #fff;
-  .hand-box {
-    .btn-groups {
-      .el-button.is-plain {
-        color: rgb(170, 170, 170);
-        border-color: rgb(170, 170, 170);
-        .el-icon { margin-right: 4px; }
-        &:hover {
-          color: $mainColor;
-          border-color: $mainColor;
-        }
-      }
-    }
-  }
-  .my-middle {
-    vertical-align: middle;
-  }
-
 }
 </style>
 
 <style lang="scss">
-@import 'src/styles/index.scss';
-
 .content-container {
   .el-table th.gutter {
     display: table-cell !important;

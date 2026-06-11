@@ -11,7 +11,7 @@
       <div class="tab-content">
         <!--  v-loading="this.$store.state.golbalLoading" -->
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="tableData"
           ref="singleTable"
           style="width: 100%"

@@ -21,7 +21,7 @@
       <el-table
         :data="tableData"
         max-height="250"
-        class="my-table"
+        class="table-lined"
         header-cell-class-name="headerRowClassName"
         @selection-change="handleSelectionChange"
       >

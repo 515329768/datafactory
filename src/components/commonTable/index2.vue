@@ -36,10 +36,10 @@
       <!-- 增加操作列 -->
       <el-table-column v-if="rowEditable || rowDeletable" label="操作">
         <template #default="scope">
-          <el-icon class="my-icon" style="color: #409eff; font-size: 16px"
+          <el-icon class="icon-op" style="color: #409eff; font-size: 16px"
             ><el-icon-edit
           /></el-icon>
-          <el-icon class="my-icon" style="color: #409eff; font-size: 16px"
+          <el-icon class="icon-op" style="color: #409eff; font-size: 16px"
             ><el-icon-delete
           /></el-icon>
         </template>

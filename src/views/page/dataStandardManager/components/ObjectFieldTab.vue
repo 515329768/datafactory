@@ -91,7 +91,7 @@
       @handleSelectionChange="handleSelectionChange"
       @rowdbClick="rowdbClick"
     ></baseTable>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="fieldTitle"
         v-model="fieldDialogVisible"
@@ -367,7 +367,7 @@
                       </div>
                       <el-icon><el-icon-question /></el-icon>
                     </el-popover>
-                    <el-icon class="my-icon" style="margin-left: 5px"
+                    <el-icon class="icon-op" style="margin-left: 5px"
                       ><el-icon-refresh-right
                     /></el-icon>
                   </el-form-item>
@@ -1719,7 +1719,7 @@
         </el-select>
         <div class="header-title">数据项信息预览</div>
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="addMultipleTable"
           border
           :data="publicDataFieldList"
@@ -1771,7 +1771,7 @@
       </span></template>
     </el-dialog>
 
-    <!--       <div class="my-dialog">-->
+    <!--       <div class="dialog-common">-->
     <!--       <el-dialog-->
     <!--        title="登记表"-->
     <!--        v-model="registerTableDialogVisible"-->
@@ -1804,7 +1804,7 @@
     <!--      </el-dialog>-->
     <!--    </div>-->
 
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="选择来源关系"
         v-model="jumpRelationVisable"
@@ -1833,7 +1833,7 @@
         </span></template>
       </el-dialog>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="选择来源关系"
         v-model="jumpRelationEtlVisable"
@@ -1864,7 +1864,7 @@
         </span></template>
       </el-dialog>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="数据接入"
         v-model="jumpEtlDialogVisable"
@@ -1904,7 +1904,7 @@
       </el-dialog>
     </div>
 
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="批量设置"
         v-model="allDialogVisible"

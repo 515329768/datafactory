@@ -23,7 +23,7 @@
           :data="tableData"
           ref="singleTable"
           style="width: 100%"
-          class="my-table"
+          class="table-lined"
           tooltip-effect="light"
           v-loading="this.$store.state.golbalLoading"
           border

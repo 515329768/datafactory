@@ -92,7 +92,7 @@
               :class="[
                 'el-icon-view',
                 {
-                  'my-icon': !disabledQuery,
+                  'icon-op': !disabledQuery,
                   'cursor-not-allow': disabledQuery,
                 },
               ]"
@@ -104,7 +104,7 @@
         </el-table-column></template>
       </baseTable>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         width="700px"
         :title="dialogTitle"
@@ -166,7 +166,7 @@
         </span></template>
       </el-dialog>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="elementDialogTitle"
         v-model="elementDialogVisible"

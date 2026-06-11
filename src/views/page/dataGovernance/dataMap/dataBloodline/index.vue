@@ -279,10 +279,10 @@
           </div> -->
       </div>
       <div class="image-icon">
-        <el-icon class="my-icon-class" title="缩小"
+        <el-icon class="icon-op-class" title="缩小"
           style="color: #e2064b"
           @click="changeZoom($event, 'close')"><ZoomOut /></el-icon>
-        <el-icon class="my-icon-class" title="放大"
+        <el-icon class="icon-op-class" title="放大"
           style="color: #8700ff"
           @click="changeZoom($event, 'open')"><ZoomIn /></el-icon>
         <img
@@ -3266,7 +3266,7 @@ export default {
     padding: 0 7px;
     vertical-align: top;
   }
-  .my-icon-class {
+  .icon-op-class {
     font-size: 20px;
     font-weight: 700;
     color: #888888;

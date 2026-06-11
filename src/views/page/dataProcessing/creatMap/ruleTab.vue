@@ -50,7 +50,7 @@
 
     <div class="mb-MIDDLE">
       <el-table
-        class="my-table"
+        class="table-lined"
         :data="tableData"
         tooltip-effect="light"
         border
@@ -163,9 +163,9 @@
 
         <el-table-column label="操作" width="90" align="center">
           <template #default="scope">
-            <el-icon class="my-icon"><el-icon-edit /></el-icon>
-            <el-icon class="my-icon"><el-icon-tickets /></el-icon>
-            <el-icon class="my-icon"><el-icon-delete /></el-icon>
+            <el-icon class="icon-op"><el-icon-edit /></el-icon>
+            <el-icon class="icon-op"><el-icon-tickets /></el-icon>
+            <el-icon class="icon-op"><el-icon-delete /></el-icon>
           </template>
         </el-table-column>
       </el-table>

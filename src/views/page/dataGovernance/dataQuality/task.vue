@@ -66,7 +66,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -197,7 +197,7 @@
               :class="[
                 'el-icon-view',
                 {
-                  'my-icon': !disabledQuery,
+                  'icon-op': !disabledQuery,
                   'cursor-not-allow': disabledQuery,
                 },
               ]"
@@ -211,7 +211,7 @@
             <i
               :class="[
                 'el-icon-edit-outline',
-                { 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit },
+                { 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit },
               ]"
               title="编辑"
               @click="handleEdit(scope.row)"
@@ -219,12 +219,12 @@
             <i
               :class="[
                 'el-icon-delete',
-                { 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel },
+                { 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
               @click="handleDeleteRow(scope.row)"
             />
-            <el-icon class="my-icon"><el-icon-tickets /></el-icon>
+            <el-icon class="icon-op"><el-icon-tickets /></el-icon>
           </template>
         </el-table-column>
         <template #empty>

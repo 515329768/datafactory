@@ -277,7 +277,7 @@
                         </el-table-column>
                         <el-table-column label="操作" width="60" align="center">
                           <template #default="scope">
-                            <el-icon class="my-icon"><el-icon-view /></el-icon>
+                            <el-icon class="icon-op"><el-icon-view /></el-icon>
                           </template>
                         </el-table-column>
                       </el-table>

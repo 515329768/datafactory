@@ -16,7 +16,7 @@
 
     <div class="table-content" v-if="tableData.length > 0">
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -104,13 +104,13 @@
             >
             <img
               v-if="scope.row.quotaTrend == 'UP'"
-              class="my-icon"
+              class="icon-op"
               src="@/assets/image/dataquality/up.png"
               alt
             />
             <img
               v-else-if="scope.row.quotaTrend == 'DOWN'"
-              class="my-icon"
+              class="icon-op"
               src="@/assets/image/dataquality/down.png"
               alt
             />
@@ -152,7 +152,7 @@
           v-if="tableObj[index] && tableObj[index].length > 0"
         >
           <el-table
-            class="my-table"
+            class="table-lined"
             :ref="`multipleTable${index}`"
             border
             :data="tableObj[index]"
@@ -225,7 +225,7 @@
         <div class="my-rule-title">主键唯一性指标信息</div>
         <div class="my-rule-table">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             :data="queueTable"
             tooltip-effect="light"
@@ -276,7 +276,7 @@
         <div class="my-rule-title">数据唯一性指标信息</div>
         <div class="my-rule-table">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             :data="dataTable"
             tooltip-effect="light"
@@ -336,7 +336,7 @@
       <div class="my-rule-title">数据更新及时性指标信息表</div>
       <div class="my-rule-table">
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           :data="dataUpdateTable"
           tooltip-effect="light"

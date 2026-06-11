@@ -127,7 +127,7 @@
     </div>
     <div class="report-table">
       <el-table
-        class="my-table"
+        class="table-lined"
         border
         ref="reportTable"
         :data="jobList"

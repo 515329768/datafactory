@@ -96,7 +96,7 @@
             </el-form>
           </div>
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             :data="tableData"
             tooltip-effect="light"
@@ -164,10 +164,10 @@
               fixed="right"
             >
               <template #default="scope">
-                <el-icon :class="{ 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery }"
+                <el-icon :class="{ 'icon-op': !disabledQuery, 'cursor-not-allow': disabledQuery }"
                   title="查看"
                   @click="viewDetail(scope.row)"><View /></el-icon>
-                <el-icon :class="{ 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel }"
+                <el-icon :class="{ 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel }"
                   title="删除"
                   @click="deleteRow(scope.row)"><Delete /></el-icon>
               </template>

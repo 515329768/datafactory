@@ -47,14 +47,14 @@
       >
         <template #special_oper><el-table-column align="center" label="操作">
           <template #default="scope">
-            <el-icon class="my-icon" title="编辑"
+            <el-icon class="icon-op" title="编辑"
               @click="editBoundaryManage(scope.row)"><Edit /></el-icon>
-            <el-icon class="my-icon" title="删除"
+            <el-icon class="icon-op" title="删除"
               @click="deleteBoundaryManage(scope.row)"><Delete /></el-icon>
           </template>
         </el-table-column></template>
       </baseTable>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="传输信息展示"
           v-model="channelDataDialogVisible"
@@ -83,7 +83,7 @@
         </el-dialog>
       </div>
       <!-- 新增页面的编写 -->
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           :title="dialogTitle"
           v-model="boundaryManageDialogVisible"

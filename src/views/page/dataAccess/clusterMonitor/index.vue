@@ -23,7 +23,7 @@
           <el-button plain size="small" @click="handleSet">参数设置</el-button>
         </div>
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           border
           :data="nodeTableData"
@@ -270,7 +270,7 @@
         >
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="configTableData"

@@ -41,7 +41,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -91,7 +91,7 @@
             <i
               v-if="scope.row.isCreated == 1"
               :class="[
-                'el-icon-edit-outline my-icon',
+                'el-icon-edit-outline icon-op',
                 { 'cursor-not-allow': disabledEdit },
               ]"
               title="编辑"
@@ -100,7 +100,7 @@
             <i
               v-if="scope.row.isCreated == 1"
               :class="[
-                'el-icon-delete my-icon',
+                'el-icon-delete icon-op',
                 { 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
@@ -110,7 +110,7 @@
             <i
               v-if="scope.row.isCreated == 0"
               :class="[
-                'el-icon-plus my-icon',
+                'el-icon-plus icon-op',
                 { 'cursor-not-allow': disabledAdd },
               ]"
               title="新增"

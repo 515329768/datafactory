@@ -66,7 +66,7 @@
         </el-table-column></template>
       </baseTable>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         width="744px"
         :title="dialogTitle"

@@ -19,7 +19,7 @@
         </div>
         <el-form :model="formData" ref="ruleForm" size="mini">
           <el-table
-            class="my-table mb-m"
+            class="table-lined mb-m"
             ref="multipleTable"
             border
             :data="formData.fieldTableData"

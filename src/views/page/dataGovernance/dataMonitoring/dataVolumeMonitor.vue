@@ -126,7 +126,7 @@
           ></el-empty>
           <el-table
             v-if="hasDataSumTable"
-            class="my-table"
+            class="table-lined"
             border
             ref="dataTable"
             max-height="220px"
@@ -200,7 +200,7 @@
           ></el-empty>
           <el-table
             v-if="hasTableAbnormal"
-            class="my-table"
+            class="table-lined"
             border
             ref="dataTable"
             max-height="220px"

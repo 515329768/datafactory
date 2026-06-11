@@ -40,7 +40,7 @@
       size="small"
       v-loading="loadingavai"
       :data="fieldListtableData"
-      class="my-table resize-table table-detail onlineTableClass"
+      class="table-lined resize-table table-detail onlineTableClass"
       @cell-click="selectAttributeCompletion"
     >
       <el-table-column align="center" prop="seq" label="序号"></el-table-column>

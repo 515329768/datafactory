@@ -107,7 +107,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="accessTableData"
@@ -305,7 +305,7 @@
 
             <el-link
               :icon="ElIconRefreshLeft"
-              :class="['my-icon', { 'cursor-not-allow': disabledEdit }]"
+              :class="['icon-op', { 'cursor-not-allow': disabledEdit }]"
               :underline="false"
               :title="!scope.row.isIncrement ? '全量读取模式不可重置' : '重置'"
               :disabled="!scope.row.isIncrement || disabledEdit"
@@ -346,7 +346,7 @@
         :close-on-click-modal="false"
       >
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleWriteTable"
           border
           :data="targetList"
@@ -444,7 +444,7 @@
               >搜索</el-button
             >
             <el-table
-              class="my-table"
+              class="table-lined"
               ref="singleTable"
               border
               :data="tableData"

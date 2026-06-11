@@ -14,7 +14,7 @@
         @search="searchHandle"
       ></simple-search>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable1"
         border
         :data="isExport ? fieldReports : fieldTableData"
@@ -145,7 +145,7 @@
       <div class="my-rule-title">{{ dialogTitle }}</div>
       <div class="my-rule-table">
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           :data="dialogData"
           tooltip-effect="light"

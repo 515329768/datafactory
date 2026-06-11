@@ -32,7 +32,7 @@
       </div>
     </div>
     <el-table
-      class="my-table"
+      class="table-lined"
       ref="multipleTable"
       border
       :data="jobList"

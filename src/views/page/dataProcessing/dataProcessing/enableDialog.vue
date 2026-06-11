@@ -43,7 +43,7 @@
             :data="tableData"
             border
             :loading="false"
-            class="my-table"
+            class="table-lined"
             style="width: 100%"
             row-key="nodeName"
             header-cell-class-name="headerRowClassName"

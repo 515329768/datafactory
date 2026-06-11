@@ -109,7 +109,7 @@
     </el-row>
     <el-row style="margin-left: 10px">
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="dataTable"
         border
         size="small"

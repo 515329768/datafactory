@@ -140,7 +140,7 @@
         @handleOneRowDelete="handleOneRowDelete"
       ></baseTable>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="代码值信息"
         @close="closeAddDialog"

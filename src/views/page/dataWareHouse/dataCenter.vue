@@ -58,7 +58,7 @@
             <el-icon
               :class="[
                 'my-middle',
-                { 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit },
+                { 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit },
               ]"
               title="编辑"
               @click="handleOneRowEdit(scope.row)"
@@ -66,7 +66,7 @@
             <el-icon
               :class="[
                 'my-middle',
-                { 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel },
+                { 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
               style="margin-left: 10px"

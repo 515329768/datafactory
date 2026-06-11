@@ -470,12 +470,12 @@ export default {
 //     align-items: center;
 //     margin-bottom: 10px;
 //   }
-//   .my-icon {
+//   .icon-op {
 //     cursor: pointer;
 //     &:hover {
 //       color: #00c2de;
 //     }
-//     & + .my-icon {
+//     & + .icon-op {
 //       margin-left: 10px;
 //     }
 //   }

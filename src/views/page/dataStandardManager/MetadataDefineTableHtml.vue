@@ -46,14 +46,14 @@
  label="关联表"
 >
           <template #default="scope">
-            <el-icon class="my-icon" style="font-size: 16px"
+            <el-icon class="icon-op" style="font-size: 16px"
               ><el-icon-view
             /></el-icon>
           </template>
         </el-table-column></template>
       </baseTable>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="relationTableDialogTitle"
         v-model="relationTableDialogVisible"
@@ -77,7 +77,7 @@
         ></baseTable>
       </el-dialog>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="codeTableDialogTitle"
         v-model="codeTableDialogVisible"

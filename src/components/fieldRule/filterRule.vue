@@ -13,7 +13,7 @@
           </el-radio-group>
         </el-form-item>
         <el-table
-          class="my-table formTable"
+          class="table-lined formTable"
           :data="ruleData.fieldFilters"
           border
           size="mini"

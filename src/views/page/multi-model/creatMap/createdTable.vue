@@ -14,7 +14,7 @@
       tooltip-effect="light"
       :data="tableData"
       border
-      class="my-table"
+      class="table-lined"
       style="width: 100%"
       max-height="500"
       header-cell-class-name="headerRowClassName"

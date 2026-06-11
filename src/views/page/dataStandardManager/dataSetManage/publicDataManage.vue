@@ -140,7 +140,7 @@
         </div>
 
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           row-key="id"
           border

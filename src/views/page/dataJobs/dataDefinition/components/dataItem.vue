@@ -3,7 +3,7 @@
     <div class="header-title">原始数据来源信息</div>
     <div style="padding: 0 10px 10px">
       <el-table
-        class="my-table source-table"
+        class="table-lined source-table"
         ref="sourceTable"
         border
         :data="sourceTableData"
@@ -98,7 +98,7 @@
       </div>
     </div>
     <el-table
-      class="my-table"
+      class="table-lined"
       ref="multipleTable"
       border
       :data="
@@ -254,10 +254,10 @@
       </el-table-column>
       <el-table-column label="操作" width="120" align="center" fixed="right">
         <template #default="scope">
-          <el-icon class="my-icon" style="margin-right: 10px"
+          <el-icon class="icon-op" style="margin-right: 10px"
             ><el-icon-edit
           /></el-icon>
-          <el-icon class="my-icon"><el-icon-delete /></el-icon>
+          <el-icon class="icon-op"><el-icon-delete /></el-icon>
         </template>
       </el-table-column>
       <template #empty>
@@ -423,7 +423,7 @@
                   >
                   </el-option>
                 </el-select>
-                <el-icon class="my-icon" style="margin-left: 10px"
+                <el-icon class="icon-op" style="margin-left: 10px"
                   ><el-icon-refresh-right
                 /></el-icon>
               </el-form-item>
@@ -615,7 +615,7 @@
         </el-select>
         <div class="header-title">数据项信息预览</div>
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="addMultipleTable"
           border
           :data="publicDataFieldList"
@@ -728,7 +728,7 @@
           class="mb-m"
         ></simple-search>
         <el-table
-          class="my-table mb-m"
+          class="table-lined mb-m"
           ref="importMultipleTable"
           border
           :data="importSourceTableDataFilter"

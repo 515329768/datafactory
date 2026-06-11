@@ -29,7 +29,7 @@
         </el-row>
         <div class="header-title">输出状态</div>
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           border
           :data="fieldData"

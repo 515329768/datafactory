@@ -341,7 +341,7 @@
             style="margin: 5px 0 10px"
           ></simple-search>
           <el-table
-            class="my-table"
+            class="table-lined"
             v-if="isTable"
             :key="1"
             :data="
@@ -420,7 +420,7 @@
             </template>
           </el-table>
           <el-table
-            class="my-table"
+            class="table-lined"
             v-else
             :key="2"
             :data="
@@ -529,7 +529,7 @@
             style="margin: 5px 0 10px"
           ></simple-search>
           <el-table
-            class="my-table"
+            class="table-lined"
             :data="
               dataItemTable.filter(
                 (data) =>

@@ -39,7 +39,7 @@
     <!--    </baseTable>-->
 
     <el-table
-      class="my-table myBaseTable"
+      class="table-lined myBaseTable"
       ref="myBaseTable"
       border
       :data="resourceShipData"

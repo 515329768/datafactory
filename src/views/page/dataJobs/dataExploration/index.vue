@@ -46,7 +46,7 @@
     </div>
     <div class="content-div">
       <el-table
-        class="my-table"
+        class="table-lined"
         border
         ref="explorationTable"
         :data="tableList"
@@ -144,7 +144,7 @@
             <i
               :class="[
                 'el-icon-edit-outline',
-                { 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit },
+                { 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit },
               ]"
               title="数据探查"
               @click="detect(scope.row)"
@@ -152,7 +152,7 @@
             <i
               :class="[
                 'el-icon-delete',
-                { 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel },
+                { 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
               style="margin-left: 10px"

@@ -135,7 +135,7 @@
         >
           <el-card class="box-card">
             <template #header><div class="icon-title clearfix">
-              <span class="my-tableName-box" :title="item.tableNameCh">{{
+              <span class="table-linedName-box" :title="item.tableNameCh">{{
                 item.tableNameCh
               }}</span>
               <i

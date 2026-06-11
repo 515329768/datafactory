@@ -100,7 +100,7 @@
           ></el-empty>
           <el-table
             v-if="dataPiledSetting.length > 0"
-            class="my-table"
+            class="table-lined"
             border
             ref="dataTable"
             max-height="220px"

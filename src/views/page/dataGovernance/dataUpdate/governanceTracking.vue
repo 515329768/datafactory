@@ -43,7 +43,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -109,7 +109,7 @@
             <i
               :class="[
                 'el-icon-view',
-                { 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit },
+                { 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit },
               ]"
               title="查看"
               @click="handleView(scope.row)"
@@ -852,12 +852,12 @@ export default {
     align-items: center;
     margin-bottom: 10px;
   }
-  .my-icon {
+  .icon-op {
     cursor: pointer;
     &:hover {
       color: #00c2de;
     }
-    & + .my-icon {
+    & + .icon-op {
       margin-left: 10px;
     }
   }

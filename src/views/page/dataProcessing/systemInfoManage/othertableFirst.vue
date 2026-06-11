@@ -31,7 +31,7 @@
     </div>
     <div class="page-content">
       <el-table
-        class="my-table"
+        class="table-lined"
         :data="
           tableData.slice((currentPage - 1) * pageSize, currentPage * pageSize)
         "
@@ -51,8 +51,8 @@
           v-if="ConfigList.length != 0"
         >
           <template #default="scope">
-            <el-icon class="my-icon" @click="edit(scope.row)"><Edit /></el-icon>
-            <el-icon class="my-icon" @click="delet(scope.row)"><Delete /></el-icon>
+            <el-icon class="icon-op" @click="edit(scope.row)"><Edit /></el-icon>
+            <el-icon class="icon-op" @click="delet(scope.row)"><Delete /></el-icon>
           </template>
         </el-table-column>
         <template #empty>
@@ -316,7 +316,7 @@
           </el-form-item>
         </el-form>
         <div class="dialogtable">
-          <el-table :data="da" class="my-table" border highlight-current-row>
+          <el-table :data="da" class="table-lined" border highlight-current-row>
             <el-table-column
               :prop="item"
               :label="item"
@@ -331,7 +331,7 @@
           <el-col :span="12">
             <div class="formattable">
               <el-table
-                class="my-table"
+                class="table-lined"
                 :data="setformattableData"
                 border
                 highlight-current-row

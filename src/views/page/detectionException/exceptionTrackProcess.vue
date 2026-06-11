@@ -25,7 +25,7 @@
           </div>
           <div class="cont-table">
             <el-table
-              class="my-table"
+              class="table-lined"
               border
               ref="exceptionTableProcess"
               :data="trackProcessDataList"

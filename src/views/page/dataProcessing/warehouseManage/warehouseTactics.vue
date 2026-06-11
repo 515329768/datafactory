@@ -57,7 +57,7 @@
             class="mb-m"
           ></simple-search>
           <el-table
-            class="my-table"
+            class="table-lined"
             ref="multipleTable"
             border
             :data="fieldTableData"
@@ -194,7 +194,7 @@
             class="mb-m"
           ></simple-search>
           <el-table
-            class="my-table mb-m"
+            class="table-lined mb-m"
             ref="multipleTable"
             border
             :data="fieldTableData"

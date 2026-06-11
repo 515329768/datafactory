@@ -21,7 +21,7 @@
           :data="tableData"
           max-height="300"
           border
-          class="my-table"
+          class="table-lined"
           tooltip-effect="light"
         >
           <!-- <el-table-column type="selection" width="35"></el-table-column> -->
@@ -79,8 +79,8 @@
 
           <el-table-column width="100" prop="repTargetVal" label="操作">
             <template #default="scope">
-              <el-icon class="my-icon"><el-icon-edit /></el-icon>
-              <el-icon class="my-icon"><el-icon-delete /></el-icon>
+              <el-icon class="icon-op"><el-icon-edit /></el-icon>
+              <el-icon class="icon-op"><el-icon-delete /></el-icon>
             </template>
           </el-table-column>
           <template #empty>

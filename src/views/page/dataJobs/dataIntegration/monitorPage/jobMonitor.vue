@@ -99,7 +99,7 @@
         <el-col :span="12">
           <div class="rank-title">近30天批处理任务数据处理（TOP10）</div>
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             :data="tableList1"
             tooltip-effect="light"
@@ -131,7 +131,7 @@
         <el-col :span="12">
           <div class="rank-title">近30天批处理任务执行时长（TOP10）</div>
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             :data="tableList2"
             tooltip-effect="light"
@@ -168,7 +168,7 @@
       </el-row>
     </div>
     <!-- <el-table
-        class="my-table"
+        class="table-lined"
         border
         :data="tableList3"
         tooltip-effect="dark"

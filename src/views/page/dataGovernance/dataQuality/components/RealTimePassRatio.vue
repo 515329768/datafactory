@@ -15,7 +15,7 @@
     ></commonChart>
     <div class="table-content" v-if="tableData.length > 0">
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -68,7 +68,7 @@
     </div>
     <div class="table-content">
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="dataRecordComplete"
@@ -148,7 +148,7 @@
       <div class="my-rule-title">记录完整性指标信息</div>
       <div class="my-rule-table">
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           :data="recordData"
           tooltip-effect="light"
@@ -207,7 +207,7 @@
       <div class="my-rule-title">接入及时性指标信息</div>
       <div class="my-rule-table">
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           :data="receiverData"
           tooltip-effect="light"

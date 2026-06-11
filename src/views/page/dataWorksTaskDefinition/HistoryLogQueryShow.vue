@@ -174,7 +174,7 @@
         </div>
       </div>
     </el-card>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="form.title"
         v-model="exportDialogFormVisible"

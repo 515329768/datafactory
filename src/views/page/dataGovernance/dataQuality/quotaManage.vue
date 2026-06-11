@@ -134,7 +134,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="ruleTableData"
@@ -223,7 +223,7 @@
           <template #default="scope">
             <i
               :class="[
-                'el-icon-edit-outline my-icon',
+                'el-icon-edit-outline icon-op',
                 { 'cursor-not-allow': disabledEdit },
               ]"
               title="编辑"
@@ -231,7 +231,7 @@
             />
             <i
               :class="[
-                'el-icon-delete my-icon',
+                'el-icon-delete icon-op',
                 { 'cursor-not-allow': disabledDel },
               ]"
               title="删除"

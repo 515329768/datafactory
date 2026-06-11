@@ -17,7 +17,7 @@
           max-height="300"
           border
           style="border-bottom: 1px solid #dcdfe6"
-          class="my-table"
+          class="table-lined"
           tooltip-effect="light"
         >
           <el-table-column
@@ -64,8 +64,8 @@
           </el-table-column>
           <el-table-column width="100" label="操作">
             <template #default="scope">
-              <el-icon class="my-icon"><el-icon-edit /></el-icon>
-              <el-icon class="my-icon"><el-icon-delete /></el-icon>
+              <el-icon class="icon-op"><el-icon-edit /></el-icon>
+              <el-icon class="icon-op"><el-icon-delete /></el-icon>
             </template>
           </el-table-column>
           <template #empty>

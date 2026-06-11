@@ -9,7 +9,7 @@
           :data="tableData"
           ref="singleTable"
           style="width: 100%; border-bottom: 1px solid #DCDFE"
-          class="my-table"
+          class="table-lined"
           tooltip-effect="light"
           v-loading="this.$store.state.golbalLoading"
           border

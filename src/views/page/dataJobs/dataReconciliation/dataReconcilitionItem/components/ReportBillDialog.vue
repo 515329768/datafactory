@@ -28,7 +28,7 @@
       <sub-title class="sub-title mt-15" title="重报账单"></sub-title>
       <el-table
         stripe
-        class="my-table multiple-table mt-15"
+        class="table-lined multiple-table mt-15"
         ref="multipleTable"
         tooltip-effect="light"
         style="width: 100%"

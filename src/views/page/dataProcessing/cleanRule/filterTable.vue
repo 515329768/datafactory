@@ -39,7 +39,7 @@
       </div>
       <div>
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           :data="filterTableData"
           tooltip-effect="light"

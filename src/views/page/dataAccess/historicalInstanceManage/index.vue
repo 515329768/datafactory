@@ -57,7 +57,7 @@
         >
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -228,8 +228,8 @@
               <el-icon :class="{ 'cursor-not-allow': disabledAdd }" v-if="!scope.row.runLoading"
                 title="重跑"
                 @click="handleRun(scope.row)"><RefreshLeft /></el-icon>
-              <el-icon class="my-icon"><el-icon-loading /></el-icon>
-              <el-icon class="my-icon"
+              <el-icon class="icon-op"><el-icon-loading /></el-icon>
+              <el-icon class="icon-op"
                 title="复制"
                 @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
             </template>
@@ -271,7 +271,7 @@
         :close-on-click-modal="false"
       >
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           border
           :data="splitTableData"
@@ -363,8 +363,8 @@
                 <el-icon :class="{ 'cursor-not-allow': disabledAdd }" v-if="!scope.row.runLoading"
                   title="重跑"
                   @click="handleRun(scope.row)"><RefreshLeft /></el-icon>
-                <el-icon class="my-icon"><el-icon-loading /></el-icon>
-                <el-icon class="my-icon"
+                <el-icon class="icon-op"><el-icon-loading /></el-icon>
+                <el-icon class="icon-op"
                   title="复制"
                   @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
               </template>

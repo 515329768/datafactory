@@ -40,7 +40,7 @@
             <el-table
               :data="tableGroData"
               max-height="500"
-              class="my-table"
+              class="table-lined"
               border
               @sort-change="sortChange"
             >
@@ -200,7 +200,7 @@
         :data="extractFieldList"
         max-height="400"
         style="width: 100%"
-        class="my-table"
+        class="table-lined"
         border
         @selection-change="handleSelectionChange"
       >

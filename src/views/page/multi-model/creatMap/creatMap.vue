@@ -19,7 +19,7 @@
                 <div class="title-na">源协议{{ queryValue.srcTableName }}</div>
               </div>
               <el-table
-                class="my-table"
+                class="table-lined"
                 :data="sourceList"
                 ref="sourceTable"
                 border
@@ -87,7 +87,7 @@
               </div>
 
               <el-table
-                class="my-table"
+                class="table-lined"
                 tooltip-effect="light"
                 :data="resourceList"
                 border

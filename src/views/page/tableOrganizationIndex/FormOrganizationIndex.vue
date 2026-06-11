@@ -787,7 +787,7 @@
         </div></template>
       </el-dialog>
 
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           :title="title"
           v-model="dialogFormVisible"
@@ -824,7 +824,7 @@
           </div></template>
         </el-dialog>
       </div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="审批页面"
           v-model="approveVisible"
@@ -843,7 +843,7 @@
 
       <div id="summaryTableByClassify">
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           tooltip-effect="light"
           style="width: 100%"
@@ -1125,7 +1125,7 @@
               <div class="blue-box">
                 <el-icon
                   :class="[
-                    'my-icon',
+                    'icon-op',
                     { 'cursor-not-allow': disabledEdit },
                   ]"
                   title="注册"
@@ -1133,7 +1133,7 @@
                 ><el-icon-edit /></el-icon>
                 <el-icon
                   :class="[
-                    'my-icon',
+                    'icon-op',
                     { 'cursor-not-allow': disabledQuery },
                   ]"
                   title="资产详情"
@@ -1141,7 +1141,7 @@
                 ><el-icon-tickets /></el-icon>
                 <el-icon
                   :class="[
-                    'my-icon',
+                    'icon-op',
                     { 'cursor-not-allow': disabledQuery },
                   ]"
                   title="数据血缘"
@@ -1149,7 +1149,7 @@
                 ><el-icon-share /></el-icon>
                 <el-icon
                   :class="[
-                    'my-icon',
+                    'icon-op',
                     { 'cursor-not-allow': disabledQuery },
                   ]"
                   title="质量检测"

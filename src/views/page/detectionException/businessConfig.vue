@@ -102,7 +102,7 @@
         </div>
       </div>
       <!--弹出框-->
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           top="30px"
           :title="title"

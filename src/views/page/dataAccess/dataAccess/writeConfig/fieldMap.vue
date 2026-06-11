@@ -109,7 +109,7 @@
     <el-row>
       <el-col :span="11">
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="inputTableData"
           tooltip-effect="light"
           border
@@ -190,7 +190,7 @@
       <!-- 表字段映射---目标表 -->
       <el-col :span="11" v-if="isTableMap">
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="outputTableData"
           tooltip-effect="light"
           border
@@ -275,7 +275,7 @@
       <!-- 文件服务器---目标表 -->
       <el-col :span="11" v-if="isFileMap">
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="fieldRelation.outputTable"
           tooltip-effect="light"
           border

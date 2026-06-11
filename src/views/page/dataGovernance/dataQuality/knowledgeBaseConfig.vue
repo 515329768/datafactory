@@ -312,7 +312,7 @@
           style="margin: 10px 0"
         ></simple-search>
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           border
           :data="fieldTableData"
@@ -444,7 +444,7 @@
                     style="width: calc(100% - 30px)"
                   ></el-input>
                 </template>
-                <el-icon class="my-icon"><el-icon-view /></el-icon>
+                <el-icon class="icon-op"><el-icon-view /></el-icon>
                 <div
                   class="objectLine"
                   v-if="quotasIndex != scope.row.quotas.length - 1"
@@ -485,8 +485,8 @@
                 :key="quotasIndex"
               >
                 <div class="objectSpan">
-                  <el-icon class="my-icon"><el-icon-plus /></el-icon>
-                  <el-icon class="my-icon"><el-icon-delete /></el-icon>
+                  <el-icon class="icon-op"><el-icon-plus /></el-icon>
+                  <el-icon class="icon-op"><el-icon-delete /></el-icon>
                 </div>
                 <div
                   class="objectLine"
@@ -536,7 +536,7 @@
               <span>逻辑条件：&nbsp;&nbsp;</span>
               {{ logicalList[ruleData.logicalOperator] }}
               <el-table
-                class="my-table dialog-table"
+                class="table-lined dialog-table"
                 ref="multipleTable"
                 border
                 :data="ruleData.ruleItems"

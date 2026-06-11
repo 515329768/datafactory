@@ -9,7 +9,7 @@
       ></data-form>
       <el-table
         stripe
-        class="my-table multiple-table"
+        class="table-lined multiple-table"
         ref="multipleTable"
         tooltip-effect="light"
         style="width: 100%"

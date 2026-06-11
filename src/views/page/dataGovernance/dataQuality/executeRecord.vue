@@ -37,7 +37,7 @@
         >
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="tableData"
@@ -94,7 +94,7 @@
           width="100px"
         >
           <template #default="scope">
-            <el-icon class="my-icon"><el-icon-view /></el-icon>
+            <el-icon class="icon-op"><el-icon-view /></el-icon>
           </template>
         </el-table-column>
         <el-table-column
@@ -115,7 +115,7 @@
         </el-table-column>
         <el-table-column label="查看报告" width="100" align="center">
           <template #default="scope">
-            <el-icon class="my-icon"><el-icon-view /></el-icon>
+            <el-icon class="icon-op"><el-icon-view /></el-icon>
           </template>
         </el-table-column>
       </el-table>

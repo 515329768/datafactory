@@ -118,7 +118,7 @@
         <div class="show-div" v-loading="loadingFileInfo">
           <div class="tab-zero-div" v-if="tabShow === 'tabZero'">
             <el-table
-              class="my-table"
+              class="table-lined"
               border
               ref="detectedInfoTable"
               :data="detectedList"
@@ -196,15 +196,15 @@
 
               <el-table-column label="操作" width="120" align="center">
                 <template #default="scope">
-                  <el-icon :class="{ 'my-icon': !disabledEdit }"
+                  <el-icon :class="{ 'icon-op': !disabledEdit }"
                     title="编辑"
                     @click="detailEdit(scope.row)"
                   ><Edit /></el-icon>
-                  <el-icon class="my-icon"
+                  <el-icon class="icon-op"
                     title="查看文件列表"
                     @click="readFile(scope.row)"
                   ><Document /></el-icon>
-                  <el-icon v-if="!isDataExchange" class="my-icon"
+                  <el-icon v-if="!isDataExchange" class="icon-op"
                     title="数据探查"
                     @click="detect(scope.row)"
                     :disabled="disabledAdd"
@@ -352,7 +352,7 @@
         </div>
       </div>
       <div class="clearfix"></div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           :title="dialogTitle"
           @close="closeNewData()"
@@ -598,7 +598,7 @@
                   :show-message="true"
                 >
                   <el-table
-                    class="my-table"
+                    class="table-lined"
                     border
                     ref="structureTable"
                     :data="structureForm.structureList"
@@ -809,7 +809,7 @@
           </div></template>
         </el-dialog>
       </div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="提示"
           @click="closeImportDialog"
@@ -871,7 +871,7 @@
           </div></template>
         </el-dialog>
       </div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="关联文件列表"
           @close="closeFileDialog"
@@ -2362,7 +2362,7 @@ export default {
     }
   }
 
-  .my-dialog .handle-btns {
+  .dialog-common .handle-btns {
     padding: 0px 0px 15px 0px;
 
     .handle-btn {
@@ -2511,7 +2511,7 @@ export default {
   margin-right: 0px;
 }
 
-.warehouse-data-ftp .my-dialog .el-dialog__wrapper .el-dialog {
+.warehouse-data-ftp .dialog-common .el-dialog__wrapper .el-dialog {
   width: 700px;
   min-width: 700px;
   display: flex;

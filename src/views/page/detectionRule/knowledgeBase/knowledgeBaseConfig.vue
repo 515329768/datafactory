@@ -160,7 +160,7 @@
           ></simple-search>
         </div>
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           ref="dataQualityConfigTable"
           :data="dataQualityTableData"
@@ -442,7 +442,7 @@
         >
       </div>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="告警设置"
         v-model="alarmDialogVisible"
@@ -463,7 +463,7 @@
       </el-dialog>
     </div>
 
-    <div class="my-dialog rule-dialog-box">
+    <div class="dialog-common rule-dialog-box">
       <el-dialog
         top="30px"
         title="编辑"
@@ -562,7 +562,7 @@
           </el-form-item>
 
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             :data="form.assessData"
             tooltip-effect="light"

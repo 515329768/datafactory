@@ -186,7 +186,7 @@
         :option="lineOptionData"
       ></commonChart>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         :data="tableData"
         border

@@ -196,7 +196,7 @@
         </el-col>
       </el-row>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         tooltip-effect="light"
         v-loading="loading"

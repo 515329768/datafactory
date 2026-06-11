@@ -40,7 +40,7 @@
         >
       </div>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="数据集标准定义"
         @close="closeStandardDialog"
@@ -864,7 +864,7 @@
                 >
               </div>
             </div>
-            <div class="my-dialog">
+            <div class="dialog-common">
               <el-dialog
                 :title="importTitle"
                 @click="closeImportDialog"
@@ -1275,7 +1275,7 @@
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
               ></baseTable>
             </div>
-            <div class="my-dialog">
+            <div class="dialog-common">
               <el-dialog
                 title="限定词详情"
                 @close="closeDeterminerDialog"
@@ -1945,9 +1945,9 @@
             >
               <template #special_oper><el-table-column align="center" label="操作">
                 <template #default="scope">
-                  <el-icon class="my-icon"><el-icon-view /></el-icon>
-                  <el-icon class="my-icon"><el-icon-download /></el-icon>
-                  <el-icon class="my-icon"><el-icon-document /></el-icon>
+                  <el-icon class="icon-op"><el-icon-view /></el-icon>
+                  <el-icon class="icon-op"><el-icon-download /></el-icon>
+                  <el-icon class="icon-op"><el-icon-document /></el-icon>
                 </template>
               </el-table-column></template>
             </baseTable>

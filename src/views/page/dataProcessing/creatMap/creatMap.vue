@@ -32,7 +32,7 @@
               </div>
 
               <el-table
-                class="my-table"
+                class="table-lined"
                 :data="sourceList"
                 border
                 tooltip-effect="light"
@@ -110,7 +110,7 @@
               </div>
 
               <el-table
-                class="my-table"
+                class="table-lined"
                 tooltip-effect="light"
                 :data="resourceList"
                 border

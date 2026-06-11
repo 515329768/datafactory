@@ -103,7 +103,7 @@
       </div>
 
       <el-table
-        class="my-table"
+        class="table-lined"
         border
         ref="fieldTable"
         :data="objectFieldRelationTable"
@@ -318,9 +318,9 @@
                 :key="objectIndex"
               >
                 <div class="objectSpan">
-                  <el-icon class="my-icon"><el-icon-edit /></el-icon>
-                  <el-icon class="my-icon"><el-icon-plus /></el-icon>
-                  <el-icon class="my-icon"><el-icon-delete /></el-icon>
+                  <el-icon class="icon-op"><el-icon-edit /></el-icon>
+                  <el-icon class="icon-op"><el-icon-plus /></el-icon>
+                  <el-icon class="icon-op"><el-icon-delete /></el-icon>
                 </div>
                 <div
                   class="objectLine"

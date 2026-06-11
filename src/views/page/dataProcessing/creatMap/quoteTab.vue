@@ -104,7 +104,7 @@
         border
         size="mini"
         tooltip-effect="light"
-        class="my-table"
+        class="table-lined"
         style="width: 100%"
       >
         <el-table-column
@@ -155,7 +155,7 @@
           border
           size="mini"
           tooltip-effect="light"
-          class="my-table"
+          class="table-lined"
           style="width: 100%"
         >
           <el-table-column

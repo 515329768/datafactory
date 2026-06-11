@@ -43,7 +43,7 @@
         @handleCurrentChange="handleCurrentChange"
       ></base-table>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="dialogTitle"
         v-model="dataAccumulationVisible"

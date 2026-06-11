@@ -27,7 +27,7 @@
         tooltip-effect="light"
         :data="fieldListtableData"
         border
-        class="my-table resize-table table-detail"
+        class="table-lined resize-table table-detail"
         @cell-click="selectAttributeCompletion"
       >
         <el-table-column

@@ -116,7 +116,7 @@
             ></SearchInput>
           </div>
           <el-table
-            class="my-table"
+            class="table-lined"
             size="small"
             style="width: 100%; height: 600px"
             :data="fieldDetectionRateTableData"
@@ -282,7 +282,7 @@
 
           <div class="data-detection-table">
             <el-table
-              class="my-table"
+              class="table-lined"
               style="width: 100%; height: 600px; font-size: 12px"
               :data="fieldDetectionTableData"
               v-loading="loadingField"

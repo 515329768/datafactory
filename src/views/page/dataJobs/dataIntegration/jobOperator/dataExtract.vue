@@ -192,12 +192,12 @@
                 <template #default="scope">
                   <i
                     title="数据校验"
-                    class="data-check my-icon"
+                    class="data-check icon-op"
                     @click="openDataRuleDialog(scope.row, scope.$index)"
                   ></i>
                   <i
                     title="清空配置"
-                    class="data-clear my-icon"
+                    class="data-clear icon-op"
                     @click="clearCurrentRow(scope.row)"
                   ></i>
                 </template>
@@ -321,7 +321,7 @@
               :height="dialogHeight"
               border
               size="mini"
-              class="my-table"
+              class="table-lined"
               style="width: 100%"
             >
               <el-table-column label="条件逻辑" prop="logicId" width="80px">
@@ -485,7 +485,7 @@
               :height="dialogHeight"
               border
               size="mini"
-              class="my-table"
+              class="table-lined"
               style="width: 100%"
             >
               <el-table-column
@@ -557,7 +557,7 @@
               :height="dialogHeight"
               border
               size="mini"
-              class="my-table"
+              class="table-lined"
               style="width: 100%"
             >
               <el-table-column

@@ -34,7 +34,7 @@
       <div class="right-title mb-m">元素代码集</div>
       <div>
         <el-table
-          class="my-table dmzd-detail"
+          class="table-lined dmzd-detail"
           tooltip-effect="light"
           :data="dmzdTableList"
           height="80"
@@ -82,7 +82,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         tooltip-effect="light"
         :data="codeValueTableList"
         :height="tableHeight"

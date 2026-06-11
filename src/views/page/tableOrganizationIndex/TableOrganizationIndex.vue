@@ -37,7 +37,7 @@
             style="float: right"
             >导出</el-button
           >
-          <div class="my-dialog">
+          <div class="dialog-common">
             <el-dialog
               :title="title"
               v-model="dialogFormVisible"
@@ -90,7 +90,7 @@
         </div>
         <div id="summaryTableByClassify" v-show="tab === 'summary'">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="organizationTable"
             height="calc(100% - 58px)"

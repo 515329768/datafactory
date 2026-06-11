@@ -14,7 +14,7 @@
       ></SearchInput>
     </div>
     <el-table
-      class="my-table"
+      class="table-lined"
       border
       size="small"
       tooltip-effect="light"

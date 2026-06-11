@@ -77,7 +77,7 @@
         </el-table-column></template>
       </baseTable>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="dataElementTitle"
         v-model="dataElementDialogVisible"

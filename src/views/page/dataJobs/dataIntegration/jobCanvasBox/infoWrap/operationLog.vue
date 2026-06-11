@@ -1,7 +1,7 @@
 <template>
   <div class="operation-log" v-loading="loading">
     <el-table
-      class="my-table"
+      class="table-lined"
       v-if="tableData.length > 0"
       ref="multipleTable"
       border
@@ -62,7 +62,7 @@
           >
             <div class="iconSpan">{{ scope.row.version }}</div>
           </el-tooltip>
-          <el-icon class="my-icon"><el-icon-document /></el-icon>
+          <el-icon class="icon-op"><el-icon-document /></el-icon>
         </template>
       </el-table-column>
     </el-table>

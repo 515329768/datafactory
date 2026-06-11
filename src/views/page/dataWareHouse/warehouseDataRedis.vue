@@ -41,7 +41,7 @@
         <div class="show-div">
           <div class="tab-zero-div">
             <el-table
-              class="my-table"
+              class="table-lined"
               border
               ref="detectedInfoTable"
               :data="detectedList"
@@ -115,19 +115,19 @@
                     :class="[
                       'el-icon-edit-outline',
                       {
-                        'my-icon': !disabledEdit,
+                        'icon-op': !disabledEdit,
                         'cursor-not-allow': disabledEdit,
                       },
                     ]"
                     title="编辑"
                     @click="detailEdit(scope.row)"
                   />
-                  <el-icon class="my-icon"><el-icon-view /></el-icon>
+                  <el-icon class="icon-op"><el-icon-view /></el-icon>
                   <i
                     :class="[
                       'el-icon-delete',
                       {
-                        'my-icon': !disabledDel,
+                        'icon-op': !disabledDel,
                         'cursor-not-allow': disabledDel,
                       },
                     ]"
@@ -158,7 +158,7 @@
         </div>
       </div>
       <div class="clearfix"></div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           :title="dialogTitle"
           @close="closeNewData()"
@@ -443,7 +443,7 @@
                   :show-message="true"
                 >
                   <el-table
-                    class="my-table"
+                    class="table-lined"
                     border
                     ref="structureTable"
                     :data="structureForm.structureList"
@@ -683,7 +683,7 @@
           </div></template>
         </el-dialog>
       </div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="提示"
           @close="closeImportDialog"
@@ -1933,7 +1933,7 @@ export default {
       }
     }
   }
-  .my-dialog .handle-btns {
+  .dialog-common .handle-btns {
     padding: 0px 0px 15px 0px;
     .handle-btn {
       width: 90px;
@@ -2065,7 +2065,7 @@ export default {
   text-align-last: initial;
   margin-right: 0px;
 }
-.warehouse-data-ftp .my-dialog .el-dialog__wrapper .el-dialog {
+.warehouse-data-ftp .dialog-common .el-dialog__wrapper .el-dialog {
   width: 700px;
   min-width: 700px;
   display: flex;

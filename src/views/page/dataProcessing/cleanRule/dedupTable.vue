@@ -35,7 +35,7 @@
       </div>
       <div>
         <el-table
-          class="my-table"
+          class="table-lined"
           border
           tooltip-effect="light"
           :data="filterDedupTableData"

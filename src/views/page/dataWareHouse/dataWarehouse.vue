@@ -204,7 +204,7 @@
                   :class="[
                     'my-middle',
                     {
-                      'my-icon': !disabledEdit,
+                      'icon-op': !disabledEdit,
                       'cursor-not-allow': disabledEdit,
                     },
                   ]"
@@ -215,7 +215,7 @@
                   :class="[
                     'my-middle',
                     {
-                      'my-icon': !disabledDel,
+                      'icon-op': !disabledDel,
                       'cursor-not-allow': disabledDel,
                     },
                   ]"

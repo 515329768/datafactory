@@ -69,7 +69,7 @@
                   :class="[
                     'el-icon-view',
                     'operation-icon',
-                    'my-icon',
+                    'icon-op',
                     {
                       'cursor-pointer': !disabledQuery,
                       'cursor-not-allow': disabledQuery,
@@ -86,7 +86,7 @@
     </div>
 
     <!--限定词对话框-->
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="fieldDeterminerTitle"
         v-model="fieldDeterminerDialogVisible"

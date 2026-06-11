@@ -29,7 +29,7 @@
     </div>
     <div class="content-div">
       <el-table
-        class="my-table"
+        class="table-lined"
         border
         ref="warehouseDataTable"
         :data="tableList"
@@ -145,7 +145,7 @@
             <i
               :class="[
                 'el-icon-sort',
-                { 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd },
+                { 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd },
               ]"
               title="表映射"
               style="margin-left: 10px; transform: rotate(90deg)"
@@ -182,21 +182,21 @@
           <template #default="scope">
             <el-icon-view
               v-if="!isDataExchange"
-              :class="['my-middle', { 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
+              :class="['my-middle', { 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
               title="数据探查"
               @click="detect(scope.row)"
             />
 
             <el-icon-edit-outline
               v-if="isLocal == 2 && !isDataExchange"
-              :class="['my-middle', { 'my-icon': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
+              :class="['my-middle', { 'icon-op': !disabledAdd, 'cursor-not-allow': disabledAdd }]"
               title="资源注册"
               style="margin-left: 10px"
               @click="openRegister(scope.row)"
             />
 
             <!--            <i
-                :class="['el-icon-refresh-right', { 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery }]"
+                :class="['el-icon-refresh-right', { 'icon-op': !disabledQuery, 'cursor-not-allow': disabledQuery }]"
                 title="数据刷新"
                 style="margin-left:10px;"
                 @click="refreshTableInfo(scope.row)"
@@ -400,7 +400,7 @@
         </span></template>
       </el-dialog>
 
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="同步设置"
           @close="closeRefreshSettingDialog"
@@ -447,7 +447,7 @@
           </span></template>
         </el-dialog>
       </div>
-      <div class="my-dialog sure-dialog">
+      <div class="dialog-common sure-dialog">
         <el-dialog
           title="提示"
           @close="closeConfirmDialog"
@@ -1535,7 +1535,7 @@ export default {
   padding: 0;
 }
 
-.warehouse-data .my-dialog .detail-dialog {
+.warehouse-data .dialog-common .detail-dialog {
   width: 520px;
   min-width: 520px;
   height: auto;

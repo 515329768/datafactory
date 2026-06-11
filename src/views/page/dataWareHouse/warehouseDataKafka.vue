@@ -164,7 +164,7 @@
         <div class="show-div" v-loading="loadingFileInfo">
           <div class="tab-zero-div">
             <el-table
-              class="my-table"
+              class="table-lined"
               border
               ref="detectedInfoTable"
               :data="detectedList"
@@ -243,7 +243,7 @@
                     :class="[
                       'el-icon-edit-outline',
                       {
-                        'my-icon': !disabledEdit,
+                        'icon-op': !disabledEdit,
                         'cursor-not-allow': disabledEdit,
                       },
                     ]"
@@ -255,7 +255,7 @@
                     :class="[
                       'el-icon-delete',
                       {
-                        'my-icon': !disabledDel,
+                        'icon-op': !disabledDel,
                         'cursor-not-allow': disabledDel,
                       },
                     ]"
@@ -267,7 +267,7 @@
                     :class="[
                       'el-icon-view',
                       {
-                        'my-icon': !disabledAdd,
+                        'icon-op': !disabledAdd,
                         'cursor-not-allow': disabledAdd,
                       },
                     ]"
@@ -298,7 +298,7 @@
         </div>
       </div>
       <div class="clearfix"></div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           :title="dialogTitle"
           @close="closeNewData()"
@@ -657,7 +657,7 @@
                   :show-message="true"
                 >
                   <el-table
-                    class="my-table"
+                    class="table-lined"
                     border
                     ref="structureTable"
                     :data="structureForm.structureList"
@@ -866,7 +866,7 @@
           </div></template>
         </el-dialog>
       </div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="提示"
           @click="closeImportDialog"
@@ -928,7 +928,7 @@
           </div></template>
         </el-dialog>
       </div>
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="关联文件列表"
           @close="closeFileDialog"
@@ -2461,7 +2461,7 @@ export default {
       }
     }
   }
-  .my-dialog .handle-btns {
+  .dialog-common .handle-btns {
     padding: 0px 0px 15px 0px;
     .handle-btn {
       width: 90px;
@@ -2593,7 +2593,7 @@ export default {
   text-align-last: initial;
   margin-right: 0px;
 }
-.warehouse-data-ftp .my-dialog .el-dialog__wrapper .el-dialog {
+.warehouse-data-ftp .dialog-common .el-dialog__wrapper .el-dialog {
   width: 700px;
   min-width: 700px;
   display: flex;

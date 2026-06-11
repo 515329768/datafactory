@@ -78,7 +78,7 @@
           <template #default="scope">
             <i
               :class="[
-                'el-icon-delete my-icon',
+                'el-icon-delete icon-op',
                 { 'cursor-not-allow': disabledDel },
               ]"
               title="删除"
@@ -86,7 +86,7 @@
             />
             <i
               :class="[
-                'el-icon-document-checked my-icon',
+                'el-icon-document-checked icon-op',
                 { 'cursor-not-allow': disabledEdit },
               ]"
               title="标准定义"

@@ -9,7 +9,7 @@
       ></data-form>
       <el-table
         stripe
-        class="my-table"
+        class="table-lined"
         tooltip-effect="light"
         style="width: 100%"
         height="calc(100vh - 245px)"

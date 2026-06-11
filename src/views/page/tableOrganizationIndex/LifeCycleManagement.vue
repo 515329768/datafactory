@@ -344,14 +344,14 @@
 >
             <template #default="scope">
               <div class="blue-box">
-                <el-icon :class="{ 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit, }" title="生命周期编辑"
+                <el-icon :class="{ 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit, }" title="生命周期编辑"
                   @click="gotoLifeCycleEditDialog(scope.row)"><Edit /></el-icon>
-                <el-icon :class="{ 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit, }" title="价值密度编辑"
+                <el-icon :class="{ 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit, }" title="价值密度编辑"
                   @click="gotoValueDensityDialog(scope.row)"><Edit /></el-icon>
 
-                <el-icon :class="{ 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery, }" title="资产详情"
+                <el-icon :class="{ 'icon-op': !disabledQuery, 'cursor-not-allow': disabledQuery, }" title="资产详情"
                   @click="goToProcess(scope.row)"><Tickets /></el-icon>
-                <el-icon :class="{ 'my-icon': !disabledQuery, 'cursor-not-allow': disabledQuery, }" title="数据血缘"
+                <el-icon :class="{ 'icon-op': !disabledQuery, 'cursor-not-allow': disabledQuery, }" title="数据血缘"
                   @click="goToDataBloodLine(scope.row)"><Share /></el-icon>
               </div>
             </template>
@@ -764,7 +764,7 @@
     </el-dialog>
 
     <!--审批页面-->
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="审批页面"
         v-model="approveVisible"

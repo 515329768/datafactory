@@ -1,7 +1,7 @@
 <template>
   <div class="execute-record" v-loading="loading">
     <el-table
-      class="my-table"
+      class="table-lined"
       v-if="recordList.length > 0"
       :data="recordList"
       height="100%"

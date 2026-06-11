@@ -20,7 +20,7 @@
     </div>
 
     <el-table
-      class="my-table"
+      class="table-lined"
       border
       :data="tableList"
       v-loading="loading"

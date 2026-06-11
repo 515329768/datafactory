@@ -88,8 +88,8 @@
               </div>
             </div>
             <div class="item-btn">
-              <el-icon class="my-icon"><el-icon-edit /></el-icon>
-              <el-icon class="my-icon"><el-icon-delete /></el-icon>
+              <el-icon class="icon-op"><el-icon-edit /></el-icon>
+              <el-icon class="icon-op"><el-icon-delete /></el-icon>
             </div>
           </div>
 

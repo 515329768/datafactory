@@ -26,7 +26,7 @@
         >
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         :data="publicTableData"
         border
         v-loading="loading"
@@ -69,8 +69,8 @@
         ></el-table-column>
         <el-table-column label="操作" align="center" width="160">
           <template #default="scope">
-            <el-icon class="my-icon"><el-icon-edit /></el-icon>
-            <el-icon class="my-icon" style="margin-left: 20px"
+            <el-icon class="icon-op"><el-icon-edit /></el-icon>
+            <el-icon class="icon-op" style="margin-left: 20px"
               ><el-icon-delete
             /></el-icon>
           </template>

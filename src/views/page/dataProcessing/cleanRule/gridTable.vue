@@ -30,7 +30,7 @@
       </div>
       <div>
         <el-table
-          class="my-table"
+          class="table-lined"
           tooltip-effect="light"
           border
           :data="gridTableData"

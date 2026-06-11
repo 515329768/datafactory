@@ -26,7 +26,7 @@
         </div>
         <el-table
           :data="dataSource"
-          class="my-table"
+          class="table-lined"
           border
           tooltip-effect="light"
           style="width: 100%"

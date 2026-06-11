@@ -29,7 +29,7 @@
       <transition name="fade">
         <el-table
           stripe
-          class="my-table"
+          class="table-lined"
           tooltip-effect="light"
           style="width: 100%"
           align="center"

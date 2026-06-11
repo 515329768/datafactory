@@ -40,7 +40,7 @@
         </div>
         <el-table
           :data="dataTempList"
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           :header-cell-style="cellStyle"
           border

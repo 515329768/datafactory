@@ -62,7 +62,7 @@
             >
               <template #default="scope">
                 <i
-                  :class="['el-icon-view my-icon']"
+                  :class="['el-icon-view icon-op']"
                   title="治理跟踪"
                   @click="handleEdit(scope.row)"
                 ></i>

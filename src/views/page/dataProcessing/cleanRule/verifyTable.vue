@@ -30,7 +30,7 @@
       </div>
       <div>
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="verifyTableData"
           border
           max-height="300"

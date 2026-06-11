@@ -1,6 +1,6 @@
 <template>
   <div class="dataelement-manage">
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="dataElementTitle"
         v-model="dataElementDialogVisible"

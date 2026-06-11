@@ -699,7 +699,7 @@
         </el-table-column></template>
       </baseTable>
     </div>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="分类定义"
         @close="closeDataKindForm"

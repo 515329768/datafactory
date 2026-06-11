@@ -107,7 +107,7 @@
           :data="tableData"
           ref="singleTable"
           style="width: 100%"
-          class="my-table"
+          class="table-lined"
           border
           :header-cell-style="{ height: '38px', padding: '0px 0' }"
           :cell-style="{ height: '30px', padding: '3px 0' }"

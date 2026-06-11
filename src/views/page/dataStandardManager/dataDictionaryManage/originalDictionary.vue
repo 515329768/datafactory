@@ -207,7 +207,7 @@
           </div>
         </div>
         <el-table
-          class="my-table"
+          class="table-lined"
           ref="multipleTable"
           border
           :data="dictionaryTableData"
@@ -259,7 +259,7 @@
             <template #default="scope">
               <el-icon
                 :class="{
-                  'my-icon': !disabledEdit,
+                  'icon-op': !disabledEdit,
                   'cursor-not-allow': disabledEdit,
                 }"
                 title="编辑"
@@ -267,7 +267,7 @@
                 @click="handleEdit(scope.row)"
               ><el-icon-edit-outline /></el-icon>
               <el-icon
-                :class="{ 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel }"
+                :class="{ 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel }"
                 :disabled="disabledDel"
                 title="删除"
                 @click="handleDeleteRow(scope.row)"

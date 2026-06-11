@@ -70,7 +70,7 @@
         <div v-if="taskType == '文件检测'">
           <!-- :style="{overflow:'auto',height:tableHeight}"  :max-height="tableHeight" -->
           <el-table
-            class="my-table"
+            class="table-lined"
             ref="onlineTable"
             :data="onlineDataList"
             border
@@ -242,7 +242,7 @@
         <div v-else>
           <!-- :style="{overflow:'auto',height:tableHeight}" :max-height="tableHeight" -->
           <el-table
-            class="my-table"
+            class="table-lined"
             ref="offlineTable"
             :data="offlineDataList"
             tooltip-effect="light"
@@ -425,7 +425,7 @@
           >
           </el-pagination>
         </div>
-        <div class="my-dialog">
+        <div class="dialog-common">
           <el-dialog
             title="导出设置"
             v-model="exportDialogVisible"

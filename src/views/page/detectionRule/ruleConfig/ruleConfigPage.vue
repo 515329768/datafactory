@@ -28,7 +28,7 @@
 
       <div class="cont-table">
         <el-table
-          class="my-table table-detail"
+          class="table-lined table-detail"
           ref="multipleTable"
           tooltip-effect="light"
           v-loading="loading"
@@ -218,7 +218,7 @@
       </div>
 
       <!--弹出框-->
-      <div class="my-dialog rule-dialog-box">
+      <div class="dialog-common rule-dialog-box">
         <el-dialog
           top="30px"
           :title="title"

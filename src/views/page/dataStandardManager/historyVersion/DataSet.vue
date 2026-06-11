@@ -64,7 +64,7 @@
                   :class="[
                     'el-icon-view',
                     'operation-icon',
-                    'my-icon',
+                    'icon-op',
                     {
                       'cursor-pointer': !disabledQuery,
                       'cursor-not-allow': disabledQuery,

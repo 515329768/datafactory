@@ -24,7 +24,7 @@
         <el-table
           :data="tableData"
           border
-          class="my-table"
+          class="table-lined"
           :height="tableHeight"
           :header-cell-style="{ height: '38px', padding: '0px 0' }"
           :cell-style="{ height: '30px', padding: '3px 0' }"

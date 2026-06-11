@@ -28,7 +28,7 @@
           </div>
           <div class="cont-table">
             <el-table
-              class="my-table task-table"
+              class="table-lined task-table"
               border
               ref="standardTable"
               :data="standardDataList"
@@ -223,7 +223,7 @@
         </div>
       </div>
     </el-card>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="告警设置"
         v-model="alarmDialogVisible"

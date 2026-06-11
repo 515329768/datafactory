@@ -41,7 +41,7 @@
         <div class="cont-table">
           <!-- :style="{overflow:'auto',height:tableHeight}" :max-height="tableHeight" -->
           <el-table
-            class="my-table task-table"
+            class="table-lined task-table"
             ref="multipleTable"
             tooltip-effect="light"
             v-loading="loading"
@@ -248,8 +248,8 @@
               align="center"
             >
               <template #default="scope">
-                <el-icon class="my-icon"><el-icon-edit /></el-icon>
-                <el-icon class="my-icon" style="margin-left: 10px"
+                <el-icon class="icon-op"><el-icon-edit /></el-icon>
+                <el-icon class="icon-op" style="margin-left: 10px"
                   ><el-icon-delete
                 /></el-icon>
               </template>

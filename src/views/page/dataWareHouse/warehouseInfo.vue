@@ -216,7 +216,6 @@ export default {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  /*padding: 0px 18px;*/
   .tab-div {
     border-bottom: 1px solid #ddd;
     position: relative;

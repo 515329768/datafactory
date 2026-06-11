@@ -59,7 +59,7 @@
 
     <div class="tables-wrap">
       <el-table
-        class="my-table"
+        class="table-lined"
         border
         :data="tableData"
         tooltip-effect="light"
@@ -133,10 +133,10 @@
           fixed="right"
         >
           <template #default="scope">
-            <el-icon :class="{ 'my-icon': !disabledEdit, 'cursor-not-allow': disabledEdit }"
+            <el-icon :class="{ 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit }"
               title="编辑"
               @click="editFn(scope.row)"><Edit /></el-icon>
-            <el-icon :class="{ 'my-icon': !disabledDel, 'cursor-not-allow': disabledDel }"
+            <el-icon :class="{ 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel }"
               title="删除"
               @click="deleteRow(scope.row)"><Delete /></el-icon>
           </template>

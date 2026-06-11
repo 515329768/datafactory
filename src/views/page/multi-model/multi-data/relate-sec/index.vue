@@ -40,7 +40,7 @@
 
     <div class="tables-wrap">
       <el-table
-        class="my-table"
+        class="table-lined"
         border
         :data="tableData"
         tooltip-effect="light"

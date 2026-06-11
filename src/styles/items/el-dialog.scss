@@ -98,7 +98,8 @@
 // }
 
 // Element Plus: el-dialog__wrapper -> el-overlay-dialog
-.my-dialog .el-overlay-dialog {
+.my-dialog .el-overlay-dialog,
+.dialog-common .el-overlay-dialog {
     display: flex;
     justify-content: center;
     align-items: center;

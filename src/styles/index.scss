@@ -115,8 +115,10 @@
 
 // 规则指标信息卡片（仅 dataGovernance/dataQuality 3 个组件使用）
 // TODO: 迁移至 dataQuality/components/ scoped
-.my-rule {
-    .my-rule-title {
+.my-rule,
+.info-card {
+    .my-rule-title,
+    .info-card__title {
         height: 36px;
         line-height: 36px;
         padding: 0px 10px;
@@ -126,7 +128,8 @@
         margin-bottom: 10px;
     }
 
-    .my-rule-table {
+    .my-rule-table,
+    .info-card__table {
         margin-bottom: 20px;
     }
 }

@@ -3,7 +3,7 @@
     <el-table
       border
       stripe
-      class="my-table"
+      class="table-lined"
       ref="multipleTable"
       tooltip-effect="light"
       :size="size"
@@ -237,7 +237,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.my-table {
+.table-lined {
   :deep(.orange){
     color: #ff5959 !important;
   }

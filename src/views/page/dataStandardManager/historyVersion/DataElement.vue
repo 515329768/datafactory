@@ -64,7 +64,7 @@
                   :class="[
                     'el-icon-view',
                     'operation-icon',
-                    'my-icon',
+                    'icon-op',
                     {
                       'cursor-pointer': !disabledQuery,
                       'cursor-not-allow': disabledQuery,
@@ -81,7 +81,7 @@
     </div>
 
     <!--对话框-->
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="dataElementTitle"
         v-model="dataElementDialogVisible"

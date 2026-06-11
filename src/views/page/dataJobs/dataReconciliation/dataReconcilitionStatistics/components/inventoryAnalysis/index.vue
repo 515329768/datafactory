@@ -38,7 +38,7 @@
 
     <el-table
       stripe
-      class="my-table multiple-table mb-20"
+      class="table-lined multiple-table mb-20"
       ref="multipleTable"
       tooltip-effect="light"
       style="width: 100%"

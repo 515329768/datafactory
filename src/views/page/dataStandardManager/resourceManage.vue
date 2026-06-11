@@ -400,7 +400,7 @@
         </p>
       </div>
     </el-dialog>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         title="审批申请"
         v-model="importApprovalInfoDialogVisible"

@@ -136,7 +136,7 @@
                     width="100px"
                   >
                     <template #default="scope">
-                      <el-icon class="my-icon"><el-icon-document /></el-icon>
+                      <el-icon class="icon-op"><el-icon-document /></el-icon>
                     </template>
                   </el-table-column>
                   <el-table-column label="操作" align="center" width="100px">
@@ -297,7 +297,7 @@
                 border
                 size="mini"
                 tooltip-effect="light"
-                class="my-table"
+                class="table-lined"
                 style="width: 100%"
               >
                 <el-table-column
@@ -354,7 +354,7 @@
                 :height="dialogHeight - 180"
                 border
                 size="mini"
-                class="my-table"
+                class="table-lined"
               >
                 <el-table-column
                   prop="src"
@@ -388,7 +388,7 @@
                 </el-table-column>
                 <el-table-column label="操作" align="center" width="120px">
                   <template #default="scope">
-                    <el-icon class="my-icon"><el-icon-delete /></el-icon>
+                    <el-icon class="icon-op"><el-icon-delete /></el-icon>
                   </template>
                 </el-table-column>
               </el-table>
@@ -425,7 +425,7 @@
               border
               size="mini"
               tooltip-effect="light"
-              class="my-table"
+              class="table-lined"
               style="width: 100%"
             >
               <el-table-column

@@ -89,7 +89,7 @@
         </div>
         <div v-show="accessType === 'dataAccess'">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="accessTable"
             :data="linkData"
@@ -214,7 +214,7 @@
         </div>
         <div v-show="accessType === 'standardization'">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="standardizationTable"
             :data="standardizationLinkData"
@@ -331,7 +331,7 @@
         </div>
         <div v-show="accessType === 'dataStorage'">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="storageTable"
             :data="storageLinkData"
@@ -477,7 +477,7 @@
         </div>
         <div v-show="accessType === 'dataDistribution'">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="distributionTable"
             :data="distributionLinkData"
@@ -602,7 +602,7 @@
         </div>
         <div v-show="accessType === 'dataIssued'">
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="issuedTable"
             :data="issuedLinkData"

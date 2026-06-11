@@ -9,7 +9,7 @@
     >
       <div style="padding: 0px">
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="tableData"
           ref="singleTable"
           style="width: 100%"
@@ -72,7 +72,7 @@
         </div>
 
         <el-table
-          class="my-table"
+          class="table-lined"
           :data="adapterData"
           ref="singleTable"
           style="width: 100%"

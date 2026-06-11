@@ -30,7 +30,7 @@
         </div>
       </div>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         border
         :data="standardTableData"
@@ -78,10 +78,10 @@
         </el-table-column>
         <el-table-column label="操作" width="180" align="center">
           <template #default="scope">
-            <el-icon class="my-icon"><el-icon-view /></el-icon>
+            <el-icon class="icon-op"><el-icon-view /></el-icon>
             <i
               :class="[
-                'el-icon-edit-outline my-icon',
+                'el-icon-edit-outline icon-op',
                 { 'cursor-not-allow': !isEdit },
               ]"
               title="编辑"
@@ -89,17 +89,17 @@
             />
             <i
               :class="[
-                'el-icon-delete my-icon',
+                'el-icon-delete icon-op',
                 { 'cursor-not-allow': !isEdit },
               ]"
               title="删除"
               @click="handleDeleteRow(scope.row)"
             />
             <el-popover placement="bottom" trigger="hover">
-              <el-icon class="my-icon"><el-icon-view /></el-icon>
+              <el-icon class="icon-op"><el-icon-view /></el-icon>
               <i
                 :class="[
-                  'el-icon-edit-outline my-icon',
+                  'el-icon-edit-outline icon-op',
                   { 'cursor-not-allow': !isEdit },
                 ]"
                 title="编辑"
@@ -107,7 +107,7 @@
               />
               <i
                 :class="[
-                  'el-icon-delete my-icon',
+                  'el-icon-delete icon-op',
                   { 'cursor-not-allow': !isEdit },
                 ]"
                 title="删除"
@@ -115,7 +115,7 @@
               />
               <i
                 :class="[
-                  'el-icon-video-pause my-icon',
+                  'el-icon-video-pause icon-op',
                   { 'cursor-not-allow': !(isEdit && scope.row.select) },
                 ]"
                 title="禁用"
@@ -123,14 +123,14 @@
               />
               <i
                 :class="[
-                  'el-icon-video-play my-icon',
+                  'el-icon-video-play icon-op',
                   { 'cursor-not-allow': !(isEdit && !scope.row.select) },
                 ]"
                 title="启用"
                 @click="startNotifyStandDataInfo(scope.row)"
               />
               <template #reference>
-                <el-icon class="my-icon ml-s"><el-icon-more /></el-icon>
+                <el-icon class="icon-op ml-s"><el-icon-more /></el-icon>
               </template>
             </el-popover>
           </template>
@@ -173,7 +173,7 @@
             >批量添加</el-button
           >
           <el-table
-            class="my-table mb-m"
+            class="table-lined mb-m"
             v-loading="addLoading"
             ref="addMultipleTable"
             border
@@ -275,7 +275,7 @@
             style="width: 260px"
           ></el-input>
           <el-table
-            class="my-table mb-m"
+            class="table-lined mb-m"
             v-loading="detailLoading"
             ref="multipleFieldInfo"
             border

@@ -24,7 +24,7 @@
           <div class="cont-table">
             <!-- :style="{overflow:'auto',height:tableHeight}"  :max-height="tableHeight" -->
             <el-table
-              class="my-table"
+              class="table-lined"
               border
               ref="exceptionTable"
               :data="onlineDataList"
@@ -226,7 +226,7 @@
               layout="total, sizes,prev, pager, next, jumper"
             ></el-pagination>
           </div>
-          <div class="my-dialog">
+          <div class="dialog-common">
             <el-dialog
               title="导出设置"
               v-model="exportDialogVisible"

@@ -193,7 +193,7 @@
           >
           <div class="header-title mb-m">数据种类({{ dataClass.length }})</div>
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="dataTable"
             max-height="220px"
@@ -239,7 +239,7 @@
           >
           <div class="header-title mb-m">应用种类({{ appClass.length }})</div>
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="appTable"
             max-height="220px"
@@ -285,7 +285,7 @@
           >
           <div class="header-title mb-m">事件种类({{ eventClass.length }})</div>
           <el-table
-            class="my-table"
+            class="table-lined"
             border
             ref="eventTable"
             max-height="220px"
@@ -334,7 +334,7 @@
         @search="searchHandle"
       ></simple-search>
       <el-table
-        class="my-table"
+        class="table-lined"
         ref="multipleTable"
         :data="tableData"
         border

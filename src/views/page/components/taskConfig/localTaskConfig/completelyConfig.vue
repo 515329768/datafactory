@@ -26,8 +26,8 @@
 
         <el-table-column align="center" prop="operate" label="操作">
           <template #default="scope">
-            <el-icon class="my-icon"><el-icon-edit /></el-icon>
-            <el-icon class="my-icon"><el-icon-delete /></el-icon>
+            <el-icon class="icon-op"><el-icon-edit /></el-icon>
+            <el-icon class="icon-op"><el-icon-delete /></el-icon>
           </template>
         </el-table-column>
       </el-table>

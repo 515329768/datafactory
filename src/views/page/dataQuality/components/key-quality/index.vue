@@ -69,7 +69,7 @@
             fixed="right"
           >
             <template #default="scope">
-              <el-icon class="my-icon"
+              <el-icon class="icon-op"
                 title="数据详情"
                 @click="openDetail(scope.row)"><View /></el-icon>
             </template>

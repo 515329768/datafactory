@@ -380,7 +380,7 @@
         </div>
       </div>
       <!-- 日志的详细信息-->
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="同步日志详情"
           v-model="dialogFormVisible"
@@ -406,7 +406,7 @@
         </el-dialog>
       </div>
       <!--历史任务查询设置-->
-      <div class="my-dialog">
+      <div class="dialog-common">
         <el-dialog
           title="历史日志查询设置"
           v-model="historyLogVisible"
@@ -456,7 +456,7 @@
         </el-dialog>
       </div>
     </el-card>
-    <div class="my-dialog">
+    <div class="dialog-common">
       <el-dialog
         :title="form.title"
         v-model="exportDialogFormVisible"

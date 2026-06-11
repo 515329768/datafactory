@@ -239,13 +239,107 @@ el-dialog .detail-dialog (600px × 620px)
 
 ---
 
-## 6. warehouseData / DataFtp / DataKafka / DataRedis / DataRabbitmq
+## 6. warehouseData — 数据列表（通用数据库类型）
 
-**职责：** 各类型仓库的数据列表页，含多 Tab、数据结构导入、样例数据预览。
+**职责：** 表级数据浏览，含搜索、过滤、同步、批量注册，及数据详情弹框。
 
-**布局：** 内容区全宽，多 Tab + 搜索 + 表格
+**适用资源类型：** hive、clickhouse、mysql、odps、datahub 等数据库型。
 
-结构相似，以 `warehouseDataFtp` 最复杂（3 个 Tab + 文件系统树 + 目录浏览），其余各有侧重。
+### 页面布局
+
+```
+┌─ .warehouse-data ──────────────────────────────────────────────────┐
+│ .search-div (h:42px, flex space-between)                           │
+│ ┌──────────────────────────┬──────────────────────────────────────┐│
+│ │ .input-div               │ .operate-div                         ││
+│ │   <simple-search>        │   [批量注册] [同步(最近同步时间)]     ││
+│ └──────────────────────────┴──────────────────────────────────────┘│
+│ .content-div (h:100%)                                              │
+│ ┌──────────────────────────────────────────────────────────────────┐│
+│ │ el-table .my-table (border, h:tableHeight=innerH-259)            ││
+│ │ ☐ 序号 数据表名(clickable) 数据名称(clickable) 项目空间           ││
+│ │        数据探查 数据对标 资源注册 操作                             ││
+│ │ （操作列：数据探查 icon + 资源注册 icon，条件渲染）                ││
+│ ├──────────────────────────────────────────────────────────────────┤│
+│ │ el-pagination (justify-content:flex-end, margin:5px 0)           ││
+│ └──────────────────────────────────────────────────────────────────┘│
+└────────────────────────────────────────────────────────────────────┘
+```
+
+### 数据信息弹框（核心）
+
+```
+┌─ el-dialog .detail-dialog ───────────────────────────────────────┐
+│ title="数据信息"  width=900px  padding=0                           │
+│ ┌────────────────────────────────────────────────────────────────┐│
+│ │ el-dialog__header (bg:#f3f5f7, h:50px, 全局)                  ││
+│ │   "数据信息"                              ×（关闭按钮）          ││
+│ ├────────────────────────────────────────────────────────────────┤│
+│ │ el-dialog__body (flex:1, overflow-y:auto)                     ││
+│ │ ┌──────────────────────────────────────────────────────────────┐││
+│ │ │ el-tabs                                                     │││
+│ │ │   [基本信息] [数据结构] [数据预览] [分区信息]                   │││
+│ │ ├──────────────────────────────────────────────────────────────┤││
+│ │ │ Tab 1「基本信息」(v-show)                                    │││
+│ │ │   数据表名：xxx        数据名称：xxx                          │││
+│ │ │   项目空间：xxx        生命周期：- / 永久 / N天                │││
+│ │ │   是否分区表：是/否 → 分区字段：xxx  最新分区：xxx              │││
+│ │ │   物理存储大小：- / X KB                                     │││
+│ │ │   表创建时间：xxx      DDL最后更新时间：xxx                    │││
+│ │ │   数据最后更新时间：xxx                                       │││
+│ │ │   （el-row × 9, info-label span + info-value span）          │││
+│ │ ├──────────────────────────────────────────────────────────────┤││
+│ │ │ Tab 2「数据结构」(v-show)                                    │││
+│ │ │   .search-input-div                                          │││
+│ │ │     el-input（prefix Search，模糊搜索字段名称，w:200px）       │││
+│ │ │     el-button .iconBtn（Search icon，type=primary）           │││
+│ │ │   baseTable (frontPagination, h:360, 字段名/描述/类型/长度)   │││
+│ │ │   hive/clickhouse → structureColumnsNoLength（无长度列）      │││
+│ │ │   其他 → structureColumns                                     │││
+│ │ ├──────────────────────────────────────────────────────────────┤││
+│ │ │ Tab 3「数据预览」(v-show)                                    │││
+│ │ │   baseTable (frontPagination, h:detailTableHeight=400px)     │││
+│ │ │   列从 detailInfo.fieldInfos 动态生成                         │││
+│ │ │   el-button [导出]（数据非空时显示）                          │││
+│ │ ├──────────────────────────────────────────────────────────────┤││
+│ │ │ Tab 4「分区信息」(v-show)                                    │││
+│ │ │   baseTable (frontPagination, h:detailTableHeight=400px)     │││
+│ │ │   分区名 / 分区值 / 创建时间 / 最后更新时间                    │││
+│ │ └──────────────────────────────────────────────────────────────┘││
+│ └────────────────────────────────────────────────────────────────┘│
+│ （无 footer — 纯信息展示弹框，有关闭按钮即可）                      │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+### 数据流
+
+1. 点击数据表名/数据名称 → `detailViewHandle(row)` → `detailView(row)`
+2. `getTableDetailInfo` API → 一段代码同时填充 4 个 Tab 的数据
+3. Tab 间通过 `v-show` + `tabShow` 切换，不销毁 DOM
+
+### 关键尺寸
+
+| 元素 | 值 | 说明 |
+|------|-----|------|
+| 弹框 class | `.detail-dialog` | 复用项目规范 |
+| 弹框宽度 | `900px` | 内联 style 覆盖 |
+| Tab 高度 | 无固定高 | body `flex:1` + `overflow-y:auto` |
+| 数据结构表格 | `height=360` | baseTable prop |
+| 数据预览/分区表格 | `height=400px`（`detailTableHeight`） | computed 返回固定值 |
+
+### 页面上其他弹框
+
+| 弹框 | class | 尺寸 | 说明 |
+|------|-------|------|------|
+| 数据资源注册 | `detail-dialog` | `700px` | radio 二选一 + 已注册下拉 |
+| 同步设置 | `detail-dialog` | `520px` | el-form 单字段 select |
+| 提示 | `sure-dialog` | `700px` | 确认提示，纯文本 |
+
+### 样式注意
+
+- `.info-label` / `.info-value` — 弹框内键值对样式**在本文件无定义**，需确认依赖来源
+- `.search-input-div` / `.tab-info` / `.tab-structure` / `.tab-data` / `.tab-partition` — 同上
+- `.detail-dialog { padding: 0 }` 在非 scoped 块中全局定义（L1514-1516），覆盖 el-dialog 默认 padding
 
 ---
 
@@ -278,7 +372,7 @@ el-dialog .detail-dialog (600px × 620px)
 | `warehouseSurvey.vue` | ~870 | 仓库概况（连接信息 + 统计） |
 | `warehouseDetail.vue` | ~380 | 新增/编辑仓库表单 |
 | `warehouseType.vue` | ~120 | 选择仓库类型 |
-| `warehouseData.vue` | ~1600 | 通用数据列表 |
+| `warehouseData.vue` | ~1520 | 通用数据列表（数据库型） |
 | `warehouseDataFtp.vue` | ~2520 | FTP 数据列表 |
 | `warehouseDataKafka.vue` | ~2610 | Kafka 数据列表 |
 | `warehouseDataRedis.vue` | ~2080 | Redis 数据列表 |

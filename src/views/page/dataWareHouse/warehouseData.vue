@@ -230,7 +230,7 @@
         style="width: 900px"
         @close="closeDetailDialog"
       >
-          <div style="padding-top: 10px">
+          <div class="tabs-header">
             <el-tabs v-model="tabShow">
               <el-tab-pane label="基本信息" name="info"></el-tab-pane>
               <el-tab-pane label="数据结构" name="structure"></el-tab-pane>
@@ -238,22 +238,22 @@
               <el-tab-pane label="分区信息" name="partition"></el-tab-pane>
             </el-tabs>
           </div>
-          <div v-loading="detailLoading">
+          <div class="tab-content" v-loading="detailLoading">
             <div class="tab-info" v-show="tabShow == 'info'">
-              <el-row>
-                <span class="info-label">数据表名：</span>
+              <div class="info-row">
+                <span class="info-label">数据表名</span>
                 <span class="info-value">{{ detailInfo.tableNameEN }}</span>
-              </el-row>
-              <el-row>
-                <span class="info-label">数据名称：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">数据名称</span>
                 <span class="info-value">{{ detailInfo.tableNameCN }}</span>
-              </el-row>
-              <el-row>
-                <span class="info-label">项目空间：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">项目空间</span>
                 <span class="info-value">{{ detailInfo.projectName }}</span>
-              </el-row>
-              <el-row>
-                <span class="info-label">生命周期：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">生命周期</span>
                 <span class="info-value" v-if="detailInfo.storeCycle == -2"
                   >-</span
                 >
@@ -263,41 +263,40 @@
                 <span class="info-value" v-else
                   >{{ detailInfo.storeCycle }}天</span
                 >
-              </el-row>
-              <el-row>
-                <span class="info-label">是否分区表：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">是否分区表</span>
                 <span class="info-value">{{
                   detailInfo.isPartitioned === 2 ? '是' : '否'
                 }}</span>
-                <span v-if="detailInfo.isPartitioned === 2"
-                  >&nbsp;&nbsp;&nbsp;&nbsp;分区字段：{{
-                    detailInfo.partitionFields
-                  }}&nbsp;&nbsp;&nbsp;&nbsp;最新分区：{{
-                    detailInfo.lastPartition
-                  }}</span
-                >
-              </el-row>
-              <el-row>
-                <span class="info-label">物理存储大小：</span>
+                <template v-if="detailInfo.isPartitioned === 2">
+                  <span class="info-label">分区字段</span>
+                  <span class="info-value">{{ detailInfo.partitionFields }}</span>
+                  <span class="info-label">最新分区</span>
+                  <span class="info-value">{{ detailInfo.lastPartition }}</span>
+                </template>
+              </div>
+              <div class="info-row">
+                <span class="info-label">物理存储大小</span>
                 <span class="info-value" v-if="detailInfo.storeCycle <= 0"
                   >-</span
                 >
                 <span class="info-value" v-else>{{
                   detailInfo.physicalSize || 0 + 'KB'
                 }}</span>
-              </el-row>
-              <el-row>
-                <span class="info-label">表创建时间：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">表创建时间</span>
                 <span class="info-value">{{ detailInfo.createTime }}</span>
-              </el-row>
-              <el-row>
-                <span class="info-label">DDL最后更新时间：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">DDL最后更新时间</span>
                 <span class="info-value">{{ detailInfo.lastDDLTime }}</span>
-              </el-row>
-              <el-row>
-                <span class="info-label">数据最后更新时间：</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">数据最后更新时间</span>
                 <span class="info-value">{{ detailInfo.lastDMLTime }}</span>
-              </el-row>
+              </div>
             </div>
             <div class="tab-structure" v-show="tabShow == 'structure'">
               <div class="search-input-div">
@@ -1445,6 +1444,40 @@ export default {
     }
     .detail-wrapper {
       height: 100%;
+    }
+  }
+  .detail-dialog {
+    .tabs-header {
+      padding: 12px 20px 0;
+    }
+    .tab-content {
+      padding: 0 20px 20px;
+      height: 480px;
+      overflow-y: auto;
+    }
+    .tab-info {
+      .info-row {
+        display: flex;
+        align-items: baseline;
+        margin-bottom: 14px;
+        min-height: 24px;
+      }
+      .info-label {
+        flex-shrink: 0;
+        width: 120px;
+        color: #909399;
+        font-size: 13px;
+        &::after {
+          content: '：';
+        }
+      }
+      .info-value {
+        flex: 1;
+        min-width: 0;
+        color: #303133;
+        font-size: 13px;
+        word-break: break-word;
+      }
     }
   }
 }

@@ -11,6 +11,12 @@
     border-color: #00C2DE;
     color: #00C2DE;
 
+    &:focus {
+        background-color: transparent;
+        border-color: #00C2DE;
+        color: #00C2DE;
+    }
+
     &:hover,
     &:active {
         background-color: #32cde4;
@@ -30,6 +36,12 @@
     border-color: #00C2DE;
     color: #FFF;
 
+    &:focus {
+        background-color: #00C2DE;
+        border-color: #00C2DE;
+        color: #FFF;
+    }
+
     &:hover,
     &:active {
         background-color: #32cde4;
@@ -46,6 +58,12 @@
     background: #00de7d;
     border-color: #00de7d;
     color: #fff;
+
+    &:focus {
+        background: #00de7d;
+        border-color: #00de7d;
+        color: #fff;
+    }
 
     &:hover,
     &:active {
@@ -64,6 +82,12 @@
     border-color: #FF5959;
     color: #fff;
 
+    &:focus {
+        background: #FF5959;
+        border-color: #FF5959;
+        color: #fff;
+    }
+
     &:hover,
     &:active {
         background-color: #f58989;
@@ -81,6 +105,12 @@
     border-color: #f2ab46;
     color: #fff;
 
+    &:focus {
+        background: #f2ab46;
+        border-color: #f2ab46;
+        color: #fff;
+    }
+
     &:active,
     &:hover {
         background-color: #f2b55e;
@@ -96,6 +126,12 @@
 .el-button.is-plain {
     background: #fff;
     border-color: #ccc;
+
+    &:focus {
+        background: #fff;
+        border-color: #ccc;
+        color: inherit;
+    }
 
     &:focus-visible,
     &:hover {

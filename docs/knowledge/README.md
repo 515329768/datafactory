@@ -8,8 +8,10 @@
 - [[UI Standards]] — 项目级前端控件样式规范（含设计规范→代码映射）
 - [[Layout Framework]] — 主框架布局说明：Layout/Sidebar/Topbar/TagsView/AppMain 组件结构、数据流、状态管理
 - [[Datawarehouse Module]] — 数据仓库模块：页面地图、布局结构、数据流、样式规范
-- [[Vue2 Migration Checklist]] — Vue 2→3 未修复遗留问题对照单
-- [[Vue3 Completed Checklist]] — Vue 2→3 已完成的修复清单
+- [[Components Overview]] — src/components/ 目录下所有组件名称、Props、Events 及使用说明
+- [[Vue3 Component Styles]] — Vue 3 组件编写风格（Options/Composition/<script setup>）
+- [[Vue3 Migration Summary]] — Vue 2→3 迁移总结（全部完成）
+
 
 ---
 
@@ -26,3 +28,6 @@
 3. 容易忘记的**坑和约束**
 
 新增文件放 `docs/knowledge/` 目录下，并在本 README 登记。
+
+
+

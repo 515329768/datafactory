@@ -17,19 +17,19 @@
           <td>
             <h5>电围数据</h5>
             <h6 v-bind:title="item.memNumbers + '条'">
-              {{ item.memNumbers | NumberFormat }}条
+              {{ NumberFormat(item.memNumbers) }}条
             </h6>
           </td>
           <td>
             <h5>电查数据</h5>
             <h6 v-bind:title="item.medNumbers + '条'">
-              {{ item.medNumbers | NumberFormat }}条
+              {{ NumberFormat(item.medNumbers) }}条
             </h6>
           </td>
           <td>
             <h5>4G分光</h5>
             <h6 v-bind:title="item.smsNumbers + '条'">
-              {{ item.smsNumbers | NumberFormat }}条
+              {{ NumberFormat(item.smsNumbers) }}条
             </h6>
           </td>
         </tr>
@@ -62,9 +62,8 @@ export default {
     },
   },
   mounted() {},
-  methods: {},
-  filters: {
-    NumberFormat: function (value) {
+  methods: {
+    NumberFormat(value) {
       if (!value) return '0'
       let intFormat = value.toString().replace(/(\d)(?=(?:\d{3})+$)/g, '$1,')
       return intFormat

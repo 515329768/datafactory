@@ -198,6 +198,35 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 ---
 
+
+### detail-dialog 大弹框
+
+用于数据仓库新增/编辑等需要完整表单的弹框（来源：`dataWarehouse.vue` 全局非 scoped 样式）：
+
+```html
+<el-dialog v-model="dialogVisible" title="标题" class="detail-dialog" width="600px" :close-on-click-modal="false" />
+```
+
+**样式特征：**
+- `padding: 0` — 消除默认内边距，header 背景从边缘到边缘全覆盖
+- `display: flex; flex-direction: column` — header / body / footer 竖向排列
+- `.el-dialog__header` — `padding: 0 20px; height: 50px; line-height: 50px`
+- `.el-dialog__headerbtn` — `height: 50px`（关闭按钮垂直居中）
+- `.el-dialog__body` — `flex: 1; overflow-y: auto; padding: 20px`
+- `.el-dialog__footer` — `padding: 16px 24px; border-top: 1px solid #F0F2F5`
+
+**尺寸覆盖：**
+```scss
+.dialog-common .detail-dialog { width: 520px; min-width: 520px; height: auto; }
+.detail-dialog { width: 600px; min-width: 600px; height: 620px; }
+```
+
+**注意事项：**
+- footer 按钮统一 `size="small"`
+- 弹框内表单用 `label-width="auto"` 自适应标签宽度
+- 无需包裹 `el-row > el-col`，直接写 `el-form-item`
+
+---
 ## 4. 表格（`src/styles/items/customTable.scss`）
 
 ### 标准表格 `.el-table--border`
@@ -229,7 +258,28 @@ $mainColor: #00c2de;                // SCSS 变量别名
 ### 其他表格类
 
 | 类名 | 用途 |
-|------|------|
+|------
+### 数据表格行号
+
+```html
+<el-table-column type="index" label="序号" width="70" align="center" />
+```
+
+`baseTable` 组件中通过 `(pager.pageNo - 1) * pager.limit + scope.$index + 1` 计算跨页连续序号。
+
+---
+
+### 必填校验提示被遮挡
+
+当 el-form 放在 `overflow: hidden` 的容器中时，校验气泡被裁剪。修复方案：
+
+```scss
+.detail-dialog .el-dialog__body {
+  overflow: visible;
+  padding-bottom: 40px;    // 补偿底部溢出
+}
+```
+|------|
 | `.table-lined`（原 `.my-table`） | 设计规范线框式表格（36px 高，14px 字） |
 | `.customTableClass` | 小表格（28px 行高，12px 字） |
 | `.multiple-table` | 多级表头表格（无边线风格） |
@@ -432,7 +482,6 @@ src/styles/
 │   ├── el-tooltip.scss
 │   ├── el-tree.scss        # custom-tree 树组件样式
 │   ├── el-upload.scss
-│   ├── customDialog.scss
 │   ├── customTable.scss
 │   └── page.scss
 ```
@@ -534,6 +583,7 @@ src/styles/
 
 ## 相关笔记
 
-- [[Frontend Patterns]] — 开发模式
+- [[Frontend Patterns]] — 编码模式
 - [[Layout Framework]] — 主框架布局
 - [[Datawarehouse Module]] — 数据仓库模块
+

@@ -287,8 +287,66 @@ AppMain 背景色 `#F5F5F5`，内容区本身为白色容器，在其上方渲�
 
 ---
 
+
+### 搜索栏布局规范
+
+使用全局工具类 `hand-box` + `search-groups` + `btn-groups` 三件套实现左右分栏：
+
+```html
+<div class="hand-box mb-m">
+  <div class="search-groups">
+    <el-input v-model="searchForm.name" placeholder="名称" size="small" style="width: 180px" />
+    <el-date-picker style="width: 356px" v-model="searchForm.dataTime" type="datetimerange" size="small" />
+    <el-button plain size="small" @click="handleSearch"><el-icon><Search /></el-icon>搜索</el-button>
+  </div>
+  <div class="btn-groups">
+    <el-button plain size="small" @click="openAdd">
+      <el-icon><CirclePlus /></el-icon> 新增
+    </el-button>
+  </div>
+</div>
+```
+
+**全局定义（`src/styles/index.scss`）：**
+- `.hand-box` — `display: flex; flex-direction: row; justify-content: space-between; align-items: center`
+- `.search-groups` — `display: flex; & > div { margin-right: 10px }`
+- `.btn-groups` — 页面 scoped 中自定义按钮样式
+
+**要点：**
+- 输入框用 `style="width: 180px"` 内联控制
+- 搜索按钮用 `plain` 而非 `type="primary"`
+- 日期范围选择器固定 `width: 356px`
+
+---
+
+### 数据仓库树结构（content-left + content-right）
+
+| 区域 | 选择器 | 说明 |
+|------|--------|------|
+| 左侧树 | `.content-left` | 宽度 230px，背景 #fcfbfd，右侧 border |
+| 右侧内容 | `.content-right` | 背景 #fff，padding: 15px 20px |
+
+左侧树搜索框：
+
+```html
+<div class="search-wrap">
+  <el-input v-model="filterText" placeholder="搜索" size="small" :prefix-icon="ElIconSearch" />
+</div>
+```
+
+树组件：
+
+```html
+<el-tree class="custom-tree" :data="treeData" :props="defaultProps" @node-click="handleNodeClick" />
+```
+
+定义在 `src/styles/items/el-tree.scss`，包含节点高度、选中/悬停背景色等统一样式。
+
+---
+
 ## 相关笔记
 
-- [[Frontend Patterns]] — 搜索栏/图标等模式
+- [[Frontend Patterns]] — 编码模式
 - [[UI Standards]] — 样式规范
 - [[Datawarehouse Module]] — 数据仓库模块详解
+

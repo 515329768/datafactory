@@ -101,7 +101,20 @@ import {
 // import synTable from "@/components/baseTable/index";
 export default {
   name: 'dataRelation',
-  props: ['parentId', 'parentName', 'treeType', 'isActive'],
+  props: {
+    parentId: {
+      type: null
+    },
+    parentName: {
+      type: null
+    },
+    treeType: {
+      type: null
+    },
+    isActive: {
+      type: null
+    }
+  }
 
   // components: {
   //   synTable,

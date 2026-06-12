@@ -9,7 +9,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getDataChangingTrend } from '@/api/dataBigscreen'
 export default {
   name: 'ProcessWeekIncrease',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       option: null,

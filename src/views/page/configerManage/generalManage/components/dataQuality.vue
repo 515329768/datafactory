@@ -326,8 +326,20 @@ const TIME_OPTIONS = [
 
 export default {
   name: 'dataQuality',
-  props: ['parentId', 'parentName', 'treeType', 'isActive'],
-
+  props: {
+    parentId: {
+      type: null
+    },
+    parentName: {
+      type: null
+    },
+    treeType: {
+      type: null
+    },
+    isActive: {
+      type: null
+    }
+  },
   data() {
     return {
       loading: false,

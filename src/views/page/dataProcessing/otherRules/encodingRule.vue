@@ -359,7 +359,14 @@ export default {
     ElIconDelete,
     ElIconQuestion,
   },
-  props: ['objectId', 'objectFieldList'],
+  props: {
+    objectId: {
+      type: null
+    },
+    objectFieldList: {
+      type: null
+    }
+  },
   data() {
     var checkMainMd5Field = (rule, value, callback) => {
       if (value === '' || value == null) {

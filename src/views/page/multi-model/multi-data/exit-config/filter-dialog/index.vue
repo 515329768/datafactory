@@ -73,7 +73,14 @@
 import { getDstTableList, getPlatList, saveExitRule } from '@/api/multiModal'
 
 export default {
-  props: ['dialogVisible', 'filterDetail'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    filterDetail: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

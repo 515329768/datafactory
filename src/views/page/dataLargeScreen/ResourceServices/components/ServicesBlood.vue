@@ -17,7 +17,11 @@
 import { getAllBloodCount } from '@/api/dataBigscreen'
 export default {
   name: 'ServicesBlood',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       dataResult: {

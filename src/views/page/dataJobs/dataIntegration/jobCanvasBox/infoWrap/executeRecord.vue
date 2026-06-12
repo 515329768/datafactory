@@ -109,7 +109,11 @@
 import { getImageUrl } from '@/utils/images'
 import { dispatchHistoryJobData } from '@/api/dataIntegration/jobCanvas'
 export default {
-  props: ['jobId'],
+  props: {
+    jobId: {
+      type: null
+    }
+  },
   data() {
     return {
       loading: false,

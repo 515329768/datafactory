@@ -81,7 +81,17 @@ import fieldBlood from './fieldBlood'
 import gatherLog from './gatherLog.vue'
 
 export default {
-  props: ['jobData', 'taskType', 'splitHeight'],
+  props: {
+    jobData: {
+      type: null
+    },
+    taskType: {
+      type: null
+    },
+    splitHeight: {
+      type: null
+    }
+  },
   components: {
     baseInfo,
     executeRecord,

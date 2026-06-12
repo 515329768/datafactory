@@ -34,7 +34,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getConfigInfoStatistics } from '@/api/dataBigscreen'
 export default {
   name: 'ProcessOptionInfo',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       myInterval: null,

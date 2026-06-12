@@ -13,7 +13,17 @@ import { debounce } from '../common/debounce'
 import { getInputObjectRelateNodeListApi } from '@/api/dataProcessing/dataProcessing'
 export default {
   name: 'echartIndex',
-  props: ['tabWhich', 'sourceId', 'resourceId'],
+  props: {
+    tabWhich: {
+      type: null
+    },
+    sourceId: {
+      type: null
+    },
+    resourceId: {
+      type: null
+    }
+  },
   data() {
     return {
       nodeList: [],

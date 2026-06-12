@@ -10,7 +10,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getQualityGovernStatistics } from '@/api/dataBigscreen'
 export default {
   name: 'QualityResult',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       option: null,

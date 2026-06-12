@@ -69,7 +69,17 @@ import {
 } from '@/api/dataProcessing/dataPlatformInfo'
 export default {
   name: 'addDialog',
-  props: ['dialogVisible', 'rowObj', 'oObjGuid'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    rowObj: {
+      type: null
+    },
+    oObjGuid: {
+      type: null
+    }
+  }
   filters: {
     filterA(val) {
       console.log('filters------------------')

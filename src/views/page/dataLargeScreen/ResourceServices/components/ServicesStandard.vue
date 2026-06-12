@@ -56,7 +56,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getStandardStatistics } from '@/api/dataBigscreen'
 export default {
   name: 'ServicesStandard',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       listData: [

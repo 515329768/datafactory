@@ -53,7 +53,11 @@
 import { getImageUrl } from '@/utils/images'
 import { Decrypt } from '@/plugins/crypopjs'
 export default {
-  props: ['jobInfo'],
+  props: {
+    jobInfo: {
+      type: null
+    }
+  },
   methods: {
     getImageUrl,
   },

@@ -44,7 +44,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getExceptionAlarm } from '@/api/dataBigscreen'
 export default {
   name: 'QualityToday',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       listData: {

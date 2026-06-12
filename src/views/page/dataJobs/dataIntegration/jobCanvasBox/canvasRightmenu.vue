@@ -55,7 +55,11 @@ export default {
     ElIconPictureOutline,
     ElIconEdit,
   },
-  props: ['taskType'],
+  props: {
+    taskType: {
+      type: null
+    }
+  },
   data() {
     return {}
   },

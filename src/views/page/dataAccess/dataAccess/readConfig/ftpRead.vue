@@ -262,7 +262,11 @@ export default {
     ElIconQuestion,
   },
   name: 'readPolicy',
-  props: ['dataSourceType'],
+  props: {
+    dataSourceType: {
+      type: null
+    }
+  },
   data() {
     return {
       loadingSelect: false,

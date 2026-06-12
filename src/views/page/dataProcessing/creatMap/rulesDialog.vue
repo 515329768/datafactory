@@ -41,7 +41,14 @@ import quoteTab from './quoteTab.vue'
 
 export default {
   name: 'rulesDialog',
-  props: ['dialogVisible', 'dialogObj'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    dialogObj: {
+      type: null
+    }
+  },
   data() {
     return {
       activeTab: 'rule',

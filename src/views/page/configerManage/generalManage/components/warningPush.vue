@@ -189,8 +189,20 @@ export default {
   components: {
     'simple-button': SimpleButton,
   },
-  props: ['parentId', 'parentName', 'treeType', 'isActive'],
-
+  props: {
+    parentId: {
+      type: null
+    },
+    parentName: {
+      type: null
+    },
+    treeType: {
+      type: null
+    },
+    isActive: {
+      type: null
+    }
+  },
   created() {
     this.getSetting()
   },

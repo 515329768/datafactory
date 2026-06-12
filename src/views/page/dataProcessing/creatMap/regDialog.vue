@@ -95,7 +95,14 @@ import {
 } from '@/api/dataProcessing/creatMap'
 export default {
   name: 'regDialog',
-  props: ['dialogVisible', 'dialogObj'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    dialogObj: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

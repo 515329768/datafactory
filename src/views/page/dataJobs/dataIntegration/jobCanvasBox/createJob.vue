@@ -263,7 +263,17 @@ import { Decrypt } from '@/plugins/crypopjs'
 import cloneDeep from 'lodash/cloneDeep'
 
 export default {
-  props: ['dialogVisible', 'jobDetail', 'quoteId'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    jobDetail: {
+      type: null
+    },
+    quoteId: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

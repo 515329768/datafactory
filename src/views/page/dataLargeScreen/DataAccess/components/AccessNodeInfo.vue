@@ -47,7 +47,11 @@ import vueSeamlessScroll from 'vue-seamless-scroll'
 import { getDataAccessNode } from '@/api/dataBigscreen'
 export default {
   name: 'AccessNodeInfo',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   components: {
     vueSeamlessScroll,
   },

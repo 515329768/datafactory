@@ -135,7 +135,17 @@ import {
 } from '@/api/dataProcessing/dataPlatformInfo'
 export default {
   name: 'fieldDialog',
-  props: ['dialogVisible', 'rowObj', 'oObjGuid'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    rowObj: {
+      type: null
+    },
+    oObjGuid: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

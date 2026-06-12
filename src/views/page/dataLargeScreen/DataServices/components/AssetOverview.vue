@@ -50,7 +50,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getAssetOverView } from '@/api/dataBigscreen'
 export default {
   name: 'AssetOverview',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       listData: [

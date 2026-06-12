@@ -336,7 +336,14 @@ export default {
     ElIconClose,
     ElIconInfo,
   },
-  props: ['dialogVisible', 'nodeID'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    nodeID: {
+      type: null
+    }
+  },
   data() {
     return {
       drawerVisible: false,

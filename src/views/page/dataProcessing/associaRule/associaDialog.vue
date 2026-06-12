@@ -340,7 +340,20 @@ import {
 
 export default {
   name: 'associaDialog',
-  props: ['dialogVisible', 'dialogObj', 'ruleTypeData', 'asGuid'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    dialogObj: {
+      type: null
+    },
+    ruleTypeData: {
+      type: null
+    },
+    asGuid: {
+      type: null
+    }
+  },
   data() {
     var checkRepeat = (rule, value, callback) => {
       var isExistArr = this.associaForm.dstFieldList.filter((item) => {

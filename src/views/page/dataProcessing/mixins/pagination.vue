@@ -58,7 +58,23 @@
 <script>
 export default {
   name: 'pagination',
-  props: ['total', 'currentPage', 'pageSize', 'pageSizes', 'eventName'],
+  props: {
+    total: {
+      type: null
+    },
+    currentPage: {
+      type: null
+    },
+    pageSize: {
+      type: null
+    },
+    pageSizes: {
+      type: null
+    },
+    eventName: {
+      type: null
+    }
+  },
   data() {
     return {
       results: [],

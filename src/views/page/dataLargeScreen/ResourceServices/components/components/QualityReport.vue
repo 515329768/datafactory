@@ -10,7 +10,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getReportScore } from '@/api/dataBigscreen'
 export default {
   name: 'QualityReport',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       yLeftData: ['优秀', '良好', '合格', '较差'],

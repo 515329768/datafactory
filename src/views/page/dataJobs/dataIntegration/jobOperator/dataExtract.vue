@@ -609,7 +609,14 @@ export default {
     ElIconClose,
     ElIconWarning,
   },
-  props: ['dialogVisible', 'nodeID'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    nodeID: {
+      type: null
+    }
+  },
   data() {
     return {
       loading: false,

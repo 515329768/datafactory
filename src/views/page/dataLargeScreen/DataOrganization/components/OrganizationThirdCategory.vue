@@ -31,7 +31,11 @@ export default {
     Swiper,
     SwiperSlide,
   },
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       myInterval: null,

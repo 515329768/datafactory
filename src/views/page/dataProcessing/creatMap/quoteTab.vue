@@ -213,7 +213,14 @@ import {
 import cloneDeep from 'lodash/cloneDeep'
 export default {
   name: 'adaptDialog',
-  props: ['dialogVisible', 'dialogObj'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    dialogObj: {
+      type: null
+    }
+  },
   data() {
     return {
       loading: false,

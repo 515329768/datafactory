@@ -219,8 +219,20 @@ import {
 } from '@/api/resourceManage/generalManage'
 export default {
   name: 'dataReconciliation',
-  props: ['parentId', 'parentName', 'treeType', 'isActive'],
-
+  props: {
+    parentId: {
+      type: null
+    },
+    parentName: {
+      type: null
+    },
+    treeType: {
+      type: null
+    },
+    isActive: {
+      type: null
+    }
+  },
   watch: {
     form: {
       handler(val, oldVal) {

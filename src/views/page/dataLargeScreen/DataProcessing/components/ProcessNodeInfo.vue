@@ -47,7 +47,11 @@ import vueSeamlessScroll from 'vue-seamless-scroll'
 import { getHandleNodeStatistics } from '@/api/dataBigscreen'
 export default {
   name: 'ProcessNodeInfo',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   components: {
     vueSeamlessScroll,
   },

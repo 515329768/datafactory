@@ -39,7 +39,14 @@
 <script>
 export default {
   name: 'prompDialog',
-  props: ['dialogVisible', 'dialogObj'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    dialogObj: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: false,

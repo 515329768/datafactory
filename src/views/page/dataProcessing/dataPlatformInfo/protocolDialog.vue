@@ -156,7 +156,20 @@ import {
 } from '@/api/dataProcessing/dataPlatformInfo'
 export default {
   name: 'protocolDialog',
-  props: ['dialogVisible', 'rowObj', 'oObjGuid', 'protocolFields'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    rowObj: {
+      type: null
+    },
+    oObjGuid: {
+      type: null
+    },
+    protocolFields: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

@@ -358,7 +358,17 @@ const mapObjDst = {
 }
 
 export default {
-  props: ['dialogVisible', 'filterDetail', 'queryValue'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    filterDetail: {
+      type: null
+    },
+    queryValue: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

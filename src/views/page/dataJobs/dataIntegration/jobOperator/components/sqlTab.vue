@@ -72,7 +72,17 @@
 import monaco from './monaco-editor.vue'
 import { operatorTestSql } from '@/api/dataIntegration/jobCanvas'
 export default {
-  props: ['opts', 'inputSource', 'columnname'],
+  props: {
+    opts: {
+      type: null
+    },
+    inputSource: {
+      type: null
+    },
+    columnname: {
+      type: null
+    }
+  },
   components: {
     monaco,
   },

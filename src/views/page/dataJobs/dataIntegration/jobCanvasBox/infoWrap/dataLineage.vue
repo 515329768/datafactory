@@ -44,7 +44,14 @@ const fittingString = (str, maxWidth, fontSize) => {
 }
 export default {
   name: 'dataLineage',
-  props: ['jobId', 'splitHeight'],
+  props: {
+    jobId: {
+      type: null
+    },
+    splitHeight: {
+      type: null
+    }
+  },
   data() {
     return {
       loading: false,

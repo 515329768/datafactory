@@ -157,7 +157,17 @@ export default {
     outputParametersTable,
     ElIconClose,
   },
-  props: ['dialogVisible', 'rule', 'nodeID'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    rule: {
+      type: null
+    },
+    nodeID: {
+      type: null
+    }
+  },
   data() {
     return {
       drawerVisible: false,

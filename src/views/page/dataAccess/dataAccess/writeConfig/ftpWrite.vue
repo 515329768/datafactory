@@ -465,7 +465,11 @@ export default {
     ElIconQuestion,
   },
   name: 'writePolicy',
-  props: ['ruleParameter'],
+  props: {
+    ruleParameter: {
+      type: null
+    }
+  },
   data() {
     return {
       loadingSelect: false,

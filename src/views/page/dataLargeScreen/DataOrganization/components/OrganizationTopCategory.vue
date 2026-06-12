@@ -125,7 +125,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getPrimaryClassifyStatistics } from '@/api/dataBigscreen'
 export default {
   name: 'OrganizationTopCategory',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       categoryList: {

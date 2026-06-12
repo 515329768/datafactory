@@ -413,7 +413,11 @@ export default {
     ElIconDelete,
   },
   name: 'detectionRuleManagement',
-  props: ['refresh'],
+  props: {
+    refresh: {
+      type: null
+    }
+  },
   data() {
     var checkCodeValueTableDisable = (rule, value, callback) => {
       let checkResult

@@ -77,7 +77,14 @@ import { getAllInfo } from '@/utils/auth'
 import { formatDate } from '@/utils/index'
 import { Decrypt } from '@/plugins/crypopjs'
 export default {
-  props: ['dialogVisible', 'templateDetail'],
+  props: {
+    dialogVisible: {
+      type: null
+    },
+    templateDetail: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

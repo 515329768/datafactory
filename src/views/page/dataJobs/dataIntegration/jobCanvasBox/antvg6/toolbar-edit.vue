@@ -118,7 +118,14 @@
 import { getImageUrl } from '@/utils/images'
 export default {
   name: 'ToolbarEdit',
-  props: ['jobStatus', 'taskType'],
+  props: {
+    jobStatus: {
+      type: null
+    },
+    taskType: {
+      type: null
+    }
+  },
   data() {
     return {}
   },

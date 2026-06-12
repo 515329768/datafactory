@@ -50,7 +50,11 @@ import { ElMessage as Message } from 'element-plus'
 import { getDataAccessSurvey } from '@/api/dataBigscreen'
 export default {
   name: 'AccessSurvey',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       listData: [

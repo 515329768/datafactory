@@ -113,7 +113,11 @@ import {
 } from '@/api/multiModal'
 
 export default {
-  props: ['dialogVisible'],
+  props: {
+    dialogVisible: {
+      type: null
+    }
+  },
   data() {
     return {
       isShow: this.dialogVisible,

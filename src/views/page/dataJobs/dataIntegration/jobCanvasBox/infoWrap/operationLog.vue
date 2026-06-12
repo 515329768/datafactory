@@ -108,7 +108,11 @@ export default {
   components: {
     ElIconDocument,
   },
-  props: ['jobId'],
+  props: {
+    jobId: {
+      type: null
+    }
+  },
   data() {
     return {
       loading: false,

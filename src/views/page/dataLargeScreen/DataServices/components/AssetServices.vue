@@ -34,7 +34,11 @@ import Highcharts from 'highcharts'
 import pie from './pei3d/index'
 export default {
   name: 'AssetServices',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   components: {
     pie,
   },

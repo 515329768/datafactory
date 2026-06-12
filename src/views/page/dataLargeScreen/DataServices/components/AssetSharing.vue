@@ -7,7 +7,11 @@ import { ElMessage as Message } from 'element-plus'
 import { geDataSharing } from '@/api/dataBigscreen'
 export default {
   name: 'AssetSharing',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   data() {
     return {
       myInterval: null,

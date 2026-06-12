@@ -61,7 +61,11 @@ import { getSecondClassifyStatistics } from '@/api/dataBigscreen'
 import vueSeamlessScroll from 'vue-seamless-scroll'
 export default {
   name: 'OrganizationSecondCategory',
-  props: ['intervalTime'],
+  props: {
+    intervalTime: {
+      type: null
+    }
+  },
   components: {
     vueSeamlessScroll,
   },

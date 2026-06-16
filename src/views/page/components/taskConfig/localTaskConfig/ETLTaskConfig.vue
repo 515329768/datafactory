@@ -200,7 +200,7 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
 import {
   getAllNodes,
   getAllDataReSource,
@@ -209,14 +209,14 @@ import {
   getDwCenter,
   getDataSourceByCenterId,
   getTableNameByCondition,
-  getSchemaByResourceId,
-} from '@/api/config'
-import simpleToolTip from '@/components/df-commons/df-tooltip'
-import { parseTime } from '@/utils/index'
+  getSchemaByResourceId } from
+'@/api/config';
+
+import { parseTime } from '@/utils/index';
 export default {
   components: {
-    'simple-tooltip': simpleToolTip,
-    ElIconQuestion,
+
+    ElIconQuestion
   },
   name: 'ETLConfig',
   props: {
@@ -226,39 +226,39 @@ export default {
         return {
           fieldList: [],
           dataSource: {
-            dataType: '',
-          },
-        }
+            dataType: ''
+          }
+        };
       },
-      required: true,
-    },
+      required: true
+    }
   },
   wacth: {
     tableInfo: function (value) {
-      this.tableInfo = value
-    },
+      this.tableInfo = value;
+    }
   },
   computed: {
     ETLConfigHeight: function () {
-      console.log('window.innerHeight:', window.innerHeight)
-      return window.innerHeight - 450 + 'px'
-    },
+      console.log('window.innerHeight:', window.innerHeight);
+      return window.innerHeight - 450 + 'px';
+    }
   },
   data() {
     var validateTime = (rule, value, callback) => {
       if (value === 2 && !this.date) {
-        callback(new Error('请选择时间'))
+        callback(new Error('请选择时间'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     var validateTableName = (rule, value, callback) => {
       if (!this.dataSourceName || !this.dataSourceName) {
-        callback(new Error('请先选择来源信息'))
+        callback(new Error('请先选择来源信息'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     return {
       sqlConditionDisable: false,
       partitionFieldDisabled: false,
@@ -269,20 +269,20 @@ export default {
       sampleDisabled: false,
       ETLFormRules: {
         ETLNode: [
-          { required: true, message: '请选择ETL的抽取节点', trigger: 'blur' },
-        ],
+        { required: true, message: '请选择ETL的抽取节点', trigger: 'blur' }],
+
         'executeMode.type': [
-          { required: true, message: '请填写执行周期', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写执行周期', trigger: 'blur' }],
+
         'dataScale.type': [
-          { required: true, message: '请填写执行范围', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写执行范围', trigger: 'blur' }],
+
         sample: [
-          { required: true, message: '请填写抽样比例', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写抽样比例', trigger: 'blur' }],
+
         sqlCondition: [
-          { required: false, message: 'sql条件语句', trigger: 'blur' },
-        ],
+        { required: false, message: 'sql条件语句', trigger: 'blur' }]
+
       },
       ETLForm: {
         ETLNode: '',
@@ -290,17 +290,17 @@ export default {
           cycleNumber: '',
           type: 'immediate',
           time: '',
-          cycleUnit: '日',
+          cycleUnit: '日'
         },
         dataScale: {
           type: 'increment',
           fieldName: '',
           areaFieldName: '',
-          dateRange: [],
+          dateRange: []
         },
         sqlCondition: '',
         sample: '1',
-        samplingData: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+        samplingData: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
       },
       cycleUnitList: ['月', '日'],
       fieldList: this.tableInfo.fieldList,
@@ -312,282 +312,282 @@ export default {
         ETLNodeloading: false,
         dataSourceLoading: false,
         schemaLoading: false,
-        dataInfoLoading: false,
+        dataInfoLoading: false
       },
       //------------列表-------------
       nodesList: [], //ETL节点的列表
       samplingData: [10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
       pickerOptions: {
         shortcuts: [
-          {
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date()
-              const start = new Date()
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7)
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date()
-              const start = new Date()
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30)
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date()
-              const start = new Date()
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90)
-              picker.$emit('pick', [start, end])
-            },
-          },
-        ],
-      },
-    }
+        {
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+
+      }
+    };
   },
   mounted() {},
   methods: {
     backFill(etlConfig, dataAvailable, dataSource, tableInfo) {
       if (etlConfig != '' && etlConfig != null) {
-        this.ETLForm.ETLNode = etlConfig.etlNode
-        this.nodesList.push(etlConfig.etlNode)
-        this.currentTableNameEN = tableInfo.tableNameEN
+        this.ETLForm.ETLNode = etlConfig.etlNode;
+        this.nodesList.push(etlConfig.etlNode);
+        this.currentTableNameEN = tableInfo.tableNameEN;
         let mode = {
           cycleNumber:
-            etlConfig.executeModeType == 'cron'
-              ? etlConfig.executeModeCycleNumber
-              : '',
+          etlConfig.executeModeType == 'cron' ?
+          etlConfig.executeModeCycleNumber :
+          '',
           type: etlConfig.executeModeType, //类型,立即或定时
           time:
-            etlConfig.executeModeType == 'cron'
-              ? etlConfig.executeModeTime
-              : '', //如果是定时调度，则需要填写时间
+          etlConfig.executeModeType == 'cron' ?
+          etlConfig.executeModeTime :
+          '', //如果是定时调度，则需要填写时间
           cycleUnit:
-            etlConfig.executeModeType == 'cron'
-              ? etlConfig.executeModeCycleUnit
-              : '',
-        }
-        this.ETLForm.executeMode = mode
-        this.fieldList = dataAvailable
+          etlConfig.executeModeType == 'cron' ?
+          etlConfig.executeModeCycleUnit :
+          ''
+        };
+        this.ETLForm.executeMode = mode;
+        this.fieldList = dataAvailable;
         dataAvailable.forEach((e) => {
           if (
-            e.isPartition != '' &&
-            e.isPartition != null &&
-            e.isPartition != 'null'
-          ) {
-            let arrayList = []
-            arrayList.push(e)
-            this.partitionFieldList = arrayList
+          e.isPartition != '' &&
+          e.isPartition != null &&
+          e.isPartition != 'null')
+          {
+            let arrayList = [];
+            arrayList.push(e);
+            this.partitionFieldList = arrayList;
             this.ETLForm.dataScale.fieldName =
-              this.partitionFieldList[0].fieldNameEn
+            this.partitionFieldList[0].fieldNameEn;
             this.ETLForm.dataScale.areaFieldName =
-              this.partitionFieldList[0].fieldNameEn
+            this.partitionFieldList[0].fieldNameEn;
           }
-        })
+        });
         if (this.partitionFieldList.length == 0) {
-          this.partitionFieldList = dataAvailable
+          this.partitionFieldList = dataAvailable;
         }
         let scale = {
           type: etlConfig.dataScaleType,
           fieldName: etlConfig.dataScaleFieldName,
           areaFieldName: etlConfig.dataScaleFieldName,
-          dateRange: [],
-        }
-        this.ETLForm.dataScale = scale
-        this.ETLForm.dataScale.areaFieldName = etlConfig.dataScaleFieldName
-        this.ETLForm.sqlCondition = etlConfig.sqlCondition
-        this.ETLForm.sample = etlConfig.sampleRatio
+          dateRange: []
+        };
+        this.ETLForm.dataScale = scale;
+        this.ETLForm.dataScale.areaFieldName = etlConfig.dataScaleFieldName;
+        this.ETLForm.sqlCondition = etlConfig.sqlCondition;
+        this.ETLForm.sample = etlConfig.sampleRatio;
         if (
-          etlConfig.sectionTimeLower !== null &&
-          etlConfig.sectionTimeUpper !== null &&
-          etlConfig.sectionTimeLower !== '' &&
-          etlConfig.sectionTimeUpper !== '' &&
-          etlConfig.sectionTimeLower !== 'undefined' &&
-          etlConfig.sectionTimeUpper !== 'undefined'
-        ) {
-          this.ETLForm.dataScale.dateRange.push(etlConfig.sectionTimeLower)
-          this.ETLForm.dataScale.dateRange.push(etlConfig.sectionTimeUpper)
+        etlConfig.sectionTimeLower !== null &&
+        etlConfig.sectionTimeUpper !== null &&
+        etlConfig.sectionTimeLower !== '' &&
+        etlConfig.sectionTimeUpper !== '' &&
+        etlConfig.sectionTimeLower !== 'undefined' &&
+        etlConfig.sectionTimeUpper !== 'undefined')
+        {
+          this.ETLForm.dataScale.dateRange.push(etlConfig.sectionTimeLower);
+          this.ETLForm.dataScale.dateRange.push(etlConfig.sectionTimeUpper);
         }
-        this.currentDataSoucues = dataSource.dataType
+        this.currentDataSoucues = dataSource.dataType;
         if (dataSource.dataType == 'ORACLE') {
-          this.partitionFieldDisabled = true
-          this.areaValueDisabled = true
-          this.sqlConditionDisable = false
-          this.sampleDisabled = true
+          this.partitionFieldDisabled = true;
+          this.areaValueDisabled = true;
+          this.sqlConditionDisable = false;
+          this.sampleDisabled = true;
         } else if (
-          dataSource.dataType == 'ODPS' ||
-          dataSource.dataType == 'HIVE'
-        ) {
-          this.sqlConditionDisable = true
-          this.sampleDisabled = false
+        dataSource.dataType == 'ODPS' ||
+        dataSource.dataType == 'HIVE')
+        {
+          this.sqlConditionDisable = true;
+          this.sampleDisabled = false;
           if (etlConfig.executeModeType == 'immediate') {
-            this.areaValueDisabled = false
-            this.partitionFieldDisabled = false
-            this.allFieldDisabled = false
+            this.areaValueDisabled = false;
+            this.partitionFieldDisabled = false;
+            this.allFieldDisabled = false;
           } else {
-            this.areaValueDisabled = true
-            this.partitionFieldDisabled = false
-            this.allFieldDisabled = false
+            this.areaValueDisabled = true;
+            this.partitionFieldDisabled = false;
+            this.allFieldDisabled = false;
           }
         }
       }
     },
     getParam(form) {
-      let validate = false
+      let validate = false;
       this.$refs.ETLForm.validate((valid) => {
         if (!valid) {
-          this.$message.error('请填写必填项')
-          return false
+          this.$message.error('请填写必填项');
+          return false;
         } else {
-          validate = true
+          validate = true;
         }
-      })
+      });
       if (!validate) {
-        return false
+        return false;
       }
 
-      form.etlNode = this.ETLForm.ETLNode
-      form.executeModeType = this.ETLForm.executeMode.type
+      form.etlNode = this.ETLForm.ETLNode;
+      form.executeModeType = this.ETLForm.executeMode.type;
       if (this.ETLForm.executeMode.type == 'cron') {
         //复杂表达式
-        form.executeModeTime = this.ETLForm.executeMode.time
-        form.executeModeCycleNumber = this.ETLForm.executeMode.cycleNumber
-        form.executeModeCycleUnit = this.ETLForm.executeMode.cycleUnit
+        form.executeModeTime = this.ETLForm.executeMode.time;
+        form.executeModeCycleNumber = this.ETLForm.executeMode.cycleNumber;
+        form.executeModeCycleUnit = this.ETLForm.executeMode.cycleUnit;
       }
 
       // form.executeModeWeekDay = this.executeMode.weekDay;
-      form.dataScaleType = this.ETLForm.dataScale.type //检测数据规模
+      form.dataScaleType = this.ETLForm.dataScale.type; //检测数据规模
       if (this.ETLForm.dataScale.type == 'increment') {
-        form.dataScaleFieldName = this.ETLForm.dataScale.fieldName
+        form.dataScaleFieldName = this.ETLForm.dataScale.fieldName;
       } else if (this.ETLForm.dataScale.type == 'section') {
-        form.dataScaleFieldName = this.ETLForm.dataScale.areaFieldName
+        form.dataScaleFieldName = this.ETLForm.dataScale.areaFieldName;
         if (
-          this.ETLForm.dataScale.dateRange &&
-          this.ETLForm.dataScale.dateRange[0] &&
-          this.ETLForm.dataScale.dateRange[1]
-        ) {
+        this.ETLForm.dataScale.dateRange &&
+        this.ETLForm.dataScale.dateRange[0] &&
+        this.ETLForm.dataScale.dateRange[1])
+        {
           form.sectionTimeLowerStr = parseTime(
             this.ETLForm.dataScale.dateRange[0]
-          )
+          );
           form.sectionTimeUpperStr = parseTime(
             this.ETLForm.dataScale.dateRange[1]
-          )
+          );
         } else {
-          this.$message.error('请填写日期范围!')
-          return false
+          this.$message.error('请填写日期范围!');
+          return false;
         }
       } else {
-        form.dataScaleFieldName = ''
+        form.dataScaleFieldName = '';
       }
 
-      form.sqlCondition = this.ETLForm.sqlCondition
-      form.sampleRatio = this.ETLForm.sample
-      return true
+      form.sqlCondition = this.ETLForm.sqlCondition;
+      form.sampleRatio = this.ETLForm.sample;
+      return true;
     },
     forceUpdate(tableInfo) {
       //当主页面的数据发生变化时，需要进行页面的刷新
-      this.tableInfo = tableInfo
-      console.log(this.tableInfo)
-      this.currentTableNameEN = this.tableInfo.tableNameEN
-      this.fieldList = tableInfo.fieldList
-      this.tableInfo.dataSource = JSON.parse(tableInfo.dataSource)
+      this.tableInfo = tableInfo;
+      console.log(this.tableInfo);
+      this.currentTableNameEN = this.tableInfo.tableNameEN;
+      this.fieldList = tableInfo.fieldList;
+      this.tableInfo.dataSource = JSON.parse(tableInfo.dataSource);
 
       //如果是oracle，则检测范围是全表检测并且不能选分区字段
       if (this.tableInfo.dataSource.dataType == 'ORACLE') {
-        this.ETLForm.dataScale.type = 'all'
-        this.allFieldDisabled = false
-        this.partitionFieldDisabled = true
-        this.areaValueDisabled = true
-        this.sqlConditionDisable = false
+        this.ETLForm.dataScale.type = 'all';
+        this.allFieldDisabled = false;
+        this.partitionFieldDisabled = true;
+        this.areaValueDisabled = true;
+        this.sqlConditionDisable = false;
       } else {
         //构造分区字段列表
         this.fieldList.forEach((e) => {
           if (
-            e.isPartition != '' &&
-            e.isPartition != null &&
-            e.isPartition != 'null'
-          ) {
-            this.ETLForm.dataScale.type = 'increment'
-            let arrayList = []
-            arrayList.push(e)
-            this.partitionFieldList = arrayList
+          e.isPartition != '' &&
+          e.isPartition != null &&
+          e.isPartition != 'null')
+          {
+            this.ETLForm.dataScale.type = 'increment';
+            let arrayList = [];
+            arrayList.push(e);
+            this.partitionFieldList = arrayList;
             this.ETLForm.dataScale.fieldName =
-              this.partitionFieldList[0].fieldNameEn
+            this.partitionFieldList[0].fieldNameEn;
             this.ETLForm.dataScale.areaFieldName =
-              this.partitionFieldList[0].fieldNameEn
-            this.allFieldDisabled = true
-            this.partitionFieldDisabled = false
-            this.areaValueDisabled = false
+            this.partitionFieldList[0].fieldNameEn;
+            this.allFieldDisabled = true;
+            this.partitionFieldDisabled = false;
+            this.areaValueDisabled = false;
           } else {
-            this.ETLForm.dataScale.type = 'all'
-            this.allFieldDisabled = false
-            this.partitionFieldDisabled = true
-            this.areaValueDisabled = true
+            this.ETLForm.dataScale.type = 'all';
+            this.allFieldDisabled = false;
+            this.partitionFieldDisabled = true;
+            this.areaValueDisabled = true;
           }
-        })
+        });
         if (this.partitionFieldList.length == 0) {
-          this.partitionFieldList = tableInfo.fieldList
+          this.partitionFieldList = tableInfo.fieldList;
         }
-        this.ETLForm.sqlCondition = ''
-        this.sqlConditionDisable = true //条件输入框
+        this.ETLForm.sqlCondition = '';
+        this.sqlConditionDisable = true; //条件输入框
       }
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
     updateDataSource(dataSource) {
-      this.currentDataSoucues = dataSource.dataType
+      this.currentDataSoucues = dataSource.dataType;
       if (dataSource.dataType == 'ORACLE') {
-        this.ETLForm.sqlCondition = ''
-        this.sqlConditionDisable = false
-        this.partitionFieldDisabled = true
-        this.areaValueDisabled = true
-        this.sampleDisabled = true
+        this.ETLForm.sqlCondition = '';
+        this.sqlConditionDisable = false;
+        this.partitionFieldDisabled = true;
+        this.areaValueDisabled = true;
+        this.sampleDisabled = true;
       } else if (
-        dataSource.dataType == 'ODPS' ||
-        dataSource.dataType == 'HIVE'
-      ) {
-        this.ETLForm.sqlCondition = ''
-        this.sqlConditionDisable = true
-        this.partitionFieldDisabled = false
-        this.areaValueDisabled = false
-        this.sampleDisabled = false
+      dataSource.dataType == 'ODPS' ||
+      dataSource.dataType == 'HIVE')
+      {
+        this.ETLForm.sqlCondition = '';
+        this.sqlConditionDisable = true;
+        this.partitionFieldDisabled = false;
+        this.areaValueDisabled = false;
+        this.sampleDisabled = false;
       }
     },
 
     clear(dataSource) {
-      this.currentTableNameEN = ''
+      this.currentTableNameEN = '';
       if (dataSource.dataType == 'ORACLE') {
-        this.partitionFieldDisabled = true
-        this.allFieldDisabled = false
-        this.areaValueDisabled = true
-        this.ETLForm.dataScale.type = 'all'
-        this.sampleDisabled = true
+        this.partitionFieldDisabled = true;
+        this.allFieldDisabled = false;
+        this.areaValueDisabled = true;
+        this.ETLForm.dataScale.type = 'all';
+        this.sampleDisabled = true;
       } else {
-        this.partitionFieldDisabled = false
-        this.allFieldDisabled = false
-        this.areaValueDisabled = false
-        this.ETLForm.dataScale.type = 'all'
-        this.sampleDisabled = false
+        this.partitionFieldDisabled = false;
+        this.allFieldDisabled = false;
+        this.areaValueDisabled = false;
+        this.ETLForm.dataScale.type = 'all';
+        this.sampleDisabled = false;
       }
       //清空各个内容,恢复默认设置
-      this.partitionFieldList = []
-      this.ETLForm.ETLNode = ''
+      this.partitionFieldList = [];
+      this.ETLForm.ETLNode = '';
       this.ETLForm.executeMode = {
         cycleNumber: '',
         type: 'immediate',
         time: '',
-        cycleUnit: '日',
-      }
+        cycleUnit: '日'
+      };
       this.ETLForm.dataScale = {
         type: 'all',
-        fieldName: '',
-      }
-      this.ETLForm.sqlCondition = ''
-      this.ETLForm.sample = '50'
+        fieldName: ''
+      };
+      this.ETLForm.sqlCondition = '';
+      this.ETLForm.sample = '50';
     },
 
     focusFieldName() {},
@@ -595,79 +595,78 @@ export default {
       return new Promise(() => {
         handlerInterface(params).then((response) => {
           //需要有空数据时显示一些提示信息
-          loading = false
-          list = response.data
-        })
-      })
+          loading = false;
+          list = response.data;
+        });
+      });
     },
     nodesFocus() {
-      this.loadingObj.ETLNodeloading = true
-      let params = {}
+      this.loadingObj.ETLNodeloading = true;
+      let params = {};
       return new Promise(() => {
         getAllNodes(params).then((response) => {
-          this.loadingObj.ETLNodeloading = false
-          this.nodesList = [...response.data]
-        })
-      })
+          this.loadingObj.ETLNodeloading = false;
+          this.nodesList = [...response.data];
+        });
+      });
     },
     dataSourceNameFocus() {
-      let _this = this
-      this.loadingObj.schemaLoading = true
-      let params = {}
+      let _this = this;
+      this.loadingObj.schemaLoading = true;
+      let params = {};
       return new Promise(() => {
         getAllDataReSource(params).then((response) => {
-          _this.loadingObj.schemaLoading = false
-          _this.sourceList = response.data
-        })
-      })
+          _this.loadingObj.schemaLoading = false;
+          _this.sourceList = response.data;
+        });
+      });
     },
     executeModeTypeChange(value) {
       if (this.currentTableNameEN == '') {
-        return false
+        return false;
       }
       if (this.currentDataSoucues == 'ORACLE') {
-        this.allFieldDisabled = false
-        this.partitionFieldDisabled = true
-        this.areaValueDisabled = true
-        this.sampleDisabled = true
+        this.allFieldDisabled = false;
+        this.partitionFieldDisabled = true;
+        this.areaValueDisabled = true;
+        this.sampleDisabled = true;
       } else if (
-        this.currentDataSoucues == 'ODPS' ||
-        this.currentDataSoucues == 'HIVE'
-      ) {
+      this.currentDataSoucues == 'ODPS' ||
+      this.currentDataSoucues == 'HIVE')
+      {
         this.fieldList.forEach((element) => {
           if (
-            element.isPartition != '' &&
-            element.isPartition != null &&
-            element.isPartition != 'null'
-          ) {
-            this.allFieldDisabled = true
+          element.isPartition != '' &&
+          element.isPartition != null &&
+          element.isPartition != 'null')
+          {
+            this.allFieldDisabled = true;
             if (value == 'immediate') {
-              this.areaValueDisabled = false
-              this.partitionFieldDisabled = false
+              this.areaValueDisabled = false;
+              this.partitionFieldDisabled = false;
             } else {
-              this.partitionFieldDisabled = false
-              this.areaValueDisabled = true
+              this.partitionFieldDisabled = false;
+              this.areaValueDisabled = true;
               if (this.ETLForm.dataScale.type == 'section') {
-                this.ETLForm.dataScale.type = 'increment'
+                this.ETLForm.dataScale.type = 'increment';
               }
             }
           } else {
             if (value == 'immediate') {
-              this.areaValueDisabled = false
-              this.partitionFieldDisabled = false
+              this.areaValueDisabled = false;
+              this.partitionFieldDisabled = false;
             } else {
-              this.allFieldDisabled = false
-              this.partitionFieldDisabled = true
-              this.areaValueDisabled = true
-              this.sampleDisabled = false
+              this.allFieldDisabled = false;
+              this.partitionFieldDisabled = true;
+              this.areaValueDisabled = true;
+              this.sampleDisabled = false;
             }
           }
-        })
+        });
       }
-    },
-  },
-}
-</script>
+    }
+  }
+};</script>
 
 <style lang="scss" rel="stylesheet/scss" scoped>
 @import 'src/styles/index.scss';

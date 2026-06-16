@@ -617,17 +617,17 @@
 </template>
 
 <script>
-import dataElementDialog from '../dataElementManage/dataElementDialog'
-import baseTable from '@/components/df-base-table/index'
-import SearchInput from '@/components/df-search-input'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
+import dataElementDialog from '../dataElementManage/dataElementDialog';
+
+import SearchInput from '@/components/df-search-input';
+
+import { parseTime } from '@/utils/index';
 import {
   getDataElementTableData,
   getHistoryVersionFilterObject,
-  getOldSynlteField,
-} from '@/api/dataStandardManager/historyVersionInfo'
-import { transformArrayToStr } from '@/utils/dqcUtil'
+  getOldSynlteField } from
+'@/api/dataStandardManager/historyVersionInfo';
+import { transformArrayToStr } from '@/utils/dqcUtil';
 import {
   getFilterFieldObject,
   searchValtextInfo,
@@ -635,126 +635,126 @@ import {
   getSimChinese,
   getSelectObjectByName,
   getFullChineseByName,
-  getSecurityLevelList,
-} from '@/api/dataElementManage'
-import { getAllFieldClassList } from '@/api/dataStandardManager/resourceManage'
+  getSecurityLevelList } from
+'@/api/dataElementManage';
+import { getAllFieldClassList } from '@/api/dataStandardManager/resourceManage';
 export default {
   name: 'DataElement',
   components: {
-    baseTable: baseTable,
+
     SearchInput,
-    SimpleSearch,
-    dataElementDialog,
+
+    dataElementDialog
   },
   data() {
     return {
       // 数据元数据列
       columns: [
-        {
-          show: true,
-          prop: 'fieldChineseName',
-          label: '数据元名称',
-          sortable: 'custom',
-          minWidth: '120',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldId',
-          label: '数据源标识符',
-          sortable: 'custom',
-          minWidth: '120',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'version',
-          label: '小版本号',
-          sortable: 'custom',
-          minWidth: '100',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'versions',
-          label: '大版本号',
-          sortable: 'custom',
-          columnKey: 'versions',
-          minWidth: '100',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'updateTime',
-          label: '修订时间',
-          sortable: 'custom',
-          minWidth: '130',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'author',
-          label: '修订人',
-          minWidth: '100',
-          columnKey: 'author',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'memo',
-          label: '修订内容',
-          minWidth: '180',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldChineseName',
+        label: '数据元名称',
+        sortable: 'custom',
+        minWidth: '120',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldId',
+        label: '数据源标识符',
+        sortable: 'custom',
+        minWidth: '120',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'version',
+        label: '小版本号',
+        sortable: 'custom',
+        minWidth: '100',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'versions',
+        label: '大版本号',
+        sortable: 'custom',
+        columnKey: 'versions',
+        minWidth: '100',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'updateTime',
+        label: '修订时间',
+        sortable: 'custom',
+        minWidth: '130',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'author',
+        label: '修订人',
+        minWidth: '100',
+        columnKey: 'author',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'memo',
+        label: '修订内容',
+        minWidth: '180',
+        align: 'left'
+      }],
+
       loading: false,
       // 表格分页
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [1, 15, 20, 30],
-        total: 0,
+        total: 0
       },
       tableDataList: [], // 表格数据列表
       placeholder: '请输入数据元名称',
       // 日期控件
       pickerOptions: {
         shortcuts: [
-          {
-            text: '一周内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 7)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '一月内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 30)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '半年内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 180)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-        ],
+        {
+          text: '一周内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 7);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '一月内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 30);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '半年内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 180);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+
       },
       searchTime: '', // 数据最后更新时间
       searchTimeBegin: '', // 数据最后更新时间起始值
@@ -767,35 +767,35 @@ export default {
       sensitivityLevelOptions: [], // 字段安全分级
       sensitivityLevel: [],
       fieldTypeOptions: [
-        {
-          label: 'integer',
-          value: 0,
-        },
-        {
-          label: 'float',
-          value: 1,
-        },
-        {
-          label: 'string',
-          value: 2,
-        },
-        {
-          label: 'date',
-          value: 3,
-        },
-        {
-          label: 'datetime',
-          value: 4,
-        },
-        {
-          label: 'long',
-          value: 6,
-        },
-        {
-          label: 'double',
-          value: 7,
-        },
-      ], // 数据类型
+      {
+        label: 'integer',
+        value: 0
+      },
+      {
+        label: 'float',
+        value: 1
+      },
+      {
+        label: 'string',
+        value: 2
+      },
+      {
+        label: 'date',
+        value: 3
+      },
+      {
+        label: 'datetime',
+        value: 4
+      },
+      {
+        label: 'long',
+        value: 6
+      },
+      {
+        label: 'double',
+        value: 7
+      }],
+      // 数据类型
       dataElementTitle: '查看数据元',
       dataElementDialogVisible: false,
       statusOptions: [], // 状态下拉菜单list
@@ -833,55 +833,55 @@ export default {
         statusNum: '', // 状态
         fuseType: [], // 单位类型
         fuseFieldId: '', //单位编码
-        attributeWord: '', //特性词
+        attributeWord: '' //特性词
       },
       dataElementRules: {
         fieldId: [
-          { required: true, message: '请输入内部标识符', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入内部标识符', trigger: 'blur' }],
+
         fieldChineseName: [
-          { required: true, message: '请输入中文名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入中文名称', trigger: 'blur' }],
+
         fieldName: [
-          { required: true, message: '请输入英文名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入英文名称', trigger: 'blur' }],
+
         objectType: [
-          { required: true, message: '请输入对象类词', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入对象类词', trigger: 'blur' }],
+
         fieldLen: [
-          { required: true, message: '请输入字段长度', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入字段长度', trigger: 'blur' }],
+
         relate: [{ required: true, message: '请选择关系', trigger: 'change' }],
 
         columnName: [
-          { required: true, message: '请输入建表字段名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入建表字段名称', trigger: 'blur' }],
+
         simChinese: [
-          {
-            required: true,
-            message: '请输入中文名称,回填标识符',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入中文名称,回填标识符',
+          trigger: 'blur'
+        }],
+
         sameId: [
-          { required: true, message: '请选择特性词', trigger: 'change' },
-        ],
+        { required: true, message: '请选择特性词', trigger: 'change' }],
+
         expressionWord: [
-          { required: true, message: '请选择表示词', trigger: 'change' },
-        ],
+        { required: true, message: '请选择表示词', trigger: 'change' }],
+
         codeIdDetal: [
-          { required: true, message: '请输入值域描述', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入值域描述', trigger: 'blur' }],
+
         unit: [{ required: true, message: '请输入计量单位', trigger: 'blur' }],
         versions: [
-          { required: true, message: '请输入版本信息', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入版本信息', trigger: 'blur' }],
+
         subOrg: [
-          { required: true, message: '请输入提交机构', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入提交机构', trigger: 'blur' }],
+
         statusNum: [
-          { required: true, message: '请选择状态', trigger: 'change' },
-        ],
+        { required: true, message: '请选择状态', trigger: 'change' }]
+
       },
       fieldId: '',
       text: '',
@@ -938,36 +938,36 @@ export default {
         unit: 'cm', //计量单位
         updateTime: '2021-08-17 15:02:36', //更新时间
         updater: '数据工厂', //更新人
-        versions: '1.0', //数据元版本
-      },
-    }
+        versions: '1.0' //数据元版本
+      }
+    };
   },
   created() {},
   mounted() {
-    this.initPage()
+    this.initPage();
   },
   methods: {
     initPage() {
-      this.initData()
+      this.initData();
     },
     initData() {
-      this.initParm()
-      this.getAllSourceTableData()
-      this.getHistoryVersionFilterObject()
+      this.initParm();
+      this.getAllSourceTableData();
+      this.getHistoryVersionFilterObject();
       // 获取字段分类
-      this.getAllFieldClassListHandle()
+      this.getAllFieldClassListHandle();
       // 字段安全分级
-      this.getSecurityLevelSelect()
+      this.getSecurityLevelSelect();
     },
     // 初始化参数值、
     initParm() {
+
+
       // this.storgaeSizeBegin = undefined;
       // this.storgaeSizeEnd = undefined;
-    },
-    handleClick(tab) {},
-    // 初始化表格数据-节点信息
+    }, handleClick(tab) {}, // 初始化表格数据-节点信息
     getAllSourceTableData() {
-      this.loading = true
+      this.loading = true;
       let param = {
         searchText: this.searchText,
         startTimeText: this.searchTimeBegin,
@@ -977,385 +977,384 @@ export default {
         // 修订人的 filter列表
         authorList: this.authorList,
         sort: this.sortName,
-        sortOrder: this.sortBy,
-      }
+        sortOrder: this.sortBy
+      };
       return new Promise((resolve, reject) => {
-        getDataElementTableData(param)
-          .then((response) => {
-            this.loading = false
-            this.pager.total = response.data.length
-            this.tableDataList = response.data
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getDataElementTableData(param).
+        then((response) => {
+          this.loading = false;
+          this.pager.total = response.data.length;
+          this.tableDataList = response.data;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 点击下一页或者选择页数 val为点击后的第几页
     handleCurrentChange(val) {
-      this.pager.pageNo = val
-      console.log('点击的页数:' + val)
+      this.pager.pageNo = val;
+      console.log('点击的页数:' + val);
     },
     // 每页几条的change size为点击选择后的pageSize
     handleSizeChange(size) {
-      this.pager.limit = size
-      console.log('每页的条数:' + size)
+      this.pager.limit = size;
+      console.log('每页的条数:' + size);
     },
     // 获取过滤项
     getHistoryVersionFilterObject() {
       let param = {
-        table: 'synlteField',
-      }
+        table: 'synlteField'
+      };
       return new Promise((resolve, reject) => {
-        getHistoryVersionFilterObject(param)
-          .then((response) => {
-            this.columns.forEach((element) => {
-              if (element.columnKey) {
-                if (element.columnKey == 'versions') {
-                  element.filters = response.data && response.data.versionsList
-                } else if (element.columnKey == 'author') {
-                  element.filters = response.data && response.data.authorList
-                }
+        getHistoryVersionFilterObject(param).
+        then((response) => {
+          this.columns.forEach((element) => {
+            if (element.columnKey) {
+              if (element.columnKey == 'versions') {
+                element.filters = response.data && response.data.versionsList;
+              } else if (element.columnKey == 'author') {
+                element.filters = response.data && response.data.authorList;
               }
-            })
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+            }
+          });
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 表格过滤
     filterChange(filters) {
-      console.log(filters)
+      console.log(filters);
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 大版本列表
       if (row === 'versions') {
-        this.versionsList = filters.versions
+        this.versionsList = filters.versions;
       }
       // 修订人列表
       else if (row === 'author') {
-        this.authorList = filters.author
+        this.authorList = filters.author;
       }
-      this.getAllSourceTableData()
+      this.getAllSourceTableData();
     },
     // 点击的排序的字段
     sortChangeTable(result) {
-      let column = result.prop
-      let order = result.order
-      this.sortName = column
-      this.sortBy = order
-      this.getAllSourceTableData()
+      let column = result.prop;
+      let order = result.order;
+      this.sortName = column;
+      this.sortBy = order;
+      this.getAllSourceTableData();
     },
     // 改变后的日期
     dateChanged() {
       // 小版本号日期
       if (
-        this.searchTime === null ||
-        this.searchTime[0] === '' ||
-        this.searchTime[0] == null
-      ) {
-        this.searchTimeBegin = ''
+      this.searchTime === null ||
+      this.searchTime[0] === '' ||
+      this.searchTime[0] == null)
+      {
+        this.searchTimeBegin = '';
       } else {
-        this.searchTimeBegin = parseTime(this.searchTime[0], '{y}{m}{d}')
+        this.searchTimeBegin = parseTime(this.searchTime[0], '{y}{m}{d}');
         // this.searchTimeBegin = parseTime(this.searchTime[0],'{y}-{m}-{d} {h}:{i}:{s}');
       }
       if (
-        this.searchTime === null ||
-        this.searchTime[1] === '' ||
-        this.searchTime[1] == null
-      ) {
-        this.searchTimeEnd = ''
+      this.searchTime === null ||
+      this.searchTime[1] === '' ||
+      this.searchTime[1] == null)
+      {
+        this.searchTimeEnd = '';
       } else {
-        this.searchTimeEnd = parseTime(this.searchTime[1], '{y}{m}{d}')
+        this.searchTimeEnd = parseTime(this.searchTime[1], '{y}{m}{d}');
         // this.searchTimeEnd = parseTime(this.searchTime[1],'{y}-{m}-{d} {h}:{i}:{s}');
       }
-      console.log('searchTimeBegin=======' + this.searchTimeBegin)
-      console.log('searchTimeEnd=========' + this.searchTimeEnd)
+      console.log('searchTimeBegin=======' + this.searchTimeBegin);
+      console.log('searchTimeEnd=========' + this.searchTimeEnd);
     },
     messageBox() {
       this.$alert('一键更新完成', '提示', {
-        confirmButtonText: '确定',
+        confirmButtonText: '确定'
         // callback: action => {
         //     this.$message({
         //         type: 'info',
         //         message: `action: ${ action }`
         //     });
         // }
-      })
+      });
     },
     // 选中
     selectAll(selection) {
-      this.selectedRow = selection
+      this.selectedRow = selection;
     },
     rowClick(rowIndex, rowData, column) {
       // console.log('rowIndex', rowIndex);
       // console.log('rowData', rowData);
       // console.log('column', column);
       if (rowIndex) {
-        this.$refs.myTable.$children[0].toggleRowSelection(rowIndex)
-        return
+        this.$refs.myTable.$children[0].toggleRowSelection(rowIndex);
+        return;
       }
     },
     handleSelectionChange(row) {
-      this.selectedRow = row
-      console.log('select-group-change', row)
-      console.log('row.lentth:' + this.selectedRow.length)
+      this.selectedRow = row;
+      console.log('select-group-change', row);
+      console.log('row.lentth:' + this.selectedRow.length);
     },
     textClickHandle() {},
     // 查询
     search(inputVal) {
-      this.searchText = inputVal
-      this.getAllSourceTableData()
+      this.searchText = inputVal;
+      this.getAllSourceTableData();
     },
     determinerSuggestions(queryString, cb) {
-      let resultList = []
+      let resultList = [];
       if (queryString == '' || this.tableDataList.length == 0) {
-        cb(resultList)
+        cb(resultList);
       }
       this.tableDataList.forEach((item, i) => {
         if (item.fieldChineseName.indexOf(queryString) != -1) {
           var temp = {
             key: item.fieldChineseName,
-            value: item.fieldChineseName,
-          }
-          resultList.push(temp)
+            value: item.fieldChineseName
+          };
+          resultList.push(temp);
         }
-      })
-      cb(resultList)
+      });
+      cb(resultList);
     },
     // 查看
     dialogShowChange(row) {
-      if (this.disabledQuery) return
-      this.dataElementDialogVisible = true
-      this.dataElementTitle = '查看数据元'
-      this.dataElementForm.fieldChineseName = row.fieldChineseName
-      this.dataElementForm.fieldId = row.fieldId
-      this.searchStr = row.fieldId
-      this.getSimChinese()
-      this.getOldSynlteField(row)
+      if (this.disabledQuery) return;
+      this.dataElementDialogVisible = true;
+      this.dataElementTitle = '查看数据元';
+      this.dataElementForm.fieldChineseName = row.fieldChineseName;
+      this.dataElementForm.fieldId = row.fieldId;
+      this.searchStr = row.fieldId;
+      this.getSimChinese();
+      this.getOldSynlteField(row);
     },
 
     /*对话框相关*/
     /** 获取数据元内容 */
     getOldSynlteField(row) {
-      this.loading = true
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getOldSynlteField(row)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            this.dataElementColumns = response.data
-            this.dataElementForm.fieldChineseName =
-              this.dataElementColumns.fieldChineseName
-            this.dataElementForm.fullChinese =
-              this.dataElementColumns.fullChinese
-            this.dataElementForm.fieldName = this.dataElementColumns.fieldName
-            this.dataElementForm.simChinese = this.dataElementColumns.simChinese
-            this.dataElementForm.columnName = this.dataElementColumns.columnName
-            this.dataElementForm.context = this.dataElementColumns.context
-            this.dataElementForm.synonyName = this.dataElementColumns.synonyName
-            this.dataElementForm.versions = this.dataElementColumns.versions
-            this.dataElementForm.fieldStandard =
-              this.dataElementColumns.fieldStandard
-            this.dataElementForm.objectType = this.dataElementColumns.objectType
-            this.dataElementForm.sameId = this.dataElementColumns.sameId
-            this.dataElementForm.constraint = this.dataElementColumns.constraint
-            this.dataElementForm.fieldDescribe =
-              this.dataElementColumns.fieldDescribe
-            this.dataElementForm.memo = this.dataElementColumns.memo
-            this.dataElementForm.fieldClass = this.dataElementColumns.fieldClass
-            this.dataElementForm.secretClass =
-              this.dataElementColumns.secretClass
-            this.dataElementForm.relate = this.dataElementColumns.relate
-            this.dataElementForm.facturer = this.dataElementColumns.facturer
-            this.dataElementForm.expressionWord =
-              this.dataElementColumns.expressionWord
-            this.dataElementForm.fieldType = this.dataElementColumns.fieldType
-            this.dataElementForm.codeIdDetal =
-              this.dataElementColumns.codeIdDetal
-            this.dataElementForm.isNorMal = this.dataElementColumns.isNorMal
-            this.dataElementForm.unit = this.dataElementColumns.unit
-            this.dataElementForm.subOrg = this.dataElementColumns.subOrg
-            this.dataElementForm.onDate = this.dataElementColumns.releaseDate
-            this.dataElementForm.subAuthor = this.dataElementColumns.subAuthor
-            // this.dataElementForm.statusNum=this.dataElementColumns.statusNum;
-            this.dataElementForm.statusNum = this.dataElementColumns.status
-            this.dataElementForm.fuseType = this.dataElementColumns.fuseType
-            this.dataElementForm.fuseFieldId =
-              this.dataElementColumns.fuseFieldId
+        getOldSynlteField(row).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          this.dataElementColumns = response.data;
+          this.dataElementForm.fieldChineseName =
+          this.dataElementColumns.fieldChineseName;
+          this.dataElementForm.fullChinese =
+          this.dataElementColumns.fullChinese;
+          this.dataElementForm.fieldName = this.dataElementColumns.fieldName;
+          this.dataElementForm.simChinese = this.dataElementColumns.simChinese;
+          this.dataElementForm.columnName = this.dataElementColumns.columnName;
+          this.dataElementForm.context = this.dataElementColumns.context;
+          this.dataElementForm.synonyName = this.dataElementColumns.synonyName;
+          this.dataElementForm.versions = this.dataElementColumns.versions;
+          this.dataElementForm.fieldStandard =
+          this.dataElementColumns.fieldStandard;
+          this.dataElementForm.objectType = this.dataElementColumns.objectType;
+          this.dataElementForm.sameId = this.dataElementColumns.sameId;
+          this.dataElementForm.constraint = this.dataElementColumns.constraint;
+          this.dataElementForm.fieldDescribe =
+          this.dataElementColumns.fieldDescribe;
+          this.dataElementForm.memo = this.dataElementColumns.memo;
+          this.dataElementForm.fieldClass = this.dataElementColumns.fieldClass;
+          this.dataElementForm.secretClass =
+          this.dataElementColumns.secretClass;
+          this.dataElementForm.relate = this.dataElementColumns.relate;
+          this.dataElementForm.facturer = this.dataElementColumns.facturer;
+          this.dataElementForm.expressionWord =
+          this.dataElementColumns.expressionWord;
+          this.dataElementForm.fieldType = this.dataElementColumns.fieldType;
+          this.dataElementForm.codeIdDetal =
+          this.dataElementColumns.codeIdDetal;
+          this.dataElementForm.isNorMal = this.dataElementColumns.isNorMal;
+          this.dataElementForm.unit = this.dataElementColumns.unit;
+          this.dataElementForm.subOrg = this.dataElementColumns.subOrg;
+          this.dataElementForm.onDate = this.dataElementColumns.releaseDate;
+          this.dataElementForm.subAuthor = this.dataElementColumns.subAuthor;
+          // this.dataElementForm.statusNum=this.dataElementColumns.statusNum;
+          this.dataElementForm.statusNum = this.dataElementColumns.status;
+          this.dataElementForm.fuseType = this.dataElementColumns.fuseType;
+          this.dataElementForm.fuseFieldId =
+          this.dataElementColumns.fuseFieldId;
 
-            // 初始化语义类型
-            if (this.dataElementForm.sameId) {
-              this.remoteMethods(this.dataElementForm.sameId)
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          // 初始化语义类型
+          if (this.dataElementForm.sameId) {
+            this.remoteMethods(this.dataElementForm.sameId);
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取中文名称和标识符
     getSimChinese() {
       if (!this.dataElementForm.fieldChineseName) {
-        return
+        return;
       }
       let params = {
-        name: this.dataElementForm.fieldChineseName,
-      }
+        name: this.dataElementForm.fieldChineseName
+      };
 
       return new Promise((resolve, reject) => {
-        getSimChinese(params)
-          .then((response) => {
-            resolve(response)
-            this.dataElementForm.simChinese = response.message
-          })
-          .catch((error) => {
-            reject(error)
-          })
+        getSimChinese(params).
+        then((response) => {
+          resolve(response);
+          this.dataElementForm.simChinese = response.message;
+        }).
+        catch((error) => {
+          reject(error);
+        });
         if (!this.dataElementForm.fullChinese) {
-          getFullChineseByName(params)
-            .then((response) => {
-              resolve(response)
-              this.dataElementForm.fullChinese = response.message
-            })
-            .catch((error) => {
-              reject(error)
-            })
+          getFullChineseByName(params).
+          then((response) => {
+            resolve(response);
+            this.dataElementForm.fullChinese = response.message;
+          }).
+          catch((error) => {
+            reject(error);
+          });
         }
-      })
+      });
     },
     // 状态下拉菜单list
     getSelectObjectByName(name) {
       let params = {
-        name: name,
-      }
+        name: name
+      };
       return new Promise((resolve, reject) => {
-        getSelectObjectByName(params)
-          .then((response) => {
-            if (name == 'SYNLTEFIELD_STATUS') {
-              this.statusOptions = response.data
-            } else {
-              this.expressionWordOptions = response.data
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getSelectObjectByName(params).
+        then((response) => {
+          if (name == 'SYNLTEFIELD_STATUS') {
+            this.statusOptions = response.data;
+          } else {
+            this.expressionWordOptions = response.data;
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 管理厂商
     searchValtextInfo() {
       return new Promise((resolve, reject) => {
-        searchValtextInfo()
-          .then((response) => {
-            resolve(response)
-            this.facturerOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        searchValtextInfo().
+        then((response) => {
+          resolve(response);
+          this.facturerOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     fieldNameInput() {
-      this.dataElementForm.columnName = this.dataElementForm.fieldName
+      this.dataElementForm.columnName = this.dataElementForm.fieldName;
     },
     clearFieldName() {
-      this.dataElementForm.columnName = ''
+      this.dataElementForm.columnName = '';
     },
     clearSimChinese() {
-      this.dataElementForm.simChinese = ''
-      this.dataElementForm.fullChinese = ''
+      this.dataElementForm.simChinese = '';
+      this.dataElementForm.fullChinese = '';
     },
     // 语义类型
     remoteMethods(query) {
-      console.log(query)
+      console.log(query);
       let params = {
-        searchName: query,
-      }
-      this.sameIdLoading = true
+        searchName: query
+      };
+      this.sameIdLoading = true;
       return new Promise((resolve, reject) => {
-        getSameWordList(params)
-          .then((response) => {
-            resolve(response)
-            this.sameIdLoading = false
-            this.sameIdOptions = response.data
-          })
-          .catch((error) => {
-            this.sameIdLoading = false
-            reject(error)
-          })
-      })
+        getSameWordList(params).
+        then((response) => {
+          resolve(response);
+          this.sameIdLoading = false;
+          this.sameIdOptions = response.data;
+        }).
+        catch((error) => {
+          this.sameIdLoading = false;
+          reject(error);
+        });
+      });
     },
     /** 获取字段分类 */
     getAllFieldClassListHandle() {
-      getAllFieldClassList()
-        .then((response) => {
-          this.fieldClassChOptions = response.data
-        })
-        .catch(() => {})
+      getAllFieldClassList().
+      then((response) => {
+        this.fieldClassChOptions = response.data;
+      }).
+      catch(() => {});
     },
     /** 获取数据安全分级下拉菜单 */
     getSecurityLevelSelect() {
-      getSecurityLevelList()
-        .then((response) => {
-          this.sensitivityLevelOptions = response.data
-        })
-        .catch(() => {})
+      getSecurityLevelList().
+      then((response) => {
+        this.sensitivityLevelOptions = response.data;
+      }).
+      catch(() => {});
     },
     /** 获取一些筛选条件 */
     getFilterFieldObject() {
       return new Promise((resolve, reject) => {
-        getFilterFieldObject()
-          .then((response) => {
-            resolve(response)
-            this.columns.forEach((element) => {
-              if (element.columnKey == 'status') {
-                element.filters = response.data && response.data.statusFilter
-              } else if (element.columnKey == 'versions') {
-                element.filters = response.data && response.data.versionsFilter
-              }
-            })
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getFilterFieldObject().
+        then((response) => {
+          resolve(response);
+          this.columns.forEach((element) => {
+            if (element.columnKey == 'status') {
+              element.filters = response.data && response.data.statusFilter;
+            } else if (element.columnKey == 'versions') {
+              element.filters = response.data && response.data.versionsFilter;
+            }
+          });
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /**融合单位类型改变 */
     fuseTypeChanged(val) {
-      this.dataElementForm.fuseFieldId = transformArrayToStr(val)
+      this.dataElementForm.fuseFieldId = transformArrayToStr(val);
     },
     closeElementDialog() {
-      this.dataElementDialogVisible = false
-      this.$refs.dialogDiv.scrollTop = 0
-      this.$refs['dataElementForm'].resetFields()
-    },
+      this.dataElementDialogVisible = false;
+      this.$refs.dialogDiv.scrollTop = 0;
+      this.$refs['dataElementForm'].resetFields();
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 301 + 'px'
+      return window.innerHeight - 301 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 245
+      return window.innerHeight - 245;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
-  watch: {},
-}
-</script>
+  watch: {}
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

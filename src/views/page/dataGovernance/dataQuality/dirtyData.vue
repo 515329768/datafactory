@@ -100,21 +100,21 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+import { getImageUrl } from '@/utils/images';
+import isEqual from 'lodash/isEqual';
+
+import SimpleButton from '@/components/df-commons/df-button';
 import {
   getQuotaByReportId,
-  getDirtyDataById,
-} from '@/api/dataQuality/qualityManage'
-import { setTimeout, clearTimeout } from 'timers'
-let timerScrollCol = null
+  getDirtyDataById } from
+'@/api/dataQuality/qualityManage';
+import { setTimeout, clearTimeout } from 'timers';
+let timerScrollCol = null;
 export default {
   name: 'dirtyData',
   components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+
+    'simple-button': SimpleButton
   },
   data() {
     return {
@@ -131,7 +131,7 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       ruleName: '',
       ruleMemo: '',
@@ -139,200 +139,199 @@ export default {
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   created() {
     this.getSearchQuotaList().then((res) => {
       if (res.data.length > 0) {
-        this.getTableData(res.data[0])
+        this.getTableData(res.data[0]);
       }
-    })
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    });
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
       // 先清空之前的数据
       Object.assign(this.$data, this.$options.data.call(this), {
         loadFlag: this.loadFlag,
-        queryValue: this.queryValue,
-      })
-      this.queryValue = Object.assign({}, this.$route.query)
+        queryValue: this.queryValue
+      });
+      this.queryValue = Object.assign({}, this.$route.query);
       // 从其他页面跳转进来时，重新加载数据
       this.getSearchQuotaList().then((res) => {
         if (res.data.length > 0) {
-          this.getTableData(res.data[0])
+          this.getTableData(res.data[0]);
         }
-      })
+      });
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   beforeDestroy() {
     if (timerScrollCol) {
-      clearTimeout(timerScrollCol)
+      clearTimeout(timerScrollCol);
     }
   },
   methods: {
     getImageUrl,
     searchHandle(val) {
-      this.searchVal = val
-      this.getSearchQuotaList()
+      this.searchVal = val;
+      this.getSearchQuotaList();
     },
     getHeightLightCol(value) {
       // "中文名字-MD_ID(MDID)"
       // 得到目标列规则  '中文名字' + '-' + '列名' ?+ '(' + MDID + ')'
-      console.log(value)
-      let startNum = value.indexOf('-')
-      let endNum = value.indexOf('(')
-      let heightLightCol = ''
+      console.log(value);
+      let startNum = value.indexOf('-');
+      let endNum = value.indexOf('(');
+      let heightLightCol = '';
 
       if (endNum === -1) {
-        heightLightCol = value.slice(startNum + 1)
+        heightLightCol = value.slice(startNum + 1);
       } else {
-        heightLightCol = value.slice(startNum + 1, endNum)
+        heightLightCol = value.slice(startNum + 1, endNum);
       }
-      console.log(heightLightCol)
-      return heightLightCol
+      console.log(heightLightCol);
+      return heightLightCol;
     },
     moveScrollCol(item) {
-      const multipleTable = this.$refs['multipleTable']
+      const multipleTable = this.$refs['multipleTable'];
       //  table 内容实际长度 bodyWidth
-      const tableContentWidth = multipleTable.bodyWidth
-      const columns = multipleTable.columns
+      const tableContentWidth = multipleTable.bodyWidth;
+      const columns = multipleTable.columns;
       // 存放table的容器可视长度 bodyWrapper  clientWidth
-      const tableBodyWrapperWidth = multipleTable.bodyWrapper.clientWidth
+      const tableBodyWrapperWidth = multipleTable.bodyWrapper.clientWidth;
       //  存放table的容器的class Name 用以判断是否   is-scrolling-none
       //  容器无滚动条时 类名字符串中会含有 is-scrolling-none
-      const tableBodyWrapperClassName = multipleTable.bodyWrapper.className
-      let heightLightCol = this.getHeightLightCol(item.value) //测试目标列
-      this.colLable = heightLightCol
-      if (tableBodyWrapperClassName.indexOf('is-scrolling-none') !== -1) return //没有滚动条  就不需要此操作
-      let temWidthMap = new Map()
-      let temWidth = 50 //滚动初始距离   序号那列长度为50
-      let scrollValue = 0
-      let maxScrollValue = tableContentWidth - tableBodyWrapperWidth //最大滚动距离
+      const tableBodyWrapperClassName = multipleTable.bodyWrapper.className;
+      let heightLightCol = this.getHeightLightCol(item.value); //测试目标列
+      this.colLable = heightLightCol;
+      if (tableBodyWrapperClassName.indexOf('is-scrolling-none') !== -1) return; //没有滚动条  就不需要此操作
+      let temWidthMap = new Map();
+      let temWidth = 50; //滚动初始距离   序号那列长度为50
+      let scrollValue = 0;
+      let maxScrollValue = tableContentWidth - tableBodyWrapperWidth; //最大滚动距离
 
       // 记录每一列距离初始距离的长度
       columns.forEach((column, index) => {
         if (column.realWidth) {
-          temWidth += column.realWidth
+          temWidth += column.realWidth;
           temWidthMap.set(column.label, {
             prveWidth: temWidth, //起始位置距离当前列的长度
-            selfWidth: column.realWidth, //当前列自身的长度
-          })
+            selfWidth: column.realWidth //当前列自身的长度
+          });
         }
-      })
+      });
 
       temWidthMap.forEach((value, key) => {
         if (key.indexOf(testCol) !== -1) {
           scrollValue =
-            value.prveWidth + value.selfWidth - tableBodyWrapperWidth
+          value.prveWidth + value.selfWidth - tableBodyWrapperWidth;
         }
-      })
+      });
 
-      let v = document.getElementsByClassName('el-table__body-wrapper')[0]
+      let v = document.getElementsByClassName('el-table__body-wrapper')[0];
       if (v) {
-        v.scrollLeft = scrollValue
+        v.scrollLeft = scrollValue;
       }
     },
     getSearchQuotaList() {
-      this.loadingBar = true
+      this.loadingBar = true;
       let params = {
         reportId: this.$route.query.reportId,
-        searchVal: this.searchVal,
-      }
+        searchVal: this.searchVal
+      };
       return new Promise((resolve, reject) => {
-        getQuotaByReportId(params)
-          .then((response) => {
-            this.searchQuotaList = [...response.data]
+        getQuotaByReportId(params).
+        then((response) => {
+          this.searchQuotaList = [...response.data];
 
-            this.loadingBar = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingBar = false
-            reject(error)
-          })
-      })
+          this.loadingBar = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingBar = false;
+          reject(error);
+        });
+      });
     },
     getTableData(item) {
       if (timerScrollCol) {
-        clearTimeout(timerScrollCol)
+        clearTimeout(timerScrollCol);
       }
-      this.currentQuota = item.value
-      this.loading = true
+      this.currentQuota = item.value;
+      this.loading = true;
       let params = {
-        dirtyDataId: item.key,
-      }
+        dirtyDataId: item.key
+      };
       return new Promise((resolve, reject) => {
-        getDirtyDataById(params)
-          .then((response) => {
-            this.dealDirtyData(response.data)
-            timerScrollCol = setTimeout(() => {
-              this.moveScrollCol(item)
-            }, 200)
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getDirtyDataById(params).
+        then((response) => {
+          this.dealDirtyData(response.data);
+          timerScrollCol = setTimeout(() => {
+            this.moveScrollCol(item);
+          }, 200);
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     dealColumns(columns) {
       columns.map((item) => {
-        return item
-      })
-      return columns
+        return item;
+      });
+      return columns;
     },
     cellStyle(data) {
       if (data.column.label === this.colLable) {
-        return 'color: #06c3df;'
+        return 'color: #06c3df;';
       } else {
-        return 'color: inherit;'
+        return 'color: inherit;';
       }
     },
     dealDirtyData(data) {
-      let _this = this
-      _this.ruleName = ''
-      _this.ruleMemo = ''
+      let _this = this;
+      _this.ruleName = '';
+      _this.ruleMemo = '';
       if (data.columns) {
-        _this.columns = data.columns
+        _this.columns = data.columns;
       }
       if (data.values) {
-        _this.dataSouce = JSON.parse(data.values)
-        _this.page.total = _this.dataSouce.length
-        _this.filterData = _this.dataSouce.slice(0, _this.dataSouce.length)
-        _this.handleFrontPagination()
+        _this.dataSouce = JSON.parse(data.values);
+        _this.page.total = _this.dataSouce.length;
+        _this.filterData = _this.dataSouce.slice(0, _this.dataSouce.length);
+        _this.handleFrontPagination();
       }
       if (data.ruleName) {
-        _this.ruleName = data.ruleName
+        _this.ruleName = data.ruleName;
       }
       if (data.ruleMemo) {
-        _this.ruleMemo = data.ruleMemo
+        _this.ruleMemo = data.ruleMemo;
       }
     },
     handleFrontPagination() {
-      this.dataTempList.splice(0, this.dataTempList.length)
-      let startRowNum = (this.page.currentpage - 1) * this.page.pagesize
-      let endRowNum = this.page.currentpage * this.page.pagesize
-      this.dataTempList = this.filterData.slice(startRowNum, endRowNum)
-      this.loading = false
+      this.dataTempList.splice(0, this.dataTempList.length);
+      let startRowNum = (this.page.currentpage - 1) * this.page.pagesize;
+      let endRowNum = this.page.currentpage * this.page.pagesize;
+      this.dataTempList = this.filterData.slice(startRowNum, endRowNum);
+      this.loading = false;
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.handleFrontPagination()
+      this.page.pagesize = val;
+      this.handleFrontPagination();
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.handleFrontPagination()
-    },
-  },
-}
-</script>
+      this.page.currentpage = val;
+      this.handleFrontPagination();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dirtyData {

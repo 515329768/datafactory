@@ -65,52 +65,52 @@
 </template>
 
 <script>
-import { DfToolTip } from '@/components/df-tool-tip'
+
 import {
   BillCollectionStrategy,
   BillMergeStrategy,
   DataReonciliationStrategy,
   BillPushStrategy,
-  ReconciliationAlarmStrategy,
-} from './components/index.js'
+  ReconciliationAlarmStrategy } from
+'./components/index.js';
 import {
   getBaseConfigs,
-  saveOrUpdateBaseConfig,
-} from '@/api/dataJob/dataReconciliation'
-import commonMessage from '@/mixins/common-message'
+  saveOrUpdateBaseConfig } from
+'@/api/dataJob/dataReconciliation';
+import commonMessage from '@/mixins/common-message';
 export default {
   name: 'basicConfiguration',
   components: {
-    DfToolTip,
+
     BillCollectionStrategy,
     BillMergeStrategy,
     DataReonciliationStrategy,
     BillPushStrategy,
-    ReconciliationAlarmStrategy,
+    ReconciliationAlarmStrategy
   },
   mixins: [commonMessage],
   data() {
     return {
       activeName: 'BillCollectionStrategy',
-      baseData: [],
-    }
+      baseData: []
+    };
   },
   created() {
-    this._getBaseConfigs()
+    this._getBaseConfigs();
   },
   methods: {
     handleUpdateValue(thresholdValue, typeName) {
-      let flag = true
-      const dataType = Object.prototype.toString.call(thresholdValue)
+      let flag = true;
+      const dataType = Object.prototype.toString.call(thresholdValue);
       if (dataType === '[object Object]' || dataType === '[object Array]') {
-        thresholdValue = JSON.stringify(thresholdValue)
+        thresholdValue = JSON.stringify(thresholdValue);
       }
       this.baseData.find((item) => {
         if (item.name === typeName) {
-          flag = false
-          item.thresholdValue = thresholdValue
+          flag = false;
+          item.thresholdValue = thresholdValue;
         }
-      })
+      });
       if (flag) {
         const data = {
           isActive: '1',
@@ -118,9 +118,9 @@ export default {
           name: typeName,
           parentId: 'dataReconciliation',
           thresholdValue: thresholdValue,
-          treeType: '3',
-        }
-        this.baseData.push(data)
+          treeType: '3'
+        };
+        this.baseData.push(data);
       }
     },
     /**
@@ -128,29 +128,28 @@ export default {
      */
     async _getBaseConfigs() {
       try {
-        const params = { thresholdConfigId: '' }
-        const res = await getBaseConfigs(params)
-        console.log(res, '_getBaseConfigs')
-        this.baseData = res.data || []
+        const params = { thresholdConfigId: '' };
+        const res = await getBaseConfigs(params);
+        console.log(res, '_getBaseConfigs');
+        this.baseData = res.data || [];
       } catch (error) {}
     },
     /**
      * @description 获取配置数据
      */
     _saveOrUpdateBaseConfig() {
-      const params = [...this.baseData]
-      saveOrUpdateBaseConfig(params)
-        .then((res) => {
-          if (res.success) {
-            this._getBaseConfigs()
-            this._showMessage('保存成功！')
-          }
-        })
-        .catch((err) => {})
-    },
-  },
-}
-</script>
+      const params = [...this.baseData];
+      saveOrUpdateBaseConfig(params).
+      then((res) => {
+        if (res.success) {
+          this._getBaseConfigs();
+          this._showMessage('保存成功！');
+        }
+      }).
+      catch((err) => {});
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/main-content.scss';

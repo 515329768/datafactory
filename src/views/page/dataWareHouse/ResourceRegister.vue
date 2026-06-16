@@ -842,13 +842,13 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import isEqual from 'lodash/isEqual'
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
-import { parseTime } from '@/utils/index'
-import { isNotBlank } from '@/utils/dqcUtil'
+import { getImageUrl } from '@/utils/images';
+import isEqual from 'lodash/isEqual';
+import SimpleButton from '@/components/df-commons/df-button';
+
+import baseTable from '@/components/df-base-table/index';
+import { parseTime } from '@/utils/index';
+import { isNotBlank } from '@/utils/dqcUtil';
 import {
   resourceRegister,
   getRegisterBaseInfo,
@@ -857,15 +857,15 @@ import {
   getDataItem,
   getRegisteredInfo,
   saveOrUpdateTemplate,
-  getTemplates,
-} from '@/api/dataWarehouse/resourceRegister'
+  getTemplates } from
+'@/api/dataWarehouse/resourceRegister';
 import {
   getClassidTypeList,
   getLabelTypeList,
-  getLabelSelectByClassId,
-} from '@/api/resourceTagManage'
-import { getLocalStorageData, removeLocalStorageData } from '@/utils'
-import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
+  getLabelSelectByClassId } from
+'@/api/resourceTagManage';
+import { getLocalStorageData, removeLocalStorageData } from '@/utils';
+
 
 const defaultObj = {
   sjxjzwmc: '', // 数据资源名称
@@ -919,28 +919,28 @@ const defaultObj = {
   sjzybq3: '',
   sjzybq4: '',
   sjzybq5: '',
-  sjzybq6: '',
-}
+  sjzybq6: ''
+};
 
 export default {
   name: 'businessDetailInfo',
   components: {
     'simple-button': SimpleButton,
-    'simple-search': SimpleSearch,
-    baseTable: baseTable,
-    CasderTreeSelect,
+
+    baseTable: baseTable
+
   },
   data() {
     let validateUnit = (rule, value, callback) => {
       if (value === '' || value === undefined || value === null) {
-        callback()
+        callback();
       }
       if (!this.validateUnitOne(value)) {
-        callback(new Error('不能选择第一级'))
+        callback(new Error('不能选择第一级'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     return {
       activeName: '0',
       isShow: false,
@@ -952,36 +952,36 @@ export default {
       aqjb: [], // 安全级别下拉菜单
       // 数据项类型下拉菜单
       sjxlxOpt: [
-        {
-          valText: '原始数据项',
-          valValue: '0',
-        },
-        {
-          valText: '标签数据项',
-          valValue: '1',
-        },
-        {
-          valText: '关联数据项',
-          valValue: '2',
-        },
-        {
-          valText: '标准化数据项',
-          valValue: '3',
-        },
-        {
-          valText: '回溯数据项',
-          valValue: '4',
-        },
-        {
-          valText: '公共数据项',
-          valValue: '5',
-        },
-      ],
+      {
+        valText: '原始数据项',
+        valValue: '0'
+      },
+      {
+        valText: '标签数据项',
+        valValue: '1'
+      },
+      {
+        valText: '关联数据项',
+        valValue: '2'
+      },
+      {
+        valText: '标准化数据项',
+        valValue: '3'
+      },
+      {
+        valText: '回溯数据项',
+        valValue: '4'
+      },
+      {
+        valText: '公共数据项',
+        valValue: '5'
+      }],
+
       page: {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       ruleForm: JSON.parse(JSON.stringify(defaultObj)),
       sourceAppSysCCList: [], // 源应用系统建设公司列表，从码表获取
@@ -999,238 +999,238 @@ export default {
       dataUpdateCycleList: [], // 数据资源更新周期列表
       // 数据资源位置列表
       dataResouceLocationList: [
-        {
-          value: '01',
-          label: '部',
-        },
-        {
-          value: '02',
-          label: '省',
-        },
-        {
-          value: '03',
-          label: '市',
-        },
-        {
-          value: '04',
-          label: '网站',
-        },
-      ],
+      {
+        value: '01',
+        label: '部'
+      },
+      {
+        value: '02',
+        label: '省'
+      },
+      {
+        value: '03',
+        label: '市'
+      },
+      {
+        value: '04',
+        label: '网站'
+      }],
+
       // 数据存储规模列表
       dataStorageScaleList: [
-        {
-          value: 'KB',
-          label: 'KB',
-        },
-        {
-          value: 'MB',
-          label: 'MB',
-        },
-        {
-          value: 'GB',
-          label: 'GB',
-        },
-        {
-          value: 'TB',
-          label: 'TB',
-        },
-      ],
+      {
+        value: 'KB',
+        label: 'KB'
+      },
+      {
+        value: 'MB',
+        label: 'MB'
+      },
+      {
+        value: 'GB',
+        label: 'GB'
+      },
+      {
+        value: 'TB',
+        label: 'TB'
+      }],
+
       // 数据量规模列表
       dataSumScaleList: [
-        {
-          value: '条',
-          label: '条',
-        },
-        {
-          value: '万条',
-          label: '万条',
-        },
-        {
-          value: '亿条',
-          label: '亿条',
-        },
-      ],
+      {
+        value: '条',
+        label: '条'
+      },
+      {
+        value: '万条',
+        label: '万条'
+      },
+      {
+        value: '亿条',
+        label: '亿条'
+      }],
+
       // 数据更新方式列表
       dataUpdateModeList: [
-        {
-          value: '增量',
-          label: '增量',
-        },
-        {
-          value: '全量',
-          label: '全量',
-        },
-        {
-          value: '一次性',
-          label: '一次性',
-        },
-      ],
+      {
+        value: '增量',
+        label: '增量'
+      },
+      {
+        value: '全量',
+        label: '全量'
+      },
+      {
+        value: '一次性',
+        label: '一次性'
+      }],
+
       rules: {
         sjxjzwmc: [
-          { required: true, message: '数据资源名称不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '数据资源名称不能为空', trigger: 'blur' }],
+
         tableName: [
-          { required: true, message: '数据表名称不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '数据表名称不能为空', trigger: 'blur' }],
+
         sjxjbm: [
-          {
-            required: true,
-            message: '标准数据项集名称不能为空',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '标准数据项集名称不能为空',
+          trigger: 'blur'
+        }],
+
         yyyxtmm: [
-          {
-            required: true,
-            message: '请选择系统名称',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择系统名称',
+          trigger: 'change'
+        }],
+
         sjzysqdwSqdwdm: [
-          {
-            required: true,
-            message: '请选择数据资源事权单位',
-            trigger: 'change',
-          },
-          { required: true, validator: validateUnit, trigger: 'change' },
-        ],
+        {
+          required: true,
+          message: '请选择数据资源事权单位',
+          trigger: 'change'
+        },
+        { required: true, validator: validateUnit, trigger: 'change' }],
+
         sjzylylxValue: [
-          {
-            required: true,
-            message: '请选择数据资源来源类型',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择数据资源来源类型',
+          trigger: 'change'
+        }],
+
         sjzzfl: [
-          { required: true, message: '请选择数据组织分类', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据组织分类', trigger: 'change' }],
+
         sjfl: [
-          { required: true, message: '请选择数据分级', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据分级', trigger: 'change' }],
+
         hylb: [
-          { required: true, message: '请选择行业类别', trigger: 'change' },
-        ],
+        { required: true, message: '请选择行业类别', trigger: 'change' }],
+
         ywhd: [
-          { required: true, message: '请选择业务号段', trigger: 'change' },
-        ],
+        { required: true, message: '请选择业务号段', trigger: 'change' }],
+
         sjlyxtzl: [
-          {
-            required: true,
-            message: '请输入数据来源系统种类',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入数据来源系统种类',
+          trigger: 'blur'
+        }],
+
 
         sjzygldwGajgjgdm: [
-          {
-            required: true,
-            message: '请选择数据资源管理单位',
-            trigger: 'change',
-          },
-          { required: true, validator: validateUnit, trigger: 'change' },
-        ],
+        {
+          required: true,
+          message: '请选择数据资源管理单位',
+          trigger: 'change'
+        },
+        { required: true, validator: validateUnit, trigger: 'change' }],
+
         sjzywz: [
-          { required: true, message: '请选择数据资源位置', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据资源位置', trigger: 'change' }],
+
         owningDataCenterSet: [
-          { required: true, message: '请选择所属数据中心', trigger: 'change' },
-        ],
+        { required: true, message: '请选择所属数据中心', trigger: 'change' }],
+
         jrfwf: [
-          { required: true, message: '请选择接入服务方', trigger: 'change' },
-        ],
+        { required: true, message: '请选择接入服务方', trigger: 'change' }],
+
         jrfwr: [
-          { required: true, message: '请填写接入服务人', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写接入服务人', trigger: 'blur' }],
+
         jrfwlxdh: [
-          { required: true, message: '请填写接入服务人电话', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写接入服务人电话', trigger: 'blur' }],
+
         gsdm: [
-          { required: true, message: '请选择接入格式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择接入格式', trigger: 'change' }],
+
         sjzygxzq: [
-          {
-            required: true,
-            message: '请选择数据资源更新周期',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择数据资源更新周期',
+          trigger: 'change'
+        }],
+
         sjzybq1: [
-          { required: true, message: '请选择资源标签1', trigger: 'change' },
-        ],
+        { required: true, message: '请选择资源标签1', trigger: 'change' }],
+
         sjzybq2: [
-          { required: true, message: '请选择资源标签2', trigger: 'change' },
-        ],
+        { required: true, message: '请选择资源标签2', trigger: 'change' }],
+
         yyyxtjsgsdm: [
-          {
-            required: true,
-            message: '请选择源应用系统建设公司',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择源应用系统建设公司',
+          trigger: 'change'
+        }],
+
         yyyxtgldw: [
-          {
-            required: true,
-            message: '请选择源应用系统管理单位',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择源应用系统管理单位',
+          trigger: 'change'
+        }],
+
         yyyxtmc: [
-          { required: true, message: '选择系统名称', trigger: 'change' },
-        ],
+        { required: true, message: '选择系统名称', trigger: 'change' }],
+
         sqdwlxr: [
-          { required: true, message: '请输入事权单位联系人', trigger: 'input' },
-        ],
+        { required: true, message: '请输入事权单位联系人', trigger: 'input' }],
+
         sqdwlxdh: [
-          {
-            required: true,
-            message: '请输入事权单位联系电话',
-            trigger: 'input',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入事权单位联系电话',
+          trigger: 'input'
+        }],
+
         ccwzms: [
-          { required: true, message: '请输入存储位置描述', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入存储位置描述', trigger: 'blur' }]
+
       },
       isEdit: false,
       resourceTagDialogVisible: false,
       labelLevelOptions: [
-        {
-          prop: 'sjzybq1',
-          labelCodeOption: [],
-          labelLevel: '1',
-          labelLevel: '标签一',
-        },
-        {
-          prop: 'sjzybq2',
-          labelCodeOption: [],
-          labelLevel: '2',
-          labelLevel: '标签二',
-        },
-        {
-          prop: 'sjzybq3',
-          labelCodeOption: [],
-          labelLevel: '3',
-          labelLevel: '标签三',
-        },
-        {
-          prop: 'sjzybq4',
-          labelCodeOption: [],
-          labelLevel: '4',
-          labelLevel: '标签四',
-        },
-        {
-          prop: 'sjzybq5',
-          labelCodeOption: [],
-          labelLevel: '5',
-          labelLevel: '标签五',
-        },
-        {
-          prop: 'sjzybq6',
-          labelCodeOption: [],
-          labelLevel: '6',
-          labelLevel: '标签六',
-        },
-      ],
+      {
+        prop: 'sjzybq1',
+        labelCodeOption: [],
+        labelLevel: '1',
+        labelLevel: '标签一'
+      },
+      {
+        prop: 'sjzybq2',
+        labelCodeOption: [],
+        labelLevel: '2',
+        labelLevel: '标签二'
+      },
+      {
+        prop: 'sjzybq3',
+        labelCodeOption: [],
+        labelLevel: '3',
+        labelLevel: '标签三'
+      },
+      {
+        prop: 'sjzybq4',
+        labelCodeOption: [],
+        labelLevel: '4',
+        labelLevel: '标签四'
+      },
+      {
+        prop: 'sjzybq5',
+        labelCodeOption: [],
+        labelLevel: '5',
+        labelLevel: '标签五'
+      },
+      {
+        prop: 'sjzybq6',
+        labelCodeOption: [],
+        labelLevel: '6',
+        labelLevel: '标签六'
+      }],
+
       classIdOptions: [],
       needRegisterList: [],
       loading: false,
@@ -1243,98 +1243,98 @@ export default {
       visibleQuoteTemplate: false,
       // 保存模板
       saveTemplateForm: {
-        templateName: '',
+        templateName: ''
       },
       quoteTemplateForm: {
         templateName: '',
-        isOverwrite: '1',
+        isOverwrite: '1'
       },
       saveTemplateRules: {
         templateName: [
-          { required: true, message: '请填写模板名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写模板名称', trigger: 'blur' }]
+
       },
       // 模板列表
       templateOptions: [],
       // 资源注册来源（sjck：数据仓库跳转过来的，sjzc：数据资产跳转过来的）
-      registerSource: 'sjck',
-    }
+      registerSource: 'sjck'
+    };
   },
   created() {},
   mounted() {
-    this.initPage()
-    this.queryValue = Object.assign({}, this.$route.query)
+    this.initPage();
+    this.queryValue = Object.assign({}, this.$route.query);
 
-    this.loadFlag = false
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
       // 先清空之前的数据 避免影响新增功能
       Object.assign(this.$data, this.$options.data.call(this), {
         loadFlag: this.loadFlag,
-        queryValue: this.queryValue,
-      })
+        queryValue: this.queryValue
+      });
 
-      this.queryValue = Object.assign({}, this.$route.query)
+      this.queryValue = Object.assign({}, this.$route.query);
 
       this.$nextTick(() => {
-        this.$refs.ruleForm && this.$refs.ruleForm.clearValidate()
-      })
+        this.$refs.ruleForm && this.$refs.ruleForm.clearValidate();
+      });
       // 从其他页面跳转进来时，重新加载数据
-      this.initPage()
+      this.initPage();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {
-          this.$refs.multipleTable.doLayout()
-        })
+          this.$refs.multipleTable.doLayout();
+        });
       }
     },
     removeLocalStorageDataCallback() {
-      const { resourceRegisterKey } = this.$route.query
-      resourceRegisterKey && removeLocalStorageData(resourceRegisterKey)
+      const { resourceRegisterKey } = this.$route.query;
+      resourceRegisterKey && removeLocalStorageData(resourceRegisterKey);
     },
     initPage() {
       // 三个字典的接口 S
-      this.getClassidTypeList()
-      this.getLabelTypeList()
-      this.getTemplates()
+      this.getClassidTypeList();
+      this.getLabelTypeList();
+      this.getTemplates();
       // 三个字典的接口 E
 
-      this.initParm()
+      this.initParm();
 
-      this.initData()
+      this.initData();
     },
     initData() {
       // 初始化数据更新时间点
-      this.initDatePicker()
+      this.initDatePicker();
       // 获取注册基本信息(下拉菜单)
-      this.getRegisterBaseInfoCommon()
+      this.getRegisterBaseInfoCommon();
     },
     getRegisteredInfoFn() {
-      const { tableId, sjzybsf, tableinfoId } = this.$route.query
+      const { tableId, sjzybsf, tableinfoId } = this.$route.query;
 
       if (!sjzybsf) {
-        return
+        return;
       }
       getRegisteredInfo({
         tableId, //	string	 必须 标准数据项集名称
         sjzybsf,
-        tableInfoId: tableinfoId,
+        tableInfoId: tableinfoId
         //string	必须 数据资源标识符
       }).then((res) => {
         const {
           aqjb = [],
           dataItems = [],
           resourceRegisteredInfo = null,
-          zdfl = [],
-        } = res.data
+          zdfl = []
+        } = res.data;
 
         //  this.owningDataCenterList,
         //       this.ruleForm.sjzyccfzx,
@@ -1350,377 +1350,377 @@ export default {
           yyyxtgldw,
           sjzyccfzx,
           sjzzyjfl,
-          gsms,
-        } = resourceRegisteredInfo
+          gsms
+        } = resourceRegisteredInfo;
 
         this.ruleForm =
-          {
-            ...resourceRegisteredInfo,
-            sjzysqdwSqdwdm: sjzysqdwSqdwdm ? sjzysqdwSqdwdm.split('/') : null,
-            yyyxtmm: yyyxtmm ? yyyxtmm.split('/') : null,
-            sjzzfl: sjzzfl ? sjzzfl.split('/') : null,
-            sjzylylxValue: sjzylylxValue ? sjzylylxValue.split('/') : null,
-            yyyxtmc: yyyxtmc ? yyyxtmc.split('/') : null,
-            sjzygldwGajgjgdm: sjzygldwGajgjgdm
-              ? sjzygldwGajgjgdm.split('/')
-              : null,
-            yyyxtgldw: yyyxtgldw ? yyyxtgldw.split('/') : null,
-          } || JSON.parse(JSON.stringify(defaultObj))
+        {
+          ...resourceRegisteredInfo,
+          sjzysqdwSqdwdm: sjzysqdwSqdwdm ? sjzysqdwSqdwdm.split('/') : null,
+          yyyxtmm: yyyxtmm ? yyyxtmm.split('/') : null,
+          sjzzfl: sjzzfl ? sjzzfl.split('/') : null,
+          sjzylylxValue: sjzylylxValue ? sjzylylxValue.split('/') : null,
+          yyyxtmc: yyyxtmc ? yyyxtmc.split('/') : null,
+          sjzygldwGajgjgdm: sjzygldwGajgjgdm ?
+          sjzygldwGajgjgdm.split('/') :
+          null,
+          yyyxtgldw: yyyxtgldw ? yyyxtgldw.split('/') : null
+        } || JSON.parse(JSON.stringify(defaultObj));
 
         // 根据名称回填代码
         this.ruleForm.gsdm = this.getIdByName(
           this.accessFormatList,
           gsms,
           this.ruleForm.gsdm
-        )
+        );
 
-        this.handleDataItem(dataItems, zdfl, aqjb)
+        this.handleDataItem(dataItems, zdfl, aqjb);
 
         if (!this.ruleForm.owningDataCenterSet && this.ruleForm.sjzyccfzx) {
           this.ruleForm.owningDataCenterSet = this.getIdByName(
             this.owningDataCenterList,
             this.ruleForm.sjzyccfzx,
             this.ruleForm.owningDataCenterSet
-          )
+          );
         } else if (
-          !this.ruleForm.sjzyccfzx &&
-          this.ruleForm.owningDataCenterSet
-        ) {
-          this.getDataCenterNameById(this.ruleForm.owningDataCenterSet)
+        !this.ruleForm.sjzyccfzx &&
+        this.ruleForm.owningDataCenterSet)
+        {
+          this.getDataCenterNameById(this.ruleForm.owningDataCenterSet);
         }
 
         // // 某些地方（新疆）数据项页面数据没有加载到，重新加载一下
         // this.registerTableSearch("");
-      })
+      });
     },
     // 初始化参数值、
     initParm() {
-      const { resourceRegisterKey } = this.$route.query
-      const registerTableList = getLocalStorageData(resourceRegisterKey) || []
+      const { resourceRegisterKey } = this.$route.query;
+      const registerTableList = getLocalStorageData(resourceRegisterKey) || [];
 
       if (registerTableList != null) {
-        this.needRegisterList = registerTableList
+        this.needRegisterList = registerTableList;
         this.ruleForm.tableName =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].tableNameEn
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].tableNameEn :
+        '';
         this.ruleForm.sjxjzwmc =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].tableNameCh
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].tableNameCh :
+        '';
         this.ruleForm.sjxjbm =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].tableId
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].tableId :
+        '';
         this.ruleForm.owningDataCenterSet =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].centerId
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].centerId :
+        '';
         this.ruleForm.detectId =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].detectId
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].detectId :
+        '';
         this.ruleForm.projectName =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].projectName
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].projectName :
+        '';
         this.ruleForm.tableType =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].tableType
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].tableType :
+        '';
         this.ruleForm.isRegistered =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].isRegistered
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].isRegistered :
+        '';
         this.registerSource =
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].registerSource
-            : ''
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].registerSource :
+        '';
         // 先调用标准的接口，看object_store_fieldinfo是否有数据
-        this.getTableInfoId()
+        this.getTableInfoId();
       }
     },
     // 校验管理单位、事权单位不能只选一级
     validateUnitOne(value) {
       if (value.length == 1) {
-        return false
+        return false;
       } else {
-        return true
+        return true;
       }
     },
     // 获取tableInfoId
     getTableInfoId() {
-      let params = this.needRegisterList
+      let params = this.needRegisterList;
       getTableInfoId(params).then((response) => {
-        this.needRegisterList = response.data
+        this.needRegisterList = response.data;
 
-        const { sjzybsf } = this.$route.query
+        const { sjzybsf } = this.$route.query;
 
         if (sjzybsf) {
-          this.disabledData = true
-          return
+          this.disabledData = true;
+          return;
         }
 
         if (
-          this.needRegisterList[0].tableInfoId != null &&
-          this.needRegisterList[0].tableInfoId != ''
-        ) {
+        this.needRegisterList[0].tableInfoId != null &&
+        this.needRegisterList[0].tableInfoId != '')
+        {
           // 可以多次注册，不在查询已注册信息
-          this.getDataItem()
+          this.getDataItem();
         } else {
-          this.isShow = true
+          this.isShow = true;
           this.$message.error(
             '表tableInfoId为空，不支持注册，请先去《建表信息管理》页面刷新数据源！'
-          )
+          );
         }
-      })
+      });
     },
     handleDataItem(dataItems, zdfl, aqjb) {
-      const _this = this
+      const _this = this;
       // 数据项数据
-      _this.registerTableDataAll = dataItems || []
+      _this.registerTableDataAll = dataItems || [];
 
-      console.log(dataItems, 'handleDataItem==handleDataItems')
+      console.log(dataItems, 'handleDataItem==handleDataItems');
       // 下拉菜单
-      _this.zdfl = zdfl
-      _this.aqjb = aqjb
+      _this.zdfl = zdfl;
+      _this.aqjb = aqjb;
 
       if (_this.registerTableDataAll != null) {
         // 如果标识符长度大于50，则截取前50个字符
         _this.registerTableDataAll.forEach((item, index) => {
-          item.sIndex = index
+          item.sIndex = index;
           if (item.sjxjzwmc && item.sjxjzwmc.length > 25)
-            item.sjxjzwmc = item.sjxjzwmc.substr(0, 25)
+          item.sjxjzwmc = item.sjxjzwmc.substr(0, 25);
           if (item.sjxywmc && item.sjxywmc.length > 50)
-            item.sjxywmc = item.sjxywmc.substr(0, 50)
+          item.sjxywmc = item.sjxywmc.substr(0, 50);
           if (item.sjxbsf && item.sjxbsf.length > 50)
-            item.sjxbsf = item.sjxbsf.substr(0, 50)
+          item.sjxbsf = item.sjxbsf.substr(0, 50);
 
           // // 字段分类el-Cascader回显
-          let fieldClassArr = this.getParentsById(this.zdfl, item.zdfl) || []
+          let fieldClassArr = this.getParentsById(this.zdfl, item.zdfl) || [];
 
-          console.log(fieldClassArr, 'fieldClassArr===fieldClassArr')
-          item.fieldClassArr = fieldClassArr
-        })
+          console.log(fieldClassArr, 'fieldClassArr===fieldClassArr');
+          item.fieldClassArr = fieldClassArr;
+        });
         _this.registerTableData = _this.registerTableDataAll.slice(
           (_this.page.currentpage - 1) * _this.page.pagesize,
           _this.page.currentpage * _this.page.pagesize
-        )
+        );
       }
-      _this.page.total = _this.registerTableDataAll.length
-      this.securityLevelListDisabled()
+      _this.page.total = _this.registerTableDataAll.length;
+      this.securityLevelListDisabled();
     },
 
     // 获取数据项
     getDataItem() {
       return new Promise((resolve, reject) => {
-        let _this = this
-        let params = _this.needRegisterList[0]
-        getDataItem(params)
-          .then((response) => {
-            resolve(response)
+        let _this = this;
+        let params = _this.needRegisterList[0];
+        getDataItem(params).
+        then((response) => {
+          resolve(response);
 
-            const { zdfl = [], dataItems = [], aqjb = [] } = response.data
-            this.handleDataItem(dataItems, zdfl, aqjb)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          const { zdfl = [], dataItems = [], aqjb = [] } = response.data;
+          this.handleDataItem(dataItems, zdfl, aqjb);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 根据二级节点value查找对应的一级节点
     getParentsById(list, id) {
       for (let i in list) {
         if (list[i].value == id) {
-          return [list[i].value]
+          return [list[i].value];
         }
         if (list[i].children) {
-          let node = this.getParentsById(list[i].children, id)
+          let node = this.getParentsById(list[i].children, id);
           if (node !== undefined) {
-            node.unshift(list[i].value)
-            return node
+            node.unshift(list[i].value);
+            return node;
           }
         }
       }
     },
     // 安全级别禁用选项处理
     securityLevelListDisabled() {
-      console.log(this.ruleForm.sjfl)
+      console.log(this.ruleForm.sjfl);
       if (this.ruleForm.sjfl === '01') {
         this.aqjb.forEach((item) => {
-          let flag = item.valValue == '01' ? false : true
-          item.disabled = flag
-        })
+          let flag = item.valValue == '01' ? false : true;
+          item.disabled = flag;
+        });
       }
       if (this.ruleForm.sjfl === '02') {
         this.aqjb.forEach((item) => {
           let flag =
-            item.valValue == '01' ||
-            item.valValue == '02' ||
-            item.valValue == '03'
-              ? false
-              : true
-          item.disabled = flag
-        })
+          item.valValue == '01' ||
+          item.valValue == '02' ||
+          item.valValue == '03' ?
+          false :
+          true;
+          item.disabled = flag;
+        });
       }
       if (this.ruleForm.sjfl === '03') {
         this.aqjb.forEach((item) => {
           let flag =
-            item.valValue == '07' || item.valValue == '08' ? true : false
-          item.disabled = flag
-        })
+          item.valValue == '07' || item.valValue == '08' ? true : false;
+          item.disabled = flag;
+        });
       }
       if (this.ruleForm.sjfl === '04') {
         this.aqjb.forEach((item) => {
-          item.disabled = false
-        })
+          item.disabled = false;
+        });
       }
     },
 
     // 是否可查询/布控/字段注册
     selectCheckbox(row) {
-      console.log('row==', row)
+      console.log('row==', row);
     },
     // 字段分类选择
     zdflChange(val, row) {
-      row.fieldClassArr = val
+      row.fieldClassArr = val;
 
       if (!this.checkIsNull(val) && val.length >= 2) {
-        row.zdfl = val[1]
+        row.zdfl = val[1];
       } else {
-        row.zdfl = '90'
+        row.zdfl = '90';
       }
     },
     disabledZDFL(row) {
       if (
-        this.registerTableData.filter((item) => item.valValue == row.valValue)
-          .length > 0
-      ) {
-        return true
+      this.registerTableData.filter((item) => item.valValue == row.valValue).
+      length > 0)
+      {
+        return true;
       } else {
-        return false
+        return false;
       }
     },
     // 安全级别分类选择
     aqjbChange(val, row) {
       if (val) {
-        let arr = this.aqjb.filter((item) => item.valValue == val)[0]
-        row.zdmgdfldm = arr.valValue
+        let arr = this.aqjb.filter((item) => item.valValue == val)[0];
+        row.zdmgdfldm = arr.valValue;
       } else {
-        row.zdmgdfldm = ''
+        row.zdmgdfldm = '';
       }
     },
     // 数据项类型选择
     sjxlxChange(val, row) {
       if (val || val === 0) {
-        let arr = this.sjxlxOpt.filter((item) => item.valValue == val)[0]
-        row.sjxlx = arr.valValue
+        let arr = this.sjxlxOpt.filter((item) => item.valValue == val)[0];
+        row.sjxlx = arr.valValue;
       } else {
-        row.sjxlx = ''
+        row.sjxlx = '';
       }
     },
     disabledAQJB(row) {
       if (
-        this.registerTableData.filter((item) => item.valValue == row.valValue)
-          .length > 0
-      ) {
-        return true
+      this.registerTableData.filter((item) => item.valValue == row.valValue).
+      length > 0)
+      {
+        return true;
       } else {
-        return false
+        return false;
       }
     },
     // 初始化数据更新时间点
     initDatePicker() {
-      let today = new Date()
-      let timeToday = parseTime(today, '{y}-{m}-{d}')
-      this.ruleForm.sjgxsj = timeToday
+      let today = new Date();
+      let timeToday = parseTime(today, '{y}-{m}-{d}');
+      this.ruleForm.sjgxsj = timeToday;
     },
     // 分页
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
       this.registerTableData = this.registerTableDataAll.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
       // this.getRegisterTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
       this.registerTableData = this.registerTableDataAll.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
       // this.getRegisterTableData();
     },
     registerTableSearch(inputVal) {
-      console.log('val==', inputVal)
-      let tableData = this.registerTableDataAll
+      console.log('val==', inputVal);
+      let tableData = this.registerTableDataAll;
       if (inputVal.trim()) {
         tableData = tableData.filter(
           (item) =>
-            item.sjxzwmc == inputVal ||
-            item.sjxywmc == inputVal ||
-            item.gadsjFieldId == inputVal
-        )
+          item.sjxzwmc == inputVal ||
+          item.sjxywmc == inputVal ||
+          item.gadsjFieldId == inputVal
+        );
       }
-      this.page.currentpage = 1
-      this.page.total = tableData.length
+      this.page.currentpage = 1;
+      this.page.total = tableData.length;
       this.registerTableData = tableData.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     // 改变后的日期
     dateChanged() {
       // 数据更新时间点
       if (this.ruleForm.sjgxsj === '' || this.ruleForm.sjgxsj == null) {
-        this.createTimeBegin = ''
+        this.createTimeBegin = '';
       } else {
         // this.ruleForm.sjgxsj = parseTime(this.ruleForm.sjgxsj,'{y}-{m}-{d} {h}:{i}:{s}');
-        this.ruleForm.sjgxsj = parseTime(this.ruleForm.sjgxsj, '{y}-{m}-{d}')
+        this.ruleForm.sjgxsj = parseTime(this.ruleForm.sjgxsj, '{y}-{m}-{d}');
       }
-      console.log('this.ruleForm.sjgxsj=========' + this.ruleForm.sjgxsj)
+      console.log('this.ruleForm.sjgxsj=========' + this.ruleForm.sjgxsj);
     },
     // 数据资源事权单位选择
     changeDataResourceGovernanceUnit(value, label) {
-      this.ruleForm.sjzysqdwSqdwdm = value
-      this.ruleForm.sjzysqdwmc = label
+      this.ruleForm.sjzysqdwSqdwdm = value;
+      this.ruleForm.sjzysqdwmc = label;
     },
     // 源应用系统管理单位选择
     changeYyyxtgldw(value, label, node) {
-      this.ruleForm.yyyxtgldw = value
+      this.ruleForm.yyyxtgldw = value;
     },
     // 数据资源管理单位
     changeDataResouceManangerUnit(value, label) {
-      this.ruleForm.sjzyglmc = label
-      this.ruleForm.sjzygldwGajgjgdm = value
+      this.ruleForm.sjzyglmc = label;
+      this.ruleForm.sjzygldwGajgjgdm = value;
     },
     // 数据资源来源类型选择
     changeDataResourceClassify(value) {
-      this.ruleForm.sjzylylxValue = value[1]
+      this.ruleForm.sjzylylxValue = value[1];
     },
     // 数据组织分类选择
     changeOrganizationClassify(value, label, node) {
-      this.ruleForm.sjzzfl = value
-      this.ruleForm.sjzzflCh = node.bakLabel
+      this.ruleForm.sjzzfl = value;
+      this.ruleForm.sjzzflCh = node.bakLabel;
     },
     dataClassChange(value) {
-      this.securityLevelListDisabled()
+      this.securityLevelListDisabled();
     },
     // 回填数据中心名称
     getDataCenterNameById(value) {
-      console.log(value, 'value')
+      console.log(value, 'value');
 
       const sjzyccfzxStr = this.owningDataCenterList.find(
         (item) => item.value === value
-      ).label
+      ).label;
 
-      console.log(sjzyccfzxStr, 'sjzyccfzxStr')
+      console.log(sjzyccfzxStr, 'sjzyccfzxStr');
 
-      this.ruleForm.owningDataCenterSet = value
-      this.ruleForm.sjzyccfzx = sjzyccfzxStr
+      this.ruleForm.owningDataCenterSet = value;
+      this.ruleForm.sjzyccfzx = sjzyccfzxStr;
 
-      this.$forceUpdate()
+      this.$forceUpdate();
       // this.ruleForm.owningDataCenterSet = value;
       // this.ruleForm.sjzyccfzx = sjzyccfzxStr;
     },
@@ -1730,14 +1730,14 @@ export default {
         this.accessFormatList,
         value,
         this.ruleForm.gsms
-      )
+      );
     },
     // 根据id回填名称
     getNameById(list, id, name) {
       for (let i = 0; i < list.length; i++) {
         if (id === list[i].value) {
-          name = list[i].label
-          return name
+          name = list[i].label;
+          return name;
         }
       }
     },
@@ -1745,8 +1745,8 @@ export default {
     getIdByName(list, name, id) {
       for (let i = 0; i < list.length; i++) {
         if (name === list[i].label) {
-          id = list[i].value
-          return id
+          id = list[i].value;
+          return id;
         }
       }
     },
@@ -1754,197 +1754,197 @@ export default {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
+        showClose: true
+      });
     },
     /** 获取常用组织分类下拉菜单 */
     getClassidTypeList() {
       getClassidTypeList().then((response) => {
-        this.classIdOptions = response.data
-      })
+        this.classIdOptions = response.data;
+      });
     },
     /** 获取标签类型下拉菜单 */
     getLabelTypeList() {
       getLabelTypeList().then((response) => {
         response.data.forEach((element, index) => {
-          this.labelLevelOptions[index].id = element.id
+          this.labelLevelOptions[index].id = element.id;
           // 获取下拉标签
-          this.getLabelSelectByClassId(element.id, index)
-        })
-      })
+          this.getLabelSelectByClassId(element.id, index);
+        });
+      });
     },
     // 获取下拉标签
     getLabelSelectByClassId(labelLevel, index) {
       let params = {
         classId: '',
-        labelLevel: labelLevel,
-      }
+        labelLevel: labelLevel
+      };
       getLabelSelectByClassId(params).then((response) => {
-        this.labelLevelOptions[index].labelCodeOption = response.data.list || []
-      })
+        this.labelLevelOptions[index].labelCodeOption = response.data.list || [];
+      });
     },
 
     // 根据代码获取名称(系统名称)
     changeSourceAppSysName(value, label, node) {
-      this.ruleForm.yyyxtmm = value
-      this.ruleForm.yyyxtmc = label
-      this.ruleForm.yyyxtmm = value
+      this.ruleForm.yyyxtmm = value;
+      this.ruleForm.yyyxtmc = label;
+      this.ruleForm.yyyxtmm = value;
 
-      this.ruleForm.yyyxtgldw = node.yyxtgldwdm
-      this.ruleForm.sjzyglmc = node.yyxtgldwmc
-      this.ruleForm.sjzygldwGajgjgdm = node.yyxtgldwdm
-      this.ruleForm.sjzysqdwSqdwdm = node.yyxtsqdwdm
-      this.ruleForm.sjzysqdwmc = node.yyxtsqdwmc
+      this.ruleForm.yyyxtgldw = node.yyxtgldwdm;
+      this.ruleForm.sjzyglmc = node.yyxtgldwmc;
+      this.ruleForm.sjzygldwGajgjgdm = node.yyxtgldwdm;
+      this.ruleForm.sjzysqdwSqdwdm = node.yyxtsqdwdm;
+      this.ruleForm.sjzysqdwmc = node.yyxtsqdwmc;
     },
     // 根据代码获取名称(源应用系统建设公司)
     changeSourceAppSysCCName(value) {
       this.sourceAppSysCCList.forEach((element) => {
         if (element.value == value) {
-          this.ruleForm.yyyxtjsgs = element.label
+          this.ruleForm.yyyxtjsgs = element.label;
         }
-      })
+      });
     },
     // 获取基本信息(下拉菜单)
     getRegisterBaseInfoCommon() {
       getRegisterBaseInfoCommon().then((response) => {
-        this.dataClassificationList = response.data.getDataClassification
-        this.sourceAppSysCCList = response.data.getSourceAppSysCC
-        this.accessProviderList = response.data.getSourceAppSysCC
-        this.businessTRList = response.data.getBusinessTR
-        this.industryCategoryList = response.data.getIndustryCategory
-        this.dataUpdateCycleList = response.data.getDataUpdateCycle
-        this.sourceAppSysNameList = response.data.findOrginalSystemName
-        this.owningDataCenterList = response.data.getAllDataCenter
-        this.accessFormatList = response.data.getDataFormat
+        this.dataClassificationList = response.data.getDataClassification;
+        this.sourceAppSysCCList = response.data.getSourceAppSysCC;
+        this.accessProviderList = response.data.getSourceAppSysCC;
+        this.businessTRList = response.data.getBusinessTR;
+        this.industryCategoryList = response.data.getIndustryCategory;
+        this.dataUpdateCycleList = response.data.getDataUpdateCycle;
+        this.sourceAppSysNameList = response.data.findOrginalSystemName;
+        this.owningDataCenterList = response.data.getAllDataCenter;
+        this.accessFormatList = response.data.getDataFormat;
         // 数据资源来源类型
-        this.dataResourceClassifyList = response.data.dataResourceOrigin
+        this.dataResourceClassifyList = response.data.dataResourceOrigin;
         // 数据组织分类
         this.dataOrganizationClassifyList =
-          response.data.dataOrganizationClassity
+        response.data.dataOrganizationClassity;
         // 数据资源管理（事权）单位
         this.dataResourceGovernanceUnitList =
-          response.data.getResourceManagementUnit
+        response.data.getResourceManagementUnit;
         this.dataResouceManangerUnitList =
-          response.data.getResourceManagementUnit
+        response.data.getResourceManagementUnit;
 
-        const { sjzybsf } = this.$route.query
+        const { sjzybsf } = this.$route.query;
 
         if (sjzybsf) {
-          this.getRegisteredInfoFn()
+          this.getRegisteredInfoFn();
         } else {
-          this.getRegisterBaseInfo()
+          this.getRegisterBaseInfo();
           // 根据名称回填代码
           this.ruleForm.gsdm = this.getIdByName(
             this.accessFormatList,
             this.ruleForm.gsms,
             this.ruleForm.gsdm
-          )
+          );
 
           if (!this.ruleForm.owningDataCenterSet && this.ruleForm.sjzyccfzx) {
             this.ruleForm.owningDataCenterSet = this.getIdByName(
               this.owningDataCenterList,
               this.ruleForm.sjzyccfzx,
               this.ruleForm.owningDataCenterSet
-            )
+            );
           } else if (
-            !this.ruleForm.sjzyccfzx &&
-            this.ruleForm.owningDataCenterSet
-          ) {
-            this.getDataCenterNameById(this.ruleForm.owningDataCenterSet)
+          !this.ruleForm.sjzyccfzx &&
+          this.ruleForm.owningDataCenterSet)
+          {
+            this.getDataCenterNameById(this.ruleForm.owningDataCenterSet);
           }
 
           // 某些地方（新疆）数据项页面数据没有加载到，重新加载一下
-          this.registerTableSearch('')
+          this.registerTableSearch('');
         }
-      })
+      });
     },
     // 获取基本信息
     getRegisterBaseInfo() {
-      this.loading = true
+      this.loading = true;
       let params = {
         centerId:
-          this.needRegisterList.length > 0
-            ? this.needRegisterList[0].resourceId
-            : '', // 数据源id（借用一下）
+        this.needRegisterList.length > 0 ?
+        this.needRegisterList[0].resourceId :
+        '', // 数据源id（借用一下）
         projectName: this.ruleForm.projectName, // 项目名
         tableType: this.ruleForm.tableType, // 表类型
         sjxjbm: this.ruleForm.sjxjbm,
         detectId: this.ruleForm.detectId,
         registerSource: this.registerSource,
-        tableName: this.ruleForm.tableName,
-      }
-      getRegisterBaseInfo(params)
-        .then((response) => {
-          this.loading = false
-          if (!response.data) return
-          this.ruleForm.gsdm = response.data.gsdm
-          this.ruleForm.gsms = response.data.gsms
-          this.ruleForm.sjlyxtzl = response.data.sjlyxtzl
-          let yyyxtjsgsdm = response.data.yyyxtjsgsdm
-          this.ruleForm.yyyxtjsgsdm = yyyxtjsgsdm
+        tableName: this.ruleForm.tableName
+      };
+      getRegisterBaseInfo(params).
+      then((response) => {
+        this.loading = false;
+        if (!response.data) return;
+        this.ruleForm.gsdm = response.data.gsdm;
+        this.ruleForm.gsms = response.data.gsms;
+        this.ruleForm.sjlyxtzl = response.data.sjlyxtzl;
+        let yyyxtjsgsdm = response.data.yyyxtjsgsdm;
+        this.ruleForm.yyyxtjsgsdm = yyyxtjsgsdm;
 
-          let sItem = this.sourceAppSysCCList.find(
-            (item) => item === yyyxtjsgsdm
-          )
+        let sItem = this.sourceAppSysCCList.find(
+          (item) => item === yyyxtjsgsdm
+        );
 
-          this.ruleForm.yyyxtjsgs = sItem ? sItem.label : ''
+        this.ruleForm.yyyxtjsgs = sItem ? sItem.label : '';
 
-          this.ruleForm.jrfwr = response.data.jrfwr
-          this.ruleForm.jrfwf = response.data.jrfwf
-          this.ruleForm.jrfwlxdh = response.data.jrfwlxdh
-          this.ruleForm.ccwzms = response.data.ccwzms
-          this.ruleForm.sjjrsm = response.data.sjjrsm
-          this.ruleForm.sjfl = this.checkIsNull(response.data.sjfl)
-            ? this.ruleForm.sjfl
-            : response.data.sjfl
-          this.ruleForm.hylb = response.data.hylb
-          this.ruleForm.ywhd = response.data.ywhd
-          this.ruleForm.sqdwlxr = response.data.sqdwlxr
-          this.ruleForm.sqdwlxdh = response.data.sqdwlxdh
-          this.ruleForm.sjzywz = response.data.sjzywz
-          this.ruleForm.yyyxtmc = response.data.yyyxtmc
-            ? response.data.yyyxtmc.split('/')
-            : null
+        this.ruleForm.jrfwr = response.data.jrfwr;
+        this.ruleForm.jrfwf = response.data.jrfwf;
+        this.ruleForm.jrfwlxdh = response.data.jrfwlxdh;
+        this.ruleForm.ccwzms = response.data.ccwzms;
+        this.ruleForm.sjjrsm = response.data.sjjrsm;
+        this.ruleForm.sjfl = this.checkIsNull(response.data.sjfl) ?
+        this.ruleForm.sjfl :
+        response.data.sjfl;
+        this.ruleForm.hylb = response.data.hylb;
+        this.ruleForm.ywhd = response.data.ywhd;
+        this.ruleForm.sqdwlxr = response.data.sqdwlxr;
+        this.ruleForm.sqdwlxdh = response.data.sqdwlxdh;
+        this.ruleForm.sjzywz = response.data.sjzywz;
+        this.ruleForm.yyyxtmc = response.data.yyyxtmc ?
+        response.data.yyyxtmc.split('/') :
+        null;
 
-          this.ruleForm.yyyxtmm = response.data.yyyxtmm
-            ? response.data.yyyxtmm.split('/')
-            : []
+        this.ruleForm.yyyxtmm = response.data.yyyxtmm ?
+        response.data.yyyxtmm.split('/') :
+        [];
 
-          this.ruleForm.yyyxtgldw = response.data.yyyxtgldw
-          this.ruleForm.sjzyms = response.data.sjzyms
-          this.ruleForm.clsjjlgm = response.data.clsjjlgm
-          this.ruleForm.clsjccgm = response.data.clsjccgm
-          this.ruleForm.sjgxfs = response.data.sjgxfs
-          this.ruleForm.sjzygxzq = response.data.sjzygxzq
+        this.ruleForm.yyyxtgldw = response.data.yyyxtgldw;
+        this.ruleForm.sjzyms = response.data.sjzyms;
+        this.ruleForm.clsjjlgm = response.data.clsjjlgm;
+        this.ruleForm.clsjccgm = response.data.clsjccgm;
+        this.ruleForm.sjgxfs = response.data.sjgxfs;
+        this.ruleForm.sjzygxzq = response.data.sjzygxzq;
 
-          this.ruleForm.sjzygldwGajgjgdm = response.data.sjzygldwGajgjgdm
-          this.ruleForm.sjzysqdwSqdwdm = response.data.sjzysqdwSqdwdm
-          this.ruleForm.sjzybq1 = response.data.sjzybq1
-          this.ruleForm.sjzybq2 = response.data.sjzybq2
-          this.ruleForm.sjzybq3 = response.data.sjzybq3
-          this.ruleForm.sjzybq4 = response.data.sjzybq4
-          this.ruleForm.sjzybq5 = response.data.sjzybq5
-          this.ruleForm.sjzybq6 = response.data.sjzybq6
+        this.ruleForm.sjzygldwGajgjgdm = response.data.sjzygldwGajgjgdm;
+        this.ruleForm.sjzysqdwSqdwdm = response.data.sjzysqdwSqdwdm;
+        this.ruleForm.sjzybq1 = response.data.sjzybq1;
+        this.ruleForm.sjzybq2 = response.data.sjzybq2;
+        this.ruleForm.sjzybq3 = response.data.sjzybq3;
+        this.ruleForm.sjzybq4 = response.data.sjzybq4;
+        this.ruleForm.sjzybq5 = response.data.sjzybq5;
+        this.ruleForm.sjzybq6 = response.data.sjzybq6;
 
-          this.ruleForm.sjzzfl = response.data.sjzzfl
-            ? response.data.sjzzfl.split('/')
-            : null
-          this.ruleForm.sjzzflCh = response.data.sjzzflCh
+        this.ruleForm.sjzzfl = response.data.sjzzfl ?
+        response.data.sjzzfl.split('/') :
+        null;
+        this.ruleForm.sjzzflCh = response.data.sjzzflCh;
 
-          this.ruleForm.sjzylylxValue = response.data.sjzylylxValue
-            ? response.data.sjzylylxValue.split('/')
-            : null
+        this.ruleForm.sjzylylxValue = response.data.sjzylylxValue ?
+        response.data.sjzylylxValue.split('/') :
+        null;
 
-          // 根据名称回填代码
-          this.ruleForm.gsdm = this.getIdByName(
-            this.accessFormatList,
-            this.ruleForm.gsms,
-            this.ruleForm.gsdm
-          )
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        // 根据名称回填代码
+        this.ruleForm.gsdm = this.getIdByName(
+          this.accessFormatList,
+          this.ruleForm.gsms,
+          this.ruleForm.gsdm
+        );
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     // 注册提交
     submitForm(formName) {
@@ -1952,77 +1952,77 @@ export default {
 
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.sendMessage('开始注册', 'success')
-          this.resourceRegister()
+          this.sendMessage('开始注册', 'success');
+          this.resourceRegister();
         } else {
-          this.activeName = '0'
-          console.log('error submit!!')
-          return false
+          this.activeName = '0';
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     // 开始注册
     resourceRegister() {
-      this.loading = true
-      let resourceTags = []
+      this.loading = true;
+      let resourceTags = [];
       this.labelLevelOptions.forEach((item) => {
-        resourceTags.push(this.ruleForm[item.prop])
-      })
-      let sjzygldwGajgjgdmTemp = ''
+        resourceTags.push(this.ruleForm[item.prop]);
+      });
+      let sjzygldwGajgjgdmTemp = '';
       if (
-        typeof this.ruleForm.sjzygldwGajgjgdm === 'string' ||
-        this.checkIsNull(this.ruleForm.sjzygldwGajgjgdm)
-      ) {
-        sjzygldwGajgjgdmTemp = this.ruleForm.sjzygldwGajgjgdm
+      typeof this.ruleForm.sjzygldwGajgjgdm === 'string' ||
+      this.checkIsNull(this.ruleForm.sjzygldwGajgjgdm))
+      {
+        sjzygldwGajgjgdmTemp = this.ruleForm.sjzygldwGajgjgdm;
       } else {
-        sjzygldwGajgjgdmTemp = this.ruleForm.sjzygldwGajgjgdm.join('/') || ''
+        sjzygldwGajgjgdmTemp = this.ruleForm.sjzygldwGajgjgdm.join('/') || '';
       }
-      let sjzysqdwSqdwdmTemp = ''
+      let sjzysqdwSqdwdmTemp = '';
       if (
-        typeof this.ruleForm.sjzysqdwSqdwdm === 'string' ||
-        this.checkIsNull(this.ruleForm.sjzysqdwSqdwdm)
-      ) {
-        sjzysqdwSqdwdmTemp = this.ruleForm.sjzysqdwSqdwdm
+      typeof this.ruleForm.sjzysqdwSqdwdm === 'string' ||
+      this.checkIsNull(this.ruleForm.sjzysqdwSqdwdm))
+      {
+        sjzysqdwSqdwdmTemp = this.ruleForm.sjzysqdwSqdwdm;
       } else {
-        sjzysqdwSqdwdmTemp = this.ruleForm.sjzysqdwSqdwdm.join('/') || ''
+        sjzysqdwSqdwdmTemp = this.ruleForm.sjzysqdwSqdwdm.join('/') || '';
       }
-      let yyyxtgldwTemp = ''
+      let yyyxtgldwTemp = '';
       if (
-        typeof this.ruleForm.yyyxtgldw === 'string' ||
-        this.checkIsNull(this.ruleForm.yyyxtgldw)
-      ) {
-        yyyxtgldwTemp = this.ruleForm.yyyxtgldw
+      typeof this.ruleForm.yyyxtgldw === 'string' ||
+      this.checkIsNull(this.ruleForm.yyyxtgldw))
+      {
+        yyyxtgldwTemp = this.ruleForm.yyyxtgldw;
       } else {
-        yyyxtgldwTemp = this.ruleForm.yyyxtgldw.join('/') || ''
+        yyyxtgldwTemp = this.ruleForm.yyyxtgldw.join('/') || '';
       }
-      let sjzzflTemp = this.ruleForm.sjzzfl.join('/') || ''
+      let sjzzflTemp = this.ruleForm.sjzzfl.join('/') || '';
 
-      let yyyxtmmTemp = ''
+      let yyyxtmmTemp = '';
       if (isNotBlank(this.ruleForm.yyyxtmm)) {
         if (typeof this.ruleForm.yyyxtmm === 'string') {
-          yyyxtmmTemp = this.ruleForm.yyyxtmm
+          yyyxtmmTemp = this.ruleForm.yyyxtmm;
         } else {
-          let len = this.ruleForm.yyyxtmm.length
-          yyyxtmmTemp = this.ruleForm.yyyxtmm[len - 1]
+          let len = this.ruleForm.yyyxtmm.length;
+          yyyxtmmTemp = this.ruleForm.yyyxtmm[len - 1];
         }
       }
       // 字段分类默认值
       this.registerTableDataAll.forEach((item) => {
-        if (this.checkIsNull(item.zdfl)) item.zdfl = '90'
-      })
+        if (this.checkIsNull(item.zdfl)) item.zdfl = '90';
+      });
 
-      let sjzylylxValueTemp = ''
+      let sjzylylxValueTemp = '';
 
       if (isNotBlank(this.ruleForm.sjzylylxValue)) {
         if (typeof this.ruleForm.sjzylylxValue === 'string') {
-          sjzylylxValueTemp = this.ruleForm.sjzylylxValue
+          sjzylylxValueTemp = this.ruleForm.sjzylylxValue;
         } else {
-          let len = this.ruleForm.sjzylylxValue.length
-          sjzylylxValueTemp = this.ruleForm.sjzylylxValue[len - 1]
+          let len = this.ruleForm.sjzylylxValue.length;
+          sjzylylxValueTemp = this.ruleForm.sjzylylxValue[len - 1];
         }
       }
 
-      const { sjzybsf } = this.$route.query
+      const { sjzybsf } = this.$route.query;
 
       let params = {
         sjzybsf: sjzybsf || '',
@@ -2040,9 +2040,9 @@ export default {
         yyyxtjsgs: this.ruleForm.yyyxtjsgs, // 源应用系统建设公司名称，从码表获取
         yyyxtgldw: yyyxtgldwTemp, // 源应用系统管理单位
         yyyxtmm: yyyxtmmTemp, // 源应用系统编号
-        yyyxtmc: Array.isArray(this.ruleForm.yyyxtmc)
-          ? this.ruleForm.yyyxtmc.join(',')
-          : this.ruleForm.yyyxtmc,
+        yyyxtmc: Array.isArray(this.ruleForm.yyyxtmc) ?
+        this.ruleForm.yyyxtmc.join(',') :
+        this.ruleForm.yyyxtmc,
         sjzysqdwSqdwdm: sjzysqdwSqdwdmTemp, // 数据资源事权单位，默认当前用户的顶层机构
         sjzysqdwmc: this.ruleForm.sjzysqdwmc, // 数据资源事权单位，默认当前用户的顶层机构
         sqdwlxr: this.ruleForm.sqdwlxr, // 事权单位联系人
@@ -2071,152 +2071,152 @@ export default {
         sjgxsj: this.ruleForm.sjgxsj, // 数据更新时间点
         resourceTags: resourceTags, // 资源标签
         // 数据项
-        dataItems: this.registerTableDataAll,
-      }
+        dataItems: this.registerTableDataAll
+      };
 
-      resourceRegister(params)
-        .then((response) => {
-          this.loading = false
-          let data = JSON.parse(JSON.stringify(response.data))
-          let success = data.success
-          let already = data.already
-          let fail = data.fail
+      resourceRegister(params).
+      then((response) => {
+        this.loading = false;
+        let data = JSON.parse(JSON.stringify(response.data));
+        let success = data.success;
+        let already = data.already;
+        let fail = data.fail;
 
-          let successStr = this.getRegisterList(success)
-          let alreadyStr = this.getRegisterList(already)
-          let failStr = this.getRegisterList(fail)
-          console.log('successStr====', successStr)
-          console.log('alreadyStr====', alreadyStr)
-          console.log('failStr====', failStr)
+        let successStr = this.getRegisterList(success);
+        let alreadyStr = this.getRegisterList(already);
+        let failStr = this.getRegisterList(fail);
+        console.log('successStr====', successStr);
+        console.log('alreadyStr====', alreadyStr);
+        console.log('failStr====', failStr);
 
-          if (successStr == '' && alreadyStr == '' && failStr != '') {
-            let message = '注册失败：' + failStr
-            this.$message.error(message)
-          } else if (successStr != '' && alreadyStr != '' && failStr == '') {
-            let message =
-              '注册成功：' + successStr + '\n' + '已注册过：' + alreadyStr
-            this.$message.warning(message)
-          } else if (successStr != '' && alreadyStr == '' && failStr == '') {
-            let message = '注册成功：' + successStr
-            this.$message.info(message)
-            this.isShow = true
-          } else if (successStr == '' && alreadyStr != '' && failStr == '') {
-            let message = '已注册过：' + alreadyStr
-            this.$message.warning(message)
-            this.isShow = true
-          } else {
-            let message =
-              '注册成功：' +
-              successStr +
-              '\n' +
-              '注册失败：' +
-              failStr +
-              '\n' +
-              '已注册过：' +
-              alreadyStr
-            this.$message.error(message)
-          }
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        if (successStr == '' && alreadyStr == '' && failStr != '') {
+          let message = '注册失败：' + failStr;
+          this.$message.error(message);
+        } else if (successStr != '' && alreadyStr != '' && failStr == '') {
+          let message =
+          '注册成功：' + successStr + '\n' + '已注册过：' + alreadyStr;
+          this.$message.warning(message);
+        } else if (successStr != '' && alreadyStr == '' && failStr == '') {
+          let message = '注册成功：' + successStr;
+          this.$message.info(message);
+          this.isShow = true;
+        } else if (successStr == '' && alreadyStr != '' && failStr == '') {
+          let message = '已注册过：' + alreadyStr;
+          this.$message.warning(message);
+          this.isShow = true;
+        } else {
+          let message =
+          '注册成功：' +
+          successStr +
+          '\n' +
+          '注册失败：' +
+          failStr +
+          '\n' +
+          '已注册过：' +
+          alreadyStr;
+          this.$message.error(message);
+        }
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     getRegisterList(data) {
-      let tableIds = ''
+      let tableIds = '';
       if (data.length > 0) {
         for (let i = 0; i < data.length; i++) {
-          let tableId = data[i].tableId + ','
-          tableIds += tableId
+          let tableId = data[i].tableId + ',';
+          tableIds += tableId;
         }
-        return tableIds
+        return tableIds;
       } else {
-        return ''
+        return '';
       }
     },
     savdTemplateClick() {
-      this.visibleSaveTemplate = true
+      this.visibleSaveTemplate = true;
     },
     quoteTemplateClick() {
-      this.visibleQuoteTemplate = true
+      this.visibleQuoteTemplate = true;
     },
     closeSaveTemplate() {
-      this.visibleSaveTemplate = false
-      this.saveTemplateForm.templateName = ''
+      this.visibleSaveTemplate = false;
+      this.saveTemplateForm.templateName = '';
     },
     closeQuoteTemplate() {
-      this.visibleQuoteTemplate = false
+      this.visibleQuoteTemplate = false;
     },
     saveTemplate(formName) {
       this.$refs[formName].validate((valid) => {
-        console.log(valid)
+        console.log(valid);
         if (valid) {
-          this.saveTemplateSubmit()
-          this.closeSaveTemplate()
+          this.saveTemplateSubmit();
+          this.closeSaveTemplate();
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     saveTemplateSubmit() {
-      let ruleFormTemp = Object.assign({}, this.ruleForm)
+      let ruleFormTemp = Object.assign({}, this.ruleForm);
 
-      delete ruleFormTemp.sjxjzwmc
-      delete ruleFormTemp.tableName
-      delete ruleFormTemp.sjxjbm
-      delete ruleFormTemp.detectId
-      delete ruleFormTemp.projectName
-      delete ruleFormTemp.tableType
+      delete ruleFormTemp.sjxjzwmc;
+      delete ruleFormTemp.tableName;
+      delete ruleFormTemp.sjxjbm;
+      delete ruleFormTemp.detectId;
+      delete ruleFormTemp.projectName;
+      delete ruleFormTemp.tableType;
       let params = {
         parentId: 'resourceRegisterTemplate',
         name: this.saveTemplateForm.templateName,
         treeType: 3,
         isActive: 1,
-        thresholdValue: JSON.stringify(ruleFormTemp),
-      }
+        thresholdValue: JSON.stringify(ruleFormTemp)
+      };
 
       return new Promise((resolve, reject) => {
-        saveOrUpdateTemplate(params)
-          .then((response) => {
-            this.$message({ type: 'success', message: '保存成功' })
-            this.getTemplates()
-            resolve()
-          })
-          .catch((err) => {
-            this.loading = false
-            reject(err)
-          })
-      })
+        saveOrUpdateTemplate(params).
+        then((response) => {
+          this.$message({ type: 'success', message: '保存成功' });
+          this.getTemplates();
+          resolve();
+        }).
+        catch((err) => {
+          this.loading = false;
+          reject(err);
+        });
+      });
     },
     getTemplates() {
       return new Promise((resolve, reject) => {
-        getTemplates()
-          .then((response) => {
-            this.templateOptions = response.data
-            resolve()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getTemplates().
+        then((response) => {
+          this.templateOptions = response.data;
+          resolve();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     quoteTemplate(templateName) {
       if (templateName == '' || templateName == null) {
-        return
+        return;
       }
-      let templateData = {}
+      let templateData = {};
       this.templateOptions.forEach((item) => {
         if (item['name'].includes(templateName)) {
-          let templateStr = item['thresholdValue']
-          templateData = JSON.parse(templateStr)
-          return
+          let templateStr = item['thresholdValue'];
+          templateData = JSON.parse(templateStr);
+          return;
         }
-      })
+      });
 
       this.injectionTemplateData(
         templateData,
         this.quoteTemplateForm.isOverwrite
-      )
-      this.closeQuoteTemplate()
+      );
+      this.closeQuoteTemplate();
     },
     // 注入模板数据
     injectionTemplateData(templateData, isOverwrite) {
@@ -2225,34 +2225,34 @@ export default {
           if (key == key1) {
             if (isOverwrite == '1') {
               if (
-                this.checkIsNull(this.ruleForm[key]) ||
-                key.includes('sjzyglmc') ||
-                key.includes('sjzysqdwmc')
-              ) {
-                this.ruleForm[key] = templateData[key1]
-                return
+              this.checkIsNull(this.ruleForm[key]) ||
+              key.includes('sjzyglmc') ||
+              key.includes('sjzysqdwmc'))
+              {
+                this.ruleForm[key] = templateData[key1];
+                return;
               }
             } else {
-              this.ruleForm[key] = templateData[key1]
-              return
+              this.ruleForm[key] = templateData[key1];
+              return;
             }
           }
-        })
-      })
-      console.log(this.ruleForm, 'this.ruleForm')
+        });
+      });
+      console.log(this.ruleForm, 'this.ruleForm');
     },
     //判断是否为空
     checkIsNull(value) {
       if (
-        value == 'undefine' ||
-        value == null ||
-        value == 'NaN' ||
-        value == '' ||
-        value == []
-      ) {
-        return true
+      value == 'undefine' ||
+      value == null ||
+      value == 'NaN' ||
+      value == '' ||
+      value == [])
+      {
+        return true;
       }
-      return false
+      return false;
     },
 
     // 取消（关闭此tab页）
@@ -2260,34 +2260,33 @@ export default {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
-    },
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
+    }
   },
 
   computed: {
     btnTxt() {
-      const { sjzybsf } = this.$route.query
+      const { sjzybsf } = this.$route.query;
 
-      return sjzybsf ? '更 新' : '注 册'
-    },
+      return sjzybsf ? '更 新' : '注 册';
+    }
     // 注 册
   },
   watch: {
     activeName(newDate, oldData) {
       this.$nextTick(() => {
-        this.$refs.multipleTable && this.$refs.multipleTable.doLayout()
-      })
-    },
-  },
-}
-</script>
+        this.$refs.multipleTable && this.$refs.multipleTable.doLayout();
+      });
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index.scss';

@@ -34,72 +34,71 @@
 </template>
 
 <script>
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import { DfSubTitle } from '@/components/df-sub-title'
-import commonMessage from '@/mixins/common-message'
-import { backDataStoreCfg, saveDataStoreCfg } from '@/api/dataProblem'
+
+
+import commonMessage from '@/mixins/common-message';
+import { backDataStoreCfg, saveDataStoreCfg } from '@/api/dataProblem';
 
 export default {
   name: 'ConfimSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
-  components: {
-    DfSubTitle,
-    DfBaseDialog,
-  },
+
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {
     visible(val) {
       // 清空
-      this.clearFn()
+      this.clearFn();
 
-      if (val) this.initData()
-    },
+      if (val) this.initData();
+    }
   },
   data() {
     return {
       dialogVisible: false,
       saveDays: null,
       saveLoad: false,
-      loading: false,
-    }
+      loading: false
+    };
   },
   methods: {
     clearFn() {
-      this.saveDays = null
+      this.saveDays = null;
     },
     initData() {
       backDataStoreCfg().then((res) => {
-        this.saveDays = res.data || null
-      })
+        this.saveDays = res.data || null;
+      });
     },
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     handleSubmit() {
       if (!this.saveDays) {
-        this.$message.info('请输入问题数据存储周期')
-        return
+        this.$message.info('请输入问题数据存储周期');
+        return;
       }
-      this.saveLoad = true
-      saveDataStoreCfg({ saveDays: this.saveDays })
-        .then((res) => {
-          this.$message.success('保存成功!')
-          this.$emit('close')
-        })
-        .catch()
-        .finally(() => {
-          this.saveLoad = false
-        })
-    },
-  },
-}
-</script>
+      this.saveLoad = true;
+      saveDataStoreCfg({ saveDays: this.saveDays }).
+      then((res) => {
+        this.$message.success('保存成功!');
+        this.$emit('close');
+      }).
+      catch().
+      finally(() => {
+        this.saveLoad = false;
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dialog-detail {

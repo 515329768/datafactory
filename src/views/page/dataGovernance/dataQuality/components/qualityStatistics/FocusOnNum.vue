@@ -3,60 +3,60 @@
 </template>
 
 <script>
-import CommonChart from '@/components/df-common-chart/index.vue'
-import { focusOnNum } from '@/api/dataQuality/qualityManage'
+
+import { focusOnNum } from '@/api/dataQuality/qualityManage';
 export default {
   name: 'FocusOnNum',
-  components: {
-    CommonChart,
-  },
+
+
+
   data() {
     return {
       option: {},
-      loading: false,
-    }
+      loading: false
+    };
   },
   mounted() {
     // this.option = this.getOption({
     //   focusOnReportCount: 11,
     //   normalReportCount: 20,
     // });
-    this.getData()
+    this.getData();
   },
   methods: {
     /**
      * @description: 获取数据，设置图表数据
      */
     getData() {
-      this.loading = true
-      focusOnNum()
-        .then((res) => {
-          this.option = this.getOption(res.data)
-        })
-        .catch((err) => {
-          this.$message.error(err.message || '出错了')
-        })
-        .finally(() => {
-          this.loading = false
-        })
+      this.loading = true;
+      focusOnNum().
+      then((res) => {
+        this.option = this.getOption(res.data);
+      }).
+      catch((err) => {
+        this.$message.error(err.message || '出错了');
+      }).
+      finally(() => {
+        this.loading = false;
+      });
     },
     /**
      * @description: 设置图表的option
      * @param {Object} data 接口返回的数据 focusOnReportCount关注的数量  normalReportCount没有关注的数量
      */
     getOption(data) {
-      const { focusOnReportCount, normalReportCount } = data
+      const { focusOnReportCount, normalReportCount } = data;
       return {
         tooltip: {
           trigger: 'item',
-          formatter: '{a} <br/>{b} : {c} ({d}%)',
+          formatter: '{a} <br/>{b} : {c} ({d}%)'
         },
         legend: {
           orient: 'vertical',
           right: '10%',
           bottom: '0%',
           icon: 'circle',
-          data: ['非关注任务', '重点关注任务'],
+          data: ['非关注任务', '重点关注任务']
         },
         calculable: true,
         // graphic: {
@@ -71,39 +71,38 @@ export default {
         //   },
         // },
         series: [
-          {
-            name: '待确认报告统计',
-            type: 'pie',
-            radius: ['40%', '67%'],
-            center: ['40%', '57%'],
-            itemStyle: {
-              normal: {
-                label: {
-                  show: false,
-                },
-                labelLine: {
-                  show: false,
-                },
+        {
+          name: '待确认报告统计',
+          type: 'pie',
+          radius: ['40%', '67%'],
+          center: ['40%', '57%'],
+          itemStyle: {
+            normal: {
+              label: {
+                show: false
               },
-            },
-            data: [
-              {
-                value: normalReportCount,
-                name: '非关注任务',
-                itemStyle: { color: '#ADD876' },
-              },
-              {
-                value: focusOnReportCount,
-                name: '重点关注任务',
-                itemStyle: { color: '#FF8C00' },
-              },
-            ],
+              labelLine: {
+                show: false
+              }
+            }
           },
-        ],
-      }
-    },
-  },
-}
-</script>
+          data: [
+          {
+            value: normalReportCount,
+            name: '非关注任务',
+            itemStyle: { color: '#ADD876' }
+          },
+          {
+            value: focusOnReportCount,
+            name: '重点关注任务',
+            itemStyle: { color: '#FF8C00' }
+          }]
+
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped></style>

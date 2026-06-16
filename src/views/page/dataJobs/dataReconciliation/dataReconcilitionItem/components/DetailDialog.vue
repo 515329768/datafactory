@@ -29,93 +29,93 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import { DfDetailList } from '@/components/df-detail-list'
-import { DfSubTitle } from '@/components/df-sub-title'
-import commonMessage from '@/mixins/common-message'
+import { getImageUrl } from '@/utils/images';
+import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation';
+
+
+
+import commonMessage from '@/mixins/common-message';
 import {
   getAccessBillById,
-  getProviderBillById,
-} from '@/api/dataJob/dataReconciliation'
-import { AcceptorDetails, ProviderDetails } from './detail-config'
+  getProviderBillById } from
+'@/api/dataJob/dataReconciliation';
+import { AcceptorDetails, ProviderDetails } from './detail-config';
 
 export default {
   name: 'ConfimSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     currentRow: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
-  components: {
-    DfSubTitle,
-    DfBaseDialog,
-    DfDetailList,
-  },
+
+
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {
     visible(val) {
-      this.accessData = []
-      this.providerData = []
-      if (val) this.initData()
-    },
+      this.accessData = [];
+      this.providerData = [];
+      if (val) this.initData();
+    }
   },
   data() {
     return {
       dialogVisible: false,
       accessData: [],
       providerData: [],
-      emptyImage: getImageUrl('@/assets/image/nodata.png'),
-    }
+      emptyImage: getImageUrl('@/assets/image/nodata.png')
+    };
   },
   methods: {
     getList(list, detailData) {
       list.forEach((item) => {
-        const value = detailData[item.prop]
+        const value = detailData[item.prop];
         if (!value && value !== 0) {
-          item.value = '-'
+          item.value = '-';
         } else {
-          const _value = item.propMethod ? item.propMethod(value) : value
-          item.value = _value
-          item.title = _value
+          const _value = item.propMethod ? item.propMethod(value) : value;
+          item.value = _value;
+          item.title = _value;
         }
-      })
-      return list
+      });
+      return list;
     },
     initData() {
-      this._getAccessBillById()
-      this._getProviderBillById()
+      this._getAccessBillById();
+      this._getProviderBillById();
     },
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     getPolicyIds() {
-      const ids = []
+      const ids = [];
       this.selectionData.forEach((item) => {
-        ids.push(item.policyId)
-      })
-      return ids.join(',')
+        ids.push(item.policyId);
+      });
+      return ids.join(',');
     },
     /**
      * @description 获取提供方数据
      */
     async _getAccessBillById() {
       try {
-        const { acceptorBillNo } = this.currentRow
-        const res = await getAccessBillById({ zdbh: acceptorBillNo })
+        const { acceptorBillNo } = this.currentRow;
+        const res = await getAccessBillById({ zdbh: acceptorBillNo });
         if (res.success && res.data)
-          this.accessData = this.getList(AcceptorDetails, res.data)
+        this.accessData = this.getList(AcceptorDetails, res.data);
       } catch (error) {}
     },
     /**
@@ -123,15 +123,14 @@ export default {
      */
     async _getProviderBillById() {
       try {
-        const { providerBillNo } = this.currentRow
-        const res = await getProviderBillById({ zdbh: providerBillNo })
+        const { providerBillNo } = this.currentRow;
+        const res = await getProviderBillById({ zdbh: providerBillNo });
         if (res.success && res.data)
-          this.providerData = this.getList(ProviderDetails, res.data)
+        this.providerData = this.getList(ProviderDetails, res.data);
       } catch (error) {}
-    },
-  },
-}
-</script>
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dialog-detail {

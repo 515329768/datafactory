@@ -102,32 +102,32 @@
 </template>
 
 <script>
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import { DfSubTitle } from '@/components/df-sub-title'
-import commonMessage from '@/mixins/common-message'
-import { backDataPushCfg, saveDataPushCfg } from '@/api/dataProblem'
+
+
+import commonMessage from '@/mixins/common-message';
+import { backDataPushCfg, saveDataPushCfg } from '@/api/dataProblem';
 
 export default {
   name: 'ConfimSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
-  components: {
-    DfSubTitle,
-    DfBaseDialog,
-  },
+
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {
     visible(val) {
       // 清空
-      this.clearFn()
+      this.clearFn();
 
-      if (val) this.initData()
-    },
+      if (val) this.initData();
+    }
   },
   data() {
     return {
@@ -141,38 +141,38 @@ export default {
         pushIntval: null,
         pushIntvalUnit: null, // 推送条件单位(0-小时，1-天)
         pushPosType: null, // 推送位置类型(0-kafka, 1-ftp)
-        pushSwitch: 0, //是否启用问题数据推送服务
+        pushSwitch: 0 //是否启用问题数据推送服务
       },
       rules: {
         pushIntval: [
-          { required: true, message: '请输入推送条件', trigger: 'input' },
-        ],
+        { required: true, message: '请输入推送条件', trigger: 'input' }],
+
         pushPosType: [
-          {
-            required: true,
-            type: 'number',
-            message: '请选择推送位置类型',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          type: 'number',
+          message: '请选择推送位置类型',
+          trigger: 'change'
+        }],
+
         pushDst: [
-          {
-            required: true,
-            type: 'number',
-            validator: (rule, value, callback) =>
-              this.validatePushDst(rule, value, callback),
-            trigger: 'change',
-          },
-        ],
-      },
-    }
+        {
+          required: true,
+          type: 'number',
+          validator: (rule, value, callback) =>
+          this.validatePushDst(rule, value, callback),
+          trigger: 'change'
+        }]
+
+      }
+    };
   },
   methods: {
     validatePushDst(rule, value, callback) {
       if (value !== 0) {
-        callback(new Error('请先选择推送去向'))
+        callback(new Error('请先选择推送去向'));
       } else {
-        callback()
+        callback();
       }
     },
     clearFn() {
@@ -181,43 +181,43 @@ export default {
         pushIntval: '',
         pushIntvalUnit: null, // 推送条件单位(0-小时，1-天)
         pushPosType: null, // 推送位置类型(0-kafka, 1-ftp)
-        pushSwitch: 0, //是否启用问题数据推送服务
-      }
-      this.$refs.form && this.$refs.form.resetFields()
+        pushSwitch: 0 //是否启用问题数据推送服务
+      };
+      this.$refs.form && this.$refs.form.resetFields();
     },
     initData() {
-      this.loading = true
-      backDataPushCfg({})
-        .then((res) => {
-          const {
-            pushDst,
-            pushIntval,
-            pushIntvalUnit,
-            pushPosType,
-            pushSwitch,
-          } = res.data || {
-            pushDst: null, // 推送去向(0-jz数据上报场景)
-            pushIntval: '',
-            pushIntvalUnit: null, // 推送条件单位(0-小时，1-天)
-            pushPosType: null, // 推送位置类型(0-kafka, 1-ftp)
-            pushSwitch: 0, //是否启用问题数据推送服务
-          }
+      this.loading = true;
+      backDataPushCfg({}).
+      then((res) => {
+        const {
+          pushDst,
+          pushIntval,
+          pushIntvalUnit,
+          pushPosType,
+          pushSwitch
+        } = res.data || {
+          pushDst: null, // 推送去向(0-jz数据上报场景)
+          pushIntval: '',
+          pushIntvalUnit: null, // 推送条件单位(0-小时，1-天)
+          pushPosType: null, // 推送位置类型(0-kafka, 1-ftp)
+          pushSwitch: 0 //是否启用问题数据推送服务
+        };
 
-          this.form = {
-            pushDst, // 推送去向(0-jz数据上报场景)
-            pushIntval: pushIntval + '',
-            pushIntvalUnit, // 推送条件单位(0-小时，1-天)
-            pushPosType, // 推送位置类型(0-kafka, 1-ftp)
-            pushSwitch, //是否启用问题数据推送服务
-          }
-        })
-        .catch()
-        .finally(() => {
-          this.loading = false
-        })
+        this.form = {
+          pushDst, // 推送去向(0-jz数据上报场景)
+          pushIntval: pushIntval + '',
+          pushIntvalUnit, // 推送条件单位(0-小时，1-天)
+          pushPosType, // 推送位置类型(0-kafka, 1-ftp)
+          pushSwitch //是否启用问题数据推送服务
+        };
+      }).
+      catch().
+      finally(() => {
+        this.loading = false;
+      });
     },
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     sureFn() {
       const {
@@ -225,48 +225,47 @@ export default {
         pushIntval,
         pushIntvalUnit, // 推送条件单位(0-小时，1-天)
         pushPosType, // 推送位置类型(0-kafka, 1-ftp)
-        pushSwitch, //是否启用问题数据推送服务
-      } = this.form
+        pushSwitch //是否启用问题数据推送服务
+      } = this.form;
 
       if (typeof pushIntvalUnit !== 'number') {
-        this.$message.info('请选择推送条件单位!')
-        return
+        this.$message.info('请选择推送条件单位!');
+        return;
       }
 
       if (this.form.pushIntval < 1) {
-        this.$message.info('推送条件间隔必须大于或等于1!')
-        return
+        this.$message.info('推送条件间隔必须大于或等于1!');
+        return;
       }
 
-      this.saveLoad = true
+      this.saveLoad = true;
       saveDataPushCfg({
         pushDst,
         pushIntval: pushIntval ? Number(pushIntval) : 0,
         pushIntvalUnit,
         pushPosType,
-        pushSwitch,
-      })
-        .then((res) => {
-          this.$message.success('保存成功!')
-          this.$emit('close')
-        })
-        .catch()
-        .finally(() => {
-          this.saveLoad = false
-        })
+        pushSwitch
+      }).
+      then((res) => {
+        this.$message.success('保存成功!');
+        this.$emit('close');
+      }).
+      catch().
+      finally(() => {
+        this.saveLoad = false;
+      });
     },
     handleSubmit() {
       this.$refs.form.validate((valid) => {
         if (valid) {
-          this.sureFn()
+          this.sureFn();
         } else {
-          return false
+          return false;
         }
-      })
-    },
-  },
-}
-</script>
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dialog-detail {

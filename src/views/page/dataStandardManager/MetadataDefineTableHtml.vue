@@ -123,20 +123,20 @@
 </template>
 
 <script>
-import { View as ElIconView } from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
-import BaseUrl from '@/utils/baseUrl'
+import { View as ElIconView } from '@element-plus/icons';
+import SimpleButton from '@/components/df-commons/df-button';
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   getMetadataDefineTable,
   getAllTableName,
-  getCodeValTableOld,
-} from '@/api/dataStandardManager/metadataDefineTableHtml'
+  getCodeValTableOld } from
+'@/api/dataStandardManager/metadataDefineTableHtml';
 export default {
   components: {
     'simple-button': SimpleButton,
-    baseTable: baseTable,
-    ElIconView,
+
+    ElIconView
   },
   name: 'MetadataDefineTableHtml',
   data() {
@@ -144,107 +144,107 @@ export default {
       searchForm: {
         fieldId: '',
         columnName: '',
-        fieldChineseName: '',
+        fieldChineseName: ''
       },
       columns: [
-        {
-          show: true,
-          prop: 'fieldid',
-          label: '元素编码',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'columnname',
-          label: '数据库列名',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldname',
-          label: '标准列名',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldchinesename',
-          label: '中文名称',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldMessage',
-          label: '字段信息',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldClassCh',
-          label: '字段分类',
-          sortable: 'custom',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'codeText',
-          label: '代码表ID',
-          align: 'left',
-          minWidth: '120',
-          type: 'click',
-        },
-        {
-          show: true,
-          prop: 'wordName',
-          label: '语义类型',
-          align: 'left',
-          minWidth: '120',
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldid',
+        label: '元素编码',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'columnname',
+        label: '数据库列名',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldname',
+        label: '标准列名',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldchinesename',
+        label: '中文名称',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldMessage',
+        label: '字段信息',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldClassCh',
+        label: '字段分类',
+        sortable: 'custom',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'codeText',
+        label: '代码表ID',
+        align: 'left',
+        minWidth: '120',
+        type: 'click'
+      },
+      {
+        show: true,
+        prop: 'wordName',
+        label: '语义类型',
+        align: 'left',
+        minWidth: '120'
+      }],
+
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       loading: false,
       metaDataTableList: [],
       relationTableDialogTitle: '',
       relationTableDialogVisible: false,
       relationTableColumns: [
-        {
-          show: true,
-          prop: 'tableId',
-          label: '表Id',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'tableName',
-          label: '表名',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'tableNameCh',
-          label: '表中文名',
-          minWidth: '120',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'tableId',
+        label: '表Id',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableName',
+        label: '表名',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableNameCh',
+        label: '表中文名',
+        minWidth: '120',
+        align: 'left'
+      }],
+
       relationTableList: [],
       relationTablePager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       fieldid: '',
       text: '',
@@ -252,81 +252,81 @@ export default {
       codeTableDialogVisible: false,
       codeForm: {
         valText: '',
-        valValue: '',
+        valValue: ''
       },
       codeTableColumns: [
-        {
-          show: true,
-          prop: 'valText',
-          label: '代码中文名',
-          align: 'left',
-          minWidth: 140,
-        },
-        {
-          show: true,
-          prop: 'valValue',
-          label: '代码英文值',
-          align: 'left',
-          minWidth: 140,
-        },
-        {
-          show: true,
-          prop: 'sortIndex',
-          label: '代码值顺序',
-          align: 'left',
-          minWidth: 140,
-        },
-        {
-          show: true,
-          prop: 'memo',
-          label: '备注',
-          align: 'left',
-          minWidth: 140,
-        },
-        {
-          show: true,
-          prop: 'valTextTitle',
-          label: '英文简介',
-          align: 'left',
-          minWidth: 140,
-        },
-        {
-          show: true,
-          prop: 'codeId',
-          label: '外键',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'valText',
+        label: '代码中文名',
+        align: 'left',
+        minWidth: 140
+      },
+      {
+        show: true,
+        prop: 'valValue',
+        label: '代码英文值',
+        align: 'left',
+        minWidth: 140
+      },
+      {
+        show: true,
+        prop: 'sortIndex',
+        label: '代码值顺序',
+        align: 'left',
+        minWidth: 140
+      },
+      {
+        show: true,
+        prop: 'memo',
+        label: '备注',
+        align: 'left',
+        minWidth: 140
+      },
+      {
+        show: true,
+        prop: 'valTextTitle',
+        label: '英文简介',
+        align: 'left',
+        minWidth: 140
+      },
+      {
+        show: true,
+        prop: 'codeId',
+        label: '外键',
+        align: 'left'
+      }],
+
       codeTableList: [],
       codeTablePager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       codeId: '',
       sort: '',
-      sortOrder: '',
-    }
+      sortOrder: ''
+    };
   },
   methods: {
     cancelCodeTableDialog() {
-      this.codeForm.valText = ''
-      this.codeForm.valValue = ''
+      this.codeForm.valText = '';
+      this.codeForm.valValue = '';
       //长大的人被挟裹着说不得不
     },
     searchMetadataDefineTable() {
-      this.pager.pageNo = 1
-      this.pager.limit = 20
-      this.getMetadataDefineTable()
+      this.pager.pageNo = 1;
+      this.pager.limit = 20;
+      this.getMetadataDefineTable();
     },
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sort = column
-      this.sortOrder = order
-      this.getMetadataDefineTable()
+      let column = data.prop;
+      let order = data.order;
+      this.sort = column;
+      this.sortOrder = order;
+      this.getMetadataDefineTable();
     },
     getMetadataDefineTable() {
       let params = {
@@ -336,48 +336,48 @@ export default {
         pageSize: this.pager.limit,
         pageIndex: this.pager.pageNo,
         sortOrder: this.sortOrder,
-        sort: this.sort,
-      }
-      this.loading = true
+        sort: this.sort
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getMetadataDefineTable(params)
-          .then((response) => {
-            const data = response.data || {
-              rows: [],
-              total: 0,
-            }
-            this.loading = false
-            this.metaDataTableList = data.rows
-            this.pager.total = data.total
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getMetadataDefineTable(params).
+        then((response) => {
+          const data = response.data || {
+            rows: [],
+            total: 0
+          };
+          this.loading = false;
+          this.metaDataTableList = data.rows;
+          this.pager.total = data.total;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     getAllTableName(fieldId) {
       let params = {
         fieldId: fieldId,
         pageSize: this.relationTablePager.limit,
-        pageIndex: this.relationTablePager.pageNo,
-      }
+        pageIndex: this.relationTablePager.pageNo
+      };
       return new Promise((resolve, reject) => {
-        getAllTableName(params)
-          .then((response) => {
-            resolve(response)
-            this.relationTableList = response.data.rows
-            this.relationTablePager.total = response.data.total
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getAllTableName(params).
+        then((response) => {
+          resolve(response);
+          this.relationTableList = response.data.rows;
+          this.relationTablePager.total = response.data.total;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     searchCodeValTableOld() {
-      this.codeTablePager.pageNo = 1
-      this.codeTablePager.limit = 20
-      this.getCodeValTableOld(this.codeId)
+      this.codeTablePager.pageNo = 1;
+      this.codeTablePager.limit = 20;
+      this.getCodeValTableOld(this.codeId);
     },
     getCodeValTableOld(codeId) {
       let params = {
@@ -385,115 +385,114 @@ export default {
         pageSize: this.codeTablePager.limit,
         pageIndex: this.codeTablePager.pageNo,
         valValue: this.codeForm.valValue,
-        valText: this.codeForm.valText,
-      }
+        valText: this.codeForm.valText
+      };
       return new Promise((resolve, reject) => {
-        getCodeValTableOld(params)
-          .then((response) => {
-            resolve(response)
-            this.codeTableList = response.data.rows
-            this.codeTablePager.total = response.data.total
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getCodeValTableOld(params).
+        then((response) => {
+          resolve(response);
+          this.codeTableList = response.data.rows;
+          this.codeTablePager.total = response.data.total;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     //点击下一页或者选择页数 val为点击后的第几页
     handleCurrentChange(val) {
-      this.pager.pageNo = val
-      this.getMetadataDefineTable()
+      this.pager.pageNo = val;
+      this.getMetadataDefineTable();
     },
     //每页几条的change size为点击选择后的pageSize
     handleSizeChange(size) {
-      this.pager.limit = size
-      this.getMetadataDefineTable()
+      this.pager.limit = size;
+      this.getMetadataDefineTable();
     },
     relationHandleCurrentChange(val) {
-      this.relationTablePager.pageNo = val
-      this.getAllTableName(this.fieldid)
+      this.relationTablePager.pageNo = val;
+      this.getAllTableName(this.fieldid);
     },
     relationHandleSizeChange(size) {
-      this.relationTablePager.limit = size
-      this.getAllTableName(this.fieldid)
+      this.relationTablePager.limit = size;
+      this.getAllTableName(this.fieldid);
     },
     codeHandleCurrentChange(val) {
-      this.codeTablePager.pageNo = val
-      this.getCodeValTableOld(this.codeId)
+      this.codeTablePager.pageNo = val;
+      this.getCodeValTableOld(this.codeId);
     },
     codeHandleSizeChange(size) {
-      this.codeTablePager.limit = size
-      this.getCodeValTableOld(this.codeId)
+      this.codeTablePager.limit = size;
+      this.getCodeValTableOld(this.codeId);
     },
     textClickHandle(column, row, prop) {
-      this.codeTableDialogVisible = true
-      this.codeTableList = []
-      this.codeTableDialogTitle = '【' + row.fieldchinesename + '】码表值信息'
-      this.codeId = row.codeid
-      this.text = row.fieldchinesename
-      this.codeTablePager.pageNo = 1
-      this.codeTablePager.limit = 20
-      this.getCodeValTableOld(row.codeid)
+      this.codeTableDialogVisible = true;
+      this.codeTableList = [];
+      this.codeTableDialogTitle = '【' + row.fieldchinesename + '】码表值信息';
+      this.codeId = row.codeid;
+      this.text = row.fieldchinesename;
+      this.codeTablePager.pageNo = 1;
+      this.codeTablePager.limit = 20;
+      this.getCodeValTableOld(row.codeid);
     },
     onExport() {
-      let { fieldId, columnName, fieldChineseName } = this.searchForm
+      let { fieldId, columnName, fieldChineseName } = this.searchForm;
       window.location.href =
-        BaseUrl.metadataDefineExportUrl +
-        '?fieldId=' +
-        fieldId +
-        '&columnName=' +
-        columnName +
-        '&fieldChineseName=' +
-        fieldChineseName
+      BaseUrl.metadataDefineExportUrl +
+      '?fieldId=' +
+      fieldId +
+      '&columnName=' +
+      columnName +
+      '&fieldChineseName=' +
+      fieldChineseName;
     },
     onRelationTableExport() {
       window.location.href =
-        BaseUrl.metadataExportTableNamesUrl +
-        '?fieldId=' +
-        this.fieldid +
-        '&text=' +
-        this.text
+      BaseUrl.metadataExportTableNamesUrl +
+      '?fieldId=' +
+      this.fieldid +
+      '&text=' +
+      this.text;
     },
     onCodeTableExport() {
       window.location.href =
-        BaseUrl.metadataExportFieldCodeValUrl +
-        '?codeId=' +
-        this.codeId +
-        '&text=' +
-        this.text +
-        '&valValue=' +
-        this.codeForm.valValue +
-        '&valText=' +
-        this.codeForm.valText
+      BaseUrl.metadataExportFieldCodeValUrl +
+      '?codeId=' +
+      this.codeId +
+      '&text=' +
+      this.text +
+      '&valValue=' +
+      this.codeForm.valValue +
+      '&valText=' +
+      this.codeForm.valText;
     },
     tableView(row) {
-      this.relationTableList = []
-      this.relationTableDialogVisible = true
+      this.relationTableList = [];
+      this.relationTableDialogVisible = true;
       this.relationTableDialogTitle =
-        '【' + row.fieldchinesename + '】关联表信息'
-      this.fieldid = row.fieldid
-      this.text = row.fieldchinesename
-      this.relationTablePager.pageNo = 1
-      this.relationTablePager.limit = 20
-      this.getAllTableName(row.fieldid)
-    },
+      '【' + row.fieldchinesename + '】关联表信息';
+      this.fieldid = row.fieldid;
+      this.text = row.fieldchinesename;
+      this.relationTablePager.pageNo = 1;
+      this.relationTablePager.limit = 20;
+      this.getAllTableName(row.fieldid);
+    }
   },
   mounted() {
-    this.getMetadataDefineTable()
+    this.getMetadataDefineTable();
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 122
+      return window.innerHeight - 122;
     },
     relationTableHeight: function () {
-      return window.innerHeight - 231
+      return window.innerHeight - 231;
     },
     codeTableHeight: function () {
-      return window.innerHeight - 251
-    },
-  },
-}
-</script>
+      return window.innerHeight - 251;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

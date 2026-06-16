@@ -130,17 +130,17 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
+import { Search as ElIconSearch } from '@element-plus/icons';
+
+import SimpleButton from '@/components/df-commons/df-button';
+import BaseUrl from '@/utils/baseUrl';
 import {
   createNationalCodeTableTree,
   getCodeTextsQuery,
   getFieldCodeTableQuery,
   getFieldCodeValTable,
-  getValTextQuery,
-} from '@/api/dataStandardManager/nationalCodeTableMonitor'
+  getValTextQuery } from
+'@/api/dataStandardManager/nationalCodeTableMonitor';
 export default {
   data() {
     return {
@@ -149,168 +149,167 @@ export default {
       treeList: [],
       codeId: '',
       dmzdTableList: [
-        {
-          codeId: null,
-          codeName: null,
-          codeText: '',
-          memo: '',
-        },
-      ],
+      {
+        codeId: null,
+        codeName: null,
+        codeText: '',
+        memo: ''
+      }],
+
       valText: '',
       codeValueTableList: [],
       currentPage: 1,
       pageSize: 20,
       totalCount: 0,
       loading: false,
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'nationalCodeTableMonitor',
   components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+
+    'simple-button': SimpleButton
   },
   created() {
-    this.getCreateDMZDZWMTree()
+    this.getCreateDMZDZWMTree();
   },
   methods: {
     codeValTableBtnExport() {
       this.$confirm('确定要导出数据？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          window.location.href =
-            BaseUrl.exportFieldCodeValBtnExportUrl +
-            `?codeId=` +
-            this.codeId +
-            `&valText=` +
-            this.valText
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消导出',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        window.location.href =
+        BaseUrl.exportFieldCodeValBtnExportUrl +
+        `?codeId=` +
+        this.codeId +
+        `&valText=` +
+        this.valText;
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消导出'
+        });
+      });
     },
     handleSizeChange(val) {
-      this.pageSize = val
-      this.getFieldCodeValTable()
+      this.pageSize = val;
+      this.getFieldCodeValTable();
     },
     handleCurrentChange(val) {
-      this.currentPage = val
-      this.getFieldCodeValTable()
+      this.currentPage = val;
+      this.getFieldCodeValTable();
     },
     getRight(item) {
-      this.dmzdzwm = item.text
-      this.codeId = item.tabs[0]
-      this.currentPage = 1
-      this.pageSize = 20
-      this.valText = ''
-      this.$refs.simpleSearch.clearInputVal()
-      this.getFieldCodeTableQuery()
-      this.get()
+      this.dmzdzwm = item.text;
+      this.codeId = item.tabs[0];
+      this.currentPage = 1;
+      this.pageSize = 20;
+      this.valText = '';
+      this.$refs.simpleSearch.clearInputVal();
+      this.getFieldCodeTableQuery();
+      this.get();
     },
     getCreateDMZDZWMTree() {
       let params = {
-        codeText: this.codeText,
-      }
-      this.treeLoading = true
-      createNationalCodeTableTree(params)
-        .then((response) => {
-          this.treeLoading = false
-          this.treeList = response.data || []
-        })
-        .catch((error) => {})
+        codeText: this.codeText
+      };
+      this.treeLoading = true;
+      createNationalCodeTableTree(params).
+      then((response) => {
+        this.treeLoading = false;
+        this.treeList = response.data || [];
+      }).
+      catch((error) => {});
     },
     getFieldCodeTableQuery() {
       let params = {
-        codeId: this.codeId,
-      }
-      getFieldCodeTableQuery(params)
-        .then((response) => {
-          this.dmzdTableList = response.data || []
-        })
-        .catch((error) => {})
+        codeId: this.codeId
+      };
+      getFieldCodeTableQuery(params).
+      then((response) => {
+        this.dmzdTableList = response.data || [];
+      }).
+      catch((error) => {});
     },
     getFieldCodeValTable() {
       let params = {
         pageSize: this.pageSize,
         pageNum: this.currentPage,
         codeId: this.codeId,
-        valText: this.valText,
-      }
-      this.loading = true
-      getFieldCodeValTable(params)
-        .then((response) => {
-          let obj = response.data || {
-            rows: [],
-            total: 0,
-          }
-          this.codeValueTableList = obj.rows
-          this.totalCount = obj.total
-          this.loading = false
-        })
-        .catch((error) => {})
+        valText: this.valText
+      };
+      this.loading = true;
+      getFieldCodeValTable(params).
+      then((response) => {
+        let obj = response.data || {
+          rows: [],
+          total: 0
+        };
+        this.codeValueTableList = obj.rows;
+        this.totalCount = obj.total;
+        this.loading = false;
+      }).
+      catch((error) => {});
     },
     dmzdzwmSuggestions(queryString, cb) {
       let params = {
-        codeText: queryString,
-      }
+        codeText: queryString
+      };
       getCodeTextsQuery(params).then((response) => {
-        let resultArray = []
-        let arr = response.data || []
+        let resultArray = [];
+        let arr = response.data || [];
         arr.forEach((element) => {
-          var resultObj = {}
-          resultObj.value = element
-          resultArray.push(resultObj)
-        })
-        cb(resultArray)
-      })
+          var resultObj = {};
+          resultObj.value = element;
+          resultArray.push(resultObj);
+        });
+        cb(resultArray);
+      });
     },
     dmmcSuggestions(queryString, cb) {
       let params = {
         codeId: this.codeId,
-        valText: queryString,
-      }
+        valText: queryString
+      };
       getValTextQuery(params).then((response) => {
-        let resultArray = []
-        const data = response.data || []
+        let resultArray = [];
+        const data = response.data || [];
         data.forEach((element) => {
-          var resultObj = {}
-          resultObj.value = element
-          resultArray.push(resultObj)
-        })
-        cb(resultArray)
-      })
+          var resultObj = {};
+          resultObj.value = element;
+          resultArray.push(resultObj);
+        });
+        cb(resultArray);
+      });
     },
     search(val) {
-      this.getCreateDMZDZWMTree()
+      this.getCreateDMZDZWMTree();
     },
     dmmcSearch(val) {
-      this.valText = val
-      this.currentPage = 1
-      this.pageSize = 20
-      this.getFieldCodeValTable()
+      this.valText = val;
+      this.currentPage = 1;
+      this.pageSize = 20;
+      this.getFieldCodeValTable();
     },
     // 提示信息
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
-    },
+        duration: 2 * 1000
+      });
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 357 + 'px'
-    },
-  },
-}
-</script>
+      return window.innerHeight - 357 + 'px';
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

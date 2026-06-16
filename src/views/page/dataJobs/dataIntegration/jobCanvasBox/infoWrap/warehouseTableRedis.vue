@@ -142,21 +142,21 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import { escapeReg, unescapeReg } from '@/utils/index'
-import BaseUrl from '@/utils/baseUrl'
-import baseTable from '@/components/df-base-table/index'
+import { Search as ElIconSearch } from '@element-plus/icons';
+import { escapeReg, unescapeReg } from '@/utils/index';
+import BaseUrl from '@/utils/baseUrl';
+
 import {
   uploadFile,
-  downloadTemplate,
-} from '@/api/dataWarehouse/dataExploration'
+  downloadTemplate } from
+'@/api/dataWarehouse/dataExploration';
 import {
   deleteDetectedTableInfo,
   getDetectedTopicDataInfo,
   getDetectedTopicDataDetail,
   saveDetectedFileSystem,
-  getTopicExampleData,
-} from '@/api/dataWarehouse/dataWarehouse'
+  getTopicExampleData } from
+'@/api/dataWarehouse/dataWarehouse';
 export default {
   data() {
     return {
@@ -176,77 +176,77 @@ export default {
         separator: '',
         separatorOther: '',
         recordSeparator: ',',
-        recordSeparatorOther: '',
+        recordSeparatorOther: ''
       },
       queryName: '',
       structureColumns: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'fieldFormat',
-          label: '格式',
-        },
-        {
-          show: true,
-          prop: 'length',
-          label: '长度',
-          formatter: function (row) {
-            if (row.length == 0) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'nullAble',
-          label: '可为空',
-          formatter: function (row) {
-            if (row.nullAble == 2) {
-              return '是'
-            } else {
-              return '否'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'isKey',
-          label: 'key值',
-          formatter: function (row) {
-            if (row.isKey == 2) {
-              return '是'
-            } else {
-              return '否'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'isValue',
-          label: 'value值',
-          formatter: function (row) {
-            if (row.isValue == 2) {
-              return '是'
-            } else {
-              return '否'
-            }
-          },
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'fieldFormat',
+        label: '格式'
+      },
+      {
+        show: true,
+        prop: 'length',
+        label: '长度',
+        formatter: function (row) {
+          if (row.length == 0) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'nullAble',
+        label: '可为空',
+        formatter: function (row) {
+          if (row.nullAble == 2) {
+            return '是';
+          } else {
+            return '否';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'isKey',
+        label: 'key值',
+        formatter: function (row) {
+          if (row.isKey == 2) {
+            return '是';
+          } else {
+            return '否';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'isValue',
+        label: 'value值',
+        formatter: function (row) {
+          if (row.isValue == 2) {
+            return '是';
+          } else {
+            return '否';
+          }
+        }
+      }],
+
       structureData: [],
       structureDataFiltered: [],
       structurePager: {
@@ -254,39 +254,39 @@ export default {
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       formLabelWidth: '115px',
       separatorList: {
         '\\t': 'Tab制表符',
         ',': '逗号',
         '\\s': '空格',
-        其他: '其他',
+        其他: '其他'
       },
       recordSeparatorList: {
         ',': '逗号',
         _: '下划线',
         '\\s': '空格',
         '\\t': 'Tab制表符',
-        其他: '其他',
+        其他: '其他'
       },
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   props: ['dialogVisible', 'nodeData'],
-  components: {
-    baseTable: baseTable,
-  },
+
+
+
   watch: {
     dialogVisible: {
       handler(val) {
-        this.isShow = val
+        this.isShow = val;
         if (val) {
-          this.detailView()
+          this.detailView();
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   created() {},
   methods: {
@@ -295,85 +295,85 @@ export default {
       let params = {
         resId: this.nodeData.resourceId,
         topic: this.nodeData.project,
-        detectId: this.nodeData.detectId,
-      }
-      this.loadingDataInfo = true
+        detectId: this.nodeData.detectId
+      };
+      this.loadingDataInfo = true;
       return new Promise((resolve, reject) => {
-        getDetectedTopicDataDetail(params)
-          .then((response) => {
-            resolve(response)
-            this.loadingDataInfo = false
-            let data = response.data
-            // 序列化信息
-            if (
-              data.separator &&
-              data.separator != '\\t' &&
-              data.separator != ',' &&
-              data.separator != '\\s'
-            ) {
-              data.separatorOther = unescapeReg(data.separator)
-              data.separator = '其他'
-            } else {
-              data.separatorOther = ''
-            }
-            if (
-              data.recordSeparator &&
-              data.recordSeparator != '\\t' &&
-              data.recordSeparator != ',' &&
-              data.recordSeparator != '_' &&
-              data.recordSeparator != '\\s'
-            ) {
-              data.recordSeparatorOther = unescapeReg(data.recordSeparator)
-              data.recordSeparator = '其他'
-            } else {
-              data.recordSeparatorOther = ''
-            }
-            if (!data.valueFormat) {
-              data.valueFormat = 'txt'
-            }
-            if (!data.keySource) {
-              data.keySource = 1
-            }
-            this.baseInfo = data
+        getDetectedTopicDataDetail(params).
+        then((response) => {
+          resolve(response);
+          this.loadingDataInfo = false;
+          let data = response.data;
+          // 序列化信息
+          if (
+          data.separator &&
+          data.separator != '\\t' &&
+          data.separator != ',' &&
+          data.separator != '\\s')
+          {
+            data.separatorOther = unescapeReg(data.separator);
+            data.separator = '其他';
+          } else {
+            data.separatorOther = '';
+          }
+          if (
+          data.recordSeparator &&
+          data.recordSeparator != '\\t' &&
+          data.recordSeparator != ',' &&
+          data.recordSeparator != '_' &&
+          data.recordSeparator != '\\s')
+          {
+            data.recordSeparatorOther = unescapeReg(data.recordSeparator);
+            data.recordSeparator = '其他';
+          } else {
+            data.recordSeparatorOther = '';
+          }
+          if (!data.valueFormat) {
+            data.valueFormat = 'txt';
+          }
+          if (!data.keySource) {
+            data.keySource = 1;
+          }
+          this.baseInfo = data;
 
-            if (data) {
-              // 数据结构
-              let fieldInfos = response.data.fieldInfos || []
-              this.structureData = fieldInfos
-              this.structureDataFiltered = this.structureData
-              this.structurePager.total = fieldInfos.length
-              this.structurePager.pageNo = 1
-            }
-          })
-          .catch((error) => {
-            this.loadingDataInfo = false
-            reject(error)
-          })
-      })
+          if (data) {
+            // 数据结构
+            let fieldInfos = response.data.fieldInfos || [];
+            this.structureData = fieldInfos;
+            this.structureDataFiltered = this.structureData;
+            this.structurePager.total = fieldInfos.length;
+            this.structurePager.pageNo = 1;
+          }
+        }).
+        catch((error) => {
+          this.loadingDataInfo = false;
+          reject(error);
+        });
+      });
     },
 
     queryStructure() {
       if (this.queryName) {
         let temp = this.structureData.filter(
           (i) =>
-            i.fieldName &&
-            i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
-              -1
-        )
-        this.structureDataFiltered = temp
+          i.fieldName &&
+          i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
+          -1
+        );
+        this.structureDataFiltered = temp;
       } else {
         this.structureDataFiltered = JSON.parse(
           JSON.stringify(this.structureData)
-        )
+        );
       }
-      this.structurePager.pageNo = 1
-      this.structurePager.total = this.structureDataFiltered.length
+      this.structurePager.pageNo = 1;
+      this.structurePager.total = this.structureDataFiltered.length;
     },
 
     // tab切换
     stepShowChange(step) {
       if (step) {
-        this.stepShow = step
+        this.stepShow = step;
       }
     },
 
@@ -382,25 +382,24 @@ export default {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
+        showClose: true
+      });
     },
 
     closeDialog() {
-      this.isShow = false
-      this.stepShowChange('stepOne')
-      this.baseInfo.separator = ''
-      this.baseInfo.separatorOther = ''
-      this.baseInfo.recordSeparator = ''
-      this.baseInfo.recordSeparatorOther = ''
-      this.structureData = []
-      this.structureDataFiltered = []
-      this.structurePager.total = 0
-      this.$emit('hideDialog')
-    },
-  },
-}
-</script>
+      this.isShow = false;
+      this.stepShowChange('stepOne');
+      this.baseInfo.separator = '';
+      this.baseInfo.separatorOther = '';
+      this.baseInfo.recordSeparator = '';
+      this.baseInfo.recordSeparatorOther = '';
+      this.structureData = [];
+      this.structureDataFiltered = [];
+      this.structurePager.total = 0;
+      this.$emit('hideDialog');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

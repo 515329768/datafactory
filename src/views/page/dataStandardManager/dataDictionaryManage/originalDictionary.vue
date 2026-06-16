@@ -424,8 +424,8 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
 import {
   originalDictionaryTree,
   searchValtextInfo,
@@ -436,12 +436,12 @@ import {
   searchDictionaryValueListByCodeId,
   downloadDictionaryFieldExcel,
   importDictionaryFieldExcel,
-  downloadDictionaryExcelTemplate,
-} from '@/api/dataStandardManager/elementCodeSetManage'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import { formatDate } from '@/utils/index'
-import uuidv1 from 'uuid/v1'
+  downloadDictionaryExcelTemplate } from
+'@/api/dataStandardManager/elementCodeSetManage';
+
+
+import { formatDate } from '@/utils/index';
+import uuidv1 from 'uuid/v1';
 export default {
   data() {
     return {
@@ -451,7 +451,7 @@ export default {
       treeData: [],
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       showContent: false,
       treeName: '',
@@ -464,7 +464,7 @@ export default {
         creator: '',
         memo: '',
         standardDictionary: '',
-        standardDictionaryId: '',
+        standardDictionaryId: ''
       },
       multipleSelection: [],
       dictionaryFieldList: [],
@@ -477,7 +477,7 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       dialogTitle: '添加字典代码',
       dialogVisible: false,
@@ -486,129 +486,129 @@ export default {
         codeValText: '',
         codeValValue: '',
         standardCodeValText: '',
-        standardCodeValValue: '',
+        standardCodeValValue: ''
       },
       loadingSelect: false,
       importDialogVisible: false,
       fileList: [],
       fileName: '',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'originalDictionary',
-  components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
-  },
+
+
+
+
   created() {
-    this.getTreeData()
-    this.searchValtextInfo()
-    this.searchDictionaryListInfo()
+    this.getTreeData();
+    this.searchValtextInfo();
+    this.searchDictionaryListInfo();
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据定义'] || []
+      return this.$store.state.permission.operateAuth['数据定义'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   methods: {
     getImageUrl,
     // 获取左侧树
     getTreeData(id) {
       originalDictionaryTree().then((response) => {
-        this.treeData = response.data
+        this.treeData = response.data;
         if (!!id) {
           this.$nextTick(() => {
-            this.$refs.nodeTree.setCurrentKey(id)
-          })
+            this.$refs.nodeTree.setCurrentKey(id);
+          });
         }
-      })
+      });
     },
     searchTree() {
-      this.$refs.nodeTree.filter(this.searchInput)
+      this.$refs.nodeTree.filter(this.searchInput);
     },
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     handleNodeClick(data) {
-      if (data.level == 1) return
-      this.showContent = true
-      this.searchDictionaryByIdAndName(data)
+      if (data.level == 1) return;
+      this.showContent = true;
+      this.searchDictionaryByIdAndName(data);
     },
     // 获取原始字典详细信息
     searchDictionaryByIdAndName(data) {
-      this.loading = true
+      this.loading = true;
       let params = {
         id: data.id,
-        dictionaryName: data.label,
-      }
-      searchDictionaryByIdAndName(params)
-        .then((response) => {
-          let {
-            id,
-            facturer,
-            facturerId,
-            dictionaryName,
-            creator,
-            createTime,
-            memo,
-            standardDictionary,
-            standardDictionaryId,
-          } = response.data || {}
-          this.formData = {
-            id,
-            facturer,
-            facturerId,
-            dictionaryName,
-            creator,
-            createTime,
-            memo,
-            standardDictionary,
-            standardDictionaryId,
-          }
-          this.treeName = dictionaryName
-          // 字典代码管理
-          let arr = response.data.originalDictionaryFieldList || []
-          arr.forEach((item) => {
-            item.uuid = uuidv1()
-          })
-          this.dictionaryFieldList = arr
-          this.dictionaryFieldListFilter = this.dictionaryFieldList
-          this.dictionaryTableData = this.dictionaryFieldListFilter.slice(
-            (this.page.currentpage - 1) * this.page.pagesize,
-            this.page.currentpage * this.page.pagesize
-          )
-          this.page.total = this.dictionaryFieldListFilter.length
+        dictionaryName: data.label
+      };
+      searchDictionaryByIdAndName(params).
+      then((response) => {
+        let {
+          id,
+          facturer,
+          facturerId,
+          dictionaryName,
+          creator,
+          createTime,
+          memo,
+          standardDictionary,
+          standardDictionaryId
+        } = response.data || {};
+        this.formData = {
+          id,
+          facturer,
+          facturerId,
+          dictionaryName,
+          creator,
+          createTime,
+          memo,
+          standardDictionary,
+          standardDictionaryId
+        };
+        this.treeName = dictionaryName;
+        // 字典代码管理
+        let arr = response.data.originalDictionaryFieldList || [];
+        arr.forEach((item) => {
+          item.uuid = uuidv1();
+        });
+        this.dictionaryFieldList = arr;
+        this.dictionaryFieldListFilter = this.dictionaryFieldList;
+        this.dictionaryTableData = this.dictionaryFieldListFilter.slice(
+          (this.page.currentpage - 1) * this.page.pagesize,
+          this.page.currentpage * this.page.pagesize
+        );
+        this.page.total = this.dictionaryFieldListFilter.length;
 
-          this.loading = false
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        this.loading = false;
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     // 新增字典
     addDictionary() {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.showContent = true
-      this.clearConfig()
-      this.$refs.nodeTree.setCurrentKey(null)
+      this.showContent = true;
+      this.clearConfig();
+      this.$refs.nodeTree.setCurrentKey(null);
     },
     // 置空当前字典配置信息
     clearConfig() {
@@ -622,11 +622,11 @@ export default {
         creator: this.getUserName(),
         memo: '',
         standardDictionary: '',
-        standardDictionaryId: '',
-      })
-      this.dictionaryFieldList = []
-      this.dictionaryFieldListFilter = this.dictionaryFieldList
-      this.dictionaryTableData = this.dictionaryFieldListFilter
+        standardDictionaryId: ''
+      });
+      this.dictionaryFieldList = [];
+      this.dictionaryFieldListFilter = this.dictionaryFieldList;
+      this.dictionaryTableData = this.dictionaryFieldListFilter;
     },
     // 删除字典
     deleteDictionary() {
@@ -634,44 +634,44 @@ export default {
         this.$confirm('是否确定删除新增字典信息?', '删除', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'error',
-        })
-          .then(() => {
-            this.clearConfig()
-            this.showContent = false
-          })
-          .catch(() => {})
+          type: 'error'
+        }).
+        then(() => {
+          this.clearConfig();
+          this.showContent = false;
+        }).
+        catch(() => {});
       } else {
         this.$confirm('是否确定删除这条字典?', '删除', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'error',
-        })
-          .then(() => {
-            this.deleteOneOriginalDictionary()
-          })
-          .catch(() => {})
+          type: 'error'
+        }).
+        then(() => {
+          this.deleteOneOriginalDictionary();
+        }).
+        catch(() => {});
       }
     },
     // 厂商change
     facturerChange(val) {
-      if (!val) return
+      if (!val) return;
       this.formData.facturer = this.facturerOptions.filter(
         (item) => item.value == val
-      )[0].label
+      )[0].label;
     },
     // 标准字典change
     dictionaryChange(val) {
-      if (!val) return
+      if (!val) return;
       this.formData.standardDictionary = this.facturerOptions.filter(
         (item) => item.value == val
-      )[0].name
+      )[0].name;
     },
     // 验证列表中是否已配置“对应标准代码名称”和“对标代码编码”
     beforeDictionaryChange(item) {
       let arr = this.dictionaryFieldList.filter(
         (item) => item.standardCodeValValue != ''
-      )
+      );
       if (arr.length > 0) {
         this.$confirm(
           '切换对标字典后，系统自动清除列表中的“对应标准代码名称”列和“对标代码编码”列内容，确定要切换对标字典吗？?',
@@ -679,128 +679,128 @@ export default {
           {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
-            type: 'warning',
+            type: 'warning'
           }
-        )
-          .then(() => {
-            this.dictionaryFieldList.forEach((item) => {
-              item.standardCodeValValue = ''
-              item.standardCodeValText = ''
-            })
-            this.formData.standardDictionaryId = item.value
-            this.formData.standardDictionary = item.name
-            this.$refs.dictionarySelect.blur()
-          })
-          .catch(() => {})
+        ).
+        then(() => {
+          this.dictionaryFieldList.forEach((item) => {
+            item.standardCodeValValue = '';
+            item.standardCodeValText = '';
+          });
+          this.formData.standardDictionaryId = item.value;
+          this.formData.standardDictionary = item.name;
+          this.$refs.dictionarySelect.blur();
+        }).
+        catch(() => {});
       } else {
-        this.formData.standardDictionaryId = item.value
-        this.formData.standardDictionary = item.name
-        this.$refs.dictionarySelect.blur()
+        this.formData.standardDictionaryId = item.value;
+        this.formData.standardDictionary = item.name;
+        this.$refs.dictionarySelect.blur();
       }
     },
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.dictionaryFieldListFilter = this.dictionaryFieldList
-        this.resetTable(this.dictionaryFieldListFilter)
+        this.dictionaryFieldListFilter = this.dictionaryFieldList;
+        this.resetTable(this.dictionaryFieldListFilter);
       } else {
         this.dictionaryFieldListFilter = this.dictionaryFieldListFilter.filter(
           (item) => {
             if (
-              (item.codeValTexg && item.codeValTexg.indexOf(val) > -1) ||
-              (item.codeValValue && item.codeValValue.indexOf(val) > -1) ||
-              (item.standardCodeValText &&
-                item.standardCodeValText.indexOf(val) > -1) ||
-              (item.standardCodeValValue &&
-                item.standardCodeValValue.indexOf(val) > -1)
-            ) {
-              return item
+            item.codeValTexg && item.codeValTexg.indexOf(val) > -1 ||
+            item.codeValValue && item.codeValValue.indexOf(val) > -1 ||
+            item.standardCodeValText &&
+            item.standardCodeValText.indexOf(val) > -1 ||
+            item.standardCodeValValue &&
+            item.standardCodeValValue.indexOf(val) > -1)
+            {
+              return item;
             }
           }
-        )
-        this.resetTable(this.dictionaryFieldListFilter)
+        );
+        this.resetTable(this.dictionaryFieldListFilter);
       }
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.page.currentpage = 1
-      this.page.total = array.length
+      this.page.currentpage = 1;
+      this.page.total = array.length;
       this.dictionaryTableData = array.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     // 添加
     handleAdd() {
-      this.dialogTitle = '添加字典代码'
-      this.dialogVisible = true
+      this.dialogTitle = '添加字典代码';
+      this.dialogVisible = true;
     },
     handleEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      Object.assign(this.dialogForm, row)
-      this.dialogTitle = '编辑字典代码'
-      this.dialogVisible = true
+      Object.assign(this.dialogForm, row);
+      this.dialogTitle = '编辑字典代码';
+      this.dialogVisible = true;
     },
     // 删除
     handleDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
       this.dictionaryFieldList = this.dictionaryFieldList.filter((item) => {
         return this.multipleSelection.every((n) => {
-          return n.uuid != item.uuid
-        })
-      })
-      this.searchHandle(this.currentInputVal)
+          return n.uuid != item.uuid;
+        });
+      });
+      this.searchHandle(this.currentInputVal);
     },
     handleDeleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.dictionaryFieldList = this.dictionaryFieldList.filter(
-            (item) => item.uuid != row.uuid
-          )
-          this.searchHandle(this.currentInputVal)
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.dictionaryFieldList = this.dictionaryFieldList.filter(
+          (item) => item.uuid != row.uuid
+        );
+        this.searchHandle(this.currentInputVal);
+      }).
+      catch(() => {});
     },
 
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
       this.dictionaryTableData = this.dictionaryFieldListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
       this.dictionaryTableData = this.dictionaryFieldListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
 
     submitForm(formName) {
@@ -813,32 +813,32 @@ export default {
               codeValText: this.dialogForm.codeValText,
               codeValValue: this.dialogForm.codeValValue,
               standardCodeValText: this.dialogForm.standardCodeValText,
-              standardCodeValValue: this.dialogForm.standardCodeValValue,
-            }
-            this.dictionaryFieldListFilter.push(obj)
+              standardCodeValValue: this.dialogForm.standardCodeValValue
+            };
+            this.dictionaryFieldListFilter.push(obj);
           }
           // 编辑
           else {
             this.dictionaryFieldListFilter.forEach((item) => {
               if (item.uuid == this.dialogForm.uuid) {
-                item.codeValText = this.dialogForm.codeValText
-                item.codeValValue = this.dialogForm.codeValValue
-                item.standardCodeValText = this.dialogForm.standardCodeValText
-                item.standardCodeValValue = this.dialogForm.standardCodeValValue
+                item.codeValText = this.dialogForm.codeValText;
+                item.codeValValue = this.dialogForm.codeValValue;
+                item.standardCodeValText = this.dialogForm.standardCodeValText;
+                item.standardCodeValValue = this.dialogForm.standardCodeValValue;
               }
-            })
+            });
           }
           this.dictionaryTableData = this.dictionaryFieldListFilter.slice(
             (this.page.currentpage - 1) * this.page.pagesize,
             this.page.currentpage * this.page.pagesize
-          )
-          this.page.total = this.dictionaryFieldListFilter.length
-          this.closeDialogVisible()
+          );
+          this.page.total = this.dictionaryFieldListFilter.length;
+          this.closeDialogVisible();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     closeDialogVisible() {
       this.dialogForm = {
@@ -846,212 +846,212 @@ export default {
         codeValText: '',
         codeValValue: '',
         standardCodeValText: '',
-        standardCodeValValue: '',
-      }
-      this.$refs.dialogForm.resetFields()
-      this.dialogVisible = false
+        standardCodeValValue: ''
+      };
+      this.$refs.dialogForm.resetFields();
+      this.dialogVisible = false;
     },
 
     // 新增/编辑
     addOrUpdateOneOriginalDictionary() {
       if (this.formData.id && this.disabledEdit) {
-        return
+        return;
       }
       if (!this.formData.id && this.disabledAdd) {
-        return
+        return;
       }
 
-      let flag = true
+      let flag = true;
       this.$refs.dictionaryForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return
+      });
+      if (!flag) return;
       if (this.dictionaryFieldList.length == 0) {
-        this.$message.warning('请最少添加一行字典代码信息!')
-        return
+        this.$message.warning('请最少添加一行字典代码信息!');
+        return;
       }
       let arr = this.dictionaryFieldList.filter(
         (item) =>
-          item.standardCodeValText == '' || item.standardCodeValValue == ''
-      )
+        item.standardCodeValText == '' || item.standardCodeValValue == ''
+      );
       if (arr.length > 0) {
-        this.$message.warning('请完成字典代码的配置!')
-        return
+        this.$message.warning('请完成字典代码的配置!');
+        return;
       }
 
-      let originalDictionaryFieldList = this.$deepcopy(this.dictionaryFieldList)
+      let originalDictionaryFieldList = this.$deepcopy(this.dictionaryFieldList);
       originalDictionaryFieldList.forEach((item, index) => {
-        item.recno = index
-        delete item.uuid
-      })
+        item.recno = index;
+        delete item.uuid;
+      });
       let params = Object.assign({}, this.formData, {
-        originalDictionaryFieldList: originalDictionaryFieldList,
-      })
-      addOrUpdateOneOriginalDictionary(params)
-        .then((response) => {
-          this.$message.success('保存成功')
-          this.getTreeData(this.formData.id)
-          if (this.formData.id == '') {
-            this.clearConfig()
-          }
-        })
-        .catch((error) => {})
+        originalDictionaryFieldList: originalDictionaryFieldList
+      });
+      addOrUpdateOneOriginalDictionary(params).
+      then((response) => {
+        this.$message.success('保存成功');
+        this.getTreeData(this.formData.id);
+        if (this.formData.id == '') {
+          this.clearConfig();
+        }
+      }).
+      catch((error) => {});
     },
     // 删除
     deleteOneOriginalDictionary() {
       let params = {
         id: this.formData.id,
-        dictionaryName: this.treeName,
-      }
-      deleteOneOriginalDictionary(params)
-        .then(() => {
-          this.$message.success('删除成功')
-          this.getTreeData()
-          this.clearConfig()
-          this.showContent = false
-        })
-        .catch(() => {})
+        dictionaryName: this.treeName
+      };
+      deleteOneOriginalDictionary(params).
+      then(() => {
+        this.$message.success('删除成功');
+        this.getTreeData();
+        this.clearConfig();
+        this.showContent = false;
+      }).
+      catch(() => {});
     },
     //导出模板文件
     downloadDictionaryFieldExcelTemplate() {
       return new Promise((resolve, reject) => {
-        downloadDictionaryExcelTemplate()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '原始字典模板说明.xls'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadDictionaryExcelTemplate().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '原始字典模板说明.xls';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 导出
     downloadDictionaryFieldExcel() {
       let params = {
         id: this.formData.id,
-        originalDictionaryFieldPojoList: this.multipleSelection,
-      }
+        originalDictionaryFieldPojoList: this.multipleSelection
+      };
       return new Promise((resolve, reject) => {
-        downloadDictionaryFieldExcel(params)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '原始字典管理信息.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadDictionaryFieldExcel(params).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '原始字典管理信息.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 导入
     httpUpload(file) {
-      let formData = new FormData()
-      formData.append('file', file.file)
-      formData.append('id', this.formData.id)
+      let formData = new FormData();
+      formData.append('file', file.file);
+      formData.append('id', this.formData.id);
       importDictionaryFieldExcel(formData).then((response) => {
-        this.$message.success('文件上传成功!')
-        this.fileName = file.file.name
-        this.fileList = [...response.data]
-      })
+        this.$message.success('文件上传成功!');
+        this.fileName = file.file.name;
+        this.fileList = [...response.data];
+      });
     },
     // 导入确定
     uploadFile() {
       if (this.fileList.length == 0 || this.fileName == '') {
-        this.$message.success('请选择要上传的文件', 'warning')
-        return
+        this.$message.success('请选择要上传的文件', 'warning');
+        return;
       }
-      this.dictionaryFieldList = this.dictionaryFieldList.concat(this.fileList)
-      this.page.currentpage = 1
-      this.dictionaryFieldListFilter = this.dictionaryFieldList
+      this.dictionaryFieldList = this.dictionaryFieldList.concat(this.fileList);
+      this.page.currentpage = 1;
+      this.dictionaryFieldListFilter = this.dictionaryFieldList;
       this.dictionaryTableData = this.dictionaryFieldListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
-      this.page.total = this.dictionaryFieldListFilter.length
-      this.cancelImportDialog()
+      );
+      this.page.total = this.dictionaryFieldListFilter.length;
+      this.cancelImportDialog();
     },
     // 取消
     cancelImportDialog() {
-      this.importDialogVisible = false
-      this.fileName = ''
-      this.fileList = []
+      this.importDialogVisible = false;
+      this.fileName = '';
+      this.fileList = [];
     },
 
     // 厂商下拉框
     searchValtextInfo() {
-      searchValtextInfo()
-        .then((response) => {
-          this.facturerOptions = response.data
-        })
-        .catch(() => {})
+      searchValtextInfo().
+      then((response) => {
+        this.facturerOptions = response.data;
+      }).
+      catch(() => {});
     },
     // 对应标准字典：
     searchDictionaryListInfo() {
       let params = {
-        searchText: '',
-      }
-      searchDictionaryListInfo(params)
-        .then((response) => {
-          this.dictionaryList = response.data
-        })
-        .catch(() => {})
+        searchText: ''
+      };
+      searchDictionaryListInfo(params).
+      then((response) => {
+        this.dictionaryList = response.data;
+      }).
+      catch(() => {});
     },
     standardCodeValValueChange(value) {
       if (!value) {
-        this.dialogForm.standardCodeValValue = ''
+        this.dialogForm.standardCodeValValue = '';
       }
 
       const item = this.dictionaryListByCodeId.find(
         (item) => item.label === value
-      )
+      );
 
-      this.dialogForm.standardCodeValValue = item.value
+      this.dialogForm.standardCodeValValue = item.value;
     },
     searchDictionaryValueListByCodeId() {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
-        codeId: this.formData.standardDictionaryId,
-      }
-      searchDictionaryValueListByCodeId(params)
-        .then((response) => {
-          this.dictionaryListByCodeId = response.data
+        codeId: this.formData.standardDictionaryId
+      };
+      searchDictionaryValueListByCodeId(params).
+      then((response) => {
+        this.dictionaryListByCodeId = response.data;
 
-          this.loadingSelect = false
-        })
-        .catch((error) => {
-          this.loadingSelect = false
-          reject(error)
-        })
+        this.loadingSelect = false;
+      }).
+      catch((error) => {
+        this.loadingSelect = false;
+        reject(error);
+      });
     },
 
     // 取消（关闭此tab页）
@@ -1059,14 +1059,14 @@ export default {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
     },
 
     /**
@@ -1074,17 +1074,16 @@ export default {
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
-    },
-  },
-}
-</script>
+      return userName;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .original-dictionary {

@@ -112,35 +112,35 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
-import { getAnalyseRank } from '@/api/dataJob/dataReconciliation'
-import { pageSizes } from '@/utils'
+
+import { getAnalyseRank } from '@/api/dataJob/dataReconciliation';
+import { pageSizes } from '@/utils';
 
 export default {
   name: 'ConfimSetting',
   props: {
     dataProps: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
-  components: {
-    DfSubTitle,
-  },
+
+
+
   computed: {},
   watch: {
     dataProps: {
       handler() {
-        this.getAnalyseRankFn()
+        this.getAnalyseRankFn();
       },
       deep: true,
-      immediate: true,
+      immediate: true
     },
     rankType: {
       handler() {
-        this.getAnalyseRankFn()
-      },
-    },
+        this.getAnalyseRankFn();
+      }
+    }
   },
   data() {
     return {
@@ -154,36 +154,36 @@ export default {
       total: 0, //总条目数
       pageSizes: pageSizes, //可选择的一页多少条
 
-      allData: [],
-    }
+      allData: []
+    };
   },
   methods: {
     getAnalyseRankFn() {
-      getAnalyseRank({ ...this.dataProps, rankType: this.rankType })
-        .then((res) => {
-          this.allData = (res && res.data) || []
-          this.$nextTick(() => {
-            this.getTabelData()
-          })
-        })
-        .catch()
+      getAnalyseRank({ ...this.dataProps, rankType: this.rankType }).
+      then((res) => {
+        this.allData = res && res.data || [];
+        this.$nextTick(() => {
+          this.getTabelData();
+        });
+      }).
+      catch();
     },
     computedSeqStyle(val) {
-      let str = ''
+      let str = '';
       switch (val) {
         case 1:
-          str = '#ff5151'
-          break
+          str = '#ff5151';
+          break;
         case 2:
-          str = '#ff900e'
-          break
+          str = '#ff900e';
+          break;
         case 3:
-          str = '#07c5e1'
-          break
+          str = '#07c5e1';
+          break;
         default:
-          break
+          break;
       }
-      return str
+      return str;
     },
 
     //获取表格数据，自行分页(slice)
@@ -192,26 +192,25 @@ export default {
       this.tableData = this.allData.slice(
         (this.page - 1) * this.size,
         this.page * this.size
-      )
-      this.total = this.allData.length
+      );
+      this.total = this.allData.length;
     },
 
     //page改变时的回调函数，参数为当前页码
     currentChange(val) {
-      console.log('翻页，当前为第几页', val)
-      this.page = val
-      this.getTabelData()
+      console.log('翻页，当前为第几页', val);
+      this.page = val;
+      this.getTabelData();
     },
     //size改变时回调的函数，参数为当前的size
     sizeChange(val) {
-      console.log('改变每页多少条，当前一页多少条数据', val)
-      this.size = val
-      this.page = 1
-      this.getTabelData()
-    },
-  },
-}
-</script>
+      console.log('改变每页多少条，当前一页多少条数据', val);
+      this.size = val;
+      this.page = 1;
+      this.getTabelData();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .title-sec {

@@ -357,25 +357,25 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import protocolAdapte from './protocolAdapte'
+import { getImageUrl } from '@/utils/images';
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+
+import protocolAdapte from './protocolAdapte';
 import {
   platformImportStrategyList,
   platformFieldAdapterList,
-  savePlatformImportStrategy,
-} from '@/api/dataProcessing/warehouseManage'
+  savePlatformImportStrategy } from
+'@/api/dataProcessing/warehouseManage';
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     protocolAdapte,
-    ElIconQuestion,
+    ElIconQuestion
   },
   name: 'warehouseTactics',
   props: {
     dialogVisible: Boolean,
-    rowData: Object,
+    rowData: Object
   },
   data() {
     return {
@@ -388,128 +388,128 @@ export default {
       formData: {
         timeoutSecend: '',
         valueType: 0,
-        tableID_BB: '',
+        tableID_BB: ''
       },
-      loading: true,
-    }
+      loading: true
+    };
   },
   computed: {
     isMQ() {
-      return Object.keys(this.rowData).length && this.rowData.platType == 15
+      return Object.keys(this.rowData).length && this.rowData.platType == 15;
     },
     isODPS() {
-      let arr = [5, 12, 4, 1] // 'huawei-hive', 'cdh-hive', 'hbase', 'odps'
+      let arr = [5, 12, 4, 1]; // 'huawei-hive', 'cdh-hive', 'hbase', 'odps'
       return (
         Object.keys(this.rowData).length &&
         this.rowData.platType &&
-        arr.indexOf(this.rowData.platType) != -1
-      )
+        arr.indexOf(this.rowData.platType) != -1);
+
     },
     isRedis() {
-      return Object.keys(this.rowData).length && this.rowData.platType == 16
+      return Object.keys(this.rowData).length && this.rowData.platType == 16;
     },
     tableHeight: function () {
-      return window.innerHeight - 500
-    },
+      return window.innerHeight - 500;
+    }
   },
   watch: {
     dialogVisible(val) {
-      this.isShow = val
+      this.isShow = val;
       if (val) {
-        this.platformImportStrategyList()
+        this.platformImportStrategyList();
       }
-    },
+    }
   },
   methods: {
     getImageUrl,
     platformImportStrategyList() {
-      this.loading = true
+      this.loading = true;
       let params = {
         oobjGuid: this.$route.query.resourceId,
         pfrGuid: this.rowData.pfrGuid,
-        platType: this.rowData.platType,
-      }
+        platType: this.rowData.platType
+      };
       return new Promise((resolve, reject) => {
-        platformImportStrategyList(params)
-          .then((res) => {
-            this.fieldData = (res.data && res.data.keyList) || []
-            this.fieldTableData = this.fieldData
-            Object.assign(this.formData, {
-              timeoutSecend: res.data && res.data.timeoutSecend,
-              valueType: res.data && res.data.valueType,
-              tableID_BB: res.data && res.data.tableID_BB,
-            })
-            this.loading = false
-          })
-          .catch((err) => {
-            this.loading = false
-            reject(err)
-          })
-      })
+        platformImportStrategyList(params).
+        then((res) => {
+          this.fieldData = res.data && res.data.keyList || [];
+          this.fieldTableData = this.fieldData;
+          Object.assign(this.formData, {
+            timeoutSecend: res.data && res.data.timeoutSecend,
+            valueType: res.data && res.data.valueType,
+            tableID_BB: res.data && res.data.tableID_BB
+          });
+          this.loading = false;
+        }).
+        catch((err) => {
+          this.loading = false;
+          reject(err);
+        });
+      });
     },
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.fieldTableData = this.fieldData
+        this.fieldTableData = this.fieldData;
       } else {
         this.fieldTableData = this.fieldData.filter((item) => {
           if (
-            (item.fieldChiName && item.fieldChiName.indexOf(val) > -1) ||
-            (item.fieldEngName && item.fieldEngName.indexOf(val) > -1)
-          ) {
-            return item
+          item.fieldChiName && item.fieldChiName.indexOf(val) > -1 ||
+          item.fieldEngName && item.fieldEngName.indexOf(val) > -1)
+          {
+            return item;
           }
-        })
+        });
       }
     },
     clearSearchHandle() {
-      this.currentInputVal = ''
-      this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal()
+      this.currentInputVal = '';
+      this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal();
     },
     // 协议适配
     handleAdapte(row) {
-      this.fieldRowData = Object.assign({}, row)
-      this.adapteVisible = true
+      this.fieldRowData = Object.assign({}, row);
+      this.adapteVisible = true;
     },
     // 置顶
     toFirst(row, index) {
       let fieldIndex = this.fieldData.findIndex(
         (item) => item.fieldEngName == row.fieldEngName
-      )
-      this.fieldData.unshift(this.fieldData.splice(fieldIndex, 1)[0])
-      this.searchHandle(this.currentInputVal)
+      );
+      this.fieldData.unshift(this.fieldData.splice(fieldIndex, 1)[0]);
+      this.searchHandle(this.currentInputVal);
     },
     // 上移
     upGo(row, index) {
       let fieldIndex = this.fieldData.findIndex(
         (item) => item.fieldEngName == row.fieldEngName
-      )
+      );
       this.fieldData[fieldIndex] = this.fieldData.splice(
         fieldIndex - 1,
         1,
         this.fieldData[fieldIndex]
-      )[0]
-      this.searchHandle(this.currentInputVal)
+      )[0];
+      this.searchHandle(this.currentInputVal);
     },
     // 下移
     downGo(row, index) {
       let fieldIndex = this.fieldData.findIndex(
         (item) => item.fieldEngName == row.fieldEngName
-      )
+      );
       this.fieldData[fieldIndex] = this.fieldData.splice(
         fieldIndex + 1,
         1,
         this.fieldData[fieldIndex]
-      )[0]
-      this.searchHandle(this.currentInputVal)
+      )[0];
+      this.searchHandle(this.currentInputVal);
     },
     closeDialog() {
-      this.loading = true
-      this.clearSearchHandle()
-      this.fieldData = []
-      this.fieldTableData = []
-      this.isShow = false
-      this.$emit('update:dialogVisible', false)
+      this.loading = true;
+      this.clearSearchHandle();
+      this.fieldData = [];
+      this.fieldTableData = [];
+      this.isShow = false;
+      this.$emit('update:dialogVisible', false);
     },
     // 入库策略保存
     savePlatformImportStrategy() {
@@ -520,23 +520,22 @@ export default {
           keyList: this.fieldData,
           tableID_BB: this.formData.tableID_BB,
           timeoutSecend: this.formData.timeoutSecend,
-          valueType: this.formData.valueType,
+          valueType: this.formData.valueType
         },
-        oObjGuid: this.$route.query.oObjGuid, // 此处后端传参名未定
-      }
+        oObjGuid: this.$route.query.oObjGuid // 此处后端传参名未定
+      };
       return new Promise((resolve, reject) => {
-        savePlatformImportStrategy(params)
-          .then(() => {
-            this.closeDialog()
-          })
-          .catch((err) => {
-            reject(err)
-          })
-      })
-    },
-  },
-}
-</script>
+        savePlatformImportStrategy(params).
+        then(() => {
+          this.closeDialog();
+        }).
+        catch((err) => {
+          reject(err);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .el-col {

@@ -308,10 +308,10 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
-import BaseUrl from '@/utils/baseUrl'
+
+
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   exportBoundaryManage,
   getSearchNameSuggest,
@@ -320,48 +320,48 @@ import {
   getChannelDataList,
   deleteBoundaryById,
   exportTemplateFile,
-  exportBoundarySystemError,
-} from '@/api/boundaryManage'
-import { validateMobilePhone } from '../../../utils/validate'
+  exportBoundarySystemError } from
+'@/api/boundaryManage';
+import { validateMobilePhone } from '../../../utils/validate';
 
 export default {
   name: 'boundaryManage',
-  components: {
-    'simple-button': SimpleButton,
-    'simple-search': SimpleSearch,
-    baseTable: baseTable,
-  },
+
+
+
+
+
   data() {
     let validatePort = (rule, value, callback) => {
       if (parseInt(value, 10) > 65535 || parseInt(value, 10) < 0) {
-        callback(new Error('输入范围是0~65535'))
+        callback(new Error('输入范围是0~65535'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     let validatePhone = (rule, value, callback) => {
       if (value === '' || value === undefined || value === null) {
-        callback()
+        callback();
       }
       if (!validateMobilePhone(value)) {
-        callback(new Error('请输入正确的手机号码'))
+        callback(new Error('请输入正确的手机号码'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     let validateIp = (rule, value, callback) => {
       if (value == '' || value == undefined || value == null) {
-        callback()
+        callback();
       } else {
         const reg =
-          /^(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$/
+        /^(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])\.(\d{1,2}|1\d\d|2[0-4]\d|25[0-5])$/;
         if (!reg.test(value) && value != '') {
-          callback(new Error('请输入正确的IP地址'))
+          callback(new Error('请输入正确的IP地址'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     return {
       channelDataLoading: false,
       channelDataList: [],
@@ -369,67 +369,67 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       channelDataColumns: [
-        { show: true, prop: 'no', label: '序号', width: 80 },
-        { show: true, prop: 'dataName', label: '数据名称', align: 'left' },
-        { show: true, prop: 'sourceId', label: '数据协议名', align: 'left' },
-      ],
+      { show: true, prop: 'no', label: '序号', width: 80 },
+      { show: true, prop: 'dataName', label: '数据名称', align: 'left' },
+      { show: true, prop: 'sourceId', label: '数据协议名', align: 'left' }],
+
       channelDataDialogVisible: false,
       searchName: '',
       dialogTitle: '新增边界信息',
       operationType: 'add',
       columns: [
-        { show: true, prop: 'no', label: '序号', width: 60 },
-        {
-          show: true,
-          prop: 'networkBoundaryName',
-          label: '网络边界名称',
-          width: 120,
-          align: 'left',
-        },
-        { show: true, prop: 'channelName', label: '通道名称', align: 'left' },
-        {
-          show: true,
-          prop: 'frontendIp',
-          label: '前置机IP地址',
-          sortable: 'custom',
-          width: 140,
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'backendIp',
-          label: '后置机IP地址',
-          sortable: 'custom',
-          width: 140,
-          align: 'left',
-        },
-        { show: true, prop: 'manageUnit', label: '管理单位', align: 'left' },
-        { show: true, prop: 'maintainer', label: '维护人员', align: 'left' },
-        {
-          show: true,
-          prop: 'maintainerPhoneNumber',
-          label: '维护人员电话号码',
-          width: 140,
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'dataCount',
-          label: '传输数据种类',
-          sortable: 'custom',
-          width: 140,
-          type: 'click',
-        },
-        { show: true, prop: 'memo', label: '备注', align: 'left' },
-      ],
+      { show: true, prop: 'no', label: '序号', width: 60 },
+      {
+        show: true,
+        prop: 'networkBoundaryName',
+        label: '网络边界名称',
+        width: 120,
+        align: 'left'
+      },
+      { show: true, prop: 'channelName', label: '通道名称', align: 'left' },
+      {
+        show: true,
+        prop: 'frontendIp',
+        label: '前置机IP地址',
+        sortable: 'custom',
+        width: 140,
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'backendIp',
+        label: '后置机IP地址',
+        sortable: 'custom',
+        width: 140,
+        align: 'left'
+      },
+      { show: true, prop: 'manageUnit', label: '管理单位', align: 'left' },
+      { show: true, prop: 'maintainer', label: '维护人员', align: 'left' },
+      {
+        show: true,
+        prop: 'maintainerPhoneNumber',
+        label: '维护人员电话号码',
+        width: 140,
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'dataCount',
+        label: '传输数据种类',
+        sortable: 'custom',
+        width: 140,
+        type: 'click'
+      },
+      { show: true, prop: 'memo', label: '备注', align: 'left' }],
+
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       sortOrder: 'asc',
       sort: '',
@@ -451,68 +451,68 @@ export default {
         backendIp: '', //后置机ip
         backendPort: '', //后置机端口号
         backendName: '', // 后置机登陆账号
-        backendPassWord: '', // 后置机登陆密码
+        backendPassWord: '' // 后置机登陆密码
       },
       boundaryManageRules: {
         networkBoundaryName: [
-          { required: true, message: '请输入网络边界名称', trigger: 'change' },
-        ],
+        { required: true, message: '请输入网络边界名称', trigger: 'change' }],
+
         channelName: [
-          { required: true, message: '请输入通道名称', trigger: 'change' },
-        ],
+        { required: true, message: '请输入通道名称', trigger: 'change' }],
+
         frontendIp: [
-          { required: true, message: '请输入IP地址', trigger: 'change' },
-          { required: true, validator: validateIp, trigger: 'change' },
-        ],
+        { required: true, message: '请输入IP地址', trigger: 'change' },
+        { required: true, validator: validateIp, trigger: 'change' }],
+
         frontendPort: [
-          { required: true, trigger: 'change', validator: validatePort },
-        ],
+        { required: true, trigger: 'change', validator: validatePort }],
+
         frontendName: [
-          { required: true, message: '请输入登陆账号', trigger: 'change' },
-        ],
+        { required: true, message: '请输入登陆账号', trigger: 'change' }],
+
         frontendPassWord: [
-          { required: true, message: '请输入登陆密码', trigger: 'change' },
-        ],
+        { required: true, message: '请输入登陆密码', trigger: 'change' }],
+
         backendIp: [
-          { required: true, message: '请输入IP地址', trigger: 'change' },
-          { required: true, validator: validateIp, trigger: 'change' },
-        ],
+        { required: true, message: '请输入IP地址', trigger: 'change' },
+        { required: true, validator: validateIp, trigger: 'change' }],
+
         backendPort: [
-          { required: true, trigger: 'change', validator: validatePort },
-        ],
+        { required: true, trigger: 'change', validator: validatePort }],
+
         backendName: [
-          { required: true, message: '请输入登陆账号', trigger: 'change' },
-        ],
+        { required: true, message: '请输入登陆账号', trigger: 'change' }],
+
         backendPassWord: [
-          { required: true, message: '请输入登陆密码', trigger: 'change' },
-        ],
+        { required: true, message: '请输入登陆密码', trigger: 'change' }],
+
         maintainerPhoneNumber: [
-          { required: false, validator: validatePhone, trigger: 'change' },
-        ],
-      },
-    }
+        { required: false, validator: validatePhone, trigger: 'change' }]
+
+      }
+    };
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 218
+      return window.innerHeight - 218;
     },
     scrollerHeight: function () {
-      return window.innerHeight - 301
-    },
+      return window.innerHeight - 301;
+    }
   },
   mounted() {
-    this.queryTable()
+    this.queryTable();
   },
   methods: {
     closeChannelDataDialog() {
-      this.channelDataDialogVisible = false
-      this.channelDataList = []
+      this.channelDataDialogVisible = false;
+      this.channelDataList = [];
     },
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
+        type: type
+      });
     },
     // 提交数据
     submit(formName) {
@@ -520,263 +520,262 @@ export default {
         if (valid) {
           let params = {
             ...this.boundaryManageForm,
-            type: this.operationType,
-          }
+            type: this.operationType
+          };
           return new Promise((resolve, reject) => {
-            saveOrUpdateBoundaryData(params)
-              .then((response) => {
-                this.sendMessage(response.message, 'success')
-                this.closeBoundarytDialog('boundaryManageForm')
-                this.queryTable()
-              })
-              .catch((error) => {
-                this.loading = false
-                reject(error)
-              })
-          })
+            saveOrUpdateBoundaryData(params).
+            then((response) => {
+              this.sendMessage(response.message, 'success');
+              this.closeBoundarytDialog('boundaryManageForm');
+              this.queryTable();
+            }).
+            catch((error) => {
+              this.loading = false;
+              reject(error);
+            });
+          });
         } else {
-          this.$message.error('请填写提示信息!')
-          return false
+          this.$message.error('请填写提示信息!');
+          return false;
         }
-      })
+      });
     },
     // 传输数据种类的点击事件
     textClickHandle(column, row, prop) {
       if (prop === 'dataCount') {
         // 点击数据种类之后 开始获取具体的信息
-        this.channelDataDialogVisible = true
-        this.channelDataLoading = true
+        this.channelDataDialogVisible = true;
+        this.channelDataLoading = true;
         let params = {
-          id: row.id,
-        }
+          id: row.id
+        };
         return new Promise((resolve, reject) => {
-          getChannelDataList(params)
-            .then((response) => {
-              resolve(response)
-              this.channelDataLoading = false
-              this.channelDataPager.pageNo = 1
-              this.channelDataList = response.data
-              this.channelDataPager.total = response.data.length
-            })
-            .catch((error) => {
-              this.channelDataLoading = false
-              reject(error)
-            })
-        })
+          getChannelDataList(params).
+          then((response) => {
+            resolve(response);
+            this.channelDataLoading = false;
+            this.channelDataPager.pageNo = 1;
+            this.channelDataList = response.data;
+            this.channelDataPager.total = response.data.length;
+          }).
+          catch((error) => {
+            this.channelDataLoading = false;
+            reject(error);
+          });
+        });
       }
     },
     // 查询网络边界表格中的数据
     searchHandle(value) {
-      this.searchName = value
-      this.queryTable()
+      this.searchName = value;
+      this.queryTable();
     },
     queryTable() {
       let params = {
         searchName: this.searchName,
         sort: this.sort,
-        sortOrder: this.sortOrder,
-      }
-      this.loading = true
+        sortOrder: this.sortOrder
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getBoundaryDataList(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            this.boundaryManageList = response.data
-            this.pager.total = response.data.length
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getBoundaryDataList(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          this.boundaryManageList = response.data;
+          this.pager.total = response.data.length;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 删除具体的数据
     deleteBoundaryManage(row) {
       this.$confirm('确定要删除这条数据？', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.deleteBoundaryById(row)
-        })
-        .catch(() => {
-          this.loading = false
-          this.$message({
-            type: 'info',
-            message: '已取消删除',
-          })
-        })
+        type: 'error'
+      }).
+      then(() => {
+        this.deleteBoundaryById(row);
+      }).
+      catch(() => {
+        this.loading = false;
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
     },
     deleteBoundaryById(row) {
-      this.loading = true
-      let id = row.id
+      this.loading = true;
+      let id = row.id;
       if (id === '' || id === undefined || id === null) {
-        this.sendMessage('该条记录的id值为空，请先刷新数据再删除', 'warning')
-        this.loading = false
-        return
+        this.sendMessage('该条记录的id值为空，请先刷新数据再删除', 'warning');
+        this.loading = false;
+        return;
       }
       let params = {
-        id: id,
-      }
+        id: id
+      };
       return new Promise((resolve, reject) => {
-        deleteBoundaryById(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            this.sendMessage(response.message, 'success')
-            this.queryTable()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        deleteBoundaryById(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          this.sendMessage(response.message, 'success');
+          this.queryTable();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 编辑
     editBoundaryManage(row) {
-      this.dialogTitle = '编辑网络边界信息'
-      this.operationType = 'edit'
-      this.boundaryManageDialogVisible = true
+      this.dialogTitle = '编辑网络边界信息';
+      this.operationType = 'edit';
+      this.boundaryManageDialogVisible = true;
       // this.boundaryManageForm =  this.$deepcopy(row);
       this.$nextTick(() => {
-        this.boundaryManageForm = this.$deepcopy(row)
-      })
+        this.boundaryManageForm = this.$deepcopy(row);
+      });
     },
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sort = column
-      this.sortOrder = order
-      this.queryTable()
+      let column = data.prop;
+      let order = data.order;
+      this.sort = column;
+      this.sortOrder = order;
+      this.queryTable();
     },
     // 搜索提示框
     boundaryNameSuggestions(queryString, cb) {
       let params = {
-        searchName: queryString,
-      }
+        searchName: queryString
+      };
       return new Promise(() => {
         getSearchNameSuggest(params).then((response) => {
-          let resultArray = []
+          let resultArray = [];
           response.data.forEach((element) => {
-            var resultObj = {}
-            resultObj.value = element
-            resultArray.push(resultObj)
-          })
-          cb(resultArray)
-        })
-      })
+            var resultObj = {};
+            resultObj.value = element;
+            resultArray.push(resultObj);
+          });
+          cb(resultArray);
+        });
+      });
     },
     // 新增关闭的按钮
     closeBoundarytDialog(formName) {
-      this.boundaryManageDialogVisible = false
+      this.boundaryManageDialogVisible = false;
       // this.$refs.dialogDiv.scrollTop = 0;
       // 'boundaryManageForm'
-      this.$refs[formName].resetFields()
-      this.boundaryManageForm.id = ''
+      this.$refs[formName].resetFields();
+      this.boundaryManageForm.id = '';
     },
     // 新增数据的按钮
     addBoundaryManage() {
-      this.dialogTitle = '新增网络边界信息'
-      this.operationType = 'add'
-      this.boundaryManageDialogVisible = true
+      this.dialogTitle = '新增网络边界信息';
+      this.operationType = 'add';
+      this.boundaryManageDialogVisible = true;
     },
     // 上传成功 重新查询一次数据
     fileUploadSuccess(respones) {
-      this.loading = true
-      let status = respones.status
+      this.loading = true;
+      let status = respones.status;
       if (status === 1) {
-        let param = respones.data
+        let param = respones.data;
         if (param.length > 0) {
           // this.sendMessage("文件导入成功，有"+ param.length+ "条数据导入失败","warning");
           return new Promise((resolve, reject) => {
             //需去设置方法的第四个参数为"arraybuffer"
-            exportBoundarySystemError(param)
-              .then((response) => {
-                resolve(response)
-                const blob = new Blob([response], {
-                  type: 'application/binary;charset=utf-8',
-                })
-                let fileName = '网络边界导入报错信息文件.xls'
-                const elink = document.createElement('a')
-                elink.download = fileName
-                elink.style.display = 'none'
-                elink.href = URL.createObjectURL(blob)
-                document.body.appendChild(elink)
-                elink.click()
-                URL.revokeObjectURL(elink.href)
-                document.body.removeChild(elink)
-                this.loading = false
-              })
-              .catch((error) => {
-                reject(error)
-                this.loading = false
-              })
-          })
+            exportBoundarySystemError(param).
+            then((response) => {
+              resolve(response);
+              const blob = new Blob([response], {
+                type: 'application/binary;charset=utf-8'
+              });
+              let fileName = '网络边界导入报错信息文件.xls';
+              const elink = document.createElement('a');
+              elink.download = fileName;
+              elink.style.display = 'none';
+              elink.href = URL.createObjectURL(blob);
+              document.body.appendChild(elink);
+              elink.click();
+              URL.revokeObjectURL(elink.href);
+              document.body.removeChild(elink);
+              this.loading = false;
+            }).
+            catch((error) => {
+              reject(error);
+              this.loading = false;
+            });
+          });
         } else {
-          this.loading = false
+          this.loading = false;
         }
       } else {
-        this.sendMessage(respones.message, 'error')
-        this.loading = false
+        this.sendMessage(respones.message, 'error');
+        this.loading = false;
       }
-      this.queryTable()
+      this.queryTable();
     },
     exportTemplateFile() {
       return new Promise((resolve, reject) => {
-        exportTemplateFile()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '网络边界模板文件.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        exportTemplateFile().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '网络边界模板文件.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 导出数据
     exportHandle() {
-      let params = this.boundaryManageList
+      let params = this.boundaryManageList;
       return new Promise((resolve, reject) => {
-        exportBoundaryManage(params)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '网络边界信息管理.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
-    },
-  },
-}
-</script>
+        exportBoundaryManage(params).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '网络边界信息管理.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

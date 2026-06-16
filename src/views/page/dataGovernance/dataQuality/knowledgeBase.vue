@@ -141,24 +141,24 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
+import { getImageUrl } from '@/utils/images';
+import isEqual from 'lodash/isEqual';
+
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   knowledgeGetList,
   createKnowledge,
   knowledgeRefresh,
-  knowledgeDelete,
-} from '@/api/dataQuality/qualityManage'
-import { setTimeout } from 'timers'
+  knowledgeDelete } from
+'@/api/dataQuality/qualityManage';
+import { setTimeout } from 'timers';
 export default {
   name: 'knowledgeBase',
-  components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
-  },
+
+
+
+
   data() {
     return {
       loading: false,
@@ -169,63 +169,63 @@ export default {
       uploadAction: BaseUrl.knowledgeImportFile,
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       page: {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   created() {
-    this.getTableData()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.getTableData();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.clearSearchHandle()
-      this.page.currentpage = 1
-      this.page.pagesize = 20
-      this.getTableData()
+      this.clearSearchHandle();
+      this.page.currentpage = 1;
+      this.page.pagesize = 20;
+      this.getTableData();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据质量'] || []
+      return this.$store.state.permission.operateAuth['数据质量'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   methods: {
     getImageUrl,
     searchHandle(val) {
-      this.currentInputVal = val
-      this.page.currentpage = 1
-      this.getTableData()
+      this.currentInputVal = val;
+      this.page.currentpage = 1;
+      this.getTableData();
     },
     clearSearchHandle() {
-      this.currentInputVal = ''
-      this.$refs.simpleSearch.clearInputVal()
+      this.currentInputVal = '';
+      this.$refs.simpleSearch.clearInputVal();
     },
     getTableData() {
       let params = {
@@ -234,176 +234,175 @@ export default {
         searchVal: this.currentInputVal,
         sortName: 'update_time',
         sortOrder: this.sortTableDict.order ? this.sortTableDict.order : 'desc',
-        ids: '',
-      }
-      this.loading = true
+        ids: ''
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        knowledgeGetList(params)
-          .then((response) => {
-            this.tableData = [...response.data.list]
-            this.page.total = response.data.total
+        knowledgeGetList(params).
+        then((response) => {
+          this.tableData = [...response.data.list];
+          this.page.total = response.data.total;
 
-            this.loading = false
-            this.loadingText = ''
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            this.loadingText = ''
-            reject(error)
-          })
-      })
+          this.loading = false;
+          this.loadingText = '';
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          this.loadingText = '';
+          reject(error);
+        });
+      });
     },
     // 排序
     sortChange(data) {
-      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc'
+      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc';
       // 重新获取列表
-      this.getTableData()
+      this.getTableData();
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getTableData()
+      this.page.currentpage = val;
+      this.getTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getTableData()
+      this.page.pagesize = val;
+      this.getTableData();
     },
     handleRefresh() {
-      this.loading = true
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        knowledgeRefresh()
-          .then((response) => {
-            this.loading = false
-            this.getTableData()
+        knowledgeRefresh().
+        then((response) => {
+          this.loading = false;
+          this.getTableData();
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     handleAdd(row) {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.loading = true
-      this.loadingText = '正在生成数据质量知识库'
-      let formData = new FormData()
-      formData.append('knowledgeId', row.knowledgeId)
+      this.loading = true;
+      this.loadingText = '正在生成数据质量知识库';
+      let formData = new FormData();
+      formData.append('knowledgeId', row.knowledgeId);
       return new Promise((resolve, reject) => {
-        createKnowledge(formData)
-          .then((response) => {
-            setTimeout(() => {
-              this.loading = false
-              this.loadingText = ''
-              this.getTableData()
-            }, 500)
+        createKnowledge(formData).
+        then((response) => {
+          setTimeout(() => {
+            this.loading = false;
+            this.loadingText = '';
+            this.getTableData();
+          }, 500);
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            this.loadingText = ''
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          this.loadingText = '';
+          reject(error);
+        });
+      });
     },
     handleEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
       this.$router.push({
         name: 'knowledgeBaseConfig',
         query: {
-          knowledgeId: row.knowledgeId,
-        },
-      })
+          knowledgeId: row.knowledgeId
+        }
+      });
     },
 
     fileUploadSuccess(response) {
-      this.getTableData()
+      this.getTableData();
     },
     handleExport() {
-      var ids = this.multipleSelection.map((item) => item.knowledgeId).join(',')
+      var ids = this.multipleSelection.map((item) => item.knowledgeId).join(',');
       window.location.href =
-        BaseUrl.knowledgeExport +
-        '?searchValue=' +
-        this.currentInputVal +
-        '&ids=' +
-        ids
+      BaseUrl.knowledgeExport +
+      '?searchValue=' +
+      this.currentInputVal +
+      '&ids=' +
+      ids;
     },
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.knowledgeId).join(',')
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.knowledgeId).join(',');
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        knowledgeDelete(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('删除成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        knowledgeDelete(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('删除成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     handleDeleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.loading = true
-          let formData = new FormData()
-          formData.append('ids', row.knowledgeId)
-          return new Promise((resolve, reject) => {
-            knowledgeDelete(formData)
-              .then((response) => {
-                this.loading = false
-                this.$message.success('删除成功')
-                this.getTableData()
+        type: 'error'
+      }).
+      then(() => {
+        this.loading = true;
+        let formData = new FormData();
+        formData.append('ids', row.knowledgeId);
+        return new Promise((resolve, reject) => {
+          knowledgeDelete(formData).
+          then((response) => {
+            this.loading = false;
+            this.$message.success('删除成功');
+            this.getTableData();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                this.loading = false
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
-    },
-  },
-}
-</script>
+            resolve(response);
+          }).
+          catch((error) => {
+            this.loading = false;
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

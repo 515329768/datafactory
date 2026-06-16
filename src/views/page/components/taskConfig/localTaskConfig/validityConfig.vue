@@ -338,15 +338,15 @@
 </template>
 
 <script>
-import { regularNameList } from '@/api/config'
+import { regularNameList } from '@/api/config';
 import {
   regularInfoList,
   regularNameByFieldInfo,
   getRegularInfoByName,
-  getCodeValueList,
-} from '@/api/rule'
-import simpleToolTip from '@/components/df-commons/df-tooltip'
-import SimpleSearch from '@/components/df-commons/df-search'
+  getCodeValueList } from
+'@/api/rule';
+
+
 export default {
   name: 'validityConfig',
   props: {
@@ -354,11 +354,11 @@ export default {
       type: Object,
       default: () => {
         return {
-          fieldList: [],
-        }
+          fieldList: []
+        };
       },
-      required: true,
-    },
+      required: true
+    }
   },
   data() {
     return {
@@ -391,14 +391,14 @@ export default {
         pageSize: 30,
         pageSizes: [30, 50, 100],
         totalCount: 0,
-        layout: 'total, sizes, prev, pager, next, jumper',
+        layout: 'total, sizes, prev, pager, next, jumper'
       },
       pageAvai: {
         currentPage: 1,
         pageSize: 30,
         pageSizes: [30, 50, 100],
         totalCount: 0,
-        layout: 'total, sizes, prev, pager, next, jumper',
+        layout: 'total, sizes, prev, pager, next, jumper'
       },
       loadingRule: false,
       loadingsel: false,
@@ -411,290 +411,290 @@ export default {
       multSelAllAvai: [], //所有选中的数据包含跨页数据
       checked: false,
       fieldListtableData: [], //前端分页完后的数据
-      fieldFilterList: [],
-    }
+      fieldFilterList: []
+    };
   },
-  components: {
-    'simple-tooltip': simpleToolTip,
-    SimpleSearch,
-  },
+
+
+
+
   mounted() {},
   watch: {},
   computed: {
     overflowHandle: function () {
-      return window.innerHeight - 540 + 'px'
+      return window.innerHeight - 540 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 540 + 'px'
-    },
+      return window.innerHeight - 540 + 'px';
+    }
   },
   methods: {
     fieldsSuggestion(queryString, cb) {
-      let resultList = []
+      let resultList = [];
       if (queryString == '' || this.fieldList.length == 0) {
-        cb(resultList)
+        cb(resultList);
       }
       this.fieldList.forEach((item, i) => {
         if (
-          item.fieldNameEn.toUpperCase().indexOf(queryString.toUpperCase()) !=
-            -1 ||
-          item.fieldNameZh.indexOf(queryString) != -1
-        ) {
+        item.fieldNameEn.toUpperCase().indexOf(queryString.toUpperCase()) !=
+        -1 ||
+        item.fieldNameZh.indexOf(queryString) != -1)
+        {
           var temp = {
             key: item.fieldNameEn,
-            value: item.fieldNameZh,
-          }
-          resultList.push(temp)
+            value: item.fieldNameZh
+          };
+          resultList.push(temp);
         }
-      })
-      cb(resultList)
+      });
+      cb(resultList);
     },
     fieldSearch(val) {
       if (!val) {
-        this.rePagination(this.fieldList)
+        this.rePagination(this.fieldList);
       } else {
         this.fieldFilterList = this.fieldList.filter((item, i) => {
           if (val != null && val != '') {
-            return item.fieldNameZh == val
+            return item.fieldNameZh == val;
           }
-          return true
-        })
+          return true;
+        });
         if (this.fieldFilterList.length < 1) {
           this.fieldFilterList = this.fieldList.filter((item, i) => {
             if (val != null && val != '') {
-              return item.fieldNameEn == val
+              return item.fieldNameEn == val;
             }
-            return true
-          })
+            return true;
+          });
         }
         if (this.fieldFilterList.length < 1) {
           this.fieldFilterList = this.fieldList.filter((item, i) => {
             if (val != null && val != '') {
-              return item.fieldId == val
+              return item.fieldId == val;
             }
-            return true
-          })
+            return true;
+          });
         }
-        this.rePagination(this.fieldFilterList)
+        this.rePagination(this.fieldFilterList);
       }
-      console.log(this.fieldFilterList)
+      console.log(this.fieldFilterList);
     },
     rePagination(array) {
-      this.pageAvai.currentPage = 1
+      this.pageAvai.currentPage = 1;
       this.fieldListtableData = array.slice(
         (this.pageAvai.currentPage - 1) * this.pageAvai.pageSize,
         this.pageAvai.currentPage * this.pageAvai.pageSize
-      )
-      this.pageAvai.totalCount = array.length
+      );
+      this.pageAvai.totalCount = array.length;
     },
     codeValueClear() {
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
     codeValueSuggestion(query) {
-      this.loadingCodeValue = true
+      this.loadingCodeValue = true;
       let params = {
           sameId: '',
-          searchValue: query,
+          searchValue: query
         },
-        _this = this
+        _this = this;
 
       return new Promise((resolve, reject) => {
-        getCodeValueList(params)
-          .then((response) => {
-            _this.codeValueList = response.data
-            _this.loadingCodeValue = false
-          })
-          .catch((error) => {
-            _this.loadingCodeValue = false
-            reject(error)
-          })
-      })
+        getCodeValueList(params).
+        then((response) => {
+          _this.codeValueList = response.data;
+          _this.loadingCodeValue = false;
+        }).
+        catch((error) => {
+          _this.loadingCodeValue = false;
+          reject(error);
+        });
+      });
     },
     backFill(primaryKeyItem, dataAvailable) {
-      this.fieldList = dataAvailable
-      this.pageAvai.currentPage = 1
+      this.fieldList = dataAvailable;
+      this.pageAvai.currentPage = 1;
       this.fieldListtableData = this.fieldList.slice(
         (this.pageAvai.currentPage - 1) * this.pageAvai.pageSize,
         this.pageAvai.currentPage * this.pageAvai.pageSize
-      )
-      this.pageAvai.totalCount = this.fieldList.length
+      );
+      this.pageAvai.totalCount = this.fieldList.length;
     },
     getParam(form) {
-      form.fieldInfo = this.fieldList
+      form.fieldInfo = this.fieldList;
     },
     clear() {
       //清空各个内容
       // this.primaryKey="";
-      this.fieldList = []
-      this.fieldListtableData = []
-      this.attributeCompletionSelectAll = false
-      this.fieldUniquenessSelectAll = false
+      this.fieldList = [];
+      this.fieldListtableData = [];
+      this.attributeCompletionSelectAll = false;
+      this.fieldUniquenessSelectAll = false;
     },
     selectAllCompletion() {
       this.fieldList.forEach((e) => {
-        e.attributeCompletion = this.attributeCompletionSelectAll
-      })
-      this.$forceUpdate()
+        e.attributeCompletion = this.attributeCompletionSelectAll;
+      });
+      this.$forceUpdate();
     },
     selectAllFieldUniqueness() {
       this.fieldList.forEach((e) => {
-        e.fieldUniqueness = this.fieldUniquenessSelectAll
-      })
-      this.$forceUpdate()
+        e.fieldUniqueness = this.fieldUniquenessSelectAll;
+      });
+      this.$forceUpdate();
     },
     forceUpdate(tableInfo, primaryKey) {
       //当主页面的数据发生变化时，需要进行页面的刷新
-      this.tableInfo = tableInfo
-      this.fieldList = tableInfo.fieldList
-      this.pageAvai.currentPage = 1
+      this.tableInfo = tableInfo;
+      this.fieldList = tableInfo.fieldList;
+      this.pageAvai.currentPage = 1;
       this.fieldListtableData = this.fieldList.slice(
         (this.pageAvai.currentPage - 1) * this.pageAvai.pageSize,
         this.pageAvai.currentPage * this.pageAvai.pageSize
-      )
-      this.pageAvai.totalCount = this.fieldList.length
-      this.$forceUpdate()
+      );
+      this.pageAvai.totalCount = this.fieldList.length;
+      this.$forceUpdate();
     },
     selectAttributeCompletion(row, column, cell, event) {
       if (event.target.tagName === 'INPUT') {
-        return
+        return;
       }
-      let element
+      let element;
       this.fieldList.forEach((e) => {
         if (e == row) {
-          element = e
+          element = e;
         }
-      })
+      });
       if (column.property == 'fieldUniqueness') {
         //数据唯一性
-        element.fieldUniqueness = element.fieldUniqueness
-          ? !element.fieldUniqueness
-          : true
+        element.fieldUniqueness = element.fieldUniqueness ?
+        !element.fieldUniqueness :
+        true;
       }
       if (column.property == 'attributeCompletion') {
         //属性完整性
-        element.attributeCompletion = element.attributeCompletion
-          ? !element.attributeCompletion
-          : true
+        element.attributeCompletion = element.attributeCompletion ?
+        !element.attributeCompletion :
+        true;
       }
       if (column.property == 'primaryKey') {
         //主键唯一性
         //true->false
         if (element.primaryKey) {
-          element.primaryKey = false
+          element.primaryKey = false;
         } else {
           //false->true
           this.fieldList.forEach((e) => {
             if (e != row) {
-              e.primaryKey = false
+              e.primaryKey = false;
             }
-          })
-          element.primaryKey = true
+          });
+          element.primaryKey = true;
         }
       }
-      this.fieldList[element.seq - 1] = element
-      this.$forceUpdate()
+      this.fieldList[element.seq - 1] = element;
+      this.$forceUpdate();
     },
     pagingFieldList(rawFieldList) {
       //将分页后的内容展示
       // this.tableDataAvai=rawFieldList;
-      let index = 1
+      let index = 1;
       rawFieldList.forEach((v) => {
-        v.seq = index++
-      })
-      this.tableDataTempAvai = rawFieldList
-      this.getAvailableData()
+        v.seq = index++;
+      });
+      this.tableDataTempAvai = rawFieldList;
+      this.getAvailableData();
     },
     /*有效性 规则名*/
     handleRegex(query, row) {
-      this.loadingRule = true
+      this.loadingRule = true;
       let params = {
           currentValue: query,
           fieldNameEN: row.fieldNameEN,
-          fieldID: '',
+          fieldID: ''
         },
-        _this = this
+        _this = this;
       return new Promise((resolve, reject) => {
-        regularNameByFieldInfo(params)
-          .then((response) => {
-            _this.regexList = response.data
-            _this.loadingRule = false
-          })
-          .catch((error) => {
-            _this.loadingRule = false
-            reject(error)
-          })
-      })
+        regularNameByFieldInfo(params).
+        then((response) => {
+          _this.regexList = response.data;
+          _this.loadingRule = false;
+        }).
+        catch((error) => {
+          _this.loadingRule = false;
+          reject(error);
+        });
+      });
     },
 
     /*或得有效性table list*/
     getAvailableData() {
-      let _this = this
+      let _this = this;
       if (_this.tableDataTempAvai.length <= 0) {
-        _this.tableDataAvai = []
-        return
+        _this.tableDataAvai = [];
+        return;
       }
-      _this.pageAvai.totalCount = _this.tableDataTempAvai.length
+      _this.pageAvai.totalCount = _this.tableDataTempAvai.length;
 
       _this.tableDataAvai = _this.tableDataTempAvai.slice(
         (_this.pageAvai.currentPage - 1) * _this.pageAvai.pageSize,
         _this.pageAvai.currentPage * _this.pageAvai.pageSize
-      )
+      );
       setTimeout(() => {
-        _this.setSelectRow('Avai')
-      }, 20)
+        _this.setSelectRow('Avai');
+      }, 20);
     },
 
     /*完整性分页*/
     handleCurrentChangeComp(val) {
-      this.pageComp.currentPage = val
-      this.getAllRelatedCompletionByIDs()
+      this.pageComp.currentPage = val;
+      this.getAllRelatedCompletionByIDs();
     },
     handleSizeChangeComp(val) {
-      this.pageComp.pageSize = val
-      this.getAllRelatedCompletionByIDs()
+      this.pageComp.pageSize = val;
+      this.getAllRelatedCompletionByIDs();
     },
     /*有效性性分页*/
     handleSizeChangeAvai(val) {
-      this.pageAvai.pageSize = val
+      this.pageAvai.pageSize = val;
       //this.getAvailableData()
       this.fieldListtableData = this.fieldList.slice(
         (this.pageAvai.currentPage - 1) * this.pageAvai.pageSize,
         this.pageAvai.currentPage * this.pageAvai.pageSize
-      )
+      );
     },
     handleCurrentChangeAvai(val) {
-      this.pageAvai.currentPage = val
+      this.pageAvai.currentPage = val;
       this.fieldListtableData = this.fieldList.slice(
         (this.pageAvai.currentPage - 1) * this.pageAvai.pageSize,
         this.pageAvai.currentPage * this.pageAvai.pageSize
-      )
+      );
       //this.getAvailableData()
     },
 
     /*已选 完整性table的数据*/
     handleSelectionChange(val) {
-      this.multSelComp = val
-      this.changePageCoreRecordData('Comp')
+      this.multSelComp = val;
+      this.changePageCoreRecordData('Comp');
     },
 
     /*有效性list 检测规则名*/
     ruleName(row) {
       if (row.regularName != '') {
-        this.getRegularInfoList(row)
+        this.getRegularInfoList(row);
       } else {
-        row.formatValidity = ''
-        row.formatValidityMemo = ''
-        row.logicValidity = ''
-        row.logicValidityMemo = ''
-        row.rangeValidity = ''
-        row.rangeValidityMemo = ''
-        row.codeValueTable = ''
-        row.ruleConfigId = ''
-        row.fieldID = ''
+        row.formatValidity = '';
+        row.formatValidityMemo = '';
+        row.logicValidity = '';
+        row.logicValidityMemo = '';
+        row.rangeValidity = '';
+        row.rangeValidityMemo = '';
+        row.codeValueTable = '';
+        row.ruleConfigId = '';
+        row.fieldID = '';
       }
     },
     getRegularInfoList(row) {
-      let _this = this
+      let _this = this;
 
       //let param = {
       //  value: row.regularName ? row.regularName :"",
@@ -702,30 +702,29 @@ export default {
       return new Promise((resolve, reject) => {
         getRegularInfoByName({ regularName: row.regularName }).then(
           (response) => {
-            row.codeValueTable = response.data.codeValueTable
-            row.formatValidity = response.data.formatValidity
-            row.formatValidityMemo = response.data.formatValidityMemo
-            row.logicValidity = response.data.logicValidity
-            row.logicValidityMemo = response.data.logicValidityMemo
-            row.rangeValidity = response.data.rangeValidity
-            row.rangeValidityMemo = response.data.rangeValidityMemo
-            row.ruleConfigId = response.data.ruleConfigId
-            _this.fieldList[row.seq - 1] = row
+            row.codeValueTable = response.data.codeValueTable;
+            row.formatValidity = response.data.formatValidity;
+            row.formatValidityMemo = response.data.formatValidityMemo;
+            row.logicValidity = response.data.logicValidity;
+            row.logicValidityMemo = response.data.logicValidityMemo;
+            row.rangeValidity = response.data.rangeValidity;
+            row.rangeValidityMemo = response.data.rangeValidityMemo;
+            row.ruleConfigId = response.data.ruleConfigId;
+            _this.fieldList[row.seq - 1] = row;
           }
-        )
-      })
+        );
+      });
     },
     SJXTitleClass({ row, column, rowIndex, columnIndex }) {
       //数据项检测表头样式
-      return 'SJXTitleClass'
+      return 'SJXTitleClass';
     },
     SJXCellClass({ row, column, rowIndex, columnIndex }) {
       //数据项检测--单元格样式
-      return 'SJXCellClass'
-    },
-  },
-}
-</script>
+      return 'SJXCellClass';
+    }
+  }
+};</script>
 
 <style lang="scss">
 .note-size {

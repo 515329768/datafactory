@@ -293,33 +293,33 @@
 import {
   View as ElIconView,
   Edit as ElIconEdit,
-  Delete as ElIconDelete,
-} from '@element-plus/icons'
+  Delete as ElIconDelete } from
+'@element-plus/icons';
 // import NavSearch from "../components/searchMenuDataquality/index";
-import NavSearch from '../components/searchMenuDataquality/treeData'
-import InceptTree from '../components/searchMenuDataquality/inceptTree'
-import SearchInput from '@/components/df-search-dqc'
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import BaseUrl from '@/utils/baseUrl'
+import NavSearch from '../components/searchMenuDataquality/treeData';
+import InceptTree from '../components/searchMenuDataquality/inceptTree';
+import SearchInput from '@/components/df-search-dqc';
+
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   dataResourceList,
   taskInfoList,
   startOrStopTask,
   deleteTask,
   taskInfoListByReularID,
-  getTaskStatus,
-} from '@/api/task'
+  getTaskStatus } from
+'@/api/task';
 export default {
   components: {
     NavSearch,
     InceptTree,
     SearchInput,
-    'simple-button': SimpleButton,
-    'simple-search': SimpleSearch,
+
+
     ElIconView,
     ElIconEdit,
-    ElIconDelete,
+    ElIconDelete
   },
   name: 'reportTaskManagePage',
   data() {
@@ -328,7 +328,7 @@ export default {
       userName: '',
       sortTableDict: {
         column: 'taskCreateTime',
-        order: 'desc',
+        order: 'desc'
       },
       intervalID: '',
       regularName: '',
@@ -354,18 +354,18 @@ export default {
         taskStatusFilters: '', //任务状态的过滤条件
         taskTypeFilters: '', //数据来源的过滤条件
         dbTypeFilters: '', //数据库类型的过滤条件
-        reportResults: '', //报告结果的过滤条件
+        reportResults: '' //报告结果的过滤条件
       },
-      dataCommonConfigId: '',
-    }
+      dataCommonConfigId: ''
+    };
   },
   beforeDestroy() {
-    window.clearInterval(this.intervalID) //跳转前将任务的定时调度关闭掉
-    this.intervalID = null
+    window.clearInterval(this.intervalID); //跳转前将任务的定时调度关闭掉
+    this.intervalID = null;
   },
   mounted() {
-    this.userId = sessionStorage.getItem('userId')
-    let _this = this
+    this.userId = sessionStorage.getItem('userId');
+    let _this = this;
 
     this.intervalID = window.setInterval(() => {
       _this.getTaskStatus(
@@ -376,92 +376,92 @@ export default {
         _this.filterCondition.taskTypeFilters,
         _this.filterCondition.dbTypeFilters,
         _this.regularName
-      )
-    }, 60000) //1分钟调一次
+      );
+    }, 60000); //1分钟调一次
     // sessionStorage.getItem('editTask')
     // sessionStorage.removeItem('editTaskID')
     // sessionStorage.clear()
     // sessionStorage.setItem('linkTaskId',row.regularName)
 
     if (sessionStorage.getItem('ruleConfigID')) {
-      this.regularName = sessionStorage.getItem('ruleConfigID')
-      sessionStorage.removeItem('ruleConfigID')
+      this.regularName = sessionStorage.getItem('ruleConfigID');
+      sessionStorage.removeItem('ruleConfigID');
     } else {
-      this.regularName = ''
+      this.regularName = '';
     }
     if (sessionStorage.getItem('dataCommonConfigId')) {
-      this.dataCommonConfigId = sessionStorage.getItem('dataCommonConfigId')
+      this.dataCommonConfigId = sessionStorage.getItem('dataCommonConfigId');
     } else {
-      this.dataCommonConfigId = ''
+      this.dataCommonConfigId = '';
     }
     if (sessionStorage.getItem('taskName')) {
-      this.currentInputValue = sessionStorage.getItem('taskName')
-      sessionStorage.removeItem('taskName')
+      this.currentInputValue = sessionStorage.getItem('taskName');
+      sessionStorage.removeItem('taskName');
     } else {
-      this.currentInputValue = ''
+      this.currentInputValue = '';
     }
     if (this.$route.query.jumpType == 'tableResource') {
       //表资产那边跳转过来的
-      _this.currentInputValue = this.$route.query.tableId
-        ? this.$route.query.tableId
-        : this.$route.query.tableNameEn
+      _this.currentInputValue = this.$route.query.tableId ?
+      this.$route.query.tableId :
+      this.$route.query.tableNameEn;
     }
 
-    this.filterCondition.taskStatusFilters = this.$route.query.taskStatus
+    this.filterCondition.taskStatusFilters = this.$route.query.taskStatus;
 
     this.getTaskInfoList_new(
       1,
       20,
       _this.currentInputValue,
-      this.filterCondition.taskStatusFilters
-        ? this.filterCondition.taskStatusFilters
-        : '',
+      this.filterCondition.taskStatusFilters ?
+      this.filterCondition.taskStatusFilters :
+      '',
       '',
       '',
       this.regularName,
       this.dataCommonConfigId
-    )
+    );
   },
   methods: {
     initPageBaseInfo() {
       if (
-        sessionStorage.getItem('userName') == undefined ||
-        sessionStorage.getItem('userName') == null
-      ) {
-        this.userName = ''
+      sessionStorage.getItem('userName') == undefined ||
+      sessionStorage.getItem('userName') == null)
+      {
+        this.userName = '';
       } else {
-        this.userName = sessionStorage.getItem('userName')
+        this.userName = sessionStorage.getItem('userName');
       }
-      console.log('userName:' + this.userName)
+      console.log('userName:' + this.userName);
       if (
-        sessionStorage.getItem('userId') == undefined ||
-        sessionStorage.getItem('userId') == null
-      ) {
-        this.userId = ''
+      sessionStorage.getItem('userId') == undefined ||
+      sessionStorage.getItem('userId') == null)
+      {
+        this.userId = '';
       } else {
-        this.userId = sessionStorage.getItem('userId')
+        this.userId = sessionStorage.getItem('userId');
       }
-      console.log('userId:' + this.userId)
+      console.log('userId:' + this.userId);
     },
     sortChangeTable(data) {
       //点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sortTableDict.column = column
+      let column = data.prop;
+      let order = data.order;
+      this.sortTableDict.column = column;
       if (this.sortTableDict.column == 'taskCreateTimeStr') {
-        this.sortTableDict.column = 'taskCreateTime'
+        this.sortTableDict.column = 'taskCreateTime';
       }
       if (this.sortTableDict.column == 'reportCreateTimeStr') {
-        this.sortTableDict.column = 'reportCreateTime'
+        this.sortTableDict.column = 'reportCreateTime';
       }
       if (order === 'ascending') {
-        this.sortTableDict.order = 'asc'
+        this.sortTableDict.order = 'asc';
       } else if (order === 'descending') {
-        this.sortTableDict.order = 'desc'
+        this.sortTableDict.order = 'desc';
       } else {
         //初始化
-        this.sortTableDict.column = 'reportCreateTime'
-        this.sortTableDict.order = 'desc'
+        this.sortTableDict.column = 'reportCreateTime';
+        this.sortTableDict.order = 'desc';
       }
       this.getTaskInfoList_new(
         1,
@@ -472,89 +472,89 @@ export default {
         this.filterCondition.dbTypeFilters,
         '',
         this.dataCommonConfigId
-      )
+      );
     },
     handleOneRowDelete(row) {
       this.$confirm('是否删除当前选中的记录?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
+        type: 'warning'
       }).then(() => {
         let params = {
             startTaskList: [
-              {
-                taskID: row.taskID,
-                type: row.taskType,
-                taskName: row.dataName,
-                sourceID: row.sourceID,
-              },
-            ],
-            userId: this.userId,
+            {
+              taskID: row.taskID,
+              type: row.taskType,
+              taskName: row.dataName,
+              sourceID: row.sourceID
+            }],
+
+            userId: this.userId
           },
-          _this = this
-        _this.loading = true
-        deleteTask(params)
-          .then((response) => {
-            _this.loading = false
-            _this.$message.success(response.message)
-            _this.getTaskInfoList_new(
-              this.currentPage,
-              this.pageSize,
-              this.currentInputValue,
-              this.filterCondition.taskStatusFilters,
-              this.filterCondition.taskTypeFilters,
-              this.filterCondition.dbTypeFilters,
-              this.regularName,
-              this.dataCommonConfigId
-            )
-          })
-          .catch(() => {
-            _this.loading = false
-          })
-      })
+          _this = this;
+        _this.loading = true;
+        deleteTask(params).
+        then((response) => {
+          _this.loading = false;
+          _this.$message.success(response.message);
+          _this.getTaskInfoList_new(
+            this.currentPage,
+            this.pageSize,
+            this.currentInputValue,
+            this.filterCondition.taskStatusFilters,
+            this.filterCondition.taskTypeFilters,
+            this.filterCondition.dbTypeFilters,
+            this.regularName,
+            this.dataCommonConfigId
+          );
+        }).
+        catch(() => {
+          _this.loading = false;
+        });
+      });
     },
     filterTaskTypeChange(filters) {
       if (this.transformArrayToStr(filters.taskStatus)) {
         this.filterCondition.taskStatusFilters = this.transformArrayToStr(
           filters.taskStatus
-        )
+        );
       }
       if (this.transformArrayToStr(filters.taskType)) {
         this.filterCondition.taskTypeFilters = this.transformArrayToStr(
           filters.taskType
-        )
+        );
       }
       if (this.transformArrayToStr(filters.dataSourceType)) {
         this.filterCondition.dbTypeFilters = this.transformArrayToStr(
           filters.dataSourceType
-        )
+        );
       }
       if (this.transformArrayToStr(filters.reportResult)) {
         this.filterCondition.reportResults = this.transformArrayToStr(
           filters.reportResult
-        )
+        );
       }
       if (filters.taskType != undefined && filters.taskType.length == 0) {
         //数据来源的重置
-        this.filterCondition.taskTypeFilters = ''
+        this.filterCondition.taskTypeFilters = '';
       }
       if (filters.taskStatus != undefined && filters.taskStatus.length == 0) {
         //任务状态的重置
-        this.filterCondition.taskStatusFilters = ''
+        this.filterCondition.taskStatusFilters = '';
       }
       if (
-        filters.dataSourceType != undefined &&
-        filters.dataSourceType.length == 0
-      ) {
+      filters.dataSourceType != undefined &&
+      filters.dataSourceType.length == 0)
+      {
         //存储位置的重置
-        this.filterCondition.dbTypeFilters = ''
+        this.filterCondition.dbTypeFilters = '';
       }
       if (
-        filters.reportResult != undefined &&
-        filters.reportResult.length == 0
-      ) {
+      filters.reportResult != undefined &&
+      filters.reportResult.length == 0)
+      {
         //报告结果的重置
-        this.filterCondition.reportResults = ''
+        this.filterCondition.reportResults = '';
       }
       this.getTaskInfoList_new(
         1,
@@ -565,28 +565,28 @@ export default {
         this.filterCondition.dbTypeFilters,
         '',
         this.dataCommonConfigId
-      )
+      );
     },
     transformArrayToStr(array) {
       //将数据转换成字符串，中间用逗号隔开
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     getTaskStatus(
-      currentPage = 1,
-      pageSize = 20,
-      searchCondition = '',
-      taskStatusFilters = '',
-      taskTypeFilters = '',
-      dbTypeFilters = '',
-      regularName = ''
-    ) {
+    currentPage = 1,
+    pageSize = 20,
+    searchCondition = '',
+    taskStatusFilters = '',
+    taskTypeFilters = '',
+    dbTypeFilters = '',
+    regularName = '')
+    {
       let param = {
           currentPage: currentPage ? currentPage : this.currentPage, //当前页
           pageSize: pageSize ? pageSize : this.pageSize, //每页的大小
@@ -595,34 +595,34 @@ export default {
           dbType: dbTypeFilters,
           dataResourceName: searchCondition, //用户输入的需要查找的数据资源名称
           regularName: regularName, //规则名称
-          userId: this.userId,
+          userId: this.userId
         },
-        _this = this
+        _this = this;
       getTaskStatus(param).then((response) => {
         //遍历当前的任务，将任务状态改掉
-        let resultList = response.data.list
+        let resultList = response.data.list;
         _this.taskTableData.forEach((e) => {
           resultList.forEach((e2) => {
             if (e.taskID == e2.taskID) {
-              e.taskStatus = e2.taskStatus //将e中状态修改掉.
-              e.reportCreateTimeStr = e2.reportCreateTimeStr
-              this.taskTableData[e.seq - 1] = e
+              e.taskStatus = e2.taskStatus; //将e中状态修改掉.
+              e.reportCreateTimeStr = e2.reportCreateTimeStr;
+              this.taskTableData[e.seq - 1] = e;
             }
-          })
-        })
-      })
+          });
+        });
+      });
     },
 
     getTaskInfoList_new(
-      currentPage = 1,
-      pageSize = 20,
-      searchCondition = '',
-      taskStatusFilters = '',
-      taskTypeFilters = '',
-      dbTypeFilters = '',
-      regularName = '',
-      dataCommonConfigId = ''
-    ) {
+    currentPage = 1,
+    pageSize = 20,
+    searchCondition = '',
+    taskStatusFilters = '',
+    taskTypeFilters = '',
+    dbTypeFilters = '',
+    regularName = '',
+    dataCommonConfigId = '')
+    {
       let param = {
           currentPage: currentPage ? currentPage : this.currentPage, //当前页
           pageSize: pageSize ? pageSize : this.pageSize, //每页的大小
@@ -636,159 +636,159 @@ export default {
           sortOrder: this.sortTableDict.order,
           reportResult: this.filterCondition.reportResults,
           userId: this.userId,
-          userName: this.userName,
+          userName: this.userName
         },
-        _this = this
-      _this.loading = true
-      console.log('参数是:', param)
+        _this = this;
+      _this.loading = true;
+      console.log('参数是:', param);
       return new Promise((resolve, reject) => {
-        taskInfoList(param)
-          .then((response) => {
-            _this.taskTableData = response.data.list
-            _this.totalCount = response.data.total
+        taskInfoList(param).
+        then((response) => {
+          _this.taskTableData = response.data.list;
+          _this.totalCount = response.data.total;
 
-            _this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            _this.loading = false
-            reject(error)
-          })
-      })
+          _this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          _this.loading = false;
+          reject(error);
+        });
+      });
     },
     dataNameSuggestions(queryString, cb) {
       //queryString查询的字符串，cb：回调函数
       let params = {
         currentValue: queryString,
         type: '',
-        limit: '100',
-      }
+        limit: '100'
+      };
       return new Promise((resolve, reject) => {
         dataResourceList(params).then((response) => {
-          cb(response.data)
-        })
-      })
+          cb(response.data);
+        });
+      });
     },
     changeTab() {
       if (this.activeName === 'organization') {
-        this.$refs.organizationTree.handleTab(this.activeName, '', 'clear')
+        this.$refs.organizationTree.handleTab(this.activeName, '', 'clear');
       } else {
-        this.$refs.originTree.handleTab(this.activeName, '', 'clear')
+        this.$refs.originTree.handleTab(this.activeName, '', 'clear');
       }
     },
     updateTreeTable(data, node, tabType) {
-      this.$refs.searchInp.inputVal = ''
+      this.$refs.searchInp.inputVal = '';
     },
     refreshTreeData() {
-      this.searchValue = ''
-      let linkTaskId = sessionStorage.getItem('linkTaskId')
+      this.searchValue = '';
+      let linkTaskId = sessionStorage.getItem('linkTaskId');
       if (linkTaskId) {
         //如果是规则连接进来的，则需要展示所有有关的任务
-        this.getTaskInfoListByReularID(1, 1000, linkTaskId)
-        sessionStorage.removeItem('linkTaskId')
+        this.getTaskInfoListByReularID(1, 1000, linkTaskId);
+        sessionStorage.removeItem('linkTaskId');
       } else {
-        this.getTaskInfoList(1, 20, '')
+        this.getTaskInfoList(1, 20, '');
       }
     },
     handleOneRowEdit(row) {
       //修改
-      sessionStorage.setItem('editTask', JSON.stringify(row))
+      sessionStorage.setItem('editTask', JSON.stringify(row));
       let params = {
         taskID: row.taskID,
         operateType: 'update',
         reportLink: row.reportLink,
-        dataSourceType: row.dataSourceType,
-      }
-      window.clearInterval(this.intervalID) //跳转前将任务的定时调度关闭掉
+        dataSourceType: row.dataSourceType
+      };
+      window.clearInterval(this.intervalID); //跳转前将任务的定时调度关闭掉
       this.$router.push({
         name: 'realTime',
-        query: params,
-      })
+        query: params
+      });
     },
 
     getTaskInfoListByReularID(currentPage, pageSize, regularID) {
-      let _this = this
+      let _this = this;
       let param = {
         regularID: regularID,
         currentPage: currentPage,
-        pageSize: pageSize,
-      }
-      _this.loading = true
+        pageSize: pageSize
+      };
+      _this.loading = true;
       return new Promise((resolve, reject) => {
-        taskInfoListByReularID(param)
-          .then((response) => {
-            _this.loading = false
-            _this.taskTableData = [...response.data.data]
-            _this.totalCount = response.data.total
-            resolve(response)
-          })
-          .catch((error) => {
-            _this.loading = false
-            reject(error)
-          })
-      })
+        taskInfoListByReularID(param).
+        then((response) => {
+          _this.loading = false;
+          _this.taskTableData = [...response.data.data];
+          _this.totalCount = response.data.total;
+          resolve(response);
+        }).
+        catch((error) => {
+          _this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     getTaskInfoList(
-      currentPage = 1,
-      pageSize = 20,
-      dataResourceName = '',
-      type = ''
-    ) {
-      let _this = this
+    currentPage = 1,
+    pageSize = 20,
+    dataResourceName = '',
+    type = '')
+    {
+      let _this = this;
       let param = {
         currentPage: currentPage ? currentPage : _this.currentPage, //当前页
         pageSize: pageSize ? pageSize : _this.pageSize, //每页的大小
         type: type,
-        dataResourceName: dataResourceName, //用户输入的需要查找的数据资源名称
-      }
-      _this.loading = true
+        dataResourceName: dataResourceName //用户输入的需要查找的数据资源名称
+      };
+      _this.loading = true;
       return new Promise((resolve, reject) => {
-        taskInfoList(param)
-          .then((response) => {
-            _this.loading = false
-            _this.taskTableData = response.data.list
-            _this.totalCount = response.data.total
-            resolve(response)
-          })
-          .catch((error) => {
-            _this.loading = false
-            reject(error)
-          })
-      })
+        taskInfoList(param).
+        then((response) => {
+          _this.loading = false;
+          _this.taskTableData = response.data.list;
+          _this.totalCount = response.data.total;
+          resolve(response);
+        }).
+        catch((error) => {
+          _this.loading = false;
+          reject(error);
+        });
+      });
     },
     uuid() {
-      var s = []
-      var hexDigits = '0123456789abcdef'
+      var s = [];
+      var hexDigits = '0123456789abcdef';
       for (var i = 0; i < 36; i++) {
-        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1)
+        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1);
       }
-      s[14] = '4' // bits 12-15 of the time_hi_and_version field to 0010
-      s[19] = hexDigits.substr((s[19] & 0x3) | 0x8, 1) // bits 6-7 of the clock_seq_hi_and_reserved to 01
-      s[8] = s[13] = s[18] = s[23] = ''
+      s[14] = '4'; // bits 12-15 of the time_hi_and_version field to 0010
+      s[19] = hexDigits.substr(s[19] & 0x3 | 0x8, 1); // bits 6-7 of the clock_seq_hi_and_reserved to 01
+      s[8] = s[13] = s[18] = s[23] = '';
 
-      var uuid = s.join('')
-      return uuid
+      var uuid = s.join('');
+      return uuid;
     },
     addTask() {
-      let uuid = this.uuid()
+      let uuid = this.uuid();
       let params = {
         taskID: uuid,
-        operateType: 'add',
-      }
-      window.clearInterval(this.intervalID) //跳转前将任务的定时调度关闭掉
+        operateType: 'add'
+      };
+      window.clearInterval(this.intervalID); //跳转前将任务的定时调度关闭掉
       this.$router.push({
         name: 'realTime',
-        query: params,
-      })
+        query: params
+      });
     },
     beforeDelete(callBack) {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        callBack(false)
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        callBack(false);
+        return;
       }
-      callBack(true)
+      callBack(true);
     },
 
     /** 删除任务 */
@@ -799,19 +799,52 @@ export default {
               taskID: item.taskID,
               type: item.taskType,
               taskName: item.dataName,
-              sourceID: item.sourceID,
-            }
+              sourceID: item.sourceID
+            };
           }),
-          userId: this.userId,
+          userId: this.userId
         },
-        _this = this
-      this.loading = true
+        _this = this;
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        deleteTask(params)
-          .then((response) => {
-            _this.loading = false
-            _this.$message.success(response.message)
-            _this.getTaskInfoList(
+        deleteTask(params).
+        then((response) => {
+          _this.loading = false;
+          _this.$message.success(response.message);
+          _this.getTaskInfoList(
+            this.currentPage,
+            this.pageSize,
+            this.currentInputValue,
+            this.filterCondition.taskStatusFilters,
+            this.filterCondition.taskTypeFilters,
+            this.filterCondition.dbTypeFilters,
+            this.regularName,
+            this.dataCommonConfigId
+          );
+          _this.currentPage = 1;
+          resolve(response);
+        }).
+        catch(() => {
+          _this.loading = false;
+        });
+      });
+    },
+    startOrStopTask(type) {
+      let _this = this;
+      if (_this.multipleSelection.length > 0) {
+        let params = {
+          startTaskList: _this.multipleSelection.map((item) => {
+            return { taskID: item.taskID, type: item.taskType };
+          }),
+          type: type
+        };
+        _this.loading = true;
+        return new Promise((resolve, reject) => {
+          startOrStopTask(params).
+          then((response) => {
+            _this.loading = false;
+            _this.$message.success(response.message);
+            _this.getTaskInfoList_new(
               this.currentPage,
               this.pageSize,
               this.currentInputValue,
@@ -820,61 +853,28 @@ export default {
               this.filterCondition.dbTypeFilters,
               this.regularName,
               this.dataCommonConfigId
-            )
-            _this.currentPage = 1
-            resolve(response)
-          })
-          .catch(() => {
-            _this.loading = false
-          })
-      })
-    },
-    startOrStopTask(type) {
-      let _this = this
-      if (_this.multipleSelection.length > 0) {
-        let params = {
-          startTaskList: _this.multipleSelection.map((item) => {
-            return { taskID: item.taskID, type: item.taskType }
-          }),
-          type: type,
-        }
-        _this.loading = true
-        return new Promise((resolve, reject) => {
-          startOrStopTask(params)
-            .then((response) => {
-              _this.loading = false
-              _this.$message.success(response.message)
-              _this.getTaskInfoList_new(
-                this.currentPage,
-                this.pageSize,
-                this.currentInputValue,
-                this.filterCondition.taskStatusFilters,
-                this.filterCondition.taskTypeFilters,
-                this.filterCondition.dbTypeFilters,
-                this.regularName,
-                this.dataCommonConfigId
-              )
-              resolve(response)
-            })
-            .catch(() => {
-              _this.loading = false
-            })
-        })
+            );
+            resolve(response);
+          }).
+          catch(() => {
+            _this.loading = false;
+          });
+        });
       } else {
-        _this.$message.error('请至少选择一条数据进行操作')
-        return
+        _this.$message.error('请至少选择一条数据进行操作');
+        return;
       }
     },
     linkReporter(row) {
-      window.clearInterval(this.intervalID) //跳转前将任务的定时调度关闭掉
-      sessionStorage.setItem('reportLink', JSON.stringify(row))
+      window.clearInterval(this.intervalID); //跳转前将任务的定时调度关闭掉
+      sessionStorage.setItem('reportLink', JSON.stringify(row));
       this.$router.push({
-        name: 'reportManage',
-      })
+        name: 'reportManage'
+      });
     },
     /*分页*/
     handleSizeChange(val) {
-      this.pageSize = val
+      this.pageSize = val;
       this.getTaskInfoList_new(
         this.currentPage,
         this.pageSize,
@@ -884,10 +884,10 @@ export default {
         this.filterCondition.dbTypeFilters,
         this.regularName,
         this.dataCommonConfigId
-      )
+      );
     },
     handleCurrentChange(val) {
-      this.currentPage = val
+      this.currentPage = val;
       this.getTaskInfoList_new(
         this.currentPage,
         this.pageSize,
@@ -897,11 +897,11 @@ export default {
         this.filterCondition.dbTypeFilters,
         this.regularName,
         this.dataCommonConfigId
-      )
+      );
     },
     search(inputVal) {
-      this.currentInputValue = inputVal //保存当前搜索的内容
-      this.regularName = ''
+      this.currentInputValue = inputVal; //保存当前搜索的内容
+      this.regularName = '';
       this.getTaskInfoList_new(
         this.currentPage,
         this.pageSize,
@@ -911,38 +911,37 @@ export default {
         this.filterCondition.dbTypeFilters,
         this.regularName,
         this.dataCommonConfigId
-      )
+      );
     },
     // 获取当前table内容
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     /** 数据项检测表头样式 */
     SJXTitleClass({ row, column, rowIndex, columnIndex }) {
-      return 'SJXTitleClass'
+      return 'SJXTitleClass';
     },
     /** 数据项检测--单元格样式 */
     SJXCellClass({ row, column, rowIndex, columnIndex }) {
-      return 'SJXCellClass'
-    },
+      return 'SJXCellClass';
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 220 + 'px'
+      return window.innerHeight - 220 + 'px';
     },
     clickNum() {
-      return this.$store.getters.num
-    },
+      return this.$store.getters.num;
+    }
   },
   watch: {
     clickNum(val) {
       if (val) {
-        this.getTaskInfoList()
+        this.getTaskInfoList();
       }
-    },
-  },
-}
-</script>
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

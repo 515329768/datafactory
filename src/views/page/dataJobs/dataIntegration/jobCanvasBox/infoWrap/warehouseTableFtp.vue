@@ -143,14 +143,14 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import { escapeReg, unescapeReg } from '@/utils/index'
-import BaseUrl from '@/utils/baseUrl'
-import baseTable from '@/components/df-base-table/index'
+import { Search as ElIconSearch } from '@element-plus/icons';
+import { escapeReg, unescapeReg } from '@/utils/index';
+import BaseUrl from '@/utils/baseUrl';
+
 import {
   getFileInfo,
-  getFileListByRule,
-} from '@/api/dataWarehouse/dataWarehouse'
+  getFileListByRule } from
+'@/api/dataWarehouse/dataWarehouse';
 export default {
   data() {
     return {
@@ -167,53 +167,53 @@ export default {
         wildCard: '.*',
         encode: '',
         separator: '',
-        separatorOther: '',
+        separatorOther: ''
       },
       queryName: '',
       structureColumns: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'fieldFormat',
-          label: '格式',
-        },
-        {
-          show: true,
-          prop: 'length',
-          label: '长度',
-          formatter: function (row) {
-            if (row.length == 0) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'nullAble',
-          label: '可为空',
-          formatter: function (row) {
-            if (row.nullAble == 2) {
-              return '是'
-            } else {
-              return '否'
-            }
-          },
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'fieldFormat',
+        label: '格式'
+      },
+      {
+        show: true,
+        prop: 'length',
+        label: '长度',
+        formatter: function (row) {
+          if (row.length == 0) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'nullAble',
+        label: '可为空',
+        formatter: function (row) {
+          if (row.nullAble == 2) {
+            return '是';
+          } else {
+            return '否';
+          }
+        }
+      }],
+
       structureData: [],
       structureDataFiltered: [],
       structurePager: {
@@ -221,7 +221,7 @@ export default {
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       sampleList: [],
       sampleColumns: [],
@@ -230,7 +230,7 @@ export default {
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       formLabelWidth: '115px',
       sampleList: [],
@@ -239,34 +239,34 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       separatorList: {
         '\\t': 'Tab制表符',
         ',': '逗号',
         '\\s': '空格',
-        其他: '其他',
+        其他: '其他'
       },
       fileDialogVisible: false,
       readFileList: [],
       loadingFileList: false,
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   props: ['dialogVisible', 'nodeData'],
-  components: {
-    baseTable: baseTable,
-  },
+
+
+
   watch: {
     dialogVisible: {
       handler(val) {
-        this.isShow = val
+        this.isShow = val;
         if (val) {
-          this.detailView()
+          this.detailView();
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   created() {},
   methods: {
@@ -275,54 +275,54 @@ export default {
       let params = {
         resId: this.nodeData.resourceId,
         filePath: '',
-        detectId: this.nodeData.detectId,
-      }
-      this.loadingDataInfo = true
+        detectId: this.nodeData.detectId
+      };
+      this.loadingDataInfo = true;
       return new Promise((resolve, reject) => {
-        getFileInfo(params)
-          .then((response) => {
-            resolve(response)
-            this.loadingDataInfo = false
-            this.baseInfo = response.data
-            if (response.data) {
-              // 基本信息
-              if (
-                this.baseInfo.separator &&
-                this.baseInfo.separator != '\\t' &&
-                this.baseInfo.separator != ',' &&
-                this.baseInfo.separator != '\\s'
-              ) {
-                this.baseInfo.separatorOther = unescapeReg(
-                  this.baseInfo.separator
-                )
-                this.baseInfo.separator = '其他'
-              }
-
-              // 数据结构
-              let fieldInfos = response.data.fieldInfos
-              this.structureData = fieldInfos
-              this.structureDataFiltered = this.structureData
-              this.structurePager.total = fieldInfos.length
-              this.structurePager.pageNo = 1
-              // 样例数据
-              this.sampleList = response.data.exampleData || []
-              this.samplePager.total = response.data.exampleData
-                ? response.data.exampleData.length
-                : 0
-              this.handleFieldInfos(response.data.exampleData || [])
+        getFileInfo(params).
+        then((response) => {
+          resolve(response);
+          this.loadingDataInfo = false;
+          this.baseInfo = response.data;
+          if (response.data) {
+            // 基本信息
+            if (
+            this.baseInfo.separator &&
+            this.baseInfo.separator != '\\t' &&
+            this.baseInfo.separator != ',' &&
+            this.baseInfo.separator != '\\s')
+            {
+              this.baseInfo.separatorOther = unescapeReg(
+                this.baseInfo.separator
+              );
+              this.baseInfo.separator = '其他';
             }
-          })
-          .catch((error) => {
-            this.loadingDataInfo = false
-            reject(error)
-          })
-      })
+
+            // 数据结构
+            let fieldInfos = response.data.fieldInfos;
+            this.structureData = fieldInfos;
+            this.structureDataFiltered = this.structureData;
+            this.structurePager.total = fieldInfos.length;
+            this.structurePager.pageNo = 1;
+            // 样例数据
+            this.sampleList = response.data.exampleData || [];
+            this.samplePager.total = response.data.exampleData ?
+            response.data.exampleData.length :
+            0;
+            this.handleFieldInfos(response.data.exampleData || []);
+          }
+        }).
+        catch((error) => {
+          this.loadingDataInfo = false;
+          reject(error);
+        });
+      });
     },
 
     // tab切换
     stepShowChange(step) {
       if (step) {
-        this.stepShow = step
+        this.stepShow = step;
       }
     },
 
@@ -330,31 +330,31 @@ export default {
       if (this.queryName) {
         let temp = this.structureData.filter(
           (i) =>
-            i.fieldName &&
-            i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
-              -1
-        )
-        this.structureDataFiltered = temp
+          i.fieldName &&
+          i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
+          -1
+        );
+        this.structureDataFiltered = temp;
       } else {
         this.structureDataFiltered = JSON.parse(
           JSON.stringify(this.structureData)
-        )
+        );
       }
-      this.structurePager.pageNo = 1
-      this.structurePager.total = this.structureDataFiltered.length
+      this.structurePager.pageNo = 1;
+      this.structurePager.total = this.structureDataFiltered.length;
     },
 
     // 处理表结构数据
     handleFieldInfos(data) {
-      this.sampleColumns = []
+      this.sampleColumns = [];
       if (data.length > 0) {
         let fieldNames = this.structureData.map((item) => {
-          return item.fieldName
-        })
+          return item.fieldName;
+        });
         if (Object.keys(data[0]).length > fieldNames.length) {
           for (let key in data[0]) {
             if (fieldNames.indexOf(key) == -1) {
-              fieldNames.push(key)
+              fieldNames.push(key);
             }
           }
         }
@@ -362,9 +362,9 @@ export default {
           let column = {
             show: true,
             prop: fieldNames[i],
-            label: fieldNames[i],
-          }
-          this.sampleColumns.push(column)
+            label: fieldNames[i]
+          };
+          this.sampleColumns.push(column);
         }
       }
     },
@@ -372,47 +372,47 @@ export default {
     // 弹框上文件列表查看
     readFileDetail(detail) {
       if (!detail.projectName) {
-        this.sendMessage('请输入文件目录', 'warning')
-        return
+        this.sendMessage('请输入文件目录', 'warning');
+        return;
       }
       if (!detail.wildCard) {
-        this.sendMessage('请输入文件名通配符正则表达式', 'warning')
-        return
+        this.sendMessage('请输入文件名通配符正则表达式', 'warning');
+        return;
       }
       let obj = {
         projectName: detail.projectName,
         wildcard: detail.wildCard,
-        isRecursion: detail.isRecursion,
-      }
-      this.readFile(obj)
+        isRecursion: detail.isRecursion
+      };
+      this.readFile(obj);
     },
     // 文件列表查看
     readFile(row) {
-      this.fileDialogVisible = true
+      this.fileDialogVisible = true;
       let params = {
         resId: this.nodeData.resourceId,
         projectName: row.projectName,
         rule: row.wildcard,
-        isRecursion: row.isRecursion,
-      }
-      this.loadingFileList = true
+        isRecursion: row.isRecursion
+      };
+      this.loadingFileList = true;
       return new Promise((resolve, reject) => {
-        getFileListByRule(params)
-          .then((response) => {
-            resolve(response)
-            this.loadingFileList = false
-            this.readFileList = response.data
-          })
-          .catch((error) => {
-            this.loadingFileList = false
-            reject(error)
-          })
-      })
+        getFileListByRule(params).
+        then((response) => {
+          resolve(response);
+          this.loadingFileList = false;
+          this.readFileList = response.data;
+        }).
+        catch((error) => {
+          this.loadingFileList = false;
+          reject(error);
+        });
+      });
     },
     // 关闭弹框
     closeFileDialog() {
-      this.fileDialogVisible = false
-      this.readFileList = []
+      this.fileDialogVisible = false;
+      this.readFileList = [];
     },
 
     // 提示语
@@ -420,26 +420,25 @@ export default {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
+        showClose: true
+      });
     },
 
     closeDialog() {
-      this.isShow = false
-      this.stepShowChange('stepOne')
-      this.baseInfo.separator = ''
-      this.baseInfo.separatorOther = ''
-      this.structureData = []
-      this.structureDataFiltered = []
-      this.structurePager.total = 0
-      this.sampleList = []
-      this.sampleColumns = []
-      this.samplePager.total = 0
-      this.$emit('hideDialog')
-    },
-  },
-}
-</script>
+      this.isShow = false;
+      this.stepShowChange('stepOne');
+      this.baseInfo.separator = '';
+      this.baseInfo.separatorOther = '';
+      this.structureData = [];
+      this.structureDataFiltered = [];
+      this.structurePager.total = 0;
+      this.sampleList = [];
+      this.sampleColumns = [];
+      this.samplePager.total = 0;
+      this.$emit('hideDialog');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

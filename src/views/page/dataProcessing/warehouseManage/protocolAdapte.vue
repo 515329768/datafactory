@@ -121,148 +121,147 @@
 </template>
 
 <script>
-import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/df-commons/df-search'
+import uuidv1 from 'uuid/v1';
+
 import {
   platformFieldAdapterList,
-  savePlatformFieldAdapter,
-} from '@/api/dataProcessing/warehouseManage'
+  savePlatformFieldAdapter } from
+'@/api/dataProcessing/warehouseManage';
 export default {
   name: 'fieldInfo',
   props: {
     dialogVisible: Boolean,
     rowData: Object,
-    fieldRowData: Object,
+    fieldRowData: Object
   },
-  components: {
-    'simple-search': SimpleSearch,
-  },
+
+
+
   data() {
     return {
       isShow: this.dialogVisible,
       formData: {
         fieldData: [],
-        fieldTableData: [],
-      },
-    }
+        fieldTableData: []
+      }
+    };
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 390 + 'px'
-    },
+      return window.innerHeight - 390 + 'px';
+    }
   },
   watch: {
     dialogVisible(val) {
-      this.isShow = val
+      this.isShow = val;
       if (val) {
-        this.platformFieldAdapterList()
+        this.platformFieldAdapterList();
       }
-    },
+    }
   },
   methods: {
     platformFieldAdapterList() {
       let params = {
         pfrGuid: this.rowData.pfrGuid,
-        pfrfGuid: this.fieldRowData.fieldGuid,
-      }
+        pfrfGuid: this.fieldRowData.fieldGuid
+      };
       return new Promise((resolve, reject) => {
-        platformFieldAdapterList(params)
-          .then((res) => {
-            this.formData.fieldData = res.data || []
-            this.formData.fieldTableData = this.formData.fieldData
-          })
-          .catch((err) => {
-            reject(err)
-          })
-      })
+        platformFieldAdapterList(params).
+        then((res) => {
+          this.formData.fieldData = res.data || [];
+          this.formData.fieldTableData = this.formData.fieldData;
+        }).
+        catch((err) => {
+          reject(err);
+        });
+      });
     },
     searchHandle(val) {
       if (!val) {
-        this.formData.fieldTableData = this.formData.fieldData
+        this.formData.fieldTableData = this.formData.fieldData;
       } else {
         this.formData.fieldTableData = this.formData.fieldData.filter(
           (item) => {
             if (item.src && item.src.indexOf(val) > -1) {
-              return item
+              return item;
             }
           }
-        )
+        );
       }
     },
     clearSearchHandle() {
-      this.$refs.simpleSearch.clearInputVal()
+      this.$refs.simpleSearch.clearInputVal();
     },
     handleAdd() {
       this.formData.fieldTableData.push({
         src: '',
         target: '',
         memo: '',
-        pffaGuid: uuidv1(),
-      })
+        pffaGuid: uuidv1()
+      });
     },
     handleDelete(row) {
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.formData.fieldData = this.formData.fieldTableData.filter(
-            (item) => item.pffaGuid != row.pffaGuid
-          )
-          this.formData.fieldTableData = this.formData.fieldTableData.filter(
-            (item) => item.pffaGuid != row.pffaGuid
-          )
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.formData.fieldData = this.formData.fieldTableData.filter(
+          (item) => item.pffaGuid != row.pffaGuid
+        );
+        this.formData.fieldTableData = this.formData.fieldTableData.filter(
+          (item) => item.pffaGuid != row.pffaGuid
+        );
+      }).
+      catch(() => {});
     },
     addRedStar(h, { column }) {
       return [
-        h('span', { style: 'color: red' }, '* '),
-        h('span', '' + column.label),
-      ]
+      h('span', { style: 'color: red' }, '* '),
+      h('span', '' + column.label)];
+
     },
 
     // 保存适配信息
     savePlatformFieldAdapter() {
       // 必填校验
-      let flag = true
+      let flag = true;
       this.$refs.ruleForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return
+      });
+      if (!flag) return;
       let params = {
         pfrGuid: this.rowData.pfrGuid,
         pfrfGuid: this.fieldRowData.fieldGuid,
         adapters: this.formData.fieldData,
-        oObjGuid: this.$route.query.oObjGuid,
-      }
+        oObjGuid: this.$route.query.oObjGuid
+      };
       return new Promise((resolve, reject) => {
-        savePlatformFieldAdapter(params)
-          .then((res) => {
-            this.closeDialog()
-          })
-          .catch((err) => {
-            reject(err)
-          })
-      })
+        savePlatformFieldAdapter(params).
+        then((res) => {
+          this.closeDialog();
+        }).
+        catch((err) => {
+          reject(err);
+        });
+      });
     },
     closeDialog() {
-      this.clearSearchHandle()
-      this.formData.fieldData = []
-      this.formData.fieldTableData = []
-      this.isShow = false
-      this.$emit('update:dialogVisible', false)
-    },
-  },
-}
-</script>
+      this.clearSearchHandle();
+      this.formData.fieldData = [];
+      this.formData.fieldTableData = [];
+      this.isShow = false;
+      this.$emit('update:dialogVisible', false);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .searchBar {

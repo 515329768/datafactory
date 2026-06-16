@@ -313,12 +313,12 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import ValidRegexModal from './components/validRegexModal'
-import BaseUrl from '@/utils/baseUrl'
+import { getImageUrl } from '@/utils/images';
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+
+
+import ValidRegexModal from './components/validRegexModal';
+import BaseUrl from '@/utils/baseUrl';
 import {
   ruleGetList,
   getLogicalRuleType,
@@ -326,14 +326,14 @@ import {
   ruleSaveOrUpdate,
   ruleUpdateTask,
   ruleDelete,
-  ruleFixedAlg,
-} from '@/api/dataQuality/qualityManage'
+  ruleFixedAlg } from
+'@/api/dataQuality/qualityManage';
 export default {
   components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+
+
     ValidRegexModal,
-    ElIconQuestion,
+    ElIconQuestion
   },
   name: 'ruleManage',
   data() {
@@ -350,52 +350,52 @@ export default {
         memo: '',
         logicalOperator: '',
         ruleItems: [
-          {
-            type: '',
-            content: '',
-          },
-        ],
+        {
+          type: '',
+          content: ''
+        }],
+
         createTime: '',
-        updateTime: '',
+        updateTime: ''
       },
       logicList: [],
       ruleTypeList: [],
       ruleFixedAlgList: [],
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       page: {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
-      regexModal: false, // 正则校验弹窗
-    }
+      regexModal: false // 正则校验弹窗
+    };
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据质量'] || []
+      return this.$store.state.permission.operateAuth['数据质量'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   created() {
-    this.getLogicalRuleType()
-    this.getLogicalCon()
-    this.getRuleFixedAlg()
-    this.getTableData()
+    this.getLogicalRuleType();
+    this.getLogicalCon();
+    this.getRuleFixedAlg();
+    this.getTableData();
   },
   methods: {
     getImageUrl,
@@ -404,12 +404,12 @@ export default {
      */
 
     toggleRegexModal() {
-      this.regexModal = !this.regexModal
+      this.regexModal = !this.regexModal;
     },
     searchHandle(val) {
-      this.currentInputVal = val
-      this.page.currentpage = 1
-      this.getTableData()
+      this.currentInputVal = val;
+      this.page.currentpage = 1;
+      this.getTableData();
     },
     // 获取规则列表
     getTableData() {
@@ -419,128 +419,128 @@ export default {
         searchVal: this.currentInputVal,
         ids: '',
         sortName: 'update_time',
-        sortOrder: this.sortTableDict.order ? this.sortTableDict.order : 'desc',
-      }
-      this.loading = true
-      const { currentpage, pagesize } = this.page
+        sortOrder: this.sortTableDict.order ? this.sortTableDict.order : 'desc'
+      };
+      this.loading = true;
+      const { currentpage, pagesize } = this.page;
       return new Promise((resolve, reject) => {
-        ruleGetList(params)
-          .then((response) => {
-            const rows = response.data.list || []
-            const arr = rows.map((item, index) => {
-              return {
-                ...item,
-                sIndex: (currentpage - 1) * pagesize + index + 1,
-              }
-            })
-            this.ruleTableData = arr
-            this.page.total = response.data.total
+        ruleGetList(params).
+        then((response) => {
+          const rows = response.data.list || [];
+          const arr = rows.map((item, index) => {
+            return {
+              ...item,
+              sIndex: (currentpage - 1) * pagesize + index + 1
+            };
+          });
+          this.ruleTableData = arr;
+          this.page.total = response.data.total;
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 排序
     sortChange(data) {
-      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc'
+      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc';
       // 重新获取列表
-      this.getTableData()
+      this.getTableData();
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getTableData()
+      this.page.currentpage = val;
+      this.getTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getTableData()
+      this.page.pagesize = val;
+      this.getTableData();
     },
     getContent(row) {
-      let contentArr = []
+      let contentArr = [];
       row.ruleItems.forEach((ruleItems) => {
         let ruleType =
-          (this.ruleTypeList.filter(
-            (ruleTypeItem) => ruleTypeItem.key == ruleItems.type
-          ).length &&
-            this.ruleTypeList.filter(
-              (ruleTypeItem) => ruleTypeItem.key == ruleItems.type
-            )[0].value) ||
-          ''
-        contentArr.push(ruleType + ruleItems.content)
-      })
-      let logicalOperator =
-        (this.logicList.filter(
-          (logicItem) => logicItem.key == row.logicalOperator
+        this.ruleTypeList.filter(
+          (ruleTypeItem) => ruleTypeItem.key == ruleItems.type
         ).length &&
-          this.logicList.filter(
-            (logicItem) => logicItem.key == row.logicalOperator
-          )[0].value) ||
-        ''
-      return contentArr.join(logicalOperator)
+        this.ruleTypeList.filter(
+          (ruleTypeItem) => ruleTypeItem.key == ruleItems.type
+        )[0].value ||
+        '';
+        contentArr.push(ruleType + ruleItems.content);
+      });
+      let logicalOperator =
+      this.logicList.filter(
+        (logicItem) => logicItem.key == row.logicalOperator
+      ).length &&
+      this.logicList.filter(
+        (logicItem) => logicItem.key == row.logicalOperator
+      )[0].value ||
+      '';
+      return contentArr.join(logicalOperator);
     },
     // 规则分类
     getLogicalRuleType() {
       return new Promise((resolve, reject) => {
-        getLogicalRuleType()
-          .then((response) => {
-            this.ruleTypeList = response.data || []
+        getLogicalRuleType().
+        then((response) => {
+          this.ruleTypeList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 逻辑条件
     getLogicalCon() {
       return new Promise((resolve, reject) => {
-        getLogicalCon()
-          .then((response) => {
-            this.logicList = response.data || []
+        getLogicalCon().
+        then((response) => {
+          this.logicList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 固定算法
     getRuleFixedAlg() {
       return new Promise((resolve, reject) => {
-        ruleFixedAlg()
-          .then((response) => {
-            this.ruleFixedAlgList = response.data || []
+        ruleFixedAlg().
+        then((response) => {
+          this.ruleFixedAlgList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     handleAdd() {
-      this.dialogVisible = true
+      this.dialogVisible = true;
     },
     handleEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.dialogVisible = true
+      this.dialogVisible = true;
       let arr = [
-        {
-          type: '',
-          content: '',
-        },
-      ]
+      {
+        type: '',
+        content: ''
+      }];
+
       this.$nextTick(() => {
         Object.assign(this.ruleForm, {
           ruleId: row.ruleId,
@@ -548,17 +548,17 @@ export default {
           memo: row.memo,
           logicalOperator: row.logicalOperator,
           ruleItems:
-            row.ruleItems.length > 0 ? this.$deepcopy(row.ruleItems) : arr,
+          row.ruleItems.length > 0 ? this.$deepcopy(row.ruleItems) : arr,
           updateTime: row.updateTime,
-          createTime: row.createTime,
-        })
-      })
+          createTime: row.createTime
+        });
+      });
     },
     addDataRules() {
       this.ruleForm.ruleItems.push({
         type: '',
-        content: '',
-      })
+        content: ''
+      });
     },
     ruleSaveOrUpdate() {
       let params = {
@@ -569,179 +569,178 @@ export default {
         logicalOperator: this.ruleForm.logicalOperator,
         ruleItems: this.ruleForm.ruleItems,
         updateTime: this.ruleForm.updateTime || '',
-        createTime: this.ruleForm.createTime || '',
-      }
+        createTime: this.ruleForm.createTime || ''
+      };
       return new Promise((resolve, reject) => {
-        ruleSaveOrUpdate(params)
-          .then((response) => {
-            // 编辑时，选择是否更新任务
-            if (this.ruleForm.ruleId != '') {
-              this.$confirm('是否确定对使用该规则的任务更新?', '提示', {
-                distinguishCancelAndClose: true,
-                confirmButtonText: '确定',
-                cancelButtonText: '取消',
-                type: 'warning',
-              })
-                .then((action) => {
-                  this.ruleUpdateTask(this.ruleForm.ruleId)
-                  this.closeDialog()
-                })
-                .catch((action) => {
-                  this.closeDialog()
-                  // 重新加载表格数据
-                  this.getTableData()
-                })
-            } else {
-              this.closeDialog()
+        ruleSaveOrUpdate(params).
+        then((response) => {
+          // 编辑时，选择是否更新任务
+          if (this.ruleForm.ruleId != '') {
+            this.$confirm('是否确定对使用该规则的任务更新?', '提示', {
+              distinguishCancelAndClose: true,
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).
+            then((action) => {
+              this.ruleUpdateTask(this.ruleForm.ruleId);
+              this.closeDialog();
+            }).
+            catch((action) => {
+              this.closeDialog();
               // 重新加载表格数据
-              this.getTableData()
-            }
+              this.getTableData();
+            });
+          } else {
+            this.closeDialog();
+            // 重新加载表格数据
+            this.getTableData();
+          }
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     ruleUpdateTask(ruleId) {
-      this.loading = true
-      let formData = new FormData()
-      formData.append('ruleId', ruleId)
+      this.loading = true;
+      let formData = new FormData();
+      formData.append('ruleId', ruleId);
       return new Promise((resolve, reject) => {
-        ruleUpdateTask(formData)
-          .then((response) => {
-            this.$message.success('更新成功')
-            // 重新加载表格数据
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        ruleUpdateTask(formData).
+        then((response) => {
+          this.$message.success('更新成功');
+          // 重新加载表格数据
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           // 固定算法，不能多规则
           if (
-            this.ruleForm.ruleItems.some(
-              (item) => item.type == 'FIXED_ALGORITHM'
-            ) &&
-            this.ruleForm.ruleItems.length > 1
-          ) {
-            this.$message.warning('固定算法不支持复合规则！')
-            return
+          this.ruleForm.ruleItems.some(
+            (item) => item.type == 'FIXED_ALGORITHM'
+          ) &&
+          this.ruleForm.ruleItems.length > 1)
+          {
+            this.$message.warning('固定算法不支持复合规则！');
+            return;
           }
-          this.ruleSaveOrUpdate()
+          this.ruleSaveOrUpdate();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     closeDialog(formName = 'ruleForm') {
-      ;(this.ruleForm = {
+      ;this.ruleForm = {
         ruleId: '',
         ruleName: '',
         memo: '',
         logicalOperator: '',
         ruleItems: [
-          {
-            type: '',
-            content: '',
-          },
-        ],
+        {
+          type: '',
+          content: ''
+        }],
+
         createTime: '',
-        updateTime: '',
-      }),
-        this.$refs[formName].resetFields()
-      this.dialogVisible = false
+        updateTime: ''
+      },
+      this.$refs[formName].resetFields();
+      this.dialogVisible = false;
     },
     // 导入
     fileUploadSuccess(response) {
-      this.getTableData()
+      this.getTableData();
     },
     // 导出
     handleExport() {
-      var ids = this.multipleSelection.map((item) => item.ruleId).join(',')
+      var ids = this.multipleSelection.map((item) => item.ruleId).join(',');
       window.location.href =
-        BaseUrl.ruleExportUrl +
-        '?searchValue=' +
-        this.currentInputVal +
-        '&ids=' +
-        ids
+      BaseUrl.ruleExportUrl +
+      '?searchValue=' +
+      this.currentInputVal +
+      '&ids=' +
+      ids;
     },
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.ruleId).join(',')
-      let formData = new FormData()
-      formData.append('ruleIds', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.ruleId).join(',');
+      let formData = new FormData();
+      formData.append('ruleIds', ids);
       return new Promise((resolve, reject) => {
-        ruleDelete(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('删除成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        ruleDelete(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('删除成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     handleDeleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.loading = true
-          return new Promise((resolve, reject) => {
-            let formData = new FormData()
-            formData.append('ruleIds', row.ruleId)
-            ruleDelete(formData)
-              .then((response) => {
-                this.loading = false
-                this.$message({
-                  message: '删除成功',
-                  type: 'success',
-                })
-                this.getTableData()
+        type: 'error'
+      }).
+      then(() => {
+        this.loading = true;
+        return new Promise((resolve, reject) => {
+          let formData = new FormData();
+          formData.append('ruleIds', row.ruleId);
+          ruleDelete(formData).
+          then((response) => {
+            this.loading = false;
+            this.$message({
+              message: '删除成功',
+              type: 'success'
+            });
+            this.getTableData();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                this.loading = false
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
-    },
-  },
-}
-</script>
+            resolve(response);
+          }).
+          catch((error) => {
+            this.loading = false;
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

@@ -430,14 +430,14 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   Search as ElIconSearch,
-  Refresh as ElIconRefresh,
-} from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
+  Refresh as ElIconRefresh } from
+'@element-plus/icons';
+import SimpleSearch from '@/components/df-commons/df-search';
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   quotaGetList,
   quotaSaveOrUpdate,
@@ -446,8 +446,8 @@ import {
   quotaGetWeight,
   quotaGetSameWord,
   quotaGetClassification,
-  ruleGetList,
-} from '@/api/dataQuality/qualityManage'
+  ruleGetList } from
+'@/api/dataQuality/qualityManage';
 export default {
   data() {
     return {
@@ -477,89 +477,89 @@ export default {
         status: 1,
         memo: '',
         updateTime: '',
-        createTime: '',
+        createTime: ''
       },
       ruleClassifyList: [],
       filterStatus: '',
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       page: {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       ElIconSearch,
-      ElIconRefresh,
-    }
+      ElIconRefresh
+    };
   },
   name: 'quotaManage',
   components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+    'simple-search': SimpleSearch
+
   },
   created() {
-    this.loading = true
-    this.quotaGetClassification()
-    this.quotaGetWeight()
-    this.quotaGetSameWord()
-    this.getRuleList()
-    this.getTableData()
+    this.loading = true;
+    this.quotaGetClassification();
+    this.quotaGetWeight();
+    this.quotaGetSameWord();
+    this.getRuleList();
+    this.getTableData();
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据质量'] || []
+      return this.$store.state.permission.operateAuth['数据质量'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   methods: {
     getImageUrl,
     searchHandle() {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.page.currentpage = 1
-      this.getTableData()
+      this.page.currentpage = 1;
+      this.getTableData();
     },
     resetSearch() {
-      this.currentInputVal = ''
-      this.weightSelected = []
-      this.activeName = ''
+      this.currentInputVal = '';
+      this.weightSelected = [];
+      this.activeName = '';
       this.quotaClassifyList.forEach((item) => {
-        item.selected = false
-        item.indeterminate = false
-        item.checkList = []
-      })
-      this.filterStatus = ''
-      this.$refs.multipleTable.clearFilter()
-      this.$refs.multipleTable.clearSort()
-      this.page.currentpage = 1
-      this.getTableData()
+        item.selected = false;
+        item.indeterminate = false;
+        item.checkList = [];
+      });
+      this.filterStatus = '';
+      this.$refs.multipleTable.clearFilter();
+      this.$refs.multipleTable.clearSort();
+      this.page.currentpage = 1;
+      this.getTableData();
     },
     getTableData() {
-      this.loading = true
-      let typeArr = []
+      this.loading = true;
+      let typeArr = [];
       this.quotaClassifyList.forEach((item) => {
         if (item.children.length > 0 && item.checkList.length > 0) {
-          typeArr = typeArr.concat(item.checkList)
+          typeArr = typeArr.concat(item.checkList);
         }
         if (item.children.length == 0 && item.selected) {
-          typeArr.push(item.value)
+          typeArr.push(item.value);
         }
-      })
+      });
       let params = {
         currentPage: this.page.currentpage,
         pageSize: this.page.pagesize,
@@ -569,128 +569,128 @@ export default {
         secondClassificationFilter: typeArr.join(','),
         weightFilter: this.weightSelected.join(','),
         status: this.filterStatus,
-        ids: '',
-      }
-      const { currentpage, pagesize } = this.page
+        ids: ''
+      };
+      const { currentpage, pagesize } = this.page;
 
       return new Promise((resolve, reject) => {
-        quotaGetList(params)
-          .then((response) => {
-            const rows = response.data.list || []
-            const arr = rows.map((item, index) => {
-              return {
-                ...item,
-                sIndex: (currentpage - 1) * pagesize + index + 1,
-              }
-            })
-            this.ruleTableData = arr
-            this.page.total = response.data.total
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        quotaGetList(params).
+        then((response) => {
+          const rows = response.data.list || [];
+          const arr = rows.map((item, index) => {
+            return {
+              ...item,
+              sIndex: (currentpage - 1) * pagesize + index + 1
+            };
+          });
+          this.ruleTableData = arr;
+          this.page.total = response.data.total;
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 过滤
     filterChange(filters) {
       this.filterStatus =
-        filters.status.length > 1 || filters.status.length == 0
-          ? ''
-          : filters.status[0]
-      this.getTableData()
+      filters.status.length > 1 || filters.status.length == 0 ?
+      '' :
+      filters.status[0];
+      this.getTableData();
     },
     filterMethod(value, row) {
-      return true
+      return true;
     },
     // 排序
     sortChange(data) {
-      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc'
+      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc';
       // 重新获取列表
-      this.getTableData()
+      this.getTableData();
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getTableData()
+      this.page.currentpage = val;
+      this.getTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getTableData()
+      this.page.pagesize = val;
+      this.getTableData();
     },
     // 获取指标分类
     quotaGetClassification() {
       return new Promise((resolve, reject) => {
-        quotaGetClassification()
-          .then((response) => {
-            let arr = response.data || []
-            arr.forEach((item) => {
-              item.selected = false
-              item.indeterminate = false
-              item.checkList = []
-            })
-            this.quotaClassifyList = arr
+        quotaGetClassification().
+        then((response) => {
+          let arr = response.data || [];
+          arr.forEach((item) => {
+            item.selected = false;
+            item.indeterminate = false;
+            item.checkList = [];
+          });
+          this.quotaClassifyList = arr;
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取指标权重
     quotaGetWeight() {
       return new Promise((resolve, reject) => {
-        quotaGetWeight()
-          .then((response) => {
-            this.weightList = response.data || []
+        quotaGetWeight().
+        then((response) => {
+          this.weightList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取指标语义
     quotaGetSameWord() {
       return new Promise((resolve, reject) => {
-        quotaGetSameWord()
-          .then((response) => {
-            this.sameWordList = response.data || []
+        quotaGetSameWord().
+        then((response) => {
+          this.sameWordList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     handleTabShow(event, item) {
       if (item.value == this.activeName) {
-        event.stopPropagation()
-        this.activeName = ''
+        event.stopPropagation();
+        this.activeName = '';
       } else {
-        this.activeName = item.value
+        this.activeName = item.value;
       }
     },
     handleFirstLevelChange(val, item, index) {
-      item.indeterminate = false
+      item.indeterminate = false;
       if (val) {
-        let arr = item.children.map((item) => item.value)
-        item.checkList = arr
+        let arr = item.children.map((item) => item.value);
+        item.checkList = arr;
       } else {
-        item.checkList = []
+        item.checkList = [];
       }
     },
     handleSecondLevelChange(val, item, index) {
-      console.log('handleSecondLevelChange', val, item, index)
-      item.indeterminate = val.length > 0 && val.length < item.children.length
-      item.selected = val.length == item.children.length
+      console.log('handleSecondLevelChange', val, item, index);
+      item.indeterminate = val.length > 0 && val.length < item.children.length;
+      item.selected = val.length == item.children.length;
     },
     // 获取规则列表
     getRuleList() {
@@ -700,44 +700,44 @@ export default {
         searchVal: '',
         ids: '',
         sortName: 'update_time',
-        sortOrder: 'desc',
-      }
+        sortOrder: 'desc'
+      };
       return new Promise((resolve, reject) => {
-        ruleGetList(params)
-          .then((response) => {
-            this.ruleClassifyList = [...response.data.list]
+        ruleGetList(params).
+        then((response) => {
+          this.ruleClassifyList = [...response.data.list];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     handleAdd() {
-      this.dialogVisible = true
+      this.dialogVisible = true;
     },
     handleEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.dialogVisible = true
-      Object.assign(this.ruleForm, row)
+      this.dialogVisible = true;
+      Object.assign(this.ruleForm, row);
     },
     firstClassificationChange(val) {
-      this.ruleForm.secondClassification = ''
+      this.ruleForm.secondClassification = '';
     },
     ruleChange(val) {
       let ruleItem = this.ruleClassifyList.filter(
         (item) => item.ruleName == val
-      )[0]
-      this.ruleForm.ruleId = ruleItem.ruleId
-      this.ruleForm.memo = ruleItem.memo
+      )[0];
+      this.ruleForm.ruleId = ruleItem.ruleId;
+      this.ruleForm.memo = ruleItem.memo;
     },
     sameChange(val) {
-      let item = this.sameWordList.filter((item) => item.key == val)[0]
-      this.ruleForm.sameName = item.value
+      let item = this.sameWordList.filter((item) => item.key == val)[0];
+      this.ruleForm.sameName = item.value;
     },
     // 指标保存
     quotaSaveOrUpdate() {
@@ -755,72 +755,72 @@ export default {
         status: this.ruleForm.status,
         memo: this.ruleForm.memo,
         updateTime: this.ruleForm.updateTime,
-        createTime: this.ruleForm.createTime,
-      }
+        createTime: this.ruleForm.createTime
+      };
       return new Promise((resolve, reject) => {
-        quotaSaveOrUpdate(params)
-          .then((response) => {
-            // 编辑时，选择是否更新任务
-            if (this.ruleForm.quotaId != '') {
-              this.$confirm('是否确定对使用该指标的任务更新?', '提示', {
-                distinguishCancelAndClose: true,
-                confirmButtonText: '确定',
-                cancelButtonText: '取消',
-                type: 'warning',
-              })
-                .then((action) => {
-                  this.quotaUpdateTask(this.ruleForm.quotaId)
-                  this.closeDialog()
-                })
-                .catch((action) => {
-                  this.closeDialog()
-                  // 重新加载表格数据
-                  this.getTableData()
-                })
-            } else {
-              this.closeDialog()
+        quotaSaveOrUpdate(params).
+        then((response) => {
+          // 编辑时，选择是否更新任务
+          if (this.ruleForm.quotaId != '') {
+            this.$confirm('是否确定对使用该指标的任务更新?', '提示', {
+              distinguishCancelAndClose: true,
+              confirmButtonText: '确定',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).
+            then((action) => {
+              this.quotaUpdateTask(this.ruleForm.quotaId);
+              this.closeDialog();
+            }).
+            catch((action) => {
+              this.closeDialog();
               // 重新加载表格数据
-              this.getTableData()
-            }
-            // 更新指标分类中的num
-            this.quotaGetClassification()
+              this.getTableData();
+            });
+          } else {
+            this.closeDialog();
+            // 重新加载表格数据
+            this.getTableData();
+          }
+          // 更新指标分类中的num
+          this.quotaGetClassification();
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     quotaUpdateTask(quotaId) {
-      this.loading = true
-      let formData = new FormData()
-      formData.append('quotaId', quotaId)
+      this.loading = true;
+      let formData = new FormData();
+      formData.append('quotaId', quotaId);
       return new Promise((resolve, reject) => {
-        quotaUpdateTask(formData)
-          .then((response) => {
-            this.$message.success('更新成功')
-            // 重新加载表格数据
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        quotaUpdateTask(formData).
+        then((response) => {
+          this.$message.success('更新成功');
+          // 重新加载表格数据
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     submitForm(formName = 'ruleForm') {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.quotaSaveOrUpdate()
+          this.quotaSaveOrUpdate();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     closeDialog(formName = 'ruleForm') {
-      ;(this.ruleForm = {
+      ;this.ruleForm = {
         quotaId: '',
         name: '',
         firstClassification: '',
@@ -834,109 +834,108 @@ export default {
         status: 1,
         memo: '',
         createTime: '',
-        updateTime: '',
-      }),
-        this.$refs[formName].resetFields()
-      this.dialogVisible = false
+        updateTime: ''
+      },
+      this.$refs[formName].resetFields();
+      this.dialogVisible = false;
     },
     // 删除
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.quotaId).join(',')
-      let formData = new FormData()
-      formData.append('quotaIds', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.quotaId).join(',');
+      let formData = new FormData();
+      formData.append('quotaIds', ids);
       return new Promise((resolve, reject) => {
-        quotaDelete(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('删除成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        quotaDelete(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('删除成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     handleDeleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.loading = true
-          let formData = new FormData()
-          formData.append('quotaIds', row.quotaId)
-          return new Promise((resolve, reject) => {
-            quotaDelete(formData)
-              .then((response) => {
-                this.loading = false
-                this.$message.success('删除成功')
-                this.getTableData()
+        type: 'error'
+      }).
+      then(() => {
+        this.loading = true;
+        let formData = new FormData();
+        formData.append('quotaIds', row.quotaId);
+        return new Promise((resolve, reject) => {
+          quotaDelete(formData).
+          then((response) => {
+            this.loading = false;
+            this.$message.success('删除成功');
+            this.getTableData();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                this.loading = false
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+            resolve(response);
+          }).
+          catch((error) => {
+            this.loading = false;
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
     // 导入
     fileUploadSuccess(response) {
-      this.getTableData()
+      this.getTableData();
 
-      this.getTableData()
+      this.getTableData();
     },
     // 导出
     handleExport() {
-      let ids = this.multipleSelection.map((item) => item.quotaId).join(',')
-      let typeArr = []
+      let ids = this.multipleSelection.map((item) => item.quotaId).join(',');
+      let typeArr = [];
       this.quotaClassifyList.forEach((item) => {
         if (item.children.length > 0 && item.checkList.length > 0) {
-          typeArr = typeArr.concat(item.checkList)
+          typeArr = typeArr.concat(item.checkList);
         }
         if (item.children.length == 0 && item.selected) {
-          typeArr.push(item.value)
+          typeArr.push(item.value);
         }
-      })
-      let typeFilter = typeArr.join(',')
-      let weightFilter = this.weightSelected.join(',')
+      });
+      let typeFilter = typeArr.join(',');
+      let weightFilter = this.weightSelected.join(',');
       window.location.href =
-        BaseUrl.quotaExportUrl +
-        '?typeFilter=' +
-        typeFilter +
-        '&weightFilter=' +
-        weightFilter +
-        '&status=' +
-        this.filterStatus +
-        '&ids=' +
-        ids
-    },
-  },
-}
-</script>
+      BaseUrl.quotaExportUrl +
+      '?typeFilter=' +
+      typeFilter +
+      '&weightFilter=' +
+      weightFilter +
+      '&status=' +
+      this.filterStatus +
+      '&ids=' +
+      ids;
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

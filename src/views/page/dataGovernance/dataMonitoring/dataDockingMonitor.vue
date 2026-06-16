@@ -186,16 +186,16 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   QuestionFilled as ElIconQuestion,
-  Search as ElIconSearch,
-} from '@element-plus/icons'
-import commonChart from '@/components/df-common-chart/index.vue'
+  Search as ElIconSearch } from
+'@element-plus/icons';
+
 import {
   getDataPiledMonitor,
-  getChartDataDPM,
-} from '@/api/dataUpdate/dataUpdate'
+  getChartDataDPM } from
+'@/api/dataUpdate/dataUpdate';
 export default {
   data() {
     return {
@@ -205,7 +205,7 @@ export default {
       currentNode: '',
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       loading: false,
       dataType: '',
@@ -216,16 +216,16 @@ export default {
       timeState: 'today',
       dataPiledSetting: [],
       lineOptionData: {},
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   components: {
-    commonChart,
-    ElIconQuestion,
+
+    ElIconQuestion
   },
   name: 'dataDockingMonitor',
   created() {
-    this.getDataPiledMonitor()
+    this.getDataPiledMonitor();
   },
   computed: {
     // lineOptionData
@@ -233,173 +233,172 @@ export default {
       return (
         this.lineOptionData &&
         Object.keys(this.lineOptionData) &&
-        Object.keys(this.lineOptionData).length
-      )
-    },
+        Object.keys(this.lineOptionData).length);
+
+    }
   },
   methods: {
     getImageUrl,
     // 获取左侧树、页面顶部卡片数据值
     getDataPiledMonitor() {
-      this.loadingTree = true
+      this.loadingTree = true;
       let params = {
         searchName: '',
-        dataType: this.dataType,
-      }
-      getDataPiledMonitor(params)
-        .then((response) => {
-          this.treeData = (response.data && response.data.leftTree) || []
-          // 默认选中tree中第一条数据
-          if (
-            this.treeData.length > 0 &&
-            this.treeData[0].children.length > 0
-          ) {
-            this.handleNodeClick(this.treeData[0].children[0], { level: 2 })
-            this.$nextTick(() => {
-              this.$refs.nodeTree.setCurrentKey(
-                this.treeData[0].children[0].value
-              )
-            })
-          }
-          let {
-            dataClassSum,
-            normalDataClassSum,
-            piledDataClassSum,
-            abnormalDataClassSum,
-          } = (response.data && response.data) || {}
-          this.dataClassSum = dataClassSum || 0
-          this.normalDataClassSum = normalDataClassSum || 0
-          this.piledDataClassSum = piledDataClassSum || 0
-          this.abnormalDataClassSum = abnormalDataClassSum || 0
-        })
-        .catch(() => {})
-        .finally(() => {
-          this.loadingTree = false
-        })
+        dataType: this.dataType
+      };
+      getDataPiledMonitor(params).
+      then((response) => {
+        this.treeData = response.data && response.data.leftTree || [];
+        // 默认选中tree中第一条数据
+        if (
+        this.treeData.length > 0 &&
+        this.treeData[0].children.length > 0)
+        {
+          this.handleNodeClick(this.treeData[0].children[0], { level: 2 });
+          this.$nextTick(() => {
+            this.$refs.nodeTree.setCurrentKey(
+              this.treeData[0].children[0].value
+            );
+          });
+        }
+        let {
+          dataClassSum,
+          normalDataClassSum,
+          piledDataClassSum,
+          abnormalDataClassSum
+        } = response.data && response.data || {};
+        this.dataClassSum = dataClassSum || 0;
+        this.normalDataClassSum = normalDataClassSum || 0;
+        this.piledDataClassSum = piledDataClassSum || 0;
+        this.abnormalDataClassSum = abnormalDataClassSum || 0;
+      }).
+      catch(() => {}).
+      finally(() => {
+        this.loadingTree = false;
+      });
     },
     handleCardChange(val) {
-      this.dataType = val || ''
-      this.getDataPiledMonitor()
+      this.dataType = val || '';
+      this.getDataPiledMonitor();
     },
     // 获取图表数据
     getChartData() {
-      if (!this.currentNode) return
-      this.loading = true
+      if (!this.currentNode) return;
+      this.loading = true;
       let params = {
         dataName: this.currentNode,
-        dataPiledTime: this.timeState,
-      }
-      getChartDataDPM(params)
-        .then((response) => {
-          let { dataPiledChart, dataPiledSetting } = response.data || {}
-          this.dataPiledSetting = []
-          this.dataPiledSetting.push(dataPiledSetting)
-          this.getLineData(dataPiledChart)
+        dataPiledTime: this.timeState
+      };
+      getChartDataDPM(params).
+      then((response) => {
+        let { dataPiledChart, dataPiledSetting } = response.data || {};
+        this.dataPiledSetting = [];
+        this.dataPiledSetting.push(dataPiledSetting);
+        this.getLineData(dataPiledChart);
 
-          this.loading = false
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        this.loading = false;
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
 
     // 左侧树搜索
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     searchVal() {
-      this.$refs.nodeTree.filter(this.filterText)
+      this.$refs.nodeTree.filter(this.filterText);
     },
     handleNodeClick(data, node) {
-      let { level } = node
-      this.currentNode = ''
+      let { level } = node;
+      this.currentNode = '';
       if (level != 1) {
-        this.currentNode = data.label
-        this.getChartData()
+        this.currentNode = data.label;
+        this.getChartData();
       }
     },
 
     getLineData(params) {
-      let color = '#00c2de'
+      let color = '#00c2de';
       if (this.dataType == 1) {
-        color = '#e0c3a7'
+        color = '#e0c3a7';
       } else if (this.dataType == 2) {
-        color = '#3478fb'
+        color = '#3478fb';
       } else if (this.dataType == 3) {
-        color = '#ff7070'
+        color = '#ff7070';
       }
       this.lineOptionData = {
         tooltip: {
           trigger: 'axis',
           // formatter: '{b}:00时<br />数据堆积率：{c}%'
           formatter: function (params) {
-            var html = params[0].name + ':00时<br/>'
+            var html = params[0].name + ':00时<br/>';
             for (var i = 0; i < params.length; i++) {
               html +=
-                params[i].marker +
-                '数据堆积率：' +
-                params[i].value +
-                '%' +
-                '<br/>'
+              params[i].marker +
+              '数据堆积率：' +
+              params[i].value +
+              '%' +
+              '<br/>';
             }
-            return html
-          },
+            return html;
+          }
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: params.pushHours,
           boundaryGap: false,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           axisLabel: {
-            formatter: '{value}:00',
-          },
+            formatter: '{value}:00'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           axisLabel: {
-            formatter: '{value} %',
-          },
+            formatter: '{value} %'
+          }
         },
         series: [
-          {
-            type: 'line',
-            data: params.piledRate,
-            itemStyle: { color: color },
-          },
-        ],
-      }
-    },
-  },
-}
-</script>
+        {
+          type: 'line',
+          data: params.piledRate,
+          itemStyle: { color: color }
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

@@ -107,19 +107,19 @@
 </template>
 
 <script>
-import { DfToolTip } from '@/components/df-tool-tip'
+
 export default {
   name: 'BillMergeStrategy',
-  components: {
-    DfToolTip,
-  },
+
+
+
   props: {
     baseData: {
       type: Array,
       default: () => {
-        ;[]
-      },
-    },
+        ;[];
+      }
+    }
   },
   data() {
     return {
@@ -132,83 +132,83 @@ export default {
         bill2: 15,
         bill3: 90,
         bill4: 180,
-        bill5: 720,
+        bill5: 720
       },
       mergeData: {
         账单流水合并策略: {
           key: 'billVal',
-          data: {},
+          data: {}
         },
         账单流水逾期策略: {
           key: 'bill1',
-          data: '',
+          data: ''
         },
         账单流水存储周期: {
           key: 'bill2',
-          data: '',
+          data: ''
         },
         对账单存储周期: {
           key: 'bill3',
-          data: '',
+          data: ''
         },
         对账结果存储周期: {
           key: 'bill4',
-          data: '',
+          data: ''
         },
         对账分析存储周期: {
           key: 'bill5',
-          data: '',
-        },
+          data: ''
+        }
       },
       rules: {
         billVal: [
-          {
-            required: true,
-            message: '请输入账单流水合并策略',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入账单流水合并策略',
+          trigger: 'blur'
+        }],
+
         bill1: [
-          {
-            required: true,
-            message: '请输入账单流水逾期策略',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入账单流水逾期策略',
+          trigger: 'blur'
+        }],
+
         bill2: [
-          {
-            required: true,
-            message: '请输入账单流水存储周期',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入账单流水存储周期',
+          trigger: 'blur'
+        }],
+
         bill3: [
-          { required: true, message: '请输入对账单存储周期', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入对账单存储周期', trigger: 'blur' }],
+
         bill4: [
-          {
-            required: true,
-            message: '请输入对账结果存储周期',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入对账结果存储周期',
+          trigger: 'blur'
+        }],
+
         bill5: [
-          {
-            required: true,
-            message: '请输入对账分析存储周期',
-            trigger: 'blur',
-          },
-        ],
-      },
-    }
+        {
+          required: true,
+          message: '请输入对账分析存储周期',
+          trigger: 'blur'
+        }]
+
+      }
+    };
   },
   watch: {
     baseData: {
       handler(val) {
-        this.initData(val)
+        this.initData(val);
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   methods: {
     initData(list) {
@@ -216,67 +216,66 @@ export default {
         list.forEach((item) => {
           if (this.mergeData.hasOwnProperty(item.name)) {
             if (item.name === '账单流水合并策略') {
-              const thresholdValue = item.thresholdValue
-                ? JSON.parse(item.thresholdValue)
-                : { val: 1, unit: 'HOUR' }
+              const thresholdValue = item.thresholdValue ?
+              JSON.parse(item.thresholdValue) :
+              { val: 1, unit: 'HOUR' };
               const data = {
                 ...item,
-                thresholdValue: JSON.stringify(thresholdValue),
-              }
-              this.mergeData['账单流水合并策略'].data = data
-              this.form.billVal = thresholdValue.val
-              this.form.unit = thresholdValue.unit
+                thresholdValue: JSON.stringify(thresholdValue)
+              };
+              this.mergeData['账单流水合并策略'].data = data;
+              this.form.billVal = thresholdValue.val;
+              this.form.unit = thresholdValue.unit;
             } else {
-              this.mergeData[item.name].data = item
-              const key = this.mergeData[item.name].key
-              this.form[key] = item.thresholdValue
-              console.log(item.thresholdValue, 'item.thresholdValue')
+              this.mergeData[item.name].data = item;
+              const key = this.mergeData[item.name].key;
+              this.form[key] = item.thresholdValue;
+              console.log(item.thresholdValue, 'item.thresholdValue');
             }
           }
           // 中文判断取值
           // if (item.name === '账单流水合并策略') {
           //    this.tableData = this.setId(item.thresholdValue || [])
           // }
-        })
+        });
       } else {
-        this.tableData = []
+        this.tableData = [];
       }
     },
     emitData(data, typeName) {
-      this.$emit('updateValue', data, typeName)
+      this.$emit('updateValue', data, typeName);
     },
     changeBillVal(val) {
       const data = {
         val,
-        unit: this.form.unit,
-      }
-      this.emitData(data, '账单流水合并策略')
+        unit: this.form.unit
+      };
+      this.emitData(data, '账单流水合并策略');
     },
     changeUnit(unit) {
       const data = {
         val: this.form.billVal,
-        unit,
-      }
-      this.emitData(data, '账单流水合并策略')
+        unit
+      };
+      this.emitData(data, '账单流水合并策略');
     },
     changeBill1(val) {
-      this.emitData(val, '账单流水逾期策略')
+      this.emitData(val, '账单流水逾期策略');
     },
     changeBill2(val) {
-      this.emitData(val, '账单流水存储周期')
+      this.emitData(val, '账单流水存储周期');
     },
     changeBill3(val) {
-      this.emitData(val, '对账单存储周期')
+      this.emitData(val, '对账单存储周期');
     },
     changeBill4(val) {
-      this.emitData(val, '对账结果存储周期')
+      this.emitData(val, '对账结果存储周期');
     },
     changeBill5(val) {
-      this.emitData(val, '对账分析存储周期')
-    },
-  },
-}
-</script>
+      this.emitData(val, '对账分析存储周期');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .bill-merge-strategy {

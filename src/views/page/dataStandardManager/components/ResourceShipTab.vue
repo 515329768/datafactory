@@ -467,8 +467,8 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
+import SimpleButton from '@/components/df-commons/df-button';
+
 import {
   getFirstClassModeByMain,
   getSecondaryClassLayui,
@@ -486,33 +486,33 @@ import {
   getSourceFieldColumnList,
   getTableNameApprovedSearch,
   getSchemaApproved,
-  getDetectedTablesName,
-} from '@/api/dataStandardManager/resourceManage'
-import { searchValtextInfo } from '@/api/dataStandardManager/elementCodeSetManage'
+  getDetectedTablesName } from
+'@/api/dataStandardManager/resourceManage';
+import { searchValtextInfo } from '@/api/dataStandardManager/elementCodeSetManage';
 export default {
   name: 'ResourceShipTab',
   components: {
-    SimpleButton,
-    baseTable: baseTable,
+    SimpleButton
+
   },
   props: {
     isEdit: {
       type: Boolean,
-      default: false,
+      default: false
     },
     editButtonDisabled: {
       type: Boolean,
-      default: false,
+      default: false
     },
     centerId: {
       type: String,
-      default: '',
+      default: ''
     },
     sourceRelationShipList: {
       type: Array,
       default: () => {
-        return []
-      },
+        return [];
+      }
     },
     GLOBAL: {
       type: Object,
@@ -524,14 +524,14 @@ export default {
           sourceFirm: '',
           sourceSystem: '',
           belongSystemCode: '',
-          centerId: '',
+          centerId: ''
         },
         tableID: 'JZ_RESOURCE_MEE',
         tableStructJsonStr: '', //列信息
         dwTableInfo: {},
         isFlow: true, //是否是流程
-        turnIndex: '', //审批流程被驳回重新编辑后跳转在办列表
-      },
+        turnIndex: '' //审批流程被驳回重新编辑后跳转在办列表
+      }
     },
     dataInfoForm: {
       type: Object,
@@ -555,22 +555,22 @@ export default {
           organizationClassifyId: [], // 数据组织分类ids
           sourceClassifyId: [], // 数据来源分类ids
           sourceId: '', // 表ID的数据信息
-          objectId: '', //
-        }
-      },
-    },
+          objectId: '' //
+        };
+      }
+    }
   },
   data() {
     var checkAddSourceSystem = (rule, value, callback) => {
-      console.log(value)
+      console.log(value);
       if (value != 0) {
         if (value == '' || value == null) {
-          return callback(new Error('来源系统代码不能为空'))
+          return callback(new Error('来源系统代码不能为空'));
         } else {
-          callback()
+          callback();
         }
       } else {
-        callback()
+        callback();
       }
       // console.log("来源系统=====",this.addShipDialogForm.organizational.addSourceSystem);
       // if (!Number.isInteger(value)) {
@@ -578,7 +578,7 @@ export default {
       // } else {
       //   callback();
       // }
-    }
+    };
     return {
       projectNameLoading: false,
       tableNameLoading: false,
@@ -589,60 +589,60 @@ export default {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 40, 50],
-        total: 0,
+        total: 0
       },
       loading: false,
       columns: [
-        {
-          show: true,
-          prop: 'dataSourceName',
-          label: '来源数据名',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'realTableName',
-          label: '真实表名',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'sourceProtocol',
-          label: '来源数据协议',
-          align: 'left',
-          minWidth: '140',
-        },
-        {
-          show: true,
-          prop: 'sourceSystem',
-          label: '来源系统代码',
-          align: 'left',
-          minWidth: '140',
-        },
-        {
-          show: true,
-          prop: 'sourceSystemCh',
-          label: '来源系统名',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'sourceFirm',
-          label: '来源厂商',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'storageTableStatus',
-          label: '存储表状态',
-          align: 'left',
-          minWidth: '120',
-        },
-      ],
+      {
+        show: true,
+        prop: 'dataSourceName',
+        label: '来源数据名',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'realTableName',
+        label: '真实表名',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'sourceProtocol',
+        label: '来源数据协议',
+        align: 'left',
+        minWidth: '140'
+      },
+      {
+        show: true,
+        prop: 'sourceSystem',
+        label: '来源系统代码',
+        align: 'left',
+        minWidth: '140'
+      },
+      {
+        show: true,
+        prop: 'sourceSystemCh',
+        label: '来源系统名',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'sourceFirm',
+        label: '来源厂商',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'storageTableStatus',
+        label: '存储表状态',
+        align: 'left',
+        minWidth: '120'
+      }],
+
       addShipDialogVisible: false,
       addShipDialogForm: {
         addType: 'database',
@@ -651,7 +651,7 @@ export default {
           secondaryClassValue: '',
           addTableName: '',
           addSourceSystem: [],
-          addSourceFirm: '',
+          addSourceFirm: ''
         },
         database: {
           dataCenterId: '', //数据中心
@@ -662,44 +662,44 @@ export default {
           tableNameCh: '',
           sourceProtocolMode: '', //来源协议
           addSourceSystem: [], //来源系统
-          addSourceFirm: '', // 厂商
-        },
+          addSourceFirm: '' // 厂商
+        }
       },
       addShipDialogRules: {
         addTableName: [
-          { required: true, message: '表名不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '表名不能为空', trigger: 'blur' }],
+
         addSourceSystem: [
-          { required: true, message: '来源系统不能为空', trigger: 'change' },
-        ],
+        { required: true, message: '来源系统不能为空', trigger: 'change' }],
+
         tableNameCh: [
-          {
-            required: true,
-            message: '表中文名不能为空',
-            trigger: ['blur', 'change'],
-          },
-        ],
+        {
+          required: true,
+          message: '表中文名不能为空',
+          trigger: ['blur', 'change']
+        }],
+
         sourceProtocolMode: [
-          {
-            required: true,
-            message: '来源数据协议不能为空',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '来源数据协议不能为空',
+          trigger: 'change'
+        }],
+
         addSourceFirm: [
-          { required: true, message: '来源厂商不能为空', trigger: 'change' },
-        ],
+        { required: true, message: '来源厂商不能为空', trigger: 'change' }]
+
       },
       addTypeOptions: [
-        // {
-        //   label: "组织资产",
-        //   value: "organizational",
-        // },
-        {
-          label: '数据仓库',
-          value: 'database',
-        },
-      ],
+      // {
+      //   label: "组织资产",
+      //   value: "organizational",
+      // },
+      {
+        label: '数据仓库',
+        value: 'database'
+      }],
+
       firstClassValueOptions: [],
       secondaryClassValueOptions: [],
       addTableNameOptions: [],
@@ -723,88 +723,88 @@ export default {
       fieldUniquenessSelectAll: false,
       objectFieldList: [],
       systemList: [],
-      addSourceSystemCh: [], // 来源系统中文名
-    }
+      addSourceSystemCh: [] // 来源系统中文名
+    };
   },
   created() {
-    this.searchValtextInfo()
-    this.addTypeChanged()
+    this.searchValtextInfo();
+    this.addTypeChanged();
   },
   methods: {
     clearData() {
-      this.resourceShipData = []
+      this.resourceShipData = [];
     },
     // 跳转至来源数据对应的数据探查分析详情页面
     toJumpExplorationAnalysis() {
-      let obj = this.resourceShipData[0] || {}
+      let obj = this.resourceShipData[0] || {};
       let param = {
-        resourceId: (obj && obj.dataId) || '',
-        resourceType: (obj && obj.resType) || '',
+        resourceId: obj && obj.dataId || '',
+        resourceType: obj && obj.resType || '',
         detectId: '',
         project: obj && obj.project,
-        tableNameEN: (obj && obj.realTableName) || '',
-        tableNameCN: (obj && obj.dataName) || '',
-        tableType: 1,
-      }
+        tableNameEN: obj && obj.realTableName || '',
+        tableNameCN: obj && obj.dataName || '',
+        tableType: 1
+      };
       let routeData = this.$router.resolve({
         path: '/dataJobs/explorationAnalysis',
-        query: param,
-      })
-      window.open(routeData.href, '_blank')
+        query: param
+      });
+      window.open(routeData.href, '_blank');
     },
 
     // 厂商下拉框
     searchValtextInfo() {
-      searchValtextInfo()
-        .then((response) => {
-          this.addSourceFirmOptions = response.data
-        })
-        .catch(() => {})
+      searchValtextInfo().
+      then((response) => {
+        this.addSourceFirmOptions = response.data;
+      }).
+      catch(() => {});
     },
     /**
      * 根据数据源名称获取项目空间名称
      */
     loadProjectName(dataId) {
-      this.projectNameLoading = true
+      this.projectNameLoading = true;
       if (!dataId) {
-        return
+        return;
       }
       let params = {
-        dataId: this.addShipDialogForm.database.dataResourceName,
-      }
+        dataId: this.addShipDialogForm.database.dataResourceName
+      };
       return new Promise((resolve, reject) => {
-        getSchemaApproved(params)
-          .then((response) => {
-            resolve(response)
-            this.projectNameLoading = false
-            let projectList = response.data
-            if (!projectList || projectList.length === 0) {
-              this.addShipDialogForm.database.projectName = ''
-              this.projectNameOptions = []
-              this.$message.warning(
-                '通过审批的项目名为空，请去数据仓库页面查看'
-              )
-            } else {
-              this.projectNameOptions = projectList
-              this.addShipDialogForm.database.projectName = ''
-            }
-          })
-          .catch((error) => {
-            this.projectNameLoading = false
-            this.addShipDialogForm.database.projectName = ''
-            this.projectNameOptions = []
-            this.$message.error(response.message)
-            reject(error)
-          })
-      })
+        getSchemaApproved(params).
+        then((response) => {
+          resolve(response);
+          this.projectNameLoading = false;
+          let projectList = response.data;
+          if (!projectList || projectList.length === 0) {
+            this.addShipDialogForm.database.projectName = '';
+            this.projectNameOptions = [];
+            this.$message.warning(
+              '通过审批的项目名为空，请去数据仓库页面查看'
+            );
+          } else {
+            this.projectNameOptions = projectList;
+            this.addShipDialogForm.database.projectName = '';
+          }
+        }).
+        catch((error) => {
+          this.projectNameLoading = false;
+          this.addShipDialogForm.database.projectName = '';
+          this.projectNameOptions = [];
+          this.$message.error(response.message);
+          reject(error);
+        });
+      });
     },
     //加载数据源名称
     async loadDataResourceName() {
-      let dataCenterNum = 0
-      let dataResourceTypeVal = this.addShipDialogForm.database.dataResourceType
-      let dataCentNameVal = this.addShipDialogForm.database.dataCenterId
+      let dataCenterNum = 0;
+      let dataResourceTypeVal = this.addShipDialogForm.database.dataResourceType;
+      let dataCentNameVal = this.addShipDialogForm.database.dataCenterId;
       if (dataCentNameVal == '') {
-        return
+        return;
       }
       // if (
       //   dataResourceTypeVal === "ODPS" ||
@@ -816,35 +816,35 @@ export default {
       // ) {
       await this.getDataResourceInfo().then((result) => {
         if (
-          this.dataResourceNameOptions &&
-          this.dataResourceNameOptions.length > 0
-        ) {
-          dataCenterNum++
+        this.dataResourceNameOptions &&
+        this.dataResourceNameOptions.length > 0)
+        {
+          dataCenterNum++;
         } else {
-          this.addShipDialogForm.database.dataResourceName = ''
+          this.addShipDialogForm.database.dataResourceName = '';
         }
-      })
+      });
       // }
 
       if (dataCenterNum === 0) {
         if (dataResourceTypeVal !== undefined) {
           this.$nextTick(() => {
-            let dataCentNameLabel = this.$refs.dataCenterId.selectedLabel
+            let dataCentNameLabel = this.$refs.dataCenterId.selectedLabel;
             // let dataCentNameLabel = this.addShipDialogForm.database.dataCenterId;
             if (dataResourceTypeVal === '') {
               this.$message.warning(
                 '在数据中心【' + dataCentNameLabel + '】请选择具体的数据源类型'
-              )
+              );
             } else {
               this.$message.warning(
                 '仓库名【' +
-                  dataCentNameLabel +
-                  '】中没有' +
-                  dataResourceTypeVal +
-                  '类型的数据源'
-              )
+                dataCentNameLabel +
+                '】中没有' +
+                dataResourceTypeVal +
+                '类型的数据源'
+              );
             }
-          })
+          });
         }
       }
     },
@@ -853,329 +853,329 @@ export default {
      * 根据数据中心id和数据源类型 获取数据源名称
      */
     getDataResourceInfo() {
-      this.addShipDialogForm.database.dataResourceName = ''
-      this.addShipDialogForm.database.tableName = ''
-      this.dataResourceNameOptions = []
+      this.addShipDialogForm.database.dataResourceName = '';
+      this.addShipDialogForm.database.tableName = '';
+      this.dataResourceNameOptions = [];
       let param = {
         centerId: this.addShipDialogForm.database.dataCenterId,
-        type: this.addShipDialogForm.database.dataResourceType,
-      }
+        type: this.addShipDialogForm.database.dataResourceType
+      };
       return new Promise((resolve, reject) => {
-        getDataResourceInfo(param)
-          .then((response) => {
-            resolve(response)
-            this.dataResourceNameOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDataResourceInfo(param).
+        then((response) => {
+          resolve(response);
+          this.dataResourceNameOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     //数据源类型列表获取
     getDataPlatFormTypeVueHandle() {
       return new Promise((resolve, reject) => {
-        getDataPlatFormTypeVue()
-          .then((response) => {
-            resolve(response)
-            this.dataResourceTypeOptions = response.data
-            this.addShipDialogForm.database.dataResourceType =
-              response.data && response.data[0]
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDataPlatFormTypeVue().
+        then((response) => {
+          resolve(response);
+          this.dataResourceTypeOptions = response.data;
+          this.addShipDialogForm.database.dataResourceType =
+          response.data && response.data[0];
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     tableNameRemoteMethod(query) {
       let params = {
         searchName: query,
-        dataId: this.addShipDialogForm.database.dataCenterId.split('@@')[1],
-      }
-      this.tableNameLoading = true
+        dataId: this.addShipDialogForm.database.dataCenterId.split('@@')[1]
+      };
+      this.tableNameLoading = true;
       return new Promise((resolve, reject) => {
-        getTableNameApprovedSearch(params)
-          .then((response) => {
-            resolve(response)
-            this.tableNameLoading = false
-            this.tableNameOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-            this.tableNameLoading = false
-          })
-      })
+        getTableNameApprovedSearch(params).
+        then((response) => {
+          resolve(response);
+          this.tableNameLoading = false;
+          this.tableNameOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+          this.tableNameLoading = false;
+        });
+      });
     },
     checkIsEdit(callBack) {
       if (!this.isChildEdit) {
         this.$confirm('是否进入编辑状态？', '提示', {
           confirmButtonText: '是',
           cancelButtonText: '否',
-          type: 'warning',
-        })
-          .then(() => {
-            this.$emit('editContent')
-          })
-          .catch(() => {})
+          type: 'warning'
+        }).
+        then(() => {
+          this.$emit('editContent');
+        }).
+        catch(() => {});
       } else {
-        callBack()
+        callBack();
       }
     },
     selectAllFieldUniqueness() {
       this.importTableDataList.forEach((e) => {
-        e.fieldUniqueness = this.fieldUniquenessSelectAll
-      })
+        e.fieldUniqueness = this.fieldUniquenessSelectAll;
+      });
     },
     selectAttributeCompletion(row, column, cell, event) {
       if (event.target.tagName === 'INPUT') {
-        return
+        return;
       }
-      let element
+      let element;
       this.importTableDataList.forEach((e) => {
         if (e == row) {
-          element = e
+          element = e;
         }
-      })
+      });
       if (column.property == 'fieldUniqueness') {
-        element.fieldUniqueness = element.fieldUniqueness
-          ? !element.fieldUniqueness
-          : true
+        element.fieldUniqueness = element.fieldUniqueness ?
+        !element.fieldUniqueness :
+        true;
       }
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
     /** 导入按钮 */
     showImportModel(row) {
-      console.log('导入按钮==>' + row)
+      console.log('导入按钮==>' + row);
       if (this.isDisabled) {
-        return
+        return;
       }
-      console.log('this.GLOBAL.isFlow===>', this.GLOBAL.isFlow)
+      console.log('this.GLOBAL.isFlow===>', this.GLOBAL.isFlow);
       this.checkIsEdit(() => {
-        this.importDialogVisible = true
+        this.importDialogVisible = true;
         if (!this.GLOBAL.isFlow) {
-          console.log('row===>', row)
-          console.log(this.GLOBAL.isFlow)
+          console.log('row===>', row);
+          console.log(this.GLOBAL.isFlow);
           //获取参数
-          this.GLOBAL.dwParams.tableName = row.realTableName
-          this.GLOBAL.dwParams.sourceProtocol = row.sourceProtocol
-          this.GLOBAL.dwParams.sourceFirm = row.sourceFirm
-          this.GLOBAL.dwParams.sourceSystem = row.sourceSystem
-          this.GLOBAL.dwTableInfo = {}
+          this.GLOBAL.dwParams.tableName = row.realTableName;
+          this.GLOBAL.dwParams.sourceProtocol = row.sourceProtocol;
+          this.GLOBAL.dwParams.sourceFirm = row.sourceFirm;
+          this.GLOBAL.dwParams.sourceSystem = row.sourceSystem;
+          this.GLOBAL.dwTableInfo = {};
         }
-        this.GLOBAL.tableID = row.sourceSystem
+        this.GLOBAL.tableID = row.sourceSystem;
         let queryParams = {
           sourceProtocol: this.GLOBAL.dwParams.sourceProtocol,
           tableName: this.GLOBAL.dwParams.tableName,
           sourceFirm: this.GLOBAL.dwParams.sourceFirm,
           sourceSystem: this.GLOBAL.dwParams.sourceSystem,
           dwTableInfo: this.GLOBAL.dwTableInfo,
-          tableID: this.GLOBAL.tableID,
-        }
-        this.initSourceFieldTable(queryParams)
-      })
+          tableID: this.GLOBAL.tableID
+        };
+        this.initSourceFieldTable(queryParams);
+      });
     },
     initSourceFieldTable(params) {
-      this.importTableLoading = true
+      this.importTableLoading = true;
       return new Promise((resolve, reject) => {
-        initSourceFieldTable(params)
-          .then((response) => {
-            resolve(response)
-            this.importTableLoading = false
-            this.importTableDataList = response.data
-            this.importTableData = this.importTableDataList.slice(
-              (this.currentPage - 1) * this.pageSize,
-              this.currentPage * this.pageSize
-            )
-            this.totalCount = this.importTableDataList.length
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        initSourceFieldTable(params).
+        then((response) => {
+          resolve(response);
+          this.importTableLoading = false;
+          this.importTableDataList = response.data;
+          this.importTableData = this.importTableDataList.slice(
+            (this.currentPage - 1) * this.pageSize,
+            this.currentPage * this.pageSize
+          );
+          this.totalCount = this.importTableDataList.length;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     cancelSrcFieldsBut() {
-      this.importTableData = []
-      this.importTableDataList = []
-      this.totalCount = 0
-      this.fieldUniquenessSelectAll = false
-      this.importDialogVisible = false
+      this.importTableData = [];
+      this.importTableDataList = [];
+      this.totalCount = 0;
+      this.fieldUniquenessSelectAll = false;
+      this.importDialogVisible = false;
     },
     saveSrcFieldsBut() {
-      let _this = this
+      let _this = this;
       let list = this.importTableDataList.filter((item) => {
-        return item.fieldUniqueness == true
-      })
+        return item.fieldUniqueness == true;
+      });
       if (list.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作！')
-        return
+        this.$message.warning('请至少选择一条数据进行操作！');
+        return;
       }
       let params = {
         sourceFieldInfo: list,
         objectID: this.dataInfoForm.objectId,
-        pageColumnList: this.objectFieldList,
-      }
+        pageColumnList: this.objectFieldList
+      };
       return new Promise((resolve, reject) => {
-        getSourceFieldColumnList(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              let result = response.data
-              if (result) {
-                this.$bus.emit('getTableList', result)
-              }
-              this.cancelSrcFieldsBut()
+        getSourceFieldColumnList(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            let result = response.data;
+            if (result) {
+              this.$bus.emit('getTableList', result);
             }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+            this.cancelSrcFieldsBut();
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     importHandleCurrentChange(val) {
-      this.currentPage = val
+      this.currentPage = val;
       this.importTableData = this.importTableDataList.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
+      );
     },
     importHandleSizeChange(val) {
-      this.pageSize = val
+      this.pageSize = val;
       this.importTableData = this.importTableDataList.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
+      );
     },
     /** 获取来源关系列表 */
 
     sourceRelationShipDataGet(tableId) {
       let params = {
-        tableId: tableId,
-      }
-      this.loading = true
+        tableId: tableId
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        sourceRelationShipDataGet(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            if (!response) {
-              this.resourceShipData = []
-            } else {
-              this.resourceShipData = response.data
-            }
-            this.pager.total = this.resourceShipData.length
-          })
-          .catch((error) => {
-            reject(error)
-            this.loading = false
-          })
-      })
+        sourceRelationShipDataGet(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          if (!response) {
+            this.resourceShipData = [];
+          } else {
+            this.resourceShipData = response.data;
+          }
+          this.pager.total = this.resourceShipData.length;
+        }).
+        catch((error) => {
+          reject(error);
+          this.loading = false;
+        });
+      });
     },
     /** 获取方式改变 */
     addTypeChanged(val) {
       if (val == 'organizational') {
-        this.getFirstClassModeByMain('1') /** 新增来源关系弹窗 --- 一级分类 */
+        this.getFirstClassModeByMain('1'); /** 新增来源关系弹窗 --- 一级分类 */
       } else {
-        this.getDataCenterList() /** 新增来源关系弹窗 --- 仓库 */
+        this.getDataCenterList(); /** 新增来源关系弹窗 --- 仓库 */
       }
     },
     /** 新增按钮 */
     addSourceRelationClick() {
       if (this.isDisabled) {
-        return
+        return;
       }
       if (this.resourceShipData.length > 0) {
-        this.$message.warning('只能存在一组数据来源关系')
-        return
+        this.$message.warning('只能存在一组数据来源关系');
+        return;
       }
       this.checkIsEdit(() => {
-        this.addShipDialogVisible = true
-      })
+        this.addShipDialogVisible = true;
+      });
     },
 
     getOrganizationRelationByTableNameHandle(addTableName) {
       let params = {
-        addTableName: addTableName,
-      }
+        addTableName: addTableName
+      };
       return new Promise((resolve, reject) => {
-        getOrganizationRelationByTableName(params)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getOrganizationRelationByTableName(params).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     cancelAddSourceRelation() {
-      this.addShipDialogForm.addType = 'database'
-      this.$refs.addShipDialogForm.resetFields()
-      this.addShipDialogVisible = false
+      this.addShipDialogForm.addType = 'database';
+      this.$refs.addShipDialogForm.resetFields();
+      this.addShipDialogVisible = false;
     },
     /** 数据仓库新增跳转过来的 */
     fromParentsAdd(dataObject, dataCenterId) {
-      console.log(dataObject)
+      console.log(dataObject);
       this.sourceRelationShipDataGet(dataObject.sourceId).then((response) => {
         if (!response) {
-          this.resourceShipData = []
+          this.resourceShipData = [];
         } else {
-          this.resourceShipData = response
+          this.resourceShipData = response;
         }
-        this.pager.total = this.resourceShipData.length
-        this.addTypeChanged()
-        this.addDataBase(dataObject, dataCenterId)
-      })
+        this.pager.total = this.resourceShipData.length;
+        this.addTypeChanged();
+        this.addDataBase(dataObject, dataCenterId);
+      });
     },
     addDataBase(dataObject, dataCenterId) {
-      let object = new Object()
-      object.dataSourceName = dataObject.dataSourceName
-      object.resourceId = dataObject.dataBaseId
-      object.project = dataObject.project
-      object.tableNameEn = dataObject.tableNameObject
-      object.realTableName = dataObject.sourceTableName.toUpperCase()
+      let object = new Object();
+      object.dataSourceName = dataObject.dataSourceName;
+      object.resourceId = dataObject.dataBaseId;
+      object.project = dataObject.project;
+      object.tableNameEn = dataObject.tableNameObject;
+      object.realTableName = dataObject.sourceTableName.toUpperCase();
       // 来源数据协议
-      object.sourceSystem = dataObject.sourceId.toUpperCase()
-      object.sourceProtocol = dataObject.sourceProtocolCode
-      object.sourceProtocolCh = dataObject.sourceProtocolCh
-      object.sourceFirm = dataObject.sourceFirmCh
-      object.storageTableStatus = '正式使用'
-      object.addType = 'database'
-      object.tableId = dataObject.sourceTableName
-      object.insertDate = new Date()
-      let ids = dataCenterId.split('@@')
-      object.dataId = ids[1]
+      object.sourceSystem = dataObject.sourceId.toUpperCase();
+      object.sourceProtocol = dataObject.sourceProtocolCode;
+      object.sourceProtocolCh = dataObject.sourceProtocolCh;
+      object.sourceFirm = dataObject.sourceFirmCh;
+      object.storageTableStatus = '正式使用';
+      object.addType = 'database';
+      object.tableId = dataObject.sourceTableName;
+      object.insertDate = new Date();
+      let ids = dataCenterId.split('@@');
+      object.dataId = ids[1];
       if (!this.centerId.trim()) {
-        object.centerId = ids[0]
+        object.centerId = ids[0];
       } else {
-        object.centerId = this.centerId
+        object.centerId = this.centerId;
       }
-      let isExist = false
+      let isExist = false;
       this.resourceShipData.forEach(function (value) {
         if (
-          object.sourceSystem.toLowerCase() ==
-            value.sourceSystem.toLowerCase() &&
-          object.sourceProtocol == value.sourceProtocol
-        ) {
-          isExist = true
+        object.sourceSystem.toLowerCase() ==
+        value.sourceSystem.toLowerCase() &&
+        object.sourceProtocol == value.sourceProtocol)
+        {
+          isExist = true;
         }
-      })
+      });
       if (isExist) {
-        this.$message.warning('该来源协议已经插入，不能重新插入')
+        this.$message.warning('该来源协议已经插入，不能重新插入');
       } else {
-        console.log('push的object===>' + object)
-        this.resourceShipData.push(object)
-        this.pager.total = this.resourceShipData.length
+        console.log('push的object===>' + object);
+        this.resourceShipData.push(object);
+        this.pager.total = this.resourceShipData.length;
 
         if (object.dataId && object.tableId) {
-          let project = object.tableId.split('.')[0]
-          let tableName = object.tableId.split('.')[1]
-          console.log('3project=====' + project)
-          this.$emit('childFun', object.dataId, project, tableName)
+          let project = object.tableId.split('.')[0];
+          let tableName = object.tableId.split('.')[1];
+          console.log('3project=====' + project);
+          this.$emit('childFun', object.dataId, project, tableName);
         }
       }
-      this.$emit('giveResourceShipDataList', this.resourceShipData)
+      this.$emit('giveResourceShipDataList', this.resourceShipData);
       if (!this.GLOBAL.isFlow) {
-        let project = object.tableId.split('.')[0]
-        let tableName = object.tableId.split('.')[1]
+        let project = object.tableId.split('.')[0];
+        let tableName = object.tableId.split('.')[1];
         let data = {
           sourceProtocol: dataObject.sourceId.toUpperCase(),
           sourceSystem: dataObject.sourceProtocolCode,
@@ -1184,9 +1184,9 @@ export default {
           tableId: dataObject.sourceId.toUpperCase(),
           dataCenterId: this.addShipDialogForm.database.dataCenterId,
           resourceId: dataObject.dataBaseId,
-          project: dataObject.project,
-        }
-        console.log('addtabelColumn===tablename' + data.tableName)
+          project: dataObject.project
+        };
+        console.log('addtabelColumn===tablename' + data.tableName);
         this.addTableColumnByEtlUrlHandle(
           data.sourceProtocol,
           data.sourceSystem,
@@ -1196,202 +1196,202 @@ export default {
           data.dataCenterId,
           data.project,
           data.resourceId
-        )
+        );
       }
-      this.$emit('originalTableIdChange')
+      this.$emit('originalTableIdChange');
     },
 
     handleAddSourceSystemChange() {
       this.$nextTick(() => {
-        let strCh = this.$refs.addSourceSystem.getCheckedNodes()[0].pathLabels
-        this.addSourceSystemCh = strCh || []
-      })
+        let strCh = this.$refs.addSourceSystem.getCheckedNodes()[0].pathLabels;
+        this.addSourceSystemCh = strCh || [];
+      });
     },
 
     addSourceRelationPage(formName) {
-      let _this = this
+      let _this = this;
       _this.$refs[formName].validate((valid) => {
         if (valid) {
-          console.log('this.addShipDialogForm===>', this.addShipDialogForm)
-          let addType = this.addShipDialogForm.addType
+          console.log('this.addShipDialogForm===>', this.addShipDialogForm);
+          let addType = this.addShipDialogForm.addType;
           //组织资产新增
           if (addType == 'organizational') {
             this.getOrganizationRelationByTableNameHandle(
               this.addShipDialogForm.organizational.addTableName
             ).then((result) => {
               if (result.status == 1) {
-                let objectAll = result.data
+                let objectAll = result.data;
                 if (objectAll === null || !objectAll.sourceId) {
                   this.$message.error(
                     '表' +
-                      this.addShipDialogForm.organizational.addTableName +
-                      '不是标准表'
-                  )
-                  return
+                    this.addShipDialogForm.organizational.addTableName +
+                    '不是标准表'
+                  );
+                  return;
                 }
                 //  拼接来源关系的数据
-                let object = new Object()
-                object.dataSourceName = objectAll.dataSourceName
+                let object = new Object();
+                object.dataSourceName = objectAll.dataSourceName;
                 object.realTableName =
-                  this.addShipDialogForm.organizational.addTableName
+                this.addShipDialogForm.organizational.addTableName;
                 // 来源数据协议
-                object.sourceProtocol = result.data.sourceId.toUpperCase()
+                object.sourceProtocol = result.data.sourceId.toUpperCase();
                 object.sourceSystem =
-                  this.addShipDialogForm.organizational.addSourceSystem[1]
-                let strCh = ''
+                this.addShipDialogForm.organizational.addSourceSystem[1];
+                let strCh = '';
                 if (this.addSourceSystemCh.length == 0) {
-                  object.sourceSystemCh = this.addSourceSystemCh[1]
+                  object.sourceSystemCh = this.addSourceSystemCh[1];
                 } else {
                   this.systemList.forEach((item) => {
                     if (
-                      item.value ==
-                      this.addShipDialogForm.database.addSourceSystem[0]
-                    ) {
+                    item.value ==
+                    this.addShipDialogForm.database.addSourceSystem[0])
+                    {
                       item.children.forEach((childrenItem) => {
                         if (
-                          childrenItem.value ==
-                          this.addShipDialogForm.database.addSourceSystem[1]
-                        ) {
-                          strCh = childrenItem.label
+                        childrenItem.value ==
+                        this.addShipDialogForm.database.addSourceSystem[1])
+                        {
+                          strCh = childrenItem.label;
                         }
-                      })
+                      });
                     }
-                  })
-                  object.sourceSystemCh = strCh
+                  });
+                  object.sourceSystemCh = strCh;
                 }
                 object.sourceFirm =
-                  this.$refs.organizationalAddSourceFirm.selectedLabel
-                object.storageTableStatus = '正式使用'
-                object.addType = 'organizational'
-                object.insertDate = new Date()
+                this.$refs.organizationalAddSourceFirm.selectedLabel;
+                object.storageTableStatus = '正式使用';
+                object.addType = 'organizational';
+                object.insertDate = new Date();
                 //  判断该数据来源是否已经存在
-                let isExist = false
+                let isExist = false;
                 this.resourceShipData.forEach(function (value) {
                   if (
-                    object.sourceSystem &&
-                    object.sourceSystem.toLowerCase() ==
-                      value.sourceSystem.toLowerCase() &&
-                    object.sourceProtocol == value.sourceProtocol
-                  ) {
-                    isExist = true
+                  object.sourceSystem &&
+                  object.sourceSystem.toLowerCase() ==
+                  value.sourceSystem.toLowerCase() &&
+                  object.sourceProtocol == value.sourceProtocol)
+                  {
+                    isExist = true;
                   }
-                })
+                });
                 if (isExist) {
-                  this.$message.warning('该来源协议已经插入，不能重新插入')
+                  this.$message.warning('该来源协议已经插入，不能重新插入');
                 } else {
-                  console.log('push的object===>', object)
+                  console.log('push的object===>', object);
 
-                  this.resourceShipData.push(object)
-                  this.addShipDialogVisible = false
-                  this.pager.total = this.resourceShipData.length
+                  this.resourceShipData.push(object);
+                  this.addShipDialogVisible = false;
+                  this.pager.total = this.resourceShipData.length;
                 }
               } else {
-                this.$message.error(result.message)
+                this.$message.error(result.message);
               }
-            })
+            });
           } else {
             //数据仓库新增
-            let object = new Object()
-            object.dataSourceName = this.addShipDialogForm.database.tableNameCh
+            let object = new Object();
+            object.dataSourceName = this.addShipDialogForm.database.tableNameCh;
             object.realTableName =
-              this.addShipDialogForm.database.tableName.toUpperCase()
+            this.addShipDialogForm.database.tableName.toUpperCase();
             object.sourceSystem =
-              this.addShipDialogForm.database.addSourceSystem[1]
+            this.addShipDialogForm.database.addSourceSystem[1];
             // 数据中心名称
             this.dataCenterIdOptions.forEach((item) => {
               if (this.addShipDialogForm.database.dataCenterId == item.value) {
-                object.centerName = item.label
+                object.centerName = item.label;
               }
-            })
+            });
             // 数据源名称
             this.dataResourceNameOptions.forEach((item) => {
               if (
-                this.addShipDialogForm.database.dataResourceName == item.value
-              ) {
-                object.dataIdCh = item.label
+              this.addShipDialogForm.database.dataResourceName == item.value)
+              {
+                object.dataIdCh = item.label;
               }
-            })
-            object.dataId = this.addShipDialogForm.database.dataResourceName
-            object.resType = this.addShipDialogForm.database.dataResourceType
-            object.project = this.addShipDialogForm.database.projectName
-            object.dataName = this.addShipDialogForm.database.tableNameCh
+            });
+            object.dataId = this.addShipDialogForm.database.dataResourceName;
+            object.resType = this.addShipDialogForm.database.dataResourceType;
+            object.project = this.addShipDialogForm.database.projectName;
+            object.dataName = this.addShipDialogForm.database.tableNameCh;
             object.sourceId =
-              this.addShipDialogForm.database.sourceProtocolMode.toUpperCase()
-            let strCh = ''
+            this.addShipDialogForm.database.sourceProtocolMode.toUpperCase();
+            let strCh = '';
             if (this.addSourceSystemCh.length == 0) {
-              object.sourceSystemCh = this.addSourceSystemCh[1]
+              object.sourceSystemCh = this.addSourceSystemCh[1];
             } else {
               this.systemList.forEach((item) => {
                 if (
-                  item.value ==
-                  this.addShipDialogForm.database.addSourceSystem[0]
-                ) {
+                item.value ==
+                this.addShipDialogForm.database.addSourceSystem[0])
+                {
                   item.children.forEach((childrenItem) => {
                     if (
-                      childrenItem.value ==
-                      this.addShipDialogForm.database.addSourceSystem[1]
-                    ) {
-                      strCh = childrenItem.label
+                    childrenItem.value ==
+                    this.addShipDialogForm.database.addSourceSystem[1])
+                    {
+                      strCh = childrenItem.label;
                     }
-                  })
+                  });
                 }
-              })
-              object.sourceSystemCh = strCh
+              });
+              object.sourceSystemCh = strCh;
             }
             object.sourceProtocol =
-              this.addShipDialogForm.database.sourceProtocolMode.toUpperCase()
-            object.sourceFirm = this.$refs.databaseAddSourceFirm.selectedLabel
-            object.storageTableStatus = '正式使用'
-            object.addType = 'database'
-            object.tableId = this.addShipDialogForm.database.tableName
-            object.insertDate = new Date()
-            let ids = this.addShipDialogForm.database.dataCenterId.split('@@')
+            this.addShipDialogForm.database.sourceProtocolMode.toUpperCase();
+            object.sourceFirm = this.$refs.databaseAddSourceFirm.selectedLabel;
+            object.storageTableStatus = '正式使用';
+            object.addType = 'database';
+            object.tableId = this.addShipDialogForm.database.tableName;
+            object.insertDate = new Date();
+            let ids = this.addShipDialogForm.database.dataCenterId.split('@@');
             // object.dataId = ids[1];
             if (!this.centerId.trim()) {
-              object.centerId = ids[0]
+              object.centerId = ids[0];
             } else {
-              object.centerId = this.centerId
+              object.centerId = this.centerId;
             }
-            let isExist = false
+            let isExist = false;
             this.resourceShipData.forEach(function (value) {
               if (
-                object.sourceSystem.toLowerCase() ==
-                  value.sourceSystem.toLowerCase() &&
-                object.sourceProtocol == value.sourceProtocol
-              ) {
-                isExist = true
+              object.sourceSystem.toLowerCase() ==
+              value.sourceSystem.toLowerCase() &&
+              object.sourceProtocol == value.sourceProtocol)
+              {
+                isExist = true;
               }
-            })
+            });
             if (isExist) {
-              this.$message.warning('该来源协议已经插入，不能重新插入')
+              this.$message.warning('该来源协议已经插入，不能重新插入');
             } else {
-              this.resourceShipData.push(object)
-              this.addShipDialogVisible = false
-              this.pager.total = this.resourceShipData.length
+              this.resourceShipData.push(object);
+              this.addShipDialogVisible = false;
+              this.pager.total = this.resourceShipData.length;
 
               if (object.dataId && object.tableId) {
-                let project = object.tableId.split('.')[0]
-                let tableName = object.tableId.split('.')[1]
-                this.$emit('childFun', object.dataId, project, tableName)
+                let project = object.tableId.split('.')[0];
+                let tableName = object.tableId.split('.')[1];
+                this.$emit('childFun', object.dataId, project, tableName);
               }
             }
             if (!this.GLOBAL.isFlow) {
               let data = {
                 sourceProtocol:
-                  this.addShipDialogForm.database.sourceProtocolMode.toUpperCase(),
+                this.addShipDialogForm.database.sourceProtocolMode.toUpperCase(),
                 sourceSystem:
-                  this.addShipDialogForm.database.addSourceSystem[1],
+                this.addShipDialogForm.database.addSourceSystem[1],
                 sourceFirm: this.addShipDialogForm.database.addSourceFirm,
                 tableName:
-                  this.addShipDialogForm.database.projectName +
-                  '.' +
-                  this.addShipDialogForm.database.tableName,
+                this.addShipDialogForm.database.projectName +
+                '.' +
+                this.addShipDialogForm.database.tableName,
                 tableId:
-                  this.addShipDialogForm.database.sourceProtocolMode.toUpperCase(),
+                this.addShipDialogForm.database.sourceProtocolMode.toUpperCase(),
                 dataCenterId: this.addShipDialogForm.database.dataCenterId,
                 project: this.addShipDialogForm.database.projectName,
-                resourceId: this.addShipDialogForm.database.dataResourceName,
-              }
+                resourceId: this.addShipDialogForm.database.dataResourceName
+              };
               //调用后台接口获取来源关系中的字段信息
               _this.addTableColumnByEtlUrlHandle(
                 data.sourceProtocol,
@@ -1402,28 +1402,28 @@ export default {
                 data.dataCenterId,
                 data.project,
                 data.resourceId
-              )
+              );
             }
             //将数据加入sourceRelationShipList
-            this.$emit('giveResourceShipDataList', this.resourceShipData)
+            this.$emit('giveResourceShipDataList', this.resourceShipData);
             //标准协议生成
-            this.$emit('originalTableIdChange')
+            this.$emit('originalTableIdChange');
           }
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     addTableColumnByEtlUrlHandle(
-      sourceProtocol,
-      sourceSystem,
-      sourceFirm,
-      tableName,
-      tableId,
-      dataCenterId,
-      project,
-      resourceId
-    ) {
+    sourceProtocol,
+    sourceSystem,
+    sourceFirm,
+    tableName,
+    tableId,
+    dataCenterId,
+    project,
+    resourceId)
+    {
       let params = {
         sourceProtocol: sourceProtocol,
         sourceSystem: sourceSystem,
@@ -1432,187 +1432,187 @@ export default {
         tableId: tableId,
         dataCenterId: dataCenterId,
         project: project,
-        resourceId: resourceId,
-      }
+        resourceId: resourceId
+      };
       return new Promise((resolve, reject) => {
-        addTableColumnByEtl(params)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        addTableColumnByEtl(params).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     beforeDelete(row) {
-      if (row) this.multipleSelection[0] = row
+      if (row) this.multipleSelection[0] = row;
       this.checkIsEdit(() => {
         if (this.multipleSelection.length <= 0) {
-          this.$message.warning('请至少选择一条数据进行操作')
-          return
+          this.$message.warning('请至少选择一条数据进行操作');
+          return;
         }
         this.$confirm('是否删除当前选中的记录?', '删除', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'error',
-        })
-          .then(() => {
-            console.log('确定')
-            this.deleteSourceRelation()
-          })
-          .catch(() => {})
-      })
+          type: 'error'
+        }).
+        then(() => {
+          console.log('确定');
+          this.deleteSourceRelation();
+        }).
+        catch(() => {});
+      });
     },
     deleteSourceRelation() {
-      let deleteId = 0
-      console.log('multipleSelection', this.multipleSelection)
+      let deleteId = 0;
+      console.log('multipleSelection', this.multipleSelection);
       for (let i = 0; i < this.resourceShipData.length; i++) {
-        let value = this.resourceShipData[i]
+        let value = this.resourceShipData[i];
         if (
-          this.multipleSelection[0].sourceSystem &&
-          this.multipleSelection[0].sourceSystem.toLowerCase() ===
-            value.sourceSystem.toLowerCase() &&
-          this.multipleSelection[0].sourceProtocol === value.sourceProtocol
-        ) {
-          deleteId = i
+        this.multipleSelection[0].sourceSystem &&
+        this.multipleSelection[0].sourceSystem.toLowerCase() ===
+        value.sourceSystem.toLowerCase() &&
+        this.multipleSelection[0].sourceProtocol === value.sourceProtocol)
+        {
+          deleteId = i;
         }
       }
-      this.resourceShipData.splice(deleteId, 1)
-      this.pager.total = this.resourceShipData.length
+      this.resourceShipData.splice(deleteId, 1);
+      this.pager.total = this.resourceShipData.length;
     },
     /** 一级分类改变 */
     firstClassValueChanged(val) {
-      this.getSecondaryClassLayui(val)
+      this.getSecondaryClassLayui(val);
     },
 
     /** 仓库名称改变 */
     dataCenterIdChanged() {
       //获取表英文名列表
-      this.getDetectedTablesNameInfo()
+      this.getDetectedTablesNameInfo();
     },
 
     /** 表英文名改变 */
     tableNameChanged(val) {
-      console.log('val======' + val)
-      let dataId = ''
-      let project = ''
-      let tableName = ''
+      console.log('val======' + val);
+      let dataId = '';
+      let project = '';
+      let tableName = '';
       for (let j = 0; j < this.tableNameOptions.length; j++) {
-        console.log(this.tableNameOptions[j])
-        let element = this.tableNameOptions[j]
+        console.log(this.tableNameOptions[j]);
+        let element = this.tableNameOptions[j];
         if (val === element.label) {
-          project = element.value
-          tableName = element.label
-          dataId = element.memo
-          break
+          project = element.value;
+          tableName = element.label;
+          dataId = element.memo;
+          break;
         }
       }
       let params = {
         resId: dataId,
         // dataId: this.addShipDialogForm.database.dataCenterId.split("@@")[1],
         project: project,
-        tableName: tableName,
-      }
+        tableName: tableName
+      };
       //根据表英文名、项目空间、数据源ID查询表结构
       return new Promise((resolve, reject) => {
-        getTableInfoForStandard(params)
-          .then((response) => {
-            resolve(response)
-            if (response == null) {
-              this.$message.error('获取表【' + tableName + '】的来源信息报错')
-              return
+        getTableInfoForStandard(params).
+        then((response) => {
+          resolve(response);
+          if (response == null) {
+            this.$message.error('获取表【' + tableName + '】的来源信息报错');
+            return;
+          }
+          if (response.data) {
+            console.log(response.data);
+            if (response.data.tableNameCN) {
+              this.addShipDialogForm.database.tableNameCh =
+              response.data.tableNameCN;
+            } else {
+              this.addShipDialogForm.database.tableNameCh = '';
             }
-            if (response.data) {
-              console.log(response.data)
-              if (response.data.tableNameCN) {
-                this.addShipDialogForm.database.tableNameCh =
-                  response.data.tableNameCN
-              } else {
-                this.addShipDialogForm.database.tableNameCh = ''
-              }
-              if (response.data.sourceCode) {
-                this.addShipDialogForm.database.sourceProtocolMode =
-                  response.data.sourceCode
-              } else {
-                this.addShipDialogForm.database.sourceProtocolMode = ''
-              }
-
-              this.addShipDialogForm.database.addSourceSystem =
-                !!response.data.parentAppCode && !!response.data.appCode
-                  ? [response.data.parentAppCode, response.data.appCode]
-                  : []
-
-              if (response.data.appBuildUnit) {
-                this.addShipDialogForm.database.addSourceFirm =
-                  response.data.appBuildUnit
-              } else {
-                this.addShipDialogForm.database.addSourceFirm = ''
-              }
+            if (response.data.sourceCode) {
+              this.addShipDialogForm.database.sourceProtocolMode =
+              response.data.sourceCode;
+            } else {
+              this.addShipDialogForm.database.sourceProtocolMode = '';
             }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+
+            this.addShipDialogForm.database.addSourceSystem =
+            !!response.data.parentAppCode && !!response.data.appCode ?
+            [response.data.parentAppCode, response.data.appCode] :
+            [];
+
+            if (response.data.appBuildUnit) {
+              this.addShipDialogForm.database.addSourceFirm =
+              response.data.appBuildUnit;
+            } else {
+              this.addShipDialogForm.database.addSourceFirm = '';
+            }
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 新增来源关系弹窗(数据仓库)  表英文名  */
     getDetectedTablesNameInfo() {
       let params = {
         resId: this.addShipDialogForm.database.dataResourceName,
         projectName: this.addShipDialogForm.database.projectName,
-        type: this.addShipDialogForm.database.dataResourceType,
-      }
+        type: this.addShipDialogForm.database.dataResourceType
+      };
       return new Promise((resolve, reject) => {
-        getDetectedTablesName(params)
-          .then((response) => {
-            const arr = response.data
+        getDetectedTablesName(params).
+        then((response) => {
+          const arr = response.data;
 
-            this.addShipDialogForm.database.tableName = ''
-            if (arr.length == 0) {
-              this.$message.error('该数据源类型没有表信息')
-              return
-            }
-            this.tableNameOptions = arr
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          this.addShipDialogForm.database.tableName = '';
+          if (arr.length == 0) {
+            this.$message.error('该数据源类型没有表信息');
+            return;
+          }
+          this.tableNameOptions = arr;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 获取数据中心列表  */
     getDataCenterList() {
       getDataCenter().then((response) => {
-        this.dataCenterIdOptions = response.data
-      })
+        this.dataCenterIdOptions = response.data;
+      });
     },
 
     /** 新增来源关系弹窗  仓库  */
     getAllDataBaseByUrl() {
-      getAllDataBaseByUrl()
-        .then((response) => {
-          let arr = response.data || []
+      getAllDataBaseByUrl().
+      then((response) => {
+        let arr = response.data || [];
 
-          this.dataCenterIdOptions = arr
-          this.addShipDialogForm.database.dataCenterId = arr && arr[0].value
+        this.dataCenterIdOptions = arr;
+        this.addShipDialogForm.database.dataCenterId = arr && arr[0].value;
 
-          this.getDetectedTablesNameInfo()
-        })
-        .catch((error) => {})
+        this.getDetectedTablesNameInfo();
+      }).
+      catch((error) => {});
     },
 
     /**新增来源关系弹窗  来源系统 */
     getSysToSelect() {
       return new Promise((resolve, reject) => {
-        getSysToSelect()
-          .then((response) => {
-            resolve(response)
-            this.systemList = response.data
-            this.addSourceSystemOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getSysToSelect().
+        then((response) => {
+          resolve(response);
+          this.systemList = response.data;
+          this.addSourceSystemOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     /**新增来源关系弹窗  表名 */
@@ -1621,109 +1621,108 @@ export default {
         mainValue: '数据组织分类',
         firstValue: this.addShipDialogForm.organizational.firstClassValue,
         secondaryValue:
-          this.addShipDialogForm.organizational.secondaryClassValue,
-        condition: query,
-      }
-      this.addTableNameLoading = true
+        this.addShipDialogForm.organizational.secondaryClassValue,
+        condition: query
+      };
+      this.addTableNameLoading = true;
       return new Promise((resolve, reject) => {
-        createObjectTableSuggest(params)
-          .then((response) => {
-            this.addTableNameOptions = response.data || []
-            this.addTableNameLoading = false
-            resolve(response.data)
-          })
-          .catch((error) => {
-            this.addTableNameLoading = false
-            reject(error)
-          })
-      })
+        createObjectTableSuggest(params).
+        then((response) => {
+          this.addTableNameOptions = response.data || [];
+          this.addTableNameLoading = false;
+          resolve(response.data);
+        }).
+        catch((error) => {
+          this.addTableNameLoading = false;
+          reject(error);
+        });
+      });
     },
 
     /** 新增来源关系弹窗 --- 一级分类 */
     getFirstClassModeByMain(mainValue) {
       let params = {
-        mainValue: mainValue,
-      }
-      getFirstClassModeByMain(params)
-        .then((response) => {
-          const data = response.data || []
+        mainValue: mainValue
+      };
+      getFirstClassModeByMain(params).
+      then((response) => {
+        const data = response.data || [];
 
-          this.firstClassValueOptions = data
-          this.addShipDialogForm.organizational.firstClassValue =
-            data && data[0].value
-          this.getSecondaryClassLayui(
-            this.addShipDialogForm.organizational.firstClassValue
-          )
-        })
-        .catch((error) => {})
+        this.firstClassValueOptions = data;
+        this.addShipDialogForm.organizational.firstClassValue =
+        data && data[0].value;
+        this.getSecondaryClassLayui(
+          this.addShipDialogForm.organizational.firstClassValue
+        );
+      }).
+      catch((error) => {});
     },
 
     /** 新增来源关系弹窗 --- 二级分类 */
     getSecondaryClassLayui(primaryClassifyCh) {
       let params = {
         mainClassify: '数据组织分类',
-        primaryClassifyCh: primaryClassifyCh,
-      }
+        primaryClassifyCh: primaryClassifyCh
+      };
       return new Promise((resolve, reject) => {
-        getSecondaryClassLayui(params)
-          .then((response) => {
-            resolve(response)
-            this.secondaryClassValueOptions = response.data
-            this.addShipDialogForm.organizational.secondaryClassValue =
-              response.data && response.data[0].value
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getSecondaryClassLayui(params).
+        then((response) => {
+          resolve(response);
+          this.secondaryClassValueOptions = response.data;
+          this.addShipDialogForm.organizational.secondaryClassValue =
+          response.data && response.data[0].value;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     select(selection, row) {
       if (selection.length > 1) {
-        let del_row = selection.shift()
-        this.$refs.myBaseTable.setToggleRowSelection(del_row, false)
+        let del_row = selection.shift();
+        this.$refs.myBaseTable.setToggleRowSelection(del_row, false);
       }
-      this.multipleSelection = selection
+      this.multipleSelection = selection;
     },
     handleSizeChange() {},
-    handleCurrentChange() {},
+    handleCurrentChange() {}
   },
   mounted() {
-    this.getDataPlatFormTypeVueHandle()
+    this.getDataPlatFormTypeVueHandle();
     if (this.addShipDialogForm.addType == 'organizational') {
-      this.getFirstClassModeByMain('1') /** 新增来源关系弹窗 --- 一级分类 */
+      this.getFirstClassModeByMain('1'); /** 新增来源关系弹窗 --- 一级分类 */
     } else {
-      this.getDataCenterList() /** 新增来源关系弹窗 --- 仓库 */
+      this.getDataCenterList(); /** 新增来源关系弹窗 --- 仓库 */
     }
-    this.getSysToSelect() /** 新增来源关系弹窗 --- 来源系统 */
+    this.getSysToSelect(); /** 新增来源关系弹窗 --- 来源系统 */
     this.$bus.on('objectFieldList', (data) => {
-      this.objectFieldList = data
-    })
+      this.objectFieldList = data;
+    });
   },
   watch: {
     isEdit(newVal, oldVal) {
-      this.isChildEdit = newVal
+      this.isChildEdit = newVal;
     },
     sourceRelationShipList(newVal, oldVal) {
-      this.resourceShipData = newVal
-      this.pager.total = this.resourceShipData.length
+      this.resourceShipData = newVal;
+      this.pager.total = this.resourceShipData.length;
     },
     resourceShipData(newVal, oldVal) {
-      this.$bus.emit('resourceShipData', newVal)
-      this.$emit('giveResourceShipDataList', newVal)
+      this.$bus.emit('resourceShipData', newVal);
+      this.$emit('giveResourceShipDataList', newVal);
     },
     editButtonDisabled(newVal, oldVal) {
       if (newVal == true) {
-        this.isDisabled = true
+        this.isDisabled = true;
       }
-    },
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 400 + 'px'
-    },
-  },
-}
-</script>
+      return window.innerHeight - 400 + 'px';
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

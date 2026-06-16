@@ -441,23 +441,23 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   CircleCheck as ElIconSuccess,
   Top as ElIconTop,
   Bottom as ElIconBottom,
   Edit as ElIconEditOutline,
-  Delete as ElIconDelete,
-} from '@element-plus/icons'
-import { pushStandardizeMetaInfo } from '@/api/dataAccess/dataAccess'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import simpleToolTip from '@/components/df-commons/df-tooltip'
-import filterRule from '@/components/df-field-rule/df-filter-rule.vue'
-import dateformatRule from '@/components/df-field-rule/df-dateformat-rule.vue'
-import translateRule from '@/components/df-field-rule/df-translate-rule.vue'
-import defaultRule from '@/components/df-field-rule/df-default-rule.vue'
-import editRow from './edit-row.vue'
+  Delete as ElIconDelete } from
+'@element-plus/icons';
+import { pushStandardizeMetaInfo } from '@/api/dataAccess/dataAccess';
+
+import SimpleButton from '@/components/df-commons/df-button';
+
+import filterRule from '@/components/df-field-rule/df-filter-rule.vue';
+import dateformatRule from '@/components/df-field-rule/df-dateformat-rule.vue';
+import translateRule from '@/components/df-field-rule/df-translate-rule.vue';
+import defaultRule from '@/components/df-field-rule/df-default-rule.vue';
+import editRow from './edit-row.vue';
 
 export default {
   data() {
@@ -474,11 +474,11 @@ export default {
       addFieldVisible: false,
       //插件必须以syn前缀命名
       transSelectOptions: [
-        { value: 'synFilter', label: '数据过滤' },
-        { value: 'synTranslate', label: '码表翻译' },
-        { value: 'synDateformat', label: '日期归一化' },
-        { value: 'synDefaultValue', label: '默认值回填' },
-      ],
+      { value: 'synFilter', label: '数据过滤' },
+      { value: 'synTranslate', label: '码表翻译' },
+      { value: 'synDateformat', label: '日期归一化' },
+      { value: 'synDefaultValue', label: '默认值回填' }],
+
       selectedTransOptions: [],
       transTabs: [],
       activeTabName: '',
@@ -487,305 +487,305 @@ export default {
       addFieldModel: {
         no: '',
         name: '',
-        type: 'STRING',
+        type: 'STRING'
       },
       addFieldFormValidRules: {
         no: [{ required: true, message: '请选择输入格式', trigger: 'change' }],
         name: [
-          { required: true, message: '请选择输出格式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择输出格式', trigger: 'change' }]
+
       },
       ElIconTop,
       ElIconBottom,
       ElIconEditOutline,
-      ElIconDelete,
-    }
+      ElIconDelete
+    };
   },
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     synFilter: filterRule,
     synTranslate: translateRule,
     synDateformat: dateformatRule,
     synDefaultValue: defaultRule,
-    'simple-tooltip': simpleToolTip,
+
     'edit-row': editRow,
-    ElIconSuccess,
+    ElIconSuccess
   },
   name: 'writePolicy',
   props: {
     writeId: {
       type: String,
-      default: '',
+      default: ''
     },
     taskId: {
       type: String,
-      default: '',
+      default: ''
     },
     dataSourceType: {
       type: String,
-      default: 'ftp',
+      default: 'ftp'
     },
     isGoProcess: {
       type: Boolean,
-      default: false,
+      default: false
     },
     fieldRelation: {
       type: Object,
       defalut: {
         inputTable: [],
         outputTable: [],
-        relations: [],
-      },
+        relations: []
+      }
     },
     writeFieldInfo: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
   computed: {
     writeFields() {
       return this.fieldRelation.outputTable.map(
         (item) => item && item.fieldName
-      )
+      );
     },
     // 不同映射显示控制
     isTableMap() {
       // 表字段映射
       let list = [
-        'kingbase',
-        'oracle',
-        'mysql',
-        'sdb',
-        'ads',
-        'odps',
-        'Hive-HuaWei',
-        'Hive-CDH',
-        'hive-transwarp',
-        'clickhouse',
-        'HBase-HuaWei',
-        'HBase-CDH',
-        'postgreSql',
-        'datahub',
-        'redis',
-        'dameng',
-        'gbase-8a',
-        'gbase-8s',
-      ].map((item) => item.toUpperCase())
-      return list.includes(this.dataSourceType.toUpperCase())
+      'kingbase',
+      'oracle',
+      'mysql',
+      'sdb',
+      'ads',
+      'odps',
+      'Hive-HuaWei',
+      'Hive-CDH',
+      'hive-transwarp',
+      'clickhouse',
+      'HBase-HuaWei',
+      'HBase-CDH',
+      'postgreSql',
+      'datahub',
+      'redis',
+      'dameng',
+      'gbase-8a',
+      'gbase-8s'].
+      map((item) => item.toUpperCase());
+      return list.includes(this.dataSourceType.toUpperCase());
     },
     isFileMap() {
       // 文件字段映射
       let list = ['ftp', 'sftp', 'nfs', 'samba', 'KAFKA', 'rabbitmq'].map(
         (item) => item.toUpperCase()
-      )
-      return list.includes(this.dataSourceType.toUpperCase())
+      );
+      return list.includes(this.dataSourceType.toUpperCase());
     },
     isRedis() {
-      return this.dataSourceType.toUpperCase() == 'REDIS'
+      return this.dataSourceType.toUpperCase() == 'REDIS';
     },
     // 数据处理按钮disabled状态
     isGoProcessFlag() {
-      return this.isGoProcess
+      return this.isGoProcess;
     },
     // 来源表格数据
     inputTableData() {
       let arr = this.fieldRelation.inputTable.filter(
         (data) =>
-          !this.searchVal ||
-          (data.fieldName &&
-            data.fieldName
-              .toLowerCase()
-              .includes(this.searchVal.toLowerCase())) ||
-          (data.comments &&
-            data.comments.toLowerCase().includes(this.searchVal.toLowerCase()))
-      )
-      return arr
+        !this.searchVal ||
+        data.fieldName &&
+        data.fieldName.
+        toLowerCase().
+        includes(this.searchVal.toLowerCase()) ||
+        data.comments &&
+        data.comments.toLowerCase().includes(this.searchVal.toLowerCase())
+      );
+      return arr;
     },
     // 目标表格数据
     outputTableData() {
-      let arr = this.fieldRelation.outputTable
-        .filter((outputItem, outputIndex) => {
-          let flag = this.inputTableData.some(
-            (item) =>
-              item.fieldName ==
-              (this.fieldRelation.inputTable[outputIndex]
-                ? this.fieldRelation.inputTable[outputIndex].fieldName
-                : '')
-          )
-          if (!this.fieldRelation.inputTable[outputIndex]) {
-            console.log(
-              this.fieldRelation.outputTable[outputIndex],
-              '=====outputTableData======='
-            )
-          }
-          return flag
-        })
-        .filter((item) => item)
+      let arr = this.fieldRelation.outputTable.
+      filter((outputItem, outputIndex) => {
+        let flag = this.inputTableData.some(
+          (item) =>
+          item.fieldName == (
+          this.fieldRelation.inputTable[outputIndex] ?
+          this.fieldRelation.inputTable[outputIndex].fieldName :
+          '')
+        );
+        if (!this.fieldRelation.inputTable[outputIndex]) {
+          console.log(
+            this.fieldRelation.outputTable[outputIndex],
+            '=====outputTableData======='
+          );
+        }
+        return flag;
+      }).
+      filter((item) => item);
 
       // const brr = this.$deepcopy(this.fieldRelation.specialArr);
-      return arr //arr.concat(brr);
+      return arr; //arr.concat(brr);
     },
 
     // 字段映射连线情况
     tableLine() {
-      let arr = []
+      let arr = [];
       this.outputTableData.forEach((item, index) => {
         if (
-          index <= this.inputTableData.length - 1 &&
-          item &&
-          !!item.fieldName
-        ) {
+        index <= this.inputTableData.length - 1 &&
+        item &&
+        !!item.fieldName)
+        {
           arr.push({
-            isLine: true,
-          })
+            isLine: true
+          });
         } else {
           arr.push({
-            isLine: false,
-          })
+            isLine: false
+          });
         }
-      })
-      return arr
+      });
+      return arr;
     },
     query() {
-      return this.$route.query
+      return this.$route.query;
     },
 
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据接入'] || []
+      return this.$store.state.permission.operateAuth['数据接入'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     goProcessBtnDisabled() {
-      const flag = !this.isGoProcessFlag //  || this.disabledAdd
-      this.setGoProcessBtnDisabled(flag)
-      return flag
+      const flag = !this.isGoProcessFlag; //  || this.disabledAdd
+      this.setGoProcessBtnDisabled(flag);
+      return flag;
     },
     fieldMaxNo() {
-      let index = 1
+      let index = 1;
       this.fieldRelation.outputTable.forEach((e) => {
-        e.no = index++
+        e.no = index++;
         if (!e.fieldName) {
         }
-      })
+      });
       const findField = this.fieldRelation.outputTable.find(
         (item) =>
-          item.fieldName.toLowerCase() === 'guid' ||
-          item.fieldName.toLowerCase() === 'inceptDataId'.toLowerCase() ||
-          item.fieldName.toLowerCase() === 'inceptDataTime'.toLowerCase()
-      )
+        item.fieldName.toLowerCase() === 'guid' ||
+        item.fieldName.toLowerCase() === 'inceptDataId'.toLowerCase() ||
+        item.fieldName.toLowerCase() === 'inceptDataTime'.toLowerCase()
+      );
       if (findField) {
-        let maxNo = findField.no - 1
-        this.customFieldMaxNo = maxNo >= 1 ? maxNo : 1
+        let maxNo = findField.no - 1;
+        this.customFieldMaxNo = maxNo >= 1 ? maxNo : 1;
       } else {
-        this.customFieldMaxNo = this.fieldRelation.outputTable.length
+        this.customFieldMaxNo = this.fieldRelation.outputTable.length;
       }
-      return this.customFieldMaxNo
-    },
+      return this.customFieldMaxNo;
+    }
   },
   created() {
     // 读取来源选择表名后获取读取数据来源
     this.$bus.on('getReadFieldInfo', (val) => {
-      this.getReadFieldInfo(val)
-    })
+      this.getReadFieldInfo(val);
+    });
 
     // 输出目标表名修改时，输出目标字段数据重置
     this.$bus.on('getwriteFieldInfo', (val) => {
       if (val == this.writeId) {
-        this.getWriteFieldInfo(val)
+        this.getWriteFieldInfo(val);
       }
-    })
+    });
 
     // 仓库类型change，清空输出目标字段
     this.$bus.on('dataSourceTypeChange', (val) => {
       if (val == this.writeId) {
-        this.fieldRelation.outputTable = []
-        this.fieldRelation.relations = []
+        this.fieldRelation.outputTable = [];
+        this.fieldRelation.relations = [];
       }
-    })
+    });
   },
   mounted() {
-    this.bindTaskHandleQuery()
-    this.setGoProcessFn()
+    this.bindTaskHandleQuery();
+    this.setGoProcessFn();
   },
   watch: {
     isGoProcess: {
       handler(newVal) {
-        const flag = !newVal // || this.disabledAdd
-        this.setGoProcessBtnDisabled(flag)
+        const flag = !newVal; // || this.disabledAdd
+        this.setGoProcessBtnDisabled(flag);
       },
       deep: true,
-      immediate: true,
+      immediate: true
     },
     inputTableData() {
-      this.selection = []
-    },
+      this.selection = [];
+    }
   },
   beforeDestory() {
-    this.$bus.off('emitTaskHandleQuery')
+    this.$bus.off('emitTaskHandleQuery');
   },
   methods: {
     getImageUrl,
     initTransInfo() {
       //初始化默认值
-      this.rowData = {}
-      this.transTabs = []
-      this.selectedTransOptions = []
+      this.rowData = {};
+      this.transTabs = [];
+      this.selectedTransOptions = [];
       //插件基础配置
       this.transSelectOptions.forEach((e) => {
-        this.transMap.set(e.value, {})
-      })
+        this.transMap.set(e.value, {});
+      });
     },
     setGoProcessBtnDisabled(val) {
       this.$store.commit('dataAccess/SET_DATA', {
         key: 'goProcessBtnDisabled',
-        val,
-      })
+        val
+      });
     },
     setGoProcessFn() {
       this.$store.commit('dataAccess/SET_DATA', {
         key: 'goProcessFn',
-        val: () => this.goProcess(this.taskId),
-      })
+        val: () => this.goProcess(this.taskId)
+      });
     },
     // 过滤规则radio选中事件
     handleSelectionChange(scope) {
-      this.selection = scope
+      this.selection = scope;
     },
     /**
      * 绑定监控保存的事件
      */
     bindTaskHandleQuery() {
       this.$bus.on('pushStandardizeMetaInfo', (taskId) => {
-        this.goProcess(taskId)
-      })
+        this.goProcess(taskId);
+      });
     },
     checkOperable(name) {
       //guid、inceptDataId、inceptDataTime
       if (
-        name === 'guid' ||
-        name === 'inceptDataId' ||
-        name === 'inceptDataTime'
-      ) {
-        return false
+      name === 'guid' ||
+      name === 'inceptDataId' ||
+      name === 'inceptDataTime')
+      {
+        return false;
       }
-      return true
+      return true;
     },
     refreshSrouceField() {
-      this.$bus.emit('refreshSrouceField')
-      this.clearField()
+      this.$bus.emit('refreshSrouceField');
+      this.clearField();
     },
     // 跳转到数据处理
     goProcess(taskId) {
       if (!taskId || !this.taskId) {
-        return this.$bus.emit('emitTaskHandleQuery')
+        return this.$bus.emit('emitTaskHandleQuery');
       }
       const {
         centerId,
@@ -800,8 +800,8 @@ export default {
         sourceId,
         tableId,
         tableNameEn,
-        title,
-      } = this.query
+        title
+      } = this.query;
       const params = {
         jobId: this.taskId || taskId,
         writerId: this.writeId,
@@ -817,35 +817,35 @@ export default {
         sourceId,
         tableId,
         tableNameEn,
-        title,
-      }
+        title
+      };
       return new Promise((resolve, reject) => {
-        pushStandardizeMetaInfo(params)
-          .then((response) => {
-            this.$router.push({
-              name: 'emptyRule',
-              query: {
-                inSourceProtocol: response.data.inSourceProtocol,
-                inSourceSystem: response.data.inSourceSystem,
-                inTableName: response.data.inTableName,
-                inSourceFirmCode: response.data.inSourceFirmCode,
-                inSysChiName: response.data.inSysChiName,
-                outTableName: response.data.outTableName,
-                outSysChiName: response.data.outSysChiName,
-                outSourceSystem: response.data.outSourceSystem,
-              },
-            })
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        pushStandardizeMetaInfo(params).
+        then((response) => {
+          this.$router.push({
+            name: 'emptyRule',
+            query: {
+              inSourceProtocol: response.data.inSourceProtocol,
+              inSourceSystem: response.data.inSourceSystem,
+              inTableName: response.data.inTableName,
+              inSourceFirmCode: response.data.inSourceFirmCode,
+              inSysChiName: response.data.inSysChiName,
+              outTableName: response.data.outTableName,
+              outSysChiName: response.data.outSysChiName,
+              outSourceSystem: response.data.outSourceSystem
+            }
+          });
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 从读取来源tab中获取来源数据
     getReadFieldInfo(val) {
-      this.clearSearchHandle()
-      let arr = []
+      this.clearSearchHandle();
+      let arr = [];
       val.forEach((item) => {
         arr.push({
           no: item.no,
@@ -854,15 +854,15 @@ export default {
           type: item.type,
           length: item.length,
           defaultValue: null,
-          fieldFilters: null,
-        })
-      })
-      this.readFieldInfo = this.$deepcopy(arr)
-      this.fieldRelation.inputTable = this.$deepcopy(arr)
+          fieldFilters: null
+        });
+      });
+      this.readFieldInfo = this.$deepcopy(arr);
+      this.fieldRelation.inputTable = this.$deepcopy(arr);
       // 表字段映射下，且输出已选过表名，初始化输出目标
       if (this.isTableMap && this.writeFieldInfo.length != 0) {
-        this.fieldRelation.outputTable = []
-        this.fieldRelation.relations = []
+        this.fieldRelation.outputTable = [];
+        this.fieldRelation.relations = [];
         this.fieldRelation.inputTable.forEach((item) => {
           this.fieldRelation.outputTable.push({
             no: '',
@@ -871,22 +871,22 @@ export default {
             type: '',
             length: '',
             isKey: '',
-            isValue: '',
-          })
-        })
+            isValue: ''
+          });
+        });
       }
     },
     // 刷新（从读取来源tab中获取最新的来源数据）
     handleRefreshField() {
       // 读取数据刷新
-      this.fieldRelation.inputTable = this.$deepcopy(this.readFieldInfo)
-      this.inputTable = this.fieldRelation.inputTable
-      this.clearSearchHandle()
-      this.isRefresh = false
+      this.fieldRelation.inputTable = this.$deepcopy(this.readFieldInfo);
+      this.inputTable = this.fieldRelation.inputTable;
+      this.clearSearchHandle();
+      this.isRefresh = false;
 
       // 输出目标数据重置
-      this.fieldRelation.outputTable = []
-      this.fieldRelation.relations = []
+      this.fieldRelation.outputTable = [];
+      this.fieldRelation.relations = [];
 
       if (this.isTableMap && this.writeFieldInfo.length != 0) {
         this.fieldRelation.inputTable.forEach((item) => {
@@ -897,21 +897,21 @@ export default {
             type: '',
             length: '',
             isKey: '',
-            isValue: '',
-          })
-        })
+            isValue: ''
+          });
+        });
       }
     },
 
     // 输出目标表名修改后重新获取输出目标字段
     getWriteFieldInfo() {
       if (this.isTableMap) {
-        const arr = Array.isArray(this.fieldRelation.specialArr)
-          ? this.$deepcopy(this.fieldRelation.specialArr)
-          : [] // || relations;
+        const arr = Array.isArray(this.fieldRelation.specialArr) ?
+        this.$deepcopy(this.fieldRelation.specialArr) :
+        []; // || relations;
         // 表字段映射，输出数据重置
-        this.fieldRelation.outputTable = [...arr]
-        this.fieldRelation.relations = []
+        this.fieldRelation.outputTable = [...arr];
+        this.fieldRelation.relations = [];
         this.fieldRelation.inputTable.forEach((item) => {
           this.fieldRelation.outputTable.push({
             no: '',
@@ -920,66 +920,66 @@ export default {
             type: '',
             length: '',
             isKey: '',
-            isValue: '',
-          })
-        })
+            isValue: ''
+          });
+        });
 
         // redis时默认同名映射
         if (this.isRedis) {
           this.$nextTick(() => {
-            this.sameName()
+            this.sameName();
             this.$refs.sameBtn &&
-              this.$refs.sameBtn.$el &&
-              this.$refs.sameBtn.$el.focus()
-          })
+            this.$refs.sameBtn.$el &&
+            this.$refs.sameBtn.$el.focus();
+          });
         }
       }
     },
 
     // 输出目标字段选择后，回填该行内容，设置连线关系
     fieldNameChange(val, row, index) {
-      let obj = this.writeFieldInfo.find((item) => item.fieldName == val)
-      row.no = (obj && obj.no) || ''
-      row.comments = (obj && obj.comments) || ''
-      row.type = (obj && obj.type) || ''
-      row.length = (obj && obj.length) || ''
-      row.isKey = (obj && obj.isKey) || ''
-      row.isValue = (obj && obj.isValue) || ''
+      let obj = this.writeFieldInfo.find((item) => item.fieldName == val);
+      row.no = obj && obj.no || '';
+      row.comments = obj && obj.comments || '';
+      row.type = obj && obj.type || '';
+      row.length = obj && obj.length || '';
+      row.isKey = obj && obj.isKey || '';
+      row.isValue = obj && obj.isValue || '';
 
-      let sourcefield = this.inputTableData[index].fieldName
-      let targetfield = row.fieldName
+      let sourcefield = this.inputTableData[index].fieldName;
+      let targetfield = row.fieldName;
       let isIndex = this.fieldRelation.relations.findIndex(
         (item) => item.sourcefield == sourcefield
-      )
+      );
       if (val) {
         if (isIndex == -1) {
           this.fieldRelation.relations.push({
             sourcefield: sourcefield,
-            targetfield: targetfield,
-          })
+            targetfield: targetfield
+          });
         } else {
-          this.fieldRelation.inputTable[index].targetfield = targetfield
+          this.fieldRelation.inputTable[index].targetfield = targetfield;
         }
       } else {
-        this.fieldRelation.relations.splice(isIndex, 1)
+        this.fieldRelation.relations.splice(isIndex, 1);
       }
     },
 
     // 同行映射
     sameRow() {
-      if (this.fieldRelation.outputTable.length == 0) return
-      this.clearSearchHandle()
-      this.fieldRelation.relations = []
+      if (this.fieldRelation.outputTable.length == 0) return;
+      this.clearSearchHandle();
+      this.fieldRelation.relations = [];
       this.fieldRelation.inputTable.forEach((item, index) => {
         let obj = this.writeFieldInfo.find(
           (fieldItem) => fieldItem.no == item.no
-        )
+        );
         if (obj) {
-          Object.assign(this.fieldRelation.outputTable[index], obj)
+          Object.assign(this.fieldRelation.outputTable[index], obj);
           this.fieldRelation.relations.push({
             sourcefield: item.fieldName,
-            targetfield: obj.fieldName,
-          })
+            targetfield: obj.fieldName
+          });
         } else {
           Object.assign(this.fieldRelation.outputTable[index], {
             no: '',
@@ -988,28 +988,28 @@ export default {
             type: '',
             length: '',
             isKey: null,
-            isValue: null,
-          })
+            isValue: null
+          });
         }
-      })
+      });
     },
     // 同名映射
     sameName() {
-      if (this.fieldRelation.outputTable.length == 0) return
-      this.clearSearchHandle()
-      this.fieldRelation.relations = []
+      if (this.fieldRelation.outputTable.length == 0) return;
+      this.clearSearchHandle();
+      this.fieldRelation.relations = [];
       this.fieldRelation.inputTable.forEach((item, index) => {
         let obj = this.writeFieldInfo.find(
           (fieldItem) =>
-            fieldItem.fieldName.toLowerCase() == item.fieldName.toLowerCase()
-        )
+          fieldItem.fieldName.toLowerCase() == item.fieldName.toLowerCase()
+        );
 
         if (obj) {
-          Object.assign(this.fieldRelation.outputTable[index], obj)
+          Object.assign(this.fieldRelation.outputTable[index], obj);
           this.fieldRelation.relations.push({
             sourcefield: item.fieldName,
-            targetfield: obj.fieldName,
-          })
+            targetfield: obj.fieldName
+          });
         } else {
           Object.assign(this.fieldRelation.outputTable[index], {
             no: '',
@@ -1018,184 +1018,184 @@ export default {
             type: '',
             length: '',
             isKey: null,
-            isValue: null,
-          })
+            isValue: null
+          });
         }
-      })
+      });
     },
     // 清空映射
     clearMap() {
       this.$confirm('是否清除当前映射?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          const arr = Array.isArray(this.fieldRelation.specialArr)
-            ? this.$deepcopy(this.fieldRelation.specialArr)
-            : [] // || relations;
-          // 表字段映射，输出数据重置
-          this.fieldRelation.outputTable = [...arr]
+        type: 'warning'
+      }).
+      then(() => {
+        const arr = Array.isArray(this.fieldRelation.specialArr) ?
+        this.$deepcopy(this.fieldRelation.specialArr) :
+        []; // || relations;
+        // 表字段映射，输出数据重置
+        this.fieldRelation.outputTable = [...arr];
 
-          this.fieldRelation.relations = []
-          this.fieldRelation.inputTable.forEach((item) => {
-            this.fieldRelation.outputTable.unshift({
-              no: '',
-              fieldName: '',
-              comments: '',
-              type: '',
-              length: '',
-              isKey: '',
-              isValue: '',
-            })
-          })
-        })
-        .catch(() => {})
+        this.fieldRelation.relations = [];
+        this.fieldRelation.inputTable.forEach((item) => {
+          this.fieldRelation.outputTable.unshift({
+            no: '',
+            fieldName: '',
+            comments: '',
+            type: '',
+            length: '',
+            isKey: '',
+            isValue: ''
+          });
+        });
+      }).
+      catch(() => {});
     },
 
     // 读取数据筛选
     searchHandle(val) {
-      this.searchVal = val
+      this.searchVal = val;
     },
     clearSearchHandle() {
-      this.searchVal = ''
+      this.searchVal = '';
       this.$nextTick(() => {
-        this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal()
-      })
+        this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal();
+      });
     },
     transOptionChange(options) {
       //添加tab
       options.forEach((option) => {
-        let exists = false
+        let exists = false;
         this.transTabs.forEach((tab) => {
           if (option === tab.name) {
-            exists = true
+            exists = true;
           }
-        })
+        });
         if (!exists) {
           const item = this.transSelectOptions.find(
             (item) => item.value === option
-          )
+          );
           const config = {
             title: item.label,
             name: option,
             ref: option,
-            ruleData: this.transMap.get(option),
-          }
-          this.transTabs.push(config)
-          this.activeTabName = option
+            ruleData: this.transMap.get(option)
+          };
+          this.transTabs.push(config);
+          this.activeTabName = option;
         }
-      })
+      });
       //移除tab
-      let newTransTabs = []
+      let newTransTabs = [];
       this.transTabs.forEach((tab) => {
-        let name = tab.name
+        let name = tab.name;
         if (options.includes(name)) {
-          newTransTabs.push(tab)
+          newTransTabs.push(tab);
         }
-      })
-      this.transTabs = newTransTabs
+      });
+      this.transTabs = newTransTabs;
     },
     // 过滤
     openTransConfigDialog(row) {
       //变量初始化
-      this.initTransInfo()
-      this.rowData = row
+      this.initTransInfo();
+      this.rowData = row;
       this.transMap.forEach((value, key) => {
         if (this.rowData.transformer && this.rowData.transformer[key]) {
-          this.transMap.set(key, this.rowData.transformer[key])
+          this.transMap.set(key, this.rowData.transformer[key]);
           //复选框设置
-          this.selectedTransOptions.push(key)
+          this.selectedTransOptions.push(key);
         }
-      })
+      });
       //回显配置
-      this.transOptionChange(this.selectedTransOptions)
-      this.activeTabName = this.selectedTransOptions[0]
-      this.transSetVisible = true
+      this.transOptionChange(this.selectedTransOptions);
+      this.activeTabName = this.selectedTransOptions[0];
+      this.transSetVisible = true;
     },
     async transConfigConfirm() {
       try {
         if (this.transTabs.length > 0) {
           //组件校验表单
-          const promises = []
-          let transInfo = {}
+          const promises = [];
+          let transInfo = {};
           this.transTabs.forEach((e) => {
-            const name = e.ref
-            const transRef = this.$refs[name][0]
+            const name = e.ref;
+            const transRef = this.$refs[name][0];
             //验证form
-            promises.push(transRef.validate())
+            promises.push(transRef.validate());
             //获取配置
-            transInfo[name] = transRef.ruleData
-          })
-          await Promise.all(promises)
+            transInfo[name] = transRef.ruleData;
+          });
+          await Promise.all(promises);
           //设置到字段信息
           this.rowData = {
             ...this.rowData,
-            transformer: transInfo,
-          }
-          this.transSetVisible = false
+            transformer: transInfo
+          };
+          this.transSetVisible = false;
         } else {
-          this.rowData.transformer = null
+          this.rowData.transformer = null;
         }
         const index = this.inputTableData.findIndex(
           (item) => item.fieldName === this.rowData.fieldName
-        )
+        );
         if (index != -1) {
           //替换编辑字段元素
-          this.inputTableData.splice(index, 1, this.rowData)
-          this.fieldRelation.inputTable.splice(index, 1, this.rowData)
+          this.inputTableData.splice(index, 1, this.rowData);
+          this.fieldRelation.inputTable.splice(index, 1, this.rowData);
         }
-        this.transSetVisible = false
+        this.transSetVisible = false;
       } catch (e) {
-        console.error(e)
+        console.error(e);
       }
     },
     transConfigCancle() {
-      this.transSetVisible = false
+      this.transSetVisible = false;
     },
     // 复制
     copyField() {
       if (this.selection.length === 0) {
-        this.$message.info('请先选择数据')
-        return
+        this.$message.info('请先选择数据');
+        return;
       }
 
-      const arr = this.$deepcopy(this.selection)
-      const brr = Array.isArray(this.fieldRelation.specialArr)
-        ? this.$deepcopy(this.fieldRelation.specialArr)
-        : [] // || relations;
-      this.fieldRelation.outputTable = [...arr, ...brr]
+      const arr = this.$deepcopy(this.selection);
+      const brr = Array.isArray(this.fieldRelation.specialArr) ?
+      this.$deepcopy(this.fieldRelation.specialArr) :
+      []; // || relations;
+      this.fieldRelation.outputTable = [...arr, ...brr];
 
       this.fieldRelation.outputTable.forEach((e) => {
-        e.type = 'STRING'
-      })
-      this.selection = []
-      this.$refs.multipleTable.clearSelection()
+        e.type = 'STRING';
+      });
+      this.selection = [];
+      this.$refs.multipleTable.clearSelection();
     },
 
     clearField() {
-      const brr = Array.isArray(this.fieldRelation.specialArr)
-        ? this.$deepcopy(this.fieldRelation.specialArr)
-        : [] // || relations;
-      this.fieldRelation.outputTable = [...brr]
-      this.fieldRelation.relations = []
+      const brr = Array.isArray(this.fieldRelation.specialArr) ?
+      this.$deepcopy(this.fieldRelation.specialArr) :
+      []; // || relations;
+      this.fieldRelation.outputTable = [...brr];
+      this.fieldRelation.relations = [];
     },
     showAddFieldDialog() {
-      this.addFieldVisible = true
+      this.addFieldVisible = true;
     },
     addFieldConfirm() {
       this.$refs.addFieldForm.validate((valid) => {
         if (valid) {
-          let no = this.addFieldModel.no
-          let fieldName = this.addFieldModel.name
-          let type = this.addFieldModel.type
+          let no = this.addFieldModel.no;
+          let fieldName = this.addFieldModel.name;
+          let type = this.addFieldModel.type;
           const findField = this.fieldRelation.outputTable.find(
             (item) =>
-              item.fieldName.toUpperCase() === fieldName.trim().toUpperCase()
-          )
+            item.fieldName.toUpperCase() === fieldName.trim().toUpperCase()
+          );
           if (findField) {
-            this.$message.info('序号[' + findField.no + ']存在同名字段')
-            return
+            this.$message.info('序号[' + findField.no + ']存在同名字段');
+            return;
           } else {
             let fieldObject = {
               no: '' + no,
@@ -1204,66 +1204,65 @@ export default {
               type: type,
               length: '',
               isKey: '',
-              isValue: '',
-            }
-            this.fieldRelation.outputTable.splice(no - 1, 0, fieldObject)
-            this.addFieldVisible = false
+              isValue: ''
+            };
+            this.fieldRelation.outputTable.splice(no - 1, 0, fieldObject);
+            this.addFieldVisible = false;
           }
-          this.$refs.addFieldForm.resetFields()
+          this.$refs.addFieldForm.resetFields();
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     // 排序
     handleSort(row, index) {
-      this.editIndex = index
-      this.targetNo = undefined
+      this.editIndex = index;
+      this.targetNo = undefined;
     },
     sortConfirm(index) {
       if (this.targetNo && this.targetNo >= 1) {
-        const sortItem = this.fieldRelation.outputTable[index]
-        this.fieldRelation.outputTable.splice(index, 1)
-        this.fieldRelation.outputTable.splice(this.targetNo - 1, 0, sortItem)
+        const sortItem = this.fieldRelation.outputTable[index];
+        this.fieldRelation.outputTable.splice(index, 1);
+        this.fieldRelation.outputTable.splice(this.targetNo - 1, 0, sortItem);
       }
-      this.editIndex = -1
+      this.editIndex = -1;
     },
     // 上移
     upGo(row, index) {
       let fieldIndex = this.fieldRelation.outputTable.findIndex(
         (item) => item.fieldName == row.fieldName
-      )
+      );
       this.fieldRelation.outputTable[fieldIndex] =
-        this.fieldRelation.outputTable.splice(
-          fieldIndex - 1,
-          1,
-          this.fieldRelation.outputTable[fieldIndex]
-        )[0]
+      this.fieldRelation.outputTable.splice(
+        fieldIndex - 1,
+        1,
+        this.fieldRelation.outputTable[fieldIndex]
+      )[0];
     },
     // 下移
     downGo(row, index) {
       let fieldIndex = this.fieldRelation.outputTable.findIndex(
         (item) => item.fieldName == row.fieldName
-      )
+      );
       this.fieldRelation.outputTable[fieldIndex] =
-        this.fieldRelation.outputTable.splice(
-          fieldIndex + 1,
-          1,
-          this.fieldRelation.outputTable[fieldIndex]
-        )[0]
+      this.fieldRelation.outputTable.splice(
+        fieldIndex + 1,
+        1,
+        this.fieldRelation.outputTable[fieldIndex]
+      )[0];
     },
     handleDeleteFile(row, index) {
-      this.fieldRelation.outputTable.splice(index, 1)
+      this.fieldRelation.outputTable.splice(index, 1);
     },
     addRedStar(h, { column }) {
       return [
-        h('span', { style: 'color: red' }, '* '),
-        h('span', '' + column.label),
-      ]
-    },
-  },
-}
-</script>
+      h('span', { style: 'color: red' }, '* '),
+      h('span', '' + column.label)];
+
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .line {

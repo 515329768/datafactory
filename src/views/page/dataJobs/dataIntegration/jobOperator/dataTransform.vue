@@ -544,30 +544,30 @@
 import {
   Close as ElIconClose,
   Document as ElIconDocument,
-  Delete as ElIconDelete,
-} from '@element-plus/icons'
+  Delete as ElIconDelete } from
+'@element-plus/icons';
 import {
   saveOperatorConfig,
   getOperatorBackFill,
   getDictionaryList,
   getPageDataByDictionaryCondition,
   exportDictionary,
-  downloadDictionaryMouldFile,
+  downloadDictionaryMouldFile
   // importDictionaryTxt,
-} from '@/api/dataIntegration/jobCanvas'
-import outputParametersTable from './components/outputParametersTable'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
-import uuidv1 from 'uuid/v1'
+} from '@/api/dataIntegration/jobCanvas';
+import outputParametersTable from './components/outputParametersTable';
+
+
+import BaseUrl from '@/utils/baseUrl';
+import uuidv1 from 'uuid/v1';
 export default {
   components: {
     outputParametersTable,
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+
+
     ElIconClose,
     ElIconDocument,
-    ElIconDelete,
+    ElIconDelete
   },
   props: {
     dialogVisible: {
@@ -581,7 +581,7 @@ export default {
     return {
       drawerVisible: false,
       ruleForm: {
-        nodeName: '',
+        nodeName: ''
       },
       activeName: '0',
       tabList: [],
@@ -591,25 +591,25 @@ export default {
         // 来源协议
         tableId: '',
         tableNameChn: '',
-        tableName: '',
+        tableName: ''
       },
 
       // 转换规则表格数据
       transformRuleData: {
         data: [
-          {
-            transformField: '',
-            transformType: '',
-            dictionaryId: '',
-            srcColumnEngName: '',
-            targetColumnEngName: '',
-            notAdaptedHandle: {
-              handleType: '0',
-              assignedValue: '',
-            },
-            userDefined: [],
+        {
+          transformField: '',
+          transformType: '',
+          dictionaryId: '',
+          srcColumnEngName: '',
+          targetColumnEngName: '',
+          notAdaptedHandle: {
+            handleType: '0',
+            assignedValue: ''
           },
-        ],
+          userDefined: []
+        }]
+
       },
       // 输出参数表格数据
       outputTableData: [],
@@ -628,33 +628,33 @@ export default {
         targetColumnEngName: '',
         notAdaptedHandle: {
           handleType: '0',
-          assignedValue: '',
+          assignedValue: ''
         },
-        userDefined: [],
+        userDefined: []
       },
       userTableList: [],
       userTableListFilter: [],
       userTableData: [],
       dictionaryList: [],
       columnList: [
-        // 原始/目标数据对应列
-        {
-          columnChiName: '原始代码名称',
-          columnEngName: 'codeValText',
-        },
-        {
-          columnChiName: '原始代码',
-          columnEngName: 'codeValValue',
-        },
-        {
-          columnChiName: '标准代码名称',
-          columnEngName: 'standardCodeValText',
-        },
-        {
-          columnChiName: '标准代码',
-          columnEngName: 'standardCodeValValue',
-        },
-      ],
+      // 原始/目标数据对应列
+      {
+        columnChiName: '原始代码名称',
+        columnEngName: 'codeValText'
+      },
+      {
+        columnChiName: '原始代码',
+        columnEngName: 'codeValValue'
+      },
+      {
+        columnChiName: '标准代码名称',
+        columnEngName: 'standardCodeValText'
+      },
+      {
+        columnChiName: '标准代码',
+        columnEngName: 'standardCodeValValue'
+      }],
+
       adapteTable: [],
       dictionaryVisible: false,
       dictionaryTitle: '',
@@ -670,67 +670,67 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       adaptePage: {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
-      },
-    }
+        total: 0
+      }
+    };
   },
   computed: {
     dialogHeight: function () {
-      return window.innerHeight - 320
-    },
+      return window.innerHeight - 320;
+    }
   },
   watch: {
     dialogVisible: {
       handler(val) {
-        this.drawerVisible = val
+        this.drawerVisible = val;
         if (val) {
-          this.activeName = '0'
-          this.operatorID = Object.assign({}, this.nodeID)
-          this.ruleForm.nodeName = this.operatorID.operatorConfigName
-          this.getDictionaryList()
-          this.getOperatorBackFillFun()
-            .then((val) => {
-              // 保存初始化时的配置数据
-              this.$nextTick(() => {
-                this.configDatas = this.getConfigDatas()
-              })
-            })
-            .catch(() => {
-              // 保存初始化时的配置数据
-              this.$nextTick(() => {
-                this.configDatas = this.getConfigDatas()
-              })
-            })
+          this.activeName = '0';
+          this.operatorID = Object.assign({}, this.nodeID);
+          this.ruleForm.nodeName = this.operatorID.operatorConfigName;
+          this.getDictionaryList();
+          this.getOperatorBackFillFun().
+          then((val) => {
+            // 保存初始化时的配置数据
+            this.$nextTick(() => {
+              this.configDatas = this.getConfigDatas();
+            });
+          }).
+          catch(() => {
+            // 保存初始化时的配置数据
+            this.$nextTick(() => {
+              this.configDatas = this.getConfigDatas();
+            });
+          });
         }
       },
-      immediate: true,
+      immediate: true
     },
     // tab切换时对表格重新布局
     activeName(val) {
       if (val == '0') {
         this.$nextTick(() => {
-          this.$refs.multipleTable && this.$refs.multipleTable.doLayout()
-        })
+          this.$refs.multipleTable && this.$refs.multipleTable.doLayout();
+        });
       } else if (val == '1') {
         this.$nextTick(() => {
           this.$refs.outputParameters &&
-            this.$refs.outputParameters.$refs.multipleTableOutput &&
-            this.$refs.outputParameters.$refs.multipleTableOutput.doLayout()
-        })
+          this.$refs.outputParameters.$refs.multipleTableOutput &&
+          this.$refs.outputParameters.$refs.multipleTableOutput.doLayout();
+        });
       }
-    },
+    }
   },
   mounted() {
     // message-box内click事件
-    window.cancleAlertBtn = this.cancleAlertBtn
-    window.updateAlertBtn = this.updateAlertBtn
-    window.overwriteAlertBtn = this.overwriteAlertBtn
+    window.cancleAlertBtn = this.cancleAlertBtn;
+    window.updateAlertBtn = this.updateAlertBtn;
+    window.overwriteAlertBtn = this.overwriteAlertBtn;
   },
   methods: {
     // 回显算子信息
@@ -740,88 +740,88 @@ export default {
         operatorConfigId: this.operatorID.operatorConfigId,
         operatorType: this.operatorID.operatorType,
         isChange: this.operatorID.isChange,
-        jobVersion: this.operatorID.jobVersion,
-      }
+        jobVersion: this.operatorID.jobVersion
+      };
       return new Promise((resolve, reject) => {
-        getOperatorBackFill(this.operatorID.taskType, params)
-          .then((res) => {
-            let contentDisplay = (res && res.data) || []
-            if (contentDisplay.length == 0) {
-              resolve(res)
-              return
-            }
-            // 回显输出参数、来源协议
-            let outputData = contentDisplay.filter(
-              (item) => item.id == 'outputtable'
-            )
-            this.outputTableData = outputData[0].value || []
-            // 获取上游字段信息
-            this.preOperatorField =
-              this.outputTableData.filter(
-                (item) => item.fieldOrigin == '上游'
-              ) || []
-            Object.assign(this.src_table, {
-              tableId: outputData[0].tableId || '',
-              tableNameChn: outputData[0].tableNameChn || '',
-              tableName: outputData[0].tableName || '',
-            })
+        getOperatorBackFill(this.operatorID.taskType, params).
+        then((res) => {
+          let contentDisplay = res && res.data || [];
+          if (contentDisplay.length == 0) {
+            resolve(res);
+            return;
+          }
+          // 回显输出参数、来源协议
+          let outputData = contentDisplay.filter(
+            (item) => item.id == 'outputtable'
+          );
+          this.outputTableData = outputData[0].value || [];
+          // 获取上游字段信息
+          this.preOperatorField =
+          this.outputTableData.filter(
+            (item) => item.fieldOrigin == '上游'
+          ) || [];
+          Object.assign(this.src_table, {
+            tableId: outputData[0].tableId || '',
+            tableNameChn: outputData[0].tableNameChn || '',
+            tableName: outputData[0].tableName || ''
+          });
 
-            // 回显转换规则
-            let data = contentDisplay.filter(
-              (item) => item.id == 'transformRuleConfig'
-            )
-            if (data.length > 0) {
-              this.transformRuleData.data = data[0].value.transformRules || []
-            }
+          // 回显转换规则
+          let data = contentDisplay.filter(
+            (item) => item.id == 'transformRuleConfig'
+          );
+          if (data.length > 0) {
+            this.transformRuleData.data = data[0].value.transformRules || [];
+          }
 
-            resolve((res && res.data) || [])
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(res && res.data || []);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 打开适配弹框
     toAdapte(row, index) {
       if (row.transformField == '') {
-        this.$message.warning('请选择字段')
-        return
+        this.$message.warning('请选择字段');
+        return;
       }
       if (row.transformType == '') {
-        this.$message.warning('请选择转换方式')
-        return
+        this.$message.warning('请选择转换方式');
+        return;
       }
-      this.adapteVisible = true
+      this.adapteVisible = true;
       let nameCh =
-        row.transformField &&
-        row.transformField.substring(0, row.transformField.indexOf('('))
+      row.transformField &&
+      row.transformField.substring(0, row.transformField.indexOf('('));
       this.adapteTitle = `【${nameCh}】${
-        row.transformType == 0 ? '引用原始数据字典' : '自定义适配信息'
-      }进行数据转换`
-      this.adapteIndex = index
+      row.transformType == 0 ? '引用原始数据字典' : '自定义适配信息'}进行数据转换`;
+
+      this.adapteIndex = index;
       // 重置分页信息
-      this.page.currentpage = 1
-      this.page.pagesize = 20
-      this.adaptePage.currentpage = 1
-      this.adaptePage.pagesize = 20
+      this.page.currentpage = 1;
+      this.page.pagesize = 20;
+      this.adaptePage.currentpage = 1;
+      this.adaptePage.pagesize = 20;
       // 获取自定义适配信息
-      this.adapteFormData = this.$deepcopy(row)
+      this.adapteFormData = this.$deepcopy(row);
       if (row.transformType == '1') {
-        let userDefined = this.$deepcopy(this.adapteFormData.userDefined)
+        let userDefined = this.$deepcopy(this.adapteFormData.userDefined);
         userDefined.forEach((item) => {
-          item.uuid = uuidv1()
-        })
-        this.userTableList = userDefined
-        this.userTableListFilter = this.userTableList
-        this.resetTable(this.userTableListFilter)
+          item.uuid = uuidv1();
+        });
+        this.userTableList = userDefined;
+        this.userTableListFilter = this.userTableList;
+        this.resetTable(this.userTableListFilter);
       } else {
-        this.dictionaryChange()
+        this.dictionaryChange();
       }
       this.$nextTick(() => {
         this.$refs.adapteMultipleTable &&
-          this.$refs.adapteMultipleTable.clearSort()
-        this.$refs.adapteForm.clearValidate()
-      })
+        this.$refs.adapteMultipleTable.clearSort();
+        this.$refs.adapteForm.clearValidate();
+      });
     },
     // 适配信息保存
     submitAdapte() {
@@ -829,334 +829,334 @@ export default {
         if (valid) {
           // 数据转换信息校验
           if (
-            (this.adapteFormData.transformType == '0' &&
-              this.adapteTable.length == 0) ||
-            (this.adapteFormData.transformType == '1' &&
-              this.userTableList.length == 0)
-          ) {
-            this.$message.warning('数据转换的信息至少有一条')
-            return
+          this.adapteFormData.transformType == '0' &&
+          this.adapteTable.length == 0 ||
+          this.adapteFormData.transformType == '1' &&
+          this.userTableList.length == 0)
+          {
+            this.$message.warning('数据转换的信息至少有一条');
+            return;
           }
           // 自定义适配原值不可重复
           if (this.adapteFormData.transformType == '1') {
-            let srcArr = this.userTableList.map((item) => item.src)
-            let setArr = new Set(srcArr)
+            let srcArr = this.userTableList.map((item) => item.src);
+            let setArr = new Set(srcArr);
             if (srcArr.length != setArr.size) {
-              this.$message.warning('数据转换信息的原值不可重复')
-              return
+              this.$message.warning('数据转换信息的原值不可重复');
+              return;
             }
             this.userTableList.forEach((item, index) => {
-              delete item.uuid
-            })
-            this.adapteFormData.userDefined = this.$deepcopy(this.userTableList)
+              delete item.uuid;
+            });
+            this.adapteFormData.userDefined = this.$deepcopy(this.userTableList);
           }
-          let obj = this.$deepcopy(this.adapteFormData)
-          Object.assign(this.transformRuleData.data[this.adapteIndex], obj)
-          this.adapteVisible = false
+          let obj = this.$deepcopy(this.adapteFormData);
+          Object.assign(this.transformRuleData.data[this.adapteIndex], obj);
+          this.adapteVisible = false;
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     openDictionary() {
-      this.dictionaryVisible = true
+      this.dictionaryVisible = true;
       this.dictionaryTitle = this.dictionaryList.filter(
         (item) => item.id === this.adapteFormData.dictionaryId
-      )[0].label
-      this.getDataByDictionaryId('dictionary')
+      )[0].label;
+      this.getDataByDictionaryId('dictionary');
     },
     dictionaryChange() {
       if (
-        this.adapteFormData.dictionaryId != '' &&
-        this.adapteFormData.srcColumnEngName != '' &&
-        this.adapteFormData.targetColumnEngName != ''
-      ) {
-        this.getDataByDictionaryId('adapte')
+      this.adapteFormData.dictionaryId != '' &&
+      this.adapteFormData.srcColumnEngName != '' &&
+      this.adapteFormData.targetColumnEngName != '')
+      {
+        this.getDataByDictionaryId('adapte');
       }
     },
     sortChange(data) {
-      this.sortName = data.prop
-      this.sortOrder = data.order === 'ascending' ? 'asc' : 'desc'
+      this.sortName = data.prop;
+      this.sortOrder = data.order === 'ascending' ? 'asc' : 'desc';
       // 重新获取列表
-      this.getDataByDictionaryId('adapte')
+      this.getDataByDictionaryId('adapte');
     },
     getDataByDictionaryId(type) {
       let params = {
         dictionaryId: this.adapteFormData.dictionaryId,
         pageSize:
-          type == 'dictionary' ? this.page.pagesize : this.adaptePage.pagesize,
+        type == 'dictionary' ? this.page.pagesize : this.adaptePage.pagesize,
         startPage:
-          type == 'dictionary'
-            ? this.page.currentpage
-            : this.adaptePage.currentpage,
+        type == 'dictionary' ?
+        this.page.currentpage :
+        this.adaptePage.currentpage,
         sortName: type == 'dictionary' ? '' : this.sortName,
-        sortOrder: type == 'dictionary' ? '' : this.sortOrder,
-      }
+        sortOrder: type == 'dictionary' ? '' : this.sortOrder
+      };
       return new Promise((resolve, reject) => {
-        getPageDataByDictionaryCondition(params)
-          .then((response) => {
-            if (!response.data) return
-            if (type == 'dictionary') {
-              this.allAdapteTable = [...response.data.list]
-              this.page.total = response.data.total
-            } else {
-              this.adapteTable = [...response.data.list]
-              this.adaptePage.total = response.data.total
-            }
+        getPageDataByDictionaryCondition(params).
+        then((response) => {
+          if (!response.data) return;
+          if (type == 'dictionary') {
+            this.allAdapteTable = [...response.data.list];
+            this.page.total = response.data.total;
+          } else {
+            this.adapteTable = [...response.data.list];
+            this.adaptePage.total = response.data.total;
+          }
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.userTableListFilter = this.userTableList
-        this.resetTable(this.userTableListFilter)
+        this.userTableListFilter = this.userTableList;
+        this.resetTable(this.userTableListFilter);
       } else {
         this.userTableListFilter = this.userTableListFilter.filter((item) => {
           if (
-            (item.src && item.src.indexOf(val) > -1) ||
-            (item.dst && item.dst.indexOf(val) > -1)
-          ) {
-            return item
+          item.src && item.src.indexOf(val) > -1 ||
+          item.dst && item.dst.indexOf(val) > -1)
+          {
+            return item;
           }
-        })
-        this.resetTable(this.userTableListFilter)
+        });
+        this.resetTable(this.userTableListFilter);
       }
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.adaptePage.currentpage = 1
-      this.adaptePage.total = array.length
+      this.adaptePage.currentpage = 1;
+      this.adaptePage.total = array.length;
       this.userTableData = array.slice(
         (this.adaptePage.currentpage - 1) * this.adaptePage.pagesize,
         this.adaptePage.currentpage * this.adaptePage.pagesize
-      )
+      );
     },
     clearSearchHandle() {
-      this.currentInputVal = ''
-      this.$refs.simpleSearch.clearInputVal()
+      this.currentInputVal = '';
+      this.$refs.simpleSearch.clearInputVal();
     },
     addUserDefined() {
       this.userTableList.push({
         uuid: uuidv1(),
         src: '',
-        dst: '',
-      })
+        dst: ''
+      });
       this.userTableData = this.userTableListFilter.slice(
         (this.adaptePage.currentpage - 1) * this.adaptePage.pagesize,
         this.adaptePage.currentpage * this.adaptePage.pagesize
-      )
-      this.adaptePage.total = this.userTableListFilter.length
+      );
+      this.adaptePage.total = this.userTableListFilter.length;
     },
     removeUserDefined(row) {
       this.userTableList = this.userTableList.filter(
         (item) => item.uuid != row.uuid
-      )
-      this.searchHandle(this.currentInputVal)
+      );
+      this.searchHandle(this.currentInputVal);
     },
     handleClear() {
       this.$confirm('是否确认全部清除?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.userTableList = []
-          this.userTableListFilter = this.userTableList
-          this.userTableData = this.userTableListFilter
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        this.userTableList = [];
+        this.userTableListFilter = this.userTableList;
+        this.userTableData = this.userTableListFilter;
+      }).
+      catch(() => {});
     },
     handleImportDialog() {
-      this.fileName = ''
-      this.fileList = []
-      this.importDialogVisible = true
+      this.fileName = '';
+      this.fileList = [];
+      this.importDialogVisible = true;
     },
     exportDictionary() {
       let params = {
-        previewDataList: this.userTableData,
-      }
+        previewDataList: this.userTableData
+      };
       return new Promise((resolve, reject) => {
-        exportDictionary(params)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = `${this.adapteTitle}.txt`
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        exportDictionary(params).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = `${this.adapteTitle}.txt`;
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     downloadDictionaryMouldFile() {
       return new Promise((resolve, reject) => {
-        downloadDictionaryMouldFile()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '适配信息文件模板.txt'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadDictionaryMouldFile().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '适配信息文件模板.txt';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取文件名
     getFileName(name) {
-      this.fileName = name
+      this.fileName = name;
     },
     // 导入
     fileUploadSuccess(response) {
-      this.fileList = response.data || []
+      this.fileList = response.data || [];
       this.fileList.forEach((item) => {
-        item.uuid = uuidv1()
-      })
+        item.uuid = uuidv1();
+      });
     },
     fileUploadFailed() {
-      this.fileName = ''
+      this.fileName = '';
     },
     // 导入确定
     uploadFile() {
       if (this.fileList.length == 0 || this.fileName == '') {
-        this.$message.warning('请选择要上传的文件')
-        return
+        this.$message.warning('请选择要上传的文件');
+        return;
       }
       let userArr = this.userTableList.map((item) =>
-        !!item.src ? item.src : false
-      )
-      let fieldArr = this.fileList.map((item) => item.src)
-      let concatArr = userArr.concat(fieldArr)
-      let setArr = new Set(concatArr)
+      !!item.src ? item.src : false
+      );
+      let fieldArr = this.fileList.map((item) => item.src);
+      let concatArr = userArr.concat(fieldArr);
+      let setArr = new Set(concatArr);
       // 重复性判断提示
       if (concatArr.length != setArr.size) {
         let htmlStr = `<div class="el-message-box__content">
                     <div class="el-message-box__status" style="top:24px;"><svg viewBox="0 0 1024 1024" width="1em" height="1em" style="vertical-align: -0.125em; fill: var(--el-color-warning);"><path d="M512 64a448 448 0 1 1 0 896 448 448 0 0 1 0-896zm0 192a58.432 58.432 0 0 0-58.24 63.744l23.36 256.384a35.072 35.072 0 0 0 69.76 0l23.296-256.384A58.432 58.432 0 0 0 512 256zm0 512a51.2 51.2 0 1 0 0-102.4 51.2 51.2 0 0 0 0 102.4z" fill="currentColor"></path></svg></div>
                     <div class="el-message-box__message">本次操作即将导入${
-                      this.fileList.length
-                    }共条记录，其中有${
-          concatArr.length - setArr.size
-        }条记录和已适配信息存在冲突。请确认下一步操作!</div>
+        this.fileList.length}共条记录，其中有${
+
+        concatArr.length - setArr.size}条记录和已适配信息存在冲突。请确认下一步操作!</div>
                   </div>
                   <div style="text-align: center;padding-top: 30px;">
                     <button onclick="cancleAlertBtn()" class="el-button el-button--default el-button--small" size="small">取消操作</button>
                     <button onclick="overwriteAlertBtn()" class="el-button el-button--default el-button--small el-button--primary " size="small">覆盖更新</button>
                     <button onclick="updateAlertBtn()" class="el-button el-button--default el-button--small el-button--primary " size="small">增量更新</button>
-                  </div>`
+                  </div>`;
+
         this.$alert(htmlStr, '导入提示', {
           dangerouslyUseHTMLString: true,
-          showConfirmButton: false,
-        })
-          .then(() => {})
-          .catch(() => {})
+          showConfirmButton: false
+        }).
+        then(() => {}).
+        catch(() => {});
       } else {
-        this.importDialogVisible = false
-        this.clearSearchHandle()
-        this.userTableList = this.fileList.concat(this.userTableList)
-        this.userTableListFilter = this.userTableList
-        this.resetTable(this.userTableListFilter)
+        this.importDialogVisible = false;
+        this.clearSearchHandle();
+        this.userTableList = this.fileList.concat(this.userTableList);
+        this.userTableListFilter = this.userTableList;
+        this.resetTable(this.userTableListFilter);
       }
     },
     // 取消操作
     cancleAlertBtn() {
-      this.$msgbox.close()
+      this.$msgbox.close();
     },
     // 增量更新(只添加原始文件中不存在的值)
     updateAlertBtn() {
-      let addArr = []
+      let addArr = [];
       this.fileList.forEach((item) => {
         let data = this.userTableList.filter(
           (userItem) => userItem.src == item.src
-        )
+        );
         if (data.length == 0) {
-          addArr.push(item)
+          addArr.push(item);
         }
-      })
-      this.userTableList = addArr.concat(this.userTableList)
-      this.userTableListFilter = this.userTableList
-      this.resetTable(this.userTableListFilter)
-      this.$msgbox.close()
-      this.importDialogVisible = false
+      });
+      this.userTableList = addArr.concat(this.userTableList);
+      this.userTableListFilter = this.userTableList;
+      this.resetTable(this.userTableListFilter);
+      this.$msgbox.close();
+      this.importDialogVisible = false;
     },
     // 覆盖更新(数据相同时导入文件覆盖原始文件)
     overwriteAlertBtn() {
-      let addArr = []
+      let addArr = [];
       this.fileList.forEach((item) => {
         let data = this.userTableList.filter(
           (userItem) => userItem.src == item.src
-        )
+        );
         if (data.length > 0) {
           data.forEach((dataItem) => {
-            dataItem.src = item.src
-            dataItem.dst = item.dst
-          })
+            dataItem.src = item.src;
+            dataItem.dst = item.dst;
+          });
         } else {
-          addArr.push(item)
+          addArr.push(item);
         }
-      })
-      this.userTableList = addArr.concat(this.userTableList)
-      this.userTableListFilter = this.userTableList
-      this.resetTable(this.userTableListFilter)
-      this.$msgbox.close()
-      this.importDialogVisible = false
+      });
+      this.userTableList = addArr.concat(this.userTableList);
+      this.userTableListFilter = this.userTableList;
+      this.resetTable(this.userTableListFilter);
+      this.$msgbox.close();
+      this.importDialogVisible = false;
     },
     // 查看字典分页
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getDataByDictionaryId('dictionary')
+      this.page.pagesize = val;
+      this.getDataByDictionaryId('dictionary');
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getDataByDictionaryId('dictionary')
+      this.page.currentpage = val;
+      this.getDataByDictionaryId('dictionary');
     },
     // 原值、转换后的值分页
     adapteHandleSizeChange(val) {
-      this.adaptePage.pagesize = val
-      this.getDataByDictionaryId('adapte')
+      this.adaptePage.pagesize = val;
+      this.getDataByDictionaryId('adapte');
     },
     adapteHandleCurrentChange(val) {
-      this.adaptePage.currentpage = val
-      this.getDataByDictionaryId('adapte')
+      this.adaptePage.currentpage = val;
+      this.getDataByDictionaryId('adapte');
     },
     // 前端分页
     userDefinedHandleCurrentChange(val) {
-      this.adaptePage.currentpage = val
+      this.adaptePage.currentpage = val;
       this.userTableData = this.userTableListFilter.slice(
         (this.adaptePage.currentpage - 1) * this.adaptePage.pagesize,
         this.adaptePage.currentpage * this.adaptePage.pagesize
-      )
+      );
     },
     userDefinedHandleSizeChange(val) {
-      this.adaptePage.pagesize = val
+      this.adaptePage.pagesize = val;
       this.userTableData = this.userTableListFilter.slice(
         (this.adaptePage.currentpage - 1) * this.adaptePage.pagesize,
         this.adaptePage.currentpage * this.adaptePage.pagesize
-      )
+      );
     },
     // 过滤表格增删
     addTransform(index) {
@@ -1168,91 +1168,91 @@ export default {
         targetColumnEngName: '',
         notAdaptedHandle: {
           handleType: '0',
-          assignedValue: '',
+          assignedValue: ''
         },
-        userDefined: [],
-      }
-      this.transformRuleData.data.push(obj)
+        userDefined: []
+      };
+      this.transformRuleData.data.push(obj);
     },
     removeTransform(index) {
-      this.transformRuleData.data.splice(index, 1)
+      this.transformRuleData.data.splice(index, 1);
     },
 
     addRedStar(h, { column }) {
       return [
-        h('span', { style: 'color: red' }, '* '),
-        h('span', '' + column.label),
-      ]
+      h('span', { style: 'color: red' }, '* '),
+      h('span', '' + column.label)];
+
     },
     // 字段不可以重复适配
     isDisabled(item) {
       let flag = this.transformRuleData.data.some(
         (data) => data.transformField === item.label
-      )
-      return flag
+      );
+      return flag;
     },
     // 转化方式change
     transformTypeChange(val, row) {},
     getDictionaryList() {
       return new Promise((resolve, reject) => {
-        getDictionaryList()
-          .then((response) => {
-            this.dictionaryList = response.data || []
+        getDictionaryList().
+        then((response) => {
+          this.dictionaryList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     confirm() {
       // 节点名称必填校验
-      let flag = true
+      let flag = true;
       this.$refs.nodeRuleForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return
+      });
+      if (!flag) return;
 
-      let flag2 = true
+      let flag2 = true;
       // 转换规则必填校验
       this.$refs.transformRule.validate((valid) => {
         if (valid) {
-          flag2 = true
+          flag2 = true;
         } else {
-          flag2 = false
-          this.activeName = '0'
-          console.log('error submit!!')
-          return false
+          flag2 = false;
+          this.activeName = '0';
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag2) return
+      });
+      if (!flag2) return;
 
       // 输出参数校验
       if (this.$refs.outputParameters && this.$refs.outputParameters.isSave()) {
-        this.activeName = '1'
-        return
+        this.activeName = '1';
+        return;
       }
 
       // 校验结束，去保存算子
-      this.saveOperatorConfigFun()
+      this.saveOperatorConfigFun();
     },
     saveOperatorConfigFun() {
-      let contentDisplay = []
+      let contentDisplay = [];
       contentDisplay.push(
         {
           id: 'transformRuleConfig',
           label: '格转规则',
           value: {
-            transformRules: this.transformRuleData.data,
-          },
+            transformRules: this.transformRuleData.data
+          }
         },
         {
           id: 'outputtable',
@@ -1260,10 +1260,10 @@ export default {
           value: this.outputTableData || [],
           tableId: this.src_table.tableId,
           tableNameChn: this.src_table.tableNameChn,
-          tableName: this.src_table.tableName,
+          tableName: this.src_table.tableName
         }
-      )
-      console.log('contentDisplay', contentDisplay)
+      );
+      console.log('contentDisplay', contentDisplay);
 
       let params = {
         userName: this.getUserName(),
@@ -1273,58 +1273,58 @@ export default {
         taskId: this.operatorID.taskId, // 任务id
         operatorConfigId: this.operatorID.operatorConfigId, // 节点id
         operatorTemplateId: this.operatorID.operatorTemplateId, // 算子id
-        contentDisplay: JSON.stringify(contentDisplay), // 配置内容
-      }
+        contentDisplay: JSON.stringify(contentDisplay) // 配置内容
+      };
       return new Promise((resolve, reject) => {
-        saveOperatorConfig(this.operatorID.taskType, params)
-          .then((res) => {
-            let node = Object.assign(
-              { label: this.ruleForm.nodeName },
-              this.operatorID
-            )
-            this.$emit('configOk', node)
-            this.closeDrawer()
+        saveOperatorConfig(this.operatorID.taskType, params).
+        then((res) => {
+          let node = Object.assign(
+            { label: this.ruleForm.nodeName },
+            this.operatorID
+          );
+          this.$emit('configOk', node);
+          this.closeDrawer();
 
-            resolve(res)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(res);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /**
      *  获取用户登录名称
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
+      return userName;
     },
 
     // 获取弹框中的配置数据
     getConfigDatas() {
-      let datas = []
+      let datas = [];
       datas.push(
         {
           id: 'transformRuleConfig',
-          value: this.transformRuleData.data,
+          value: this.transformRuleData.data
         },
         {
           id: 'outputtable',
-          value: this.outputTableData || [],
+          value: this.outputTableData || []
         }
-      )
-      return JSON.stringify(datas)
+      );
+      return JSON.stringify(datas);
     },
 
     // 关闭弹框前校验是否有未保存的内容
     toClose() {
-      let datasNow = this.getConfigDatas()
+      let datasNow = this.getConfigDatas();
       if (this.configDatas != datasNow) {
         this.$confirm(
           '检测到未保存的内容，是否在关闭弹窗前保存修改？',
@@ -1333,35 +1333,34 @@ export default {
             distinguishCancelAndClose: true,
             confirmButtonText: '保存',
             cancelButtonText: '放弃修改',
-            type: 'warning',
+            type: 'warning'
           }
-        )
-          .then(() => {
-            this.confirm()
-          })
-          .catch((action) => {
-            if (action === 'cancel') {
-              this.closeDrawer()
-            }
-          })
+        ).
+        then(() => {
+          this.confirm();
+        }).
+        catch((action) => {
+          if (action === 'cancel') {
+            this.closeDrawer();
+          }
+        });
       } else {
-        this.closeDrawer()
+        this.closeDrawer();
       }
     },
 
     closeDrawer() {
       Object.assign(this.$data, this.$options.data.call(this), {
-        activeName: this.activeName,
-      })
+        activeName: this.activeName
+      });
       this.$nextTick(() => {
-        this.$refs.nodeRuleForm && this.$refs.nodeRuleForm.clearValidate()
-        this.$refs.transformRule && this.$refs.transformRule.clearValidate()
-      })
-      this.$emit('update:dialogVisible', false)
-    },
-  },
-}
-</script>
+        this.$refs.nodeRuleForm && this.$refs.nodeRuleForm.clearValidate();
+        this.$refs.transformRule && this.$refs.transformRule.clearValidate();
+      });
+      this.$emit('update:dialogVisible', false);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import './jobOperator.scss';

@@ -388,29 +388,29 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
+import { getImageUrl } from '@/utils/images';
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
 import {
   getUniqueHistoryPassRatio,
-  getUpdateRealTimeHistoryPassRatio,
-} from '@/api/dataQuality/qualityManage'
-import echarts from 'echarts'
-import commonChart from '@/components/df-common-chart/index.vue'
-import { QUEUE_DATA, DATA_ARR, UPDATE_ARR } from './config'
+  getUpdateRealTimeHistoryPassRatio } from
+'@/api/dataQuality/qualityManage';
+import echarts from 'echarts';
+
+import { QUEUE_DATA, DATA_ARR, UPDATE_ARR } from './config';
 export default {
   components: {
-    commonChart,
-    ElIconQuestion,
+
+    ElIconQuestion
   },
   name: 'uniquePassRatio',
   props: {
     reportId: {
-      type: String,
+      type: String
     },
     isExport: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
   data() {
     return {
@@ -429,168 +429,168 @@ export default {
       timelinessArr: [],
       tableObj: [],
       loading: false,
-      tableAll: [],
-    }
+      tableAll: []
+    };
   },
   watch: {
     // 资源标签信息有回显值时
     reportId: {
       handler(val) {
         if (!!val) {
-          this.getUniqueHistoryPassRatio(val)
-          this.getUpdateRealTimeHistoryPassRatioFn(val)
+          this.getUniqueHistoryPassRatio(val);
+          this.getUpdateRealTimeHistoryPassRatioFn(val);
         } else {
-          this.optionData = {}
-          this.tableData = []
-          this.timelinessArr = []
-          this.tableObj = []
-          this.tableAll = []
+          this.optionData = {};
+          this.tableData = [];
+          this.timelinessArr = [];
+          this.tableObj = [];
+          this.tableAll = [];
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   mounted() {},
   methods: {
     getImageUrl,
     dataUpdateFn() {
-      this.updateVisible = true
+      this.updateVisible = true;
     },
     // 展开弹框
     showModal() {
-      this.visible = true
+      this.visible = true;
     },
     handleClick(param) {
-      this.handleClickFn(param.name)
+      this.handleClickFn(param.name);
     },
     handleClickFn(name) {
       this.tableData =
-        (this.passRatioData[name] && this.passRatioData[name].table) || []
+      this.passRatioData[name] && this.passRatioData[name].table || [];
     },
 
     handleClickTwo(dataIndex, index) {
       const arr =
-        (this.tableAll[index] && this.tableAll[index][dataIndex]) || []
-      this.tableObj.splice(index, 1, arr)
+      this.tableAll[index] && this.tableAll[index][dataIndex] || [];
+      this.tableObj.splice(index, 1, arr);
     },
 
     getUpdateRealTimeHistoryPassRatioFn(val) {
-      this.timelinessArr = []
-      this.tableObj = []
-      this.tableAll = []
+      this.timelinessArr = [];
+      this.tableObj = [];
+      this.tableAll = [];
 
       let params = {
-        reportId: val,
-      }
+        reportId: val
+      };
       return new Promise((resolve, reject) => {
-        getUpdateRealTimeHistoryPassRatio(params)
-          .then((response) => {
-            let obj = response.data || {}
-            let xAxisData = Object.keys(obj)
-            let valueArr = Object.values(obj)
-            let optionArr = []
-            let maxLength = 0
+        getUpdateRealTimeHistoryPassRatio(params).
+        then((response) => {
+          let obj = response.data || {};
+          let xAxisData = Object.keys(obj);
+          let valueArr = Object.values(obj);
+          let optionArr = [];
+          let maxLength = 0;
 
+          valueArr.forEach((item) => {
+            maxLength = Math.max(item.length, maxLength);
+          });
+
+          for (let i = 0; i < maxLength; i++) {
+            let higDelay = [],
+              superHigDelay = [],
+              midDelay = [],
+              lowerDelay = [],
+              table = [];
             valueArr.forEach((item) => {
-              maxLength = Math.max(item.length, maxLength)
-            })
+              higDelay.push(item[i] && item[i].higDelay || 0);
+              superHigDelay.push(item[i] && item[i].superHigDelay || 0);
+              midDelay.push(item[i] && item[i].midDelay || 0);
+              lowerDelay.push(item[i] && item[i].lowerDelay || 0);
+              table.push(item[i] && item[i].table || []);
+            });
 
-            for (let i = 0; i < maxLength; i++) {
-              let higDelay = [],
-                superHigDelay = [],
-                midDelay = [],
-                lowerDelay = [],
-                table = []
-              valueArr.forEach((item) => {
-                higDelay.push((item[i] && item[i].higDelay) || 0)
-                superHigDelay.push((item[i] && item[i].superHigDelay) || 0)
-                midDelay.push((item[i] && item[i].midDelay) || 0)
-                lowerDelay.push((item[i] && item[i].lowerDelay) || 0)
-                table.push((item[i] && item[i].table) || [])
-              })
+            optionArr.push({
+              xAxisData,
+              higDelay,
+              superHigDelay,
+              midDelay,
+              lowerDelay,
+              table
+            });
 
-              optionArr.push({
-                xAxisData,
-                higDelay,
-                superHigDelay,
-                midDelay,
-                lowerDelay,
-                table,
-              })
+            this.tableObj.push([]);
+            this.tableAll.push(table);
+          }
 
-              this.tableObj.push([])
-              this.tableAll.push(table)
-            }
+          this.getOptionTwo(optionArr);
 
-            this.getOptionTwo(optionArr)
+          const self = this;
 
-            const self = this
-
-            this.$nextTick(() => {
-              self.tableAll.forEach((item, index) => {
-                const dataIndex = item.length > 0 ? item.length - 1 : -1
-                self.handleClickTwo(dataIndex, index)
-              })
-            })
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.$nextTick(() => {
+            self.tableAll.forEach((item, index) => {
+              const dataIndex = item.length > 0 ? item.length - 1 : -1;
+              self.handleClickTwo(dataIndex, index);
+            });
+          });
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     /**
      * 调用后台方法获取数据
      */
     getUniqueHistoryPassRatio(val) {
-      this.passRatioData = {}
-      this.tableData = []
+      this.passRatioData = {};
+      this.tableData = [];
       let params = {
-        reportId: val,
-      }
+        reportId: val
+      };
       return new Promise((resolve, reject) => {
-        getUniqueHistoryPassRatio(params)
-          .then((response) => {
-            let obj = response.data || {}
-            this.passRatioData = Object.assign({}, obj)
-            let xAxisData = Object.keys(obj)
-            let valueArr = Object.values(obj)
-            let primaryKeyUniqueRatio = valueArr.map(
-              (item) => item.primaryKeyUniqueRatio
-            )
-            let dataUniqueRatio = valueArr.map((item) => item.dataUniqueRatio)
-            let option = {
-              xAxisData,
-              valueArr,
-              primaryKeyUniqueRatio,
-              dataUniqueRatio,
-            }
-            const sItem =
-              xAxisData.length > 0 ? xAxisData[xAxisData.length - 1] : null
-            this.handleClickFn(sItem)
+        getUniqueHistoryPassRatio(params).
+        then((response) => {
+          let obj = response.data || {};
+          this.passRatioData = Object.assign({}, obj);
+          let xAxisData = Object.keys(obj);
+          let valueArr = Object.values(obj);
+          let primaryKeyUniqueRatio = valueArr.map(
+            (item) => item.primaryKeyUniqueRatio
+          );
+          let dataUniqueRatio = valueArr.map((item) => item.dataUniqueRatio);
+          let option = {
+            xAxisData,
+            valueArr,
+            primaryKeyUniqueRatio,
+            dataUniqueRatio
+          };
+          const sItem =
+          xAxisData.length > 0 ? xAxisData[xAxisData.length - 1] : null;
+          this.handleClickFn(sItem);
 
-            this.getOption(option)
-            this.isLoading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.isLoading = false
-            reject(error)
-          })
-      })
+          this.getOption(option);
+          this.isLoading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.isLoading = false;
+          reject(error);
+        });
+      });
     },
 
     /**
      * 获取图表配置项
      */
     getOption(params) {
-      const textColor = '#333'
+      const textColor = '#333';
 
       this.optionData = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
           // formatter: function(params) {
           //   var html = params[0].name + "<br/>";
 
@@ -606,261 +606,260 @@ export default {
           // },
         },
         legend: {
-          right: '5%',
+          right: '5%'
         },
         grid: {
           left: '5%',
           right: '5%',
           bottom: '10%',
           top: '12%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: params.xAxisData,
           axisLabel: {
             textStyle: {
-              color: '#666666',
+              color: '#666666'
             },
-            interval: 0,
+            interval: 0
           },
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
+            show: false
           },
           axisPointer: {
-            type: 'shadow',
-          },
+            type: 'shadow'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
+            show: false
           },
           axisLabel: {
             formatter: '{value} %',
-            color: '#666666',
-          },
+            color: '#666666'
+          }
         },
         series: [
-          {
-            name: '主键唯一',
-            tooltip: {
-              valueFormatter: function (value) {
-                return value + ' %'
-              },
-            },
-            data: params.primaryKeyUniqueRatio,
-            barWidth: '30%',
-            type: 'bar',
-            label: {
-              show: true,
-              position: 'top',
-              // color: "#3478fb",
-              color: textColor,
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  {
-                    offset: 1,
-                    color: '#b2ccff',
-                  },
-                  {
-                    offset: 0,
-                    color: '#3478fb',
-                  },
-                ]),
-              },
-            },
+        {
+          name: '主键唯一',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value + ' %';
+            }
           },
-          {
-            name: '数据唯一',
-            type: 'bar',
-            tooltip: {
-              valueFormatter: function (value) {
-                return value + ' %'
+          data: params.primaryKeyUniqueRatio,
+          barWidth: '30%',
+          type: 'bar',
+          label: {
+            show: true,
+            position: 'top',
+            // color: "#3478fb",
+            color: textColor,
+            formatter: '{c} %'
+          },
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              {
+                offset: 1,
+                color: '#b2ccff'
               },
-            },
-            data: params.dataUniqueRatio,
-            barWidth: '30%',
-            label: {
-              show: true,
-              position: 'top',
-              // color: "#00c3de",
-              color: textColor,
+              {
+                offset: 0,
+                color: '#3478fb'
+              }]
+              )
+            }
+          }
+        },
+        {
+          name: '数据唯一',
+          type: 'bar',
+          tooltip: {
+            valueFormatter: function (value) {
+              return value + ' %';
+            }
+          },
+          data: params.dataUniqueRatio,
+          barWidth: '30%',
+          label: {
+            show: true,
+            position: 'top',
+            // color: "#00c3de",
+            color: textColor,
 
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  {
-                    offset: 1,
-                    color: '#aeecf5',
-                  },
-                  {
-                    offset: 0,
-                    color: '#00c3de',
-                  },
-                ]),
-              },
-            },
+            formatter: '{c} %'
           },
-        ],
-      }
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              {
+                offset: 1,
+                color: '#aeecf5'
+              },
+              {
+                offset: 0,
+                color: '#00c3de'
+              }]
+              )
+            }
+          }
+        }]
+
+      };
     },
     /**
      * 获取图表配置项
      */
     getOptionTwo(paramsArr) {
-      const textColor = '#333'
+      const textColor = '#333';
 
-      this.timelinessArr = []
+      this.timelinessArr = [];
 
       paramsArr.forEach((params) => {
         this.timelinessArr.push({
           tooltip: {
             trigger: 'axis',
             formatter: function (params) {
-              var html = params[0].name + '<br/>'
+              var html = params[0].name + '<br/>';
 
               for (var i = 0; i < params.length; i++) {
                 html +=
-                  params[i].marker +
-                  params[i].seriesName +
-                  params[i].value +
-                  '%' +
-                  '<br/>'
+                params[i].marker +
+                params[i].seriesName +
+                params[i].value +
+                '%' +
+                '<br/>';
               }
-              return html
-            },
+              return html;
+            }
           },
           legend: {
-            right: '5%',
+            right: '5%'
           },
           grid: {
             left: '5%',
             right: '5%',
             bottom: '10%',
             top: '12%',
-            containLabel: true,
+            containLabel: true
           },
           xAxis: {
             type: 'category',
             data: params.xAxisData,
             axisLabel: {
               textStyle: {
-                color: '#666',
+                color: '#666'
               },
-              interval: 0,
+              interval: 0
             },
             axisTick: {
-              show: false,
+              show: false
             },
             axisLine: {
-              show: false,
+              show: false
             },
             axisPointer: {
-              type: 'shadow',
-            },
+              type: 'shadow'
+            }
           },
           yAxis: {
             type: 'value',
             axisTick: {
-              show: false,
+              show: false
             },
             axisLine: {
-              show: false,
+              show: false
             },
             axisLabel: {
               formatter: '{value} %',
-              color: '#666',
-            },
+              color: '#666'
+            }
           },
           series: [
-            {
-              name: '最高延迟占比',
-              type: 'bar',
-              stack: 'total',
+          {
+            name: '最高延迟占比',
+            type: 'bar',
+            stack: 'total',
 
-              data: params.superHigDelay,
-              barWidth: '30%',
-              label: {
-                show: true,
-                color: textColor,
-              },
-              itemStyle: {
-                normal: {
-                  color: '#3478fb',
-                },
-              },
+            data: params.superHigDelay,
+            barWidth: '30%',
+            label: {
+              show: true,
+              color: textColor
             },
-            {
-              name: '高延迟占比',
-              type: 'bar',
-              stack: 'total',
+            itemStyle: {
+              normal: {
+                color: '#3478fb'
+              }
+            }
+          },
+          {
+            name: '高延迟占比',
+            type: 'bar',
+            stack: 'total',
 
-              data: params.higDelay,
-              barWidth: '30%',
-              label: {
-                show: true,
-                color: textColor,
-              },
-              itemStyle: {
-                normal: {
-                  color: '#3597fb',
-                },
-              },
+            data: params.higDelay,
+            barWidth: '30%',
+            label: {
+              show: true,
+              color: textColor
             },
-            {
-              name: '中等延迟占比',
-              type: 'bar',
-              stack: 'total',
+            itemStyle: {
+              normal: {
+                color: '#3597fb'
+              }
+            }
+          },
+          {
+            name: '中等延迟占比',
+            type: 'bar',
+            stack: 'total',
 
-              data: params.midDelay,
-              barWidth: '30%',
-              label: {
-                show: true,
-                color: textColor,
-              },
-              itemStyle: {
-                normal: {
-                  color: '#aeecf5',
-                },
-              },
+            data: params.midDelay,
+            barWidth: '30%',
+            label: {
+              show: true,
+              color: textColor
             },
+            itemStyle: {
+              normal: {
+                color: '#aeecf5'
+              }
+            }
+          },
 
-            {
-              name: '最低延迟占比',
-              type: 'bar',
-              stack: 'total',
+          {
+            name: '最低延迟占比',
+            type: 'bar',
+            stack: 'total',
 
-              data: params.lowerDelay,
-              barWidth: '30%',
-              label: {
-                show: true,
-                color: textColor,
-              },
-              itemStyle: {
-                normal: {
-                  color: '#00c3de',
-                },
-              },
+            data: params.lowerDelay,
+            barWidth: '30%',
+            label: {
+              show: true,
+              color: textColor
             },
-          ],
-        })
-      })
-    },
-  },
-}
-</script>
+            itemStyle: {
+              normal: {
+                color: '#00c3de'
+              }
+            }
+          }]
+
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" rel="stylesheet/scss" scoped>
 @import 'src/styles/index.scss';

@@ -188,10 +188,10 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
-import BaseUrl from '@/utils/baseUrl'
+import { Search as ElIconSearch } from '@element-plus/icons';
+
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   getSemanticTableManage,
   addOneSemanticManage,
@@ -200,8 +200,8 @@ import {
   getMetadataDefineTableBySameid,
   uploadSemanticFile,
   getElementObjectList,
-  semanticTableExport,
-} from '@/api/dataStandardManager/semanticTableManageHtml'
+  semanticTableExport } from
+'@/api/dataStandardManager/semanticTableManageHtml';
 export default {
   data() {
     return {
@@ -209,59 +209,59 @@ export default {
       semanticTableList: [],
       multipleSelection: [],
       columns: [
-        {
-          show: true,
-          prop: 'id',
-          label: '主键ID',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'elementObjectVo',
-          label: '主体类型',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'wordname',
-          label: '中文语义',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'word',
-          label: '英文语义',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'memo',
-          label: '备注',
-          minWidth: '180',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'id',
+        label: '主键ID',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'elementObjectVo',
+        label: '主体类型',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'wordname',
+        label: '中文语义',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'word',
+        label: '英文语义',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'memo',
+        label: '备注',
+        minWidth: '180',
+        align: 'left'
+      }],
+
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       loading: false,
       newAddDialogVisible: false,
       semanticRules: {
         id: [{ required: true, message: '请填写主键ID', trigger: 'blur' }],
         wordname: [
-          { required: true, message: '请填写中文语义', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写中文语义', trigger: 'blur' }],
+
         word: [{ required: true, message: '请填写英文语义', trigger: 'blur' }],
         elementObject: [
-          { required: true, message: '请选择关联主体', trigger: 'change' },
-        ],
+        { required: true, message: '请选择关联主体', trigger: 'change' }]
+
       },
       semanticForm: {
         id: '',
@@ -269,7 +269,7 @@ export default {
         word: '',
         memo: '',
         elementObject: '',
-        elementObjectVo: '',
+        elementObjectVo: ''
       },
       idDisabled: false,
       dialogTitle: '新建语义',
@@ -277,309 +277,308 @@ export default {
       elementDialogTitle: '',
       elementTableList: [],
       dialogColumns: [
-        {
-          show: false,
-          prop: 'fieldid',
-          label: '元素编码',
-          width: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'gadsjFieldId',
-          label: '数据元内部标识符',
-          minWidth: '160',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldname',
-          label: '标准名',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldchinesename',
-          label: '中文名',
-          minWidth: '120',
-          align: 'left',
-        },
-      ],
+      {
+        show: false,
+        prop: 'fieldid',
+        label: '元素编码',
+        width: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'gadsjFieldId',
+        label: '数据元内部标识符',
+        minWidth: '160',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldname',
+        label: '标准名',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldchinesename',
+        label: '中文名',
+        minWidth: '120',
+        align: 'left'
+      }],
+
       dialogPager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       searchForm: {
         id: '',
         wordname: '',
-        word: '',
+        word: ''
       },
       sameId: '',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'SemanticTableManageHtml',
-  components: {
-    'simple-button': SimpleButton,
-    baseTable: baseTable,
-  },
+
+
+
+
   mounted() {
-    this.getSemanticTableManage()
-    this.getElementObjectList()
+    this.getSemanticTableManage();
+    this.getElementObjectList();
   },
   methods: {
     //语义新增时的主体类型下拉列表
     getElementObjectList() {
       return new Promise((resolve, reject) => {
-        getElementObjectList()
-          .then((response) => {
-            resolve(response)
-            this.elementObjectList = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getElementObjectList().
+        then((response) => {
+          resolve(response);
+          this.elementObjectList = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getSemanticTableManage() {
       let params = {
         sameId: this.searchForm.id,
         wordName: this.searchForm.wordname,
-        word: this.searchForm.word,
-      }
-      this.loading = true
-      getSemanticTableManage(params)
-        .then((response) => {
-          this.loading = false
-          this.semanticTableList = response.data
-          this.pager.total = response.data.length
-        })
-        .catch((error) => {
-          this.loading = false
-        })
+        word: this.searchForm.word
+      };
+      this.loading = true;
+      getSemanticTableManage(params).
+      then((response) => {
+        this.loading = false;
+        this.semanticTableList = response.data;
+        this.pager.total = response.data.length;
+      }).
+      catch((error) => {
+        this.loading = false;
+      });
     },
     getMetadataDefineTableBySameid(sameId) {
       let params = {
         sameId: sameId,
         pageSize: this.dialogPager.limit,
-        pageIndex: this.dialogPager.pageNo,
-      }
-      getMetadataDefineTableBySameid(params)
-        .then((response) => {
-          const data = response.data || {
-            rows: [],
-            total: 0,
-          }
+        pageIndex: this.dialogPager.pageNo
+      };
+      getMetadataDefineTableBySameid(params).
+      then((response) => {
+        const data = response.data || {
+          rows: [],
+          total: 0
+        };
 
-          this.elementTableList = data.rows
-          this.dialogPager.total = data.total
-        })
-        .catch((error) => {})
+        this.elementTableList = data.rows;
+        this.dialogPager.total = data.total;
+      }).
+      catch((error) => {});
     },
     //点击下一页或者选择页数 val为点击后的第几页
     handleCurrentChange(val) {
-      this.dialogPager.pageNo = val
-      this.getMetadataDefineTableBySameid(this.sameId)
+      this.dialogPager.pageNo = val;
+      this.getMetadataDefineTableBySameid(this.sameId);
     },
     //每页几条的change size为点击选择后的pageSize
     handleSizeChange(size) {
-      this.dialogPager.limit = size
-      this.getMetadataDefineTableBySameid(this.sameId)
+      this.dialogPager.limit = size;
+      this.getMetadataDefineTableBySameid(this.sameId);
     },
     handleOneRowEdit(row) {
-      this.dialogTitle = '编辑语义'
-      this.newAddDialogVisible = true
+      this.dialogTitle = '编辑语义';
+      this.newAddDialogVisible = true;
       this.$nextTick(() => {
-        this.semanticForm.id = row.id
-        this.semanticForm.wordname = row.wordname
-        this.semanticForm.word = row.word
-        this.semanticForm.memo = row.memo
-        this.semanticForm.elementObject = row.elementObject
-        this.idDisabled = true
-      })
+        this.semanticForm.id = row.id;
+        this.semanticForm.wordname = row.wordname;
+        this.semanticForm.word = row.word;
+        this.semanticForm.memo = row.memo;
+        this.semanticForm.elementObject = row.elementObject;
+        this.idDisabled = true;
+      });
     },
     handleOneRowDelete(row) {
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          let params = row,
-            _this = this
-          _this.loading = true
-          delOneSemanticManage(JSON.stringify(params))
-            .then((response) => {
-              _this.loading = false
-              _this.$message.success(response.data)
-              _this.getSemanticTableManage()
-            })
-            .catch(() => {
-              _this.loading = false
-            })
-        })
-        .catch(() => {
-          this.$message.info('已取消删除')
-        })
+        type: 'error'
+      }).
+      then(() => {
+        let params = row,
+          _this = this;
+        _this.loading = true;
+        delOneSemanticManage(JSON.stringify(params)).
+        then((response) => {
+          _this.loading = false;
+          _this.$message.success(response.data);
+          _this.getSemanticTableManage();
+        }).
+        catch(() => {
+          _this.loading = false;
+        });
+      }).
+      catch(() => {
+        this.$message.info('已取消删除');
+      });
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     beforeDelete(callBack) {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        callBack(false)
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        callBack(false);
+        return;
       }
-      callBack(true)
+      callBack(true);
     },
     openAddDialog() {
-      this.newAddDialogVisible = true
-      this.idDisabled = false
-      this.dialogTitle = '新建语义'
+      this.newAddDialogVisible = true;
+      this.idDisabled = false;
+      this.dialogTitle = '新建语义';
     },
     deleteHandle() {
       let params = this.multipleSelection,
-        _this = this
-      _this.loading = true
-      delAllSemanticManage(JSON.stringify(params))
-        .then((response) => {
-          _this.loading = false
-          _this.$message.success(response.data)
-          _this.getSemanticTableManage()
-        })
-        .catch(() => {
-          _this.loading = false
-        })
+        _this = this;
+      _this.loading = true;
+      delAllSemanticManage(JSON.stringify(params)).
+      then((response) => {
+        _this.loading = false;
+        _this.$message.success(response.data);
+        _this.getSemanticTableManage();
+      }).
+      catch(() => {
+        _this.loading = false;
+      });
     },
     exportHandle() {
-      let { elementObject } = this.semanticForm
+      let { elementObject } = this.semanticForm;
       window.location.href =
-        BaseUrl.semanticTableExportUrl +
-        '?sameId=' +
-        this.searchForm.id +
-        '&wordName=' +
-        this.searchForm.wordname +
-        '&word=' +
-        this.searchForm.word +
-        '&elementObject' +
-        elementObject
+      BaseUrl.semanticTableExportUrl +
+      '?sameId=' +
+      this.searchForm.id +
+      '&wordName=' +
+      this.searchForm.wordname +
+      '&word=' +
+      this.searchForm.word +
+      '&elementObject' +
+      elementObject;
     },
     exportTemp() {
-      window.location.href = BaseUrl.downSemanticTableTemplateFileUrl
+      window.location.href = BaseUrl.downSemanticTableTemplateFileUrl;
     },
     httpUpload(file) {
-      this.file = file
-      let formData = new FormData()
-      formData.append('semanticFile', this.file.file)
+      this.file = file;
+      let formData = new FormData();
+      formData.append('semanticFile', this.file.file);
       uploadSemanticFile(formData).then((response) => {
-        this.$message.success(response.data)
-        this.getSemanticTableManage()
-      })
+        this.$message.success(response.data);
+        this.getSemanticTableManage();
+      });
     },
     fileUploadSuccess() {
-      this.loading = true
-      let status = respones.status
+      this.loading = true;
+      let status = respones.status;
       if (status === 1) {
-        let param = respones.result
+        let param = respones.result;
         if (param.length > 0) {
           this.sendMessage(
             '文件导入成功，共导入' + param.length + '条数据',
             'success'
-          )
-          this.searchApplicationBloodTable()
+          );
+          this.searchApplicationBloodTable();
         } else {
-          this.loading = false
-          this.sendMessage(respones.message, 'error')
+          this.loading = false;
+          this.sendMessage(respones.message, 'error');
         }
       } else {
-        this.sendMessage(respones.message, 'error')
-        this.loading = false
+        this.sendMessage(respones.message, 'error');
+        this.loading = false;
       }
     },
     saveNewSemantic(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.addOneSemanticManage()
+          this.addOneSemanticManage();
         } else {
-          this.$message.error('请填写提示信息!')
-          return false
+          this.$message.error('请填写提示信息!');
+          return false;
         }
-      })
+      });
     },
     addOneSemanticManage() {
-      let params = { ...this.semanticForm }
+      let params = { ...this.semanticForm };
       return new Promise((resolve, reject) => {
-        addOneSemanticManage(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            this.$message.success(response.data)
-            this.newAddDialogVisible = false
-            this.$refs['semanticForm'].resetFields()
-            this.getSemanticTableManage()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        addOneSemanticManage(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          this.$message.success(response.data);
+          this.newAddDialogVisible = false;
+          this.$refs['semanticForm'].resetFields();
+          this.getSemanticTableManage();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     cancelNewSemantic(formName) {
-      this.newAddDialogVisible = false
-      this.$refs.semanticForm.resetFields()
+      this.newAddDialogVisible = false;
+      this.$refs.semanticForm.resetFields();
     },
     viewElement(row) {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.elementTableList = []
-      this.elementDialogVisible = true
-      this.elementDialogTitle = '【' + row.wordname + '】关联数据元信息'
-      this.sameId = row.id
-      this.dialogPager.pageNo = 1
-      this.dialogPager.limit = 20
-      this.getMetadataDefineTableBySameid(row.id)
+      this.elementTableList = [];
+      this.elementDialogVisible = true;
+      this.elementDialogTitle = '【' + row.wordname + '】关联数据元信息';
+      this.sameId = row.id;
+      this.dialogPager.pageNo = 1;
+      this.dialogPager.limit = 20;
+      this.getMetadataDefineTableBySameid(row.id);
     },
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
-    },
+        type: type
+      });
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 218
+      return window.innerHeight - 218;
     },
     dialogTableHeight: function () {
-      return window.innerHeight - 268
+      return window.innerHeight - 268;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   watch: {
     semanticTableList(newVal, oldVal) {
-      this.pager.pageNo = 1
-      this.pager.limit = 20
-    },
-  },
-}
-</script>
+      this.pager.pageNo = 1;
+      this.pager.limit = 20;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

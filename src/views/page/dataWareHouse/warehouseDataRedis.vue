@@ -715,23 +715,23 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   View as ElIconView,
   Plus as ElIconRowAdd,
   Delete as ElIconRowDelete,
   Search,
-  Plus,
-} from '@element-plus/icons'
-import { escapeReg, unescapeReg } from '@/utils/index'
-import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/df-commons/df-button'
-import simpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
+  Plus } from
+'@element-plus/icons';
+import { escapeReg, unescapeReg } from '@/utils/index';
+import BaseUrl from '@/utils/baseUrl';
+import SimpleButton from '@/components/df-commons/df-button';
+
+
 import {
   uploadFile,
-  downloadTemplate,
-} from '@/api/dataWarehouse/dataExploration'
+  downloadTemplate } from
+'@/api/dataWarehouse/dataExploration';
 import {
   deleteDetectedTableInfo,
   getDetectedTopicDataInfo,
@@ -740,20 +740,20 @@ import {
   getTopicExampleData,
   getProjectList,
   downDataFormExcel,
-  exportTableExampleData,
-} from '@/api/dataWarehouse/dataWarehouse'
+  exportTableExampleData } from
+'@/api/dataWarehouse/dataWarehouse';
 
 export default {
   data() {
     let validateTableNameEN = (rule, value, callback) => {
       if (value === '' || value === undefined || value === null) {
-        callback(new Error('请输入数据表名'))
+        callback(new Error('请输入数据表名'));
       } else if (!/^\w+$/.test(value)) {
-        callback(new Error('表名必须由字母、数字、下划线组成'))
+        callback(new Error('表名必须由字母、数字、下划线组成'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     return {
       loadingTable: false,
       loadingDataInfo: false,
@@ -767,44 +767,44 @@ export default {
       isDetected: false,
       dataStructure: [],
       dataStructureColumns: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'length',
-          label: '长度',
-        },
-        {
-          show: true,
-          prop: 'nullAble',
-          label: '可为空',
-          formatter: function (row) {
-            if (row.nullAble == 2) {
-              return '是'
-            } else {
-              return '否'
-            }
-          },
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'length',
+        label: '长度'
+      },
+      {
+        show: true,
+        prop: 'nullAble',
+        label: '可为空',
+        formatter: function (row) {
+          if (row.nullAble == 2) {
+            return '是';
+          } else {
+            return '否';
+          }
+        }
+      }],
+
       dataStructurePager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       dataSample: null,
       dataSampleColumns: [],
@@ -812,7 +812,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       currentPage: 1,
       pageSize: 20,
@@ -836,96 +836,96 @@ export default {
         separator: '\\t',
         separatorOther: '',
         recordSeparator: ',',
-        recordSeparatorOther: '',
+        recordSeparatorOther: ''
       },
       baseInfoRules: {
         projectName: [
-          { required: true, message: '请选择数据库', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据库', trigger: 'change' }],
+
         tableNameCN: [
-          { required: true, message: '请输入数据名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入数据名称', trigger: 'blur' }],
+
         tableNameEN: [
-          { validator: validateTableNameEN, required: true, trigger: 'blur' },
-        ],
+        { validator: validateTableNameEN, required: true, trigger: 'blur' }],
+
         serialFormat: [
-          { required: true, message: '请选择数据格式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据格式', trigger: 'change' }],
+
         separator: [
-          { required: true, message: '请选择value字段分隔符', trigger: 'blur' },
-        ],
+        { required: true, message: '请选择value字段分隔符', trigger: 'blur' }]
+
       },
       queryName: '',
       structureForm: {
         structureList: [],
         rules: {
           fieldName: [
-            { required: true, message: '字段名称不能为空', trigger: 'blur' },
-          ],
+          { required: true, message: '字段名称不能为空', trigger: 'blur' }],
+
           type: [
-            { required: true, message: '类型不能为空', trigger: 'change' },
-          ],
+          { required: true, message: '类型不能为空', trigger: 'change' }],
+
           length: [
-            { required: false, message: '长度不能为空', trigger: 'blur' },
-          ],
-        },
+          { required: false, message: '长度不能为空', trigger: 'blur' }]
+
+        }
       },
       structureListAll: [],
       loadingStructure: false,
       isHightLight: false,
       fieldTypeList: [
-        { value: 'STRING', label: 'STRING' },
-        { value: 'DATE', label: 'DATE' },
-        { value: 'NUMBER', label: 'NUMBER' },
-        { value: 'FLOAT', label: 'FLOAT' },
-      ],
+      { value: 'STRING', label: 'STRING' },
+      { value: 'DATE', label: 'DATE' },
+      { value: 'NUMBER', label: 'NUMBER' },
+      { value: 'FLOAT', label: 'FLOAT' }],
+
       fieldFormatList: {},
       fieldFormatListDate: [
-        { value: 'yyyy/MM/dd HH:mm:ss.SSS', label: 'yyyy/MM/dd HH:mm:ss.SSS' },
-        {
-          value: 'yyyy/MM/dd HH:mm:ss.SSS XXX',
-          label: 'yyyy/MM/dd HH:mm:ss.SSS XXX',
-        },
-        { value: 'yyyy/MM/dd HH:mm:ss', label: 'yyyy/MM/dd HH:mm:ss' },
-        { value: 'yyyy/MM/dd HH:mm:ss XXX', label: 'yyyy/MM/dd HH:mm:ss XXX' },
-        { value: 'yyyyMMddHHmmss', label: 'yyyyMMddHHmmss' },
-        { value: 'yyyy/MM/dd', label: 'yyyy/MM/dd' },
-        { value: 'yyyy-MM-dd', label: 'yyyy-MM-dd' },
-        { value: 'yyyy-MM-dd HH:mm:ss', label: 'yyyy-MM-dd HH:mm:ss' },
-        { value: 'yyyy-MM-dd HH:mm:ss XXX', label: 'yyyy-MM-dd HH:mm:ss XXX' },
-        { value: 'yyyyMMdd', label: 'yyyyMMdd' },
-        { value: 'MM/dd/yyyy', label: 'MM/dd/yyyy' },
-        { value: 'MM/dd/yyyy HH:mm:ss', label: 'MM/dd/yyyy HH:mm:ss' },
-        { value: 'MM-dd-yyyy', label: 'MM-dd-yyyy' },
-        { value: 'MM-dd-yyyy HH:mm:ss', label: 'MM-dd-yyyy HH:mm:ss' },
-        { value: 'MM/dd/yy', label: 'MM/dd/yy' },
-        { value: 'MM-dd-yy', label: 'MM-dd-yy' },
-        { value: 'dd/MM/yyyy', label: 'dd/MM/yyyy' },
-        { value: 'dd-MM-yyyy', label: 'dd-MM-yyyy' },
-        {
-          value: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-          label: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-        },
-      ],
+      { value: 'yyyy/MM/dd HH:mm:ss.SSS', label: 'yyyy/MM/dd HH:mm:ss.SSS' },
+      {
+        value: 'yyyy/MM/dd HH:mm:ss.SSS XXX',
+        label: 'yyyy/MM/dd HH:mm:ss.SSS XXX'
+      },
+      { value: 'yyyy/MM/dd HH:mm:ss', label: 'yyyy/MM/dd HH:mm:ss' },
+      { value: 'yyyy/MM/dd HH:mm:ss XXX', label: 'yyyy/MM/dd HH:mm:ss XXX' },
+      { value: 'yyyyMMddHHmmss', label: 'yyyyMMddHHmmss' },
+      { value: 'yyyy/MM/dd', label: 'yyyy/MM/dd' },
+      { value: 'yyyy-MM-dd', label: 'yyyy-MM-dd' },
+      { value: 'yyyy-MM-dd HH:mm:ss', label: 'yyyy-MM-dd HH:mm:ss' },
+      { value: 'yyyy-MM-dd HH:mm:ss XXX', label: 'yyyy-MM-dd HH:mm:ss XXX' },
+      { value: 'yyyyMMdd', label: 'yyyyMMdd' },
+      { value: 'MM/dd/yyyy', label: 'MM/dd/yyyy' },
+      { value: 'MM/dd/yyyy HH:mm:ss', label: 'MM/dd/yyyy HH:mm:ss' },
+      { value: 'MM-dd-yyyy', label: 'MM-dd-yyyy' },
+      { value: 'MM-dd-yyyy HH:mm:ss', label: 'MM-dd-yyyy HH:mm:ss' },
+      { value: 'MM/dd/yy', label: 'MM/dd/yy' },
+      { value: 'MM-dd-yy', label: 'MM-dd-yy' },
+      { value: 'dd/MM/yyyy', label: 'dd/MM/yyyy' },
+      { value: 'dd-MM-yyyy', label: 'dd-MM-yyyy' },
+      {
+        value: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        label: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+      }],
+
       fieldFormatListNumber: [
-        { value: '#,##0.###', label: '#,##0.###' },
-        { value: '0.00', label: '0.00' },
-        { value: '0000000000000', label: '0000000000000' },
-        { value: '#.#', label: '#.#' },
-        { value: '#', label: '#' },
-        { value: '###,###,###.#', label: '###,###,###.#' },
-        { value: '#######.###', label: '#######.###' },
-        { value: '#####.###%', label: '#####.###%' },
-      ],
+      { value: '#,##0.###', label: '#,##0.###' },
+      { value: '0.00', label: '0.00' },
+      { value: '0000000000000', label: '0000000000000' },
+      { value: '#.#', label: '#.#' },
+      { value: '#', label: '#' },
+      { value: '###,###,###.#', label: '###,###,###.#' },
+      { value: '#######.###', label: '#######.###' },
+      { value: '#####.###%', label: '#####.###%' }],
+
       notNullList: [
-        { value: '1', label: '是' },
-        { value: '2', label: '否' },
-      ],
+      { value: '1', label: '是' },
+      { value: '2', label: '否' }],
+
       fieldIndex: 0,
       fieldSequence: 0,
       selectedRow: {
         fieldIndex: 0,
-        fieldNo: 0,
+        fieldNo: 0
       },
       importDialogVisible: false,
       uploadUrl: BaseUrl.uploadFileUrl,
@@ -938,34 +938,34 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       projectList: [{ projectName: 'db0' }],
       toStandardObject: {
         project: '',
         resourceId: '',
-        tableNameEn: '',
-      },
-    }
+        tableNameEn: ''
+      }
+    };
   },
   components: {
     'simple-button': SimpleButton,
-    'simple-search': simpleSearch,
-    baseTable: baseTable,
+
+
     ElIconView,
     ElIconRowAdd,
-    ElIconRowDelete,
+    ElIconRowDelete
   },
   name: 'WarehouseDataRedis',
   props: {
     resourceId: String,
     resourceType: String,
     version: String,
-    isDataExchange: Boolean,
+    isDataExchange: Boolean
   },
   mounted() {
-    this.query()
-    this.getProjectList()
+    this.query();
+    this.getProjectList();
   },
   methods: {
     getImageUrl,
@@ -1004,182 +1004,182 @@ export default {
 
     //表格过滤操作
     filterChange(filters) {
-      let filterValue = null
+      let filterValue = null;
       for (const filterName in filters) {
-        filterValue = filters[filterName]
+        filterValue = filters[filterName];
         if ('detectedType' === filterName) {
-          this.detectedType = filterValue[0]
+          this.detectedType = filterValue[0];
           //全选则不设置该过滤条件
           if (filterValue.length == 2) {
-            this.detectedType = ''
+            this.detectedType = '';
           }
         }
       }
-      this.query()
+      this.query();
     },
     // 数据库获取
     getProjectList() {
       let params = {
-          resourceId: this.resourceId,
+          resourceId: this.resourceId
         },
-        _this = this
+        _this = this;
       return new Promise((resolve, reject) => {
-        getProjectList(params)
-          .then((response) => {
-            resolve(response)
-            _this.projectList = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getProjectList(params).
+        then((response) => {
+          resolve(response);
+          _this.projectList = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 数据格式选择
     serialFormatChange(val) {
       if (val != 'List') {
-        this.baseInfo.valueFormat = 'txt'
+        this.baseInfo.valueFormat = 'txt';
       }
-      this.$refs.baseInfoForm.clearValidate('separator')
+      this.$refs.baseInfoForm.clearValidate('separator');
       if (
-        this.baseInfo.serialFormat &&
-        (this.baseInfo.serialFormat.indexOf('String') != -1 ||
-          this.baseInfo.serialFormat.indexOf('List') != -1)
-      ) {
+      this.baseInfo.serialFormat && (
+      this.baseInfo.serialFormat.indexOf('String') != -1 ||
+      this.baseInfo.serialFormat.indexOf('List') != -1))
+      {
         this.baseInfoRules.separator = [
-          { required: true, message: '请选择value字段分隔符', trigger: 'blur' },
-        ]
+        { required: true, message: '请选择value字段分隔符', trigger: 'blur' }];
+
       } else {
-        this.baseInfoRules.separator = []
+        this.baseInfoRules.separator = [];
       }
     },
     // 字段分隔符选择
     separatorChange(val) {
-      this.$refs.baseInfoForm.clearValidate('separatorOther')
+      this.$refs.baseInfoForm.clearValidate('separatorOther');
       if (
-        this.baseInfo.separator &&
-        this.baseInfo.separator != '\\t' &&
-        this.baseInfo.separator != ',' &&
-        this.baseInfo.separator != ' '
-      ) {
+      this.baseInfo.separator &&
+      this.baseInfo.separator != '\\t' &&
+      this.baseInfo.separator != ',' &&
+      this.baseInfo.separator != ' ')
+      {
         this.baseInfoRules.separatorOther = [
-          { required: true, message: '请输入value字段分隔符', trigger: 'blur' },
-        ]
+        { required: true, message: '请输入value字段分隔符', trigger: 'blur' }];
+
       } else {
-        this.baseInfoRules.separatorOther = []
+        this.baseInfoRules.separatorOther = [];
       }
-      this.baseInfo.separatorOther = ''
+      this.baseInfo.separatorOther = '';
     },
     // key字段分隔符选择
     recordSeparatorChange(val) {
-      this.$refs.baseInfoForm.clearValidate('recordSeparatorOther')
+      this.$refs.baseInfoForm.clearValidate('recordSeparatorOther');
       if (
-        this.baseInfo.recordSeparator &&
-        this.baseInfo.recordSeparator != '\\t' &&
-        this.baseInfo.recordSeparator != ',' &&
-        this.baseInfo.recordSeparator != '_' &&
-        this.baseInfo.recordSeparator != ' '
-      ) {
+      this.baseInfo.recordSeparator &&
+      this.baseInfo.recordSeparator != '\\t' &&
+      this.baseInfo.recordSeparator != ',' &&
+      this.baseInfo.recordSeparator != '_' &&
+      this.baseInfo.recordSeparator != ' ')
+      {
         this.baseInfoRules.recordSeparatorOther = [
-          { required: true, message: '请输入key字段分隔符', trigger: 'blur' },
-        ]
+        { required: true, message: '请输入key字段分隔符', trigger: 'blur' }];
+
       } else {
-        this.baseInfoRules.recordSeparatorOther = []
+        this.baseInfoRules.recordSeparatorOther = [];
       }
-      this.baseInfo.recordSeparatorOther = ''
+      this.baseInfo.recordSeparatorOther = '';
     },
     // 字段类型选择
     fieldTypeChange(row) {
       if (row['type'] == 'DATE') {
-        this.fieldFormatList[row.index] = this.fieldFormatListDate
+        this.fieldFormatList[row.index] = this.fieldFormatListDate;
       } else if (row['type'] == 'NUMBER' || row['type'] == 'FLOAT') {
-        this.fieldFormatList[row.index] = this.fieldFormatListNumber
+        this.fieldFormatList[row.index] = this.fieldFormatListNumber;
       } else {
         this.fieldFormatList[row.index] = this.fieldFormatListDate.concat(
           this.fieldFormatListNumber
-        )
+        );
       }
     },
     // 定义信息删除
     detailDelete(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否删除当前记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          let params = {
-              resId: this.resourceId,
-              detectId: row.detectId,
-            },
-            _this = this
-          return new Promise((resolve, reject) => {
-            deleteDetectedTableInfo(params)
-              .then((response) => {
-                resolve(response)
-                _this.addDialogVisible = false
-                _this.sendMessage('删除成功', 'success')
-                _this.query('true')
-              })
-              .catch((error) => {
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        let params = {
+            resId: this.resourceId,
+            detectId: row.detectId
+          },
+          _this = this;
+        return new Promise((resolve, reject) => {
+          deleteDetectedTableInfo(params).
+          then((response) => {
+            resolve(response);
+            _this.addDialogVisible = false;
+            _this.sendMessage('删除成功', 'success');
+            _this.query('true');
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
     // 样例获取
     getExampleData() {
-      let _this = this
-      _this.sampleList = []
-      _this.samplePager.total = 0
+      let _this = this;
+      _this.sampleList = [];
+      _this.samplePager.total = 0;
       _this.$refs['baseInfoForm'].validate((valid) => {
         if (valid) {
           if (_this.structureListAll.length == 0) {
-            _this.sendMessage('数据结构信息不能为空', 'warning')
-            return
+            _this.sendMessage('数据结构信息不能为空', 'warning');
+            return;
           }
           _this.$refs['structureForm'].validate((valid) => {
             if (valid) {
-              _this.stepShow = 'stepThree'
-              let params = { ..._this.baseInfo }
-              params.resId = _this.resourceId
-              params.resType = _this.resourceType
-              params.fieldInfos = _this.structureListAll
-              this.loadingSample = true
+              _this.stepShow = 'stepThree';
+              let params = { ..._this.baseInfo };
+              params.resId = _this.resourceId;
+              params.resType = _this.resourceType;
+              params.fieldInfos = _this.structureListAll;
+              this.loadingSample = true;
               return new Promise((resolve, reject) => {
-                getTopicExampleData(params)
-                  .then((response) => {
-                    this.loadingSample = false
-                    resolve(response)
-                    this.handleFieldInfos(response.data)
-                    this.sampleList = response.data
-                    this.samplePager.total = response.data.length
-                  })
-                  .catch((error) => {
-                    this.loadingSample = false
-                    reject(error)
-                  })
-              })
+                getTopicExampleData(params).
+                then((response) => {
+                  this.loadingSample = false;
+                  resolve(response);
+                  this.handleFieldInfos(response.data);
+                  this.sampleList = response.data;
+                  this.samplePager.total = response.data.length;
+                }).
+                catch((error) => {
+                  this.loadingSample = false;
+                  reject(error);
+                });
+              });
             } else {
-              _this.sendMessage('请填写数据结构必填项', 'warning')
-              return
+              _this.sendMessage('请填写数据结构必填项', 'warning');
+              return;
             }
-          })
+          });
         } else {
-          _this.sendMessage('请填写基本信息必填项', 'warning')
-          return
+          _this.sendMessage('请填写基本信息必填项', 'warning');
+          return;
         }
-      })
+      });
     },
     // 查询
     query() {
-      this.currentPage = 1
-      this.detectedList = []
-      this.totalCount = 0
-      this.getDetectedDataInfo()
+      this.currentPage = 1;
+      this.detectedList = [];
+      this.totalCount = 0;
+      this.getDetectedDataInfo();
     },
     // 数据信息列表获取
     getDetectedDataInfo() {
@@ -1189,27 +1189,27 @@ export default {
         detectedType: this.detectedType,
         pageNum: this.currentPage,
         pageSize: this.pageSize,
-        query: this.dataName,
-      }
-      this.loadingTable = true
+        query: this.dataName
+      };
+      this.loadingTable = true;
       return new Promise((resolve, reject) => {
-        getDetectedTopicDataInfo(params)
-          .then((response) => {
-            resolve(response)
-            this.loadingTable = false
-            this.detectedList = response.data.list
-            this.totalCount = response.data.total
-          })
-          .catch((error) => {
-            this.loadingTable = false
-            reject(error)
-          })
-      })
+        getDetectedTopicDataInfo(params).
+        then((response) => {
+          resolve(response);
+          this.loadingTable = false;
+          this.detectedList = response.data.list;
+          this.totalCount = response.data.total;
+        }).
+        catch((error) => {
+          this.loadingTable = false;
+          reject(error);
+        });
+      });
     },
     // 探查
     detect(row) {
       if (this.disabledAdd) {
-        return
+        return;
       }
       let param = {
         resourceId: row.resId,
@@ -1218,212 +1218,212 @@ export default {
         project: row.parentName,
         tableNameEN: row.subName,
         tableNameCN: row.dataNameCN,
-        tableType: row.type,
-      }
+        tableType: row.type
+      };
       let routeData = this.$router.resolve({
         path: '/dataJobs/explorationAnalysis',
-        query: param,
-      })
-      window.open(routeData.href, '_blank')
+        query: param
+      });
+      window.open(routeData.href, '_blank');
     },
     // 每页数量调整
     handleSizeChange(val) {
-      this.pageSize = val
-      this.getDetectedDataInfo()
+      this.pageSize = val;
+      this.getDetectedDataInfo();
     },
     // 翻页
     handleCurrentChange(val) {
-      this.currentPage = val
-      this.getDetectedDataInfo()
+      this.currentPage = val;
+      this.getDetectedDataInfo();
     },
     // 编辑数据信息
     detailEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.dialogTitle = '编辑数据信息'
-      this.newDataDialogVisible = true
+      this.dialogTitle = '编辑数据信息';
+      this.newDataDialogVisible = true;
       // 数据回显
       let params = {
         resId: this.resourceId,
         topic: row.parentName,
-        detectId: row.detectId,
-      }
-      this.loadingDataInfo = true
+        detectId: row.detectId
+      };
+      this.loadingDataInfo = true;
       return new Promise((resolve, reject) => {
-        getDetectedTopicDataDetail(params)
-          .then((response) => {
-            resolve(response)
-            this.loadingDataInfo = false
-            let data = response.data
-            // 序列化信息
-            if (
-              data.separator &&
-              data.separator != '\\t' &&
-              data.separator != ',' &&
-              data.separator != ' '
-            ) {
-              data.separatorOther = unescapeReg(data.separator)
-              data.separator = '其他'
-            } else {
-              this.baseInfoRules.separatorOther = []
-              data.separatorOther = ''
-            }
-            if (
-              data.recordSeparator &&
-              data.recordSeparator != '\\t' &&
-              data.recordSeparator != ',' &&
-              data.recordSeparator != '_' &&
-              data.recordSeparator != ' '
-            ) {
-              data.recordSeparatorOther = unescapeReg(data.recordSeparator)
-              data.recordSeparator = '其他'
-            } else {
-              this.baseInfoRules.recordSeparatorOther = []
-              data.recordSeparatorOther = ''
-            }
-            if (!data.valueFormat) {
-              data.valueFormat = 'txt'
-            }
-            if (!data.keySource) {
-              data.keySource = 1
-            }
-            this.baseInfo = data
-            if (data) {
-              // 数据结构
-              let fieldInfos = response.data.fieldInfos
-              fieldInfos.forEach((v, i) => {
-                v.fieldNo = i
-                // V1.8字段类型默认STRING
-                v.type = 'STRING'
-                this.fieldFormatList[v.fieldNo] =
-                  this.fieldFormatListDate.concat(this.fieldFormatListNumber)
-              })
-              this.fieldSequence = fieldInfos.length
-              this.structureForm.structureList = JSON.parse(
-                JSON.stringify(fieldInfos)
-              )
-              this.structureListAll = JSON.parse(JSON.stringify(fieldInfos))
-              // 样例数据
-              this.handleFieldInfos(response.data.exampleData)
-              this.sampleList = response.data.exampleData
-              this.samplePager.total = response.data.exampleData
-                ? response.data.exampleData.length
-                : 0
-            }
-          })
-          .catch((error) => {
-            this.loadingDataInfo = false
-            reject(error)
-          })
-      })
+        getDetectedTopicDataDetail(params).
+        then((response) => {
+          resolve(response);
+          this.loadingDataInfo = false;
+          let data = response.data;
+          // 序列化信息
+          if (
+          data.separator &&
+          data.separator != '\\t' &&
+          data.separator != ',' &&
+          data.separator != ' ')
+          {
+            data.separatorOther = unescapeReg(data.separator);
+            data.separator = '其他';
+          } else {
+            this.baseInfoRules.separatorOther = [];
+            data.separatorOther = '';
+          }
+          if (
+          data.recordSeparator &&
+          data.recordSeparator != '\\t' &&
+          data.recordSeparator != ',' &&
+          data.recordSeparator != '_' &&
+          data.recordSeparator != ' ')
+          {
+            data.recordSeparatorOther = unescapeReg(data.recordSeparator);
+            data.recordSeparator = '其他';
+          } else {
+            this.baseInfoRules.recordSeparatorOther = [];
+            data.recordSeparatorOther = '';
+          }
+          if (!data.valueFormat) {
+            data.valueFormat = 'txt';
+          }
+          if (!data.keySource) {
+            data.keySource = 1;
+          }
+          this.baseInfo = data;
+          if (data) {
+            // 数据结构
+            let fieldInfos = response.data.fieldInfos;
+            fieldInfos.forEach((v, i) => {
+              v.fieldNo = i;
+              // V1.8字段类型默认STRING
+              v.type = 'STRING';
+              this.fieldFormatList[v.fieldNo] =
+              this.fieldFormatListDate.concat(this.fieldFormatListNumber);
+            });
+            this.fieldSequence = fieldInfos.length;
+            this.structureForm.structureList = JSON.parse(
+              JSON.stringify(fieldInfos)
+            );
+            this.structureListAll = JSON.parse(JSON.stringify(fieldInfos));
+            // 样例数据
+            this.handleFieldInfos(response.data.exampleData);
+            this.sampleList = response.data.exampleData;
+            this.samplePager.total = response.data.exampleData ?
+            response.data.exampleData.length :
+            0;
+          }
+        }).
+        catch((error) => {
+          this.loadingDataInfo = false;
+          reject(error);
+        });
+      });
     },
     // tab切换
     stepShowChange(step) {
       if (step) {
-        this.stepShow = step
+        this.stepShow = step;
       }
-      this.isHightLight = false
-      this.selectedRow.fieldIndex = 0
+      this.isHightLight = false;
+      this.selectedRow.fieldIndex = 0;
       if (this.stepShow == 'stepThree') {
-        this.getExampleData()
+        this.getExampleData();
       }
     },
     // 新增数据
     newData() {
-      let _this = this
-      _this.dialogTitle = '新增数据信息'
-      _this.newDataDialogVisible = true
+      let _this = this;
+      _this.dialogTitle = '新增数据信息';
+      _this.newDataDialogVisible = true;
     },
     // 数据信息弹框关闭
     closeNewData() {
-      this.newDataDialogVisible = false
-      this.stepShowChange('stepOne')
-      this.$refs.baseInfoForm.resetFields()
-      this.structureForm.structureList = []
-      this.structureListAll = []
-      this.selectedRow.fieldIndex = 0
-      this.selectedRow.fieldNo = 0
-      this.fieldSequence = 0
-      this.sampleList = []
-      this.sampleColumns = []
-      this.samplePager.total = 0
+      this.newDataDialogVisible = false;
+      this.stepShowChange('stepOne');
+      this.$refs.baseInfoForm.resetFields();
+      this.structureForm.structureList = [];
+      this.structureListAll = [];
+      this.selectedRow.fieldIndex = 0;
+      this.selectedRow.fieldNo = 0;
+      this.fieldSequence = 0;
+      this.sampleList = [];
+      this.sampleColumns = [];
+      this.samplePager.total = 0;
     },
     // 导入
     importField() {
-      this.importDialogVisible = true
+      this.importDialogVisible = true;
     },
     // 导入弹框关闭
     closeImportDialog() {
-      this.importDialogVisible = false
-      this.uploadSetting = [1]
-      this.fileList = []
-      this.uploadFileName = ''
+      this.importDialogVisible = false;
+      this.uploadSetting = [1];
+      this.fileList = [];
+      this.uploadFileName = '';
     },
     // 上传
     uploadFile() {
       if (this.fileList.length == 0) {
-        this.sendMessage('请选择要上传的文件', 'warning')
-        return
+        this.sendMessage('请选择要上传的文件', 'warning');
+        return;
       }
-      let formData = new FormData()
-      formData.append('multipartFile', this.fileList[0])
+      let formData = new FormData();
+      formData.append('multipartFile', this.fileList[0]);
       // 默认字段信息
-      formData.append('type', 1)
-      this.loadingStructure = true
+      formData.append('type', 1);
+      this.loadingStructure = true;
       return new Promise((resolve, reject) => {
-        uploadFile(formData)
-          .then((response) => {
-            resolve(response)
-            this.loadingStructure = false
+        uploadFile(formData).
+        then((response) => {
+          resolve(response);
+          this.loadingStructure = false;
 
-            this.sendMessage('导入成功', 'success')
-            this.closeImportDialog()
-            this.queryName = ''
-            let fieldInfos = this.structureListAll.concat(response.data)
-            fieldInfos.forEach((v, i) => {
-              v.fieldNo = i
-              // V1.8字段类型默认STRING
-              v.type = v.type ? v.type : 'STRING'
-              this.fieldFormatList[v.fieldNo] = this.fieldFormatListDate.concat(
-                this.fieldFormatListNumber
-              )
-            })
-            this.fieldSequence = fieldInfos.length
-            this.structureForm.structureList = JSON.parse(
-              JSON.stringify(fieldInfos)
-            )
-            this.structureListAll = JSON.parse(JSON.stringify(fieldInfos))
-            // 样例数据列表表头
-            let fieldNames = fieldInfos.map((item) => {
-              return item.fieldName
-            })
-            for (let i = 0; i < fieldNames.length; i++) {
-              let column = {
-                show: true,
-                prop: fieldNames[i],
-                label: fieldNames[i],
-              }
-              this.sampleColumns.push(column)
-            }
-          })
-          .catch((error) => {
-            this.loadingStructure = false
-            reject(error)
-          })
-      })
+          this.sendMessage('导入成功', 'success');
+          this.closeImportDialog();
+          this.queryName = '';
+          let fieldInfos = this.structureListAll.concat(response.data);
+          fieldInfos.forEach((v, i) => {
+            v.fieldNo = i;
+            // V1.8字段类型默认STRING
+            v.type = v.type ? v.type : 'STRING';
+            this.fieldFormatList[v.fieldNo] = this.fieldFormatListDate.concat(
+              this.fieldFormatListNumber
+            );
+          });
+          this.fieldSequence = fieldInfos.length;
+          this.structureForm.structureList = JSON.parse(
+            JSON.stringify(fieldInfos)
+          );
+          this.structureListAll = JSON.parse(JSON.stringify(fieldInfos));
+          // 样例数据列表表头
+          let fieldNames = fieldInfos.map((item) => {
+            return item.fieldName;
+          });
+          for (let i = 0; i < fieldNames.length; i++) {
+            let column = {
+              show: true,
+              prop: fieldNames[i],
+              label: fieldNames[i]
+            };
+            this.sampleColumns.push(column);
+          }
+        }).
+        catch((error) => {
+          this.loadingStructure = false;
+          reject(error);
+        });
+      });
     },
     // 处理表结构数据
     handleFieldInfos(data) {
-      this.sampleColumns = []
+      this.sampleColumns = [];
       if (data.length > 0) {
         let fieldNames = this.structureListAll.map((item) => {
-          return item.fieldName
-        })
+          return item.fieldName;
+        });
         if (Object.keys(data[0]).length > fieldNames.length) {
           for (let key in data[0]) {
             if (fieldNames.indexOf(key) == -1) {
-              fieldNames.push(key)
+              fieldNames.push(key);
             }
           }
         }
@@ -1431,99 +1431,99 @@ export default {
           let column = {
             show: true,
             prop: fieldNames[i],
-            label: fieldNames[i],
-          }
-          this.sampleColumns.push(column)
+            label: fieldNames[i]
+          };
+          this.sampleColumns.push(column);
         }
       }
     },
     // 选择文件
     uploadChange(file, fileList) {
-      let fileName = file.name
+      let fileName = file.name;
       if (!fileName.endsWith('xls') && !fileName.endsWith('xlsx')) {
-        this.sendMessage('只支持"xls、xlsx"类型文件上传', 'warning')
-        fileList = []
-        this.fileList = []
-        return false
+        this.sendMessage('只支持"xls、xlsx"类型文件上传', 'warning');
+        fileList = [];
+        this.fileList = [];
+        return false;
       } else {
-        this.uploadFileName = fileName
-        this.fileList = fileList.length > 0 ? [file.raw] : []
+        this.uploadFileName = fileName;
+        this.fileList = fileList.length > 0 ? [file.raw] : [];
       }
     },
     // 重选文件
     uploadExceed(files, fileList) {
-      fileList[0].raw = files[0]
-      fileList[0].name = files[0].name
-      this.$refs['fieldUpload'].clearFiles()
-      this.$refs['fieldUpload'].handleStart(files[0])
+      fileList[0].raw = files[0];
+      fileList[0].name = files[0].name;
+      this.$refs['fieldUpload'].clearFiles();
+      this.$refs['fieldUpload'].handleStart(files[0]);
     },
     // 取消
     cancelImportDialog() {
-      this.importDialogVisible = false
-      this.uploadFileName = ''
-      this.fileList = []
-      this.uploadSetting = [1]
+      this.importDialogVisible = false;
+      this.uploadFileName = '';
+      this.fileList = [];
+      this.uploadSetting = [1];
     },
     // 下载模板
     downloadTemplate() {
       return new Promise((resolve, reject) => {
-        downloadTemplate()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '源数据物理结构模板.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadTemplate().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '源数据物理结构模板.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     //下载数据结构Excel文档
     downDataFormExcelFile() {
-      console.info(this.$refs.detectedInfoTable.data)
-      let dataForm = []
+      console.info(this.$refs.detectedInfoTable.data);
+      let dataForm = [];
       this.$refs.detectedInfoTable.data.forEach((item) =>
-        dataForm.push({
-          resId: item.resId,
-          projectName: item.parentName,
-          tableNameEN: item.subName,
-          tableNameCN: item.dataNameCN,
-        })
-      )
+      dataForm.push({
+        resId: item.resId,
+        projectName: item.parentName,
+        tableNameEN: item.subName,
+        tableNameCN: item.dataNameCN
+      })
+      );
 
       return new Promise((resolve, reject) => {
-        downDataFormExcel(dataForm)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = 'dataFormExcel.zip'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downDataFormExcel(dataForm).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = 'dataFormExcel.zip';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 搜索
@@ -1531,30 +1531,30 @@ export default {
       if (this.queryName) {
         let temp = this.structureListAll.filter(
           (i) =>
-            (i.fieldName &&
-              i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
-                -1) ||
-            (i.comments && i.comments.indexOf(this.queryName) != -1)
-        )
-        this.structureForm.structureList = temp
+          i.fieldName &&
+          i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
+          -1 ||
+          i.comments && i.comments.indexOf(this.queryName) != -1
+        );
+        this.structureForm.structureList = temp;
       } else {
         this.structureForm.structureList = JSON.parse(
           JSON.stringify(this.structureListAll)
-        )
+        );
       }
-      this.isHightLight = false
-      this.selectedRow.fieldIndex = 0
+      this.isHightLight = false;
+      this.selectedRow.fieldIndex = 0;
     },
     // 设置index
     tableRowClassName({ row, rowIndex }) {
-      row.index = rowIndex
-      return 'rows'
+      row.index = rowIndex;
+      return 'rows';
     },
     // 行点击
     rowClick(row) {
-      this.selectedRow.fieldIndex = row.index
-      this.selectedRow.fieldNo = row.fieldNo
-      this.isHightLight = true
+      this.selectedRow.fieldIndex = row.index;
+      this.selectedRow.fieldNo = row.fieldNo;
+      this.isHightLight = true;
     },
     // 插入字段
     insertField() {
@@ -1563,223 +1563,222 @@ export default {
         nullAble: 2,
         type: 'STRING',
         fieldFormat: '',
-        isValue: 2,
-      }
+        isValue: 2
+      };
       if (this.isHightLight) {
         let position = this.structureListAll.findIndex(
           (i) => i.fieldNo == this.selectedRow.fieldNo
-        )
-        this.structureListAll.splice(position, 0, obj)
+        );
+        this.structureListAll.splice(position, 0, obj);
       } else {
-        this.structureListAll.push(obj)
+        this.structureListAll.push(obj);
       }
-      this.isHightLight = false
-      this.selectedRow.fieldIndex = 0
+      this.isHightLight = false;
+      this.selectedRow.fieldIndex = 0;
       this.fieldFormatList[obj.fieldNo] = this.fieldFormatListDate.concat(
         this.fieldFormatListNumber
-      )
+      );
     },
     // 删除字段
     deleteField() {
-      let lenAll = this.structureListAll.length
+      let lenAll = this.structureListAll.length;
       if (this.isHightLight) {
         let position = this.structureListAll.findIndex(
           (i) => i.fieldNo == this.selectedRow.fieldNo
-        )
+        );
         this.structureListAll.splice(
           position > lenAll - 1 ? lenAll - 1 : position,
           1
-        )
+        );
       } else {
-        this.structureListAll.splice(lenAll - 1, 1)
+        this.structureListAll.splice(lenAll - 1, 1);
       }
-      this.isHightLight = false
+      this.isHightLight = false;
     },
     // 下一步
     nextStep() {
-      let _this = this
+      let _this = this;
       if (_this.stepShow == 'stepOne') {
         _this.$refs['baseInfoForm'].validate((valid) => {
           if (valid) {
             let repeatList = this.detectedList.filter(
               (i) =>
-                i.subName == this.baseInfo.tableNameEN &&
-                i.detectId != this.baseInfo.detectId
-            )
+              i.subName == this.baseInfo.tableNameEN &&
+              i.detectId != this.baseInfo.detectId
+            );
             if (repeatList.length > 0) {
               _this.sendMessage(
                 '已存在数据表名为' + this.baseInfo.tableNameEN + '的数据信息',
                 'warning'
-              )
-              return
+              );
+              return;
             } else {
-              _this.stepShow = 'stepTwo'
+              _this.stepShow = 'stepTwo';
             }
           } else {
-            _this.sendMessage('请填写基本信息必填项', 'warning')
-            return
+            _this.sendMessage('请填写基本信息必填项', 'warning');
+            return;
           }
-        })
+        });
       } else if (_this.stepShow == 'stepTwo') {
-        this.getExampleData()
+        this.getExampleData();
       }
     },
     // 上一步
     lastStep() {
       if (this.stepShow == 'stepThree') {
-        this.stepShow = 'stepTwo'
+        this.stepShow = 'stepTwo';
       } else if (this.stepShow == 'stepTwo') {
-        this.stepShow = 'stepOne'
+        this.stepShow = 'stepOne';
       }
     },
     // 提交
     submitForm() {
       // 保存数据信息
-      let _this = this
+      let _this = this;
       _this.$refs['baseInfoForm'].validate((valid) => {
         if (valid) {
           if (_this.structureListAll.length == 0) {
-            _this.sendMessage('数据结构信息不能为空', 'warning')
-            return
+            _this.sendMessage('数据结构信息不能为空', 'warning');
+            return;
           }
           _this.$refs['structureForm'].validate((valid) => {
             if (valid) {
-              let params = { ..._this.baseInfo }
+              let params = { ..._this.baseInfo };
               if (params.separator && params.separator == '其他') {
-                params.separator = escapeReg(params.separatorOther)
+                params.separator = escapeReg(params.separatorOther);
               }
               if (params.recordSeparator && params.recordSeparator == '其他') {
-                params.recordSeparator = escapeReg(params.recordSeparatorOther)
+                params.recordSeparator = escapeReg(params.recordSeparatorOther);
               }
-              params.resId = _this.resourceId
-              params.resType = _this.resourceType
+              params.resId = _this.resourceId;
+              params.resType = _this.resourceType;
               // 数据结构默认值
               _this.structureListAll.forEach((item) => {
                 if (!item.isKey || item.isKey == 0) {
-                  item.isKey = 1
+                  item.isKey = 1;
                 }
                 if (!item.isValue || item.isValue == 0) {
-                  item.isValue = 1
+                  item.isValue = 1;
                 }
-              })
+              });
               // 选择框校验
               let noSelectList = _this.structureListAll.filter(
                 (i) => i.isKey != 2 && i.isValue != 2
-              )
+              );
               if (noSelectList.length > 0) {
                 let fieldNames = [
-                  ...new Set(noSelectList.map((item) => item.fieldName)),
-                ].join(',')
+                ...new Set(noSelectList.map((item) => item.fieldName))].
+                join(',');
                 _this.sendMessage(
                   fieldNames + '的"key值"列或"value值"列至少有一个被勾选',
                   'warning'
-                )
-                return
+                );
+                return;
               }
-              let keyList = _this.structureListAll.filter((i) => i.isKey == 2)
+              let keyList = _this.structureListAll.filter((i) => i.isKey == 2);
               if (params.keySource != 2 && keyList.length == 0) {
-                _this.sendMessage('至少选择一个字段作为key值', 'warning')
-                return
+                _this.sendMessage('至少选择一个字段作为key值', 'warning');
+                return;
               }
-              let nullAbleList = keyList.filter((i) => i.nullAble == 2)
+              let nullAbleList = keyList.filter((i) => i.nullAble == 2);
               if (nullAbleList.length > 0) {
                 let fieldNames = [
-                  ...new Set(nullAbleList.map((item) => item.fieldName)),
-                ].join(',')
+                ...new Set(nullAbleList.map((item) => item.fieldName))].
+                join(',');
                 _this.sendMessage(
                   fieldNames + '被选择作为key值，不可为空',
                   'warning'
-                )
-                return
+                );
+                return;
               }
               let valueList = _this.structureListAll.filter(
                 (i) => i.isValue == 2
-              )
+              );
               if (valueList.length == 0) {
-                _this.sendMessage('至少选择一个字段作为value值', 'warning')
-                return
+                _this.sendMessage('至少选择一个字段作为value值', 'warning');
+                return;
               }
-              params.fieldInfos = _this.structureListAll
-              params.exampleData = _this.sampleList
+              params.fieldInfos = _this.structureListAll;
+              params.exampleData = _this.sampleList;
               return new Promise((resolve, reject) => {
-                saveDetectedFileSystem(params)
-                  .then((response) => {
-                    resolve(response)
-                    _this.sendMessage('操作成功', 'success')
-                    _this.closeNewData()
-                    _this.query()
-                  })
-                  .catch((error) => {
-                    reject(error)
-                  })
-              })
+                saveDetectedFileSystem(params).
+                then((response) => {
+                  resolve(response);
+                  _this.sendMessage('操作成功', 'success');
+                  _this.closeNewData();
+                  _this.query();
+                }).
+                catch((error) => {
+                  reject(error);
+                });
+              });
             } else {
-              _this.sendMessage('请填写数据结构必填项', 'warning')
+              _this.sendMessage('请填写数据结构必填项', 'warning');
             }
-          })
+          });
         } else {
-          _this.sendMessage('请填写基本信息必填项', 'warning')
+          _this.sendMessage('请填写基本信息必填项', 'warning');
         }
-      })
+      });
     },
     // 阻止冒泡
     stopProp(e) {
-      e.stopPropagation()
+      e.stopPropagation();
     },
     // 提示语
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
-    },
+        showClose: true
+      });
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 338 + 'px'
+      return window.innerHeight - 338 + 'px';
     },
     detailTableHeight: function () {
-      return '509px'
+      return '509px';
     },
     dataSampleTableHeight: function () {
-      return window.innerHeight - 380 + 'px'
+      return window.innerHeight - 380 + 'px';
     },
 
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据仓库'] || []
+      return this.$store.state.permission.operateAuth['数据仓库'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   watch: {
     structureListAll(newVal, oldVal) {
       if (this.queryName) {
         let temp = newVal.filter(
           (i) =>
-            (i.fieldName &&
-              i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
-                -1) ||
-            (i.comments && i.comments.indexOf(this.queryName) != -1)
-        )
-        this.structureForm.structureList = temp
+          i.fieldName &&
+          i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
+          -1 ||
+          i.comments && i.comments.indexOf(this.queryName) != -1
+        );
+        this.structureForm.structureList = temp;
       } else {
-        this.structureForm.structureList = newVal
+        this.structureForm.structureList = newVal;
       }
-    },
-  },
-}
-</script>
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .warehouse-data {

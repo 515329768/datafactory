@@ -340,22 +340,22 @@
 </template>
 
 <script>
-import { View as ElIconView } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
-import { ElMessage as Message } from 'element-plus'
+import { View as ElIconView } from '@element-plus/icons';
+
+import { parseTime } from '@/utils/index';
+import { ElMessage as Message } from 'element-plus';
 import {
   exceptionTrackInfoList,
   exportTableTrackInfo,
   exceptionTrackDataNameSuggest,
   getTrackInfo,
-  saveOrUpdateAudit,
-} from '../../../api/exceptionTrackProcess'
+  saveOrUpdateAudit } from
+'../../../api/exceptionTrackProcess';
 
 export default {
   components: {
-    'simple-search': SimpleSearch,
-    ElIconView,
+
+    ElIconView
   },
   name: 'exceptionTrack',
   data() {
@@ -371,7 +371,7 @@ export default {
       currentInputVal: '',
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       onlineDataList: [],
       exportDialogVisible: false,
@@ -383,51 +383,51 @@ export default {
       statusId: '',
       formLabelWidth: '100px',
       exportForm: {
-        fileType: '.xls',
+        fileType: '.xls'
       },
       exportParams: {},
       auditForm: {
         personInfo: '',
         time: '',
-        reason: '',
+        reason: ''
       },
       auditRules: {
         personInfo: [
-          { required: true, message: '请输入审核人', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入审核人', trigger: 'blur' }],
+
         time: [
-          {
-            required: true,
-            message: '请选择审核时间',
-            trigger: 'blur',
-          },
-        ],
-        reason: [{ required: true, message: '请填写原因', trigger: 'blur' }],
+        {
+          required: true,
+          message: '请选择审核时间',
+          trigger: 'blur'
+        }],
+
+        reason: [{ required: true, message: '请填写原因', trigger: 'blur' }]
       },
-      fixed: false,
-    }
+      fixed: false
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 40 + 'px'
+      return window.innerHeight - 40 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 220 + 'px'
-    },
+      return window.innerHeight - 220 + 'px';
+    }
   },
   mounted() {
-    this.init()
-    this.getDetectionExceptionInfoList()
+    this.init();
+    this.getDetectionExceptionInfoList();
   },
   methods: {
     fixedHandle() {
-      this.fixed = !this.fixed
+      this.fixed = !this.fixed;
       if (this.fixed) {
-        this.isFixedDialog = false
-        this.isControlStyle = true
+        this.isFixedDialog = false;
+        this.isControlStyle = true;
       } else {
-        this.isFixedDialog = true
-        this.isControlStyle = false
+        this.isFixedDialog = true;
+        this.isControlStyle = false;
       }
     },
     //单机每一行
@@ -435,161 +435,161 @@ export default {
       if (this.isFixedDialog == false && this.statusDialogVisible == true) {
         if (row.governProcessStatus === 'ING') {
         } else {
-          this.statusId = row.id
-          this.getTrackStatus()
+          this.statusId = row.id;
+          this.getTrackStatus();
         }
       }
     },
     // 点击查看状态
     viewTrackStatus(id) {
-      this.statusDialogVisible = true
-      this.statusId = id
-      this.isHightLight = true
-      this.getTrackStatus()
+      this.statusDialogVisible = true;
+      this.statusId = id;
+      this.isHightLight = true;
+      this.getTrackStatus();
     },
     // 获取审核状态的接口
     getTrackStatus() {
       let params = {
-          id: this.statusId,
+          id: this.statusId
         },
-        _this = this
-      getTrackInfo(params)
-        .then((response) => {
-          if (response.data !== null) {
-            _this.auditForm.personInfo = response.data.personInfo //审核人
-            _this.auditForm.time = response.data.timeStr //审核日期
-            _this.auditForm.reason = response.data.reason //原因
-          } else {
-            _this.auditForm.personInfo = '' //审核人
-            _this.auditForm.time = '' //审核日期
-            _this.auditForm.reason = '' //原因
-          }
-        })
-        .catch(() => {
-          _this.auditForm.personInfo = '' //审核人
-          _this.auditForm.time = '' //审核日期
-          _this.auditForm.reason = '' //原因
-        })
+        _this = this;
+      getTrackInfo(params).
+      then((response) => {
+        if (response.data !== null) {
+          _this.auditForm.personInfo = response.data.personInfo; //审核人
+          _this.auditForm.time = response.data.timeStr; //审核日期
+          _this.auditForm.reason = response.data.reason; //原因
+        } else {
+          _this.auditForm.personInfo = ''; //审核人
+          _this.auditForm.time = ''; //审核日期
+          _this.auditForm.reason = ''; //原因
+        }
+      }).
+      catch(() => {
+        _this.auditForm.personInfo = ''; //审核人
+        _this.auditForm.time = ''; //审核日期
+        _this.auditForm.reason = ''; //原因
+      });
     },
     async init() {
-      this.initDatePicker()
+      this.initDatePicker();
     },
     // 初始化日期
     initDatePicker() {
-      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
-      this.auditForm.time = timeToday
+      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}');
+      this.auditForm.time = timeToday;
     },
     sortChangeTable(data) {
-      console.log(data)
+      console.log(data);
       // 点击的排序的字段
-      let column = data.prop
+      let column = data.prop;
       if (column == 'lastDetectTimeStr') {
-        column = 'lastDetectTime'
+        column = 'lastDetectTime';
       }
-      let order = data.order
-      this.sortTableDict.column = column
+      let order = data.order;
+      this.sortTableDict.column = column;
       if (order === 'ascending') {
-        this.sortTableDict.order = 'asc'
+        this.sortTableDict.order = 'asc';
       } else if (order === 'descending') {
-        this.sortTableDict.order = 'desc'
+        this.sortTableDict.order = 'desc';
       } else {
-        this.sortTableDict.column = ''
-        this.sortTableDict.order = ''
+        this.sortTableDict.column = '';
+        this.sortTableDict.order = '';
       }
       // 重新获取表格中的数据
-      this.getDetectionExceptionInfoList()
+      this.getDetectionExceptionInfoList();
     },
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     trackFilterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       //  选择的值  如果值为 undefined 表示查询所有
-      let val = null
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
       // 检测类型
       if (row === 'type') {
-        this.trackType = val
+        this.trackType = val;
       } else if (row === 'governProcessStatus') {
         // 检测状态
-        this.trackStatus = val
+        this.trackStatus = val;
       } else if (row === 'auditStatus') {
         // 审核状态
-        this.dataTrackStatus = val
+        this.dataTrackStatus = val;
       }
-      this.getDetectionExceptionInfoList()
+      this.getDetectionExceptionInfoList();
     },
     filterStatus(value, row) {
-      return true
+      return true;
     },
     dataNameSuggestions(queryString, cb) {
       let params = {
         dataName: queryString,
-        limit: '100',
-      }
-      exceptionTrackDataNameSuggest(params)
-        .then((response) => {
-          cb(response.data)
-        })
-        .catch(() => {
-          cb([])
-        })
+        limit: '100'
+      };
+      exceptionTrackDataNameSuggest(params).
+      then((response) => {
+        cb(response.data);
+      }).
+      catch(() => {
+        cb([]);
+      });
     },
     search(value) {
-      console.log('searchValue:', value)
-      this.currentInputVal = value
-      this.currentPage = 1 //当前页
-      this.getDetectionExceptionInfoList()
+      console.log('searchValue:', value);
+      this.currentInputVal = value;
+      this.currentPage = 1; //当前页
+      this.getDetectionExceptionInfoList();
     },
     // 改变页面数量处理
     handleOnlineSizeChange(val) {
-      this.pageSize = val
-      this.getDetectionExceptionInfoList()
+      this.pageSize = val;
+      this.getDetectionExceptionInfoList();
     },
     // 翻页处理
     handleOnlineCurrentChange(val) {
-      this.currentPage = val
-      this.getDetectionExceptionInfoList()
+      this.currentPage = val;
+      this.getDetectionExceptionInfoList();
     },
     // 查看操作
     viewForm(row) {
       this.$router.push({
         name: 'exceptionTrackProcess',
         query: {
-          id: row.id,
-        },
-      })
+          id: row.id
+        }
+      });
     },
     // 提示信息
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
+        duration: 2 * 1000
+      });
     },
     onExport() {
-      let _this = this
-      _this.exportDialogVisible = true
-      _this.exportForm.fileType = '.xls'
+      let _this = this;
+      _this.exportDialogVisible = true;
+      _this.exportForm.fileType = '.xls';
     },
     getDetectionExceptionInfoList() {
-      var _this = this
+      var _this = this;
       let param = {
         currentPage: _this.currentPage, //当前页
         pageSize: _this.pageSize, //每页的大小
@@ -597,75 +597,75 @@ export default {
         trackStatus: _this.trackStatus, // 治理状态
         auditStatus: _this.dataTrackStatus, //审核状态
         searchValue: _this.currentInputVal ? _this.currentInputVal : '', //数据名称
-        sortName: _this.sortTableDict.column
-          ? _this.sortTableDict.column
-          : 'unHandleNumber', //排序字段
-        sortOrder: _this.sortTableDict.order
-          ? _this.sortTableDict.order
-          : 'desc', //正倒序
-      }
-      _this.onlineTableLoading = true
-      exceptionTrackInfoList(param)
-        .then((response) => {
-          _this.onlineDataList = response.data.list
-          _this.totalCount = response.data.total
+        sortName: _this.sortTableDict.column ?
+        _this.sortTableDict.column :
+        'unHandleNumber', //排序字段
+        sortOrder: _this.sortTableDict.order ?
+        _this.sortTableDict.order :
+        'desc' //正倒序
+      };
+      _this.onlineTableLoading = true;
+      exceptionTrackInfoList(param).
+      then((response) => {
+        _this.onlineDataList = response.data.list;
+        _this.totalCount = response.data.total;
 
-          _this.onlineTableLoading = false
-        })
-        .catch((error) => {
-          _this.onlineTableLoading = false
-        })
+        _this.onlineTableLoading = false;
+      }).
+      catch((error) => {
+        _this.onlineTableLoading = false;
+      });
     },
     // 取消导出设置弹框
     cancelDialog() {
-      let _this = this
-      _this.exportDialogVisible = false
+      let _this = this;
+      _this.exportDialogVisible = false;
     },
     // 导出doc/xls/csv
     exportDetectionAlarmList() {
-      let _this = this
+      let _this = this;
       _this.exportParams = {
         trackType: _this.trackType, // 检测类型
         trackStatus: _this.trackStatus, // 治理状态
         dataName: _this.currentInputVal ? _this.currentInputVal : '', //数据名称
         sortName: _this.sortTableDict.column, //排序字段
         sortOrder: _this.sortTableDict.order, //正倒序
-        fileType: _this.exportForm.fileType, //文件类型
-      }
-      _this.exportParams.fileType = _this.exportForm.fileType
+        fileType: _this.exportForm.fileType //文件类型
+      };
+      _this.exportParams.fileType = _this.exportForm.fileType;
       return new Promise((resolve, reject) => {
-        exportTableTrackInfo(_this.exportParams)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            console.log(blob)
-            let fileName
-            if (_this.exportForm.fileType === '.xls') {
-              fileName = '检测问题跟踪信息.xls'
-            }
-            if (_this.exportForm.fileType === '.csv') {
-              fileName = '检测问题跟踪信息.csv'
-            }
-            if (_this.exportForm.fileType === '.doc') {
-              fileName = '检测问题跟踪信息.doc'
-            }
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-            _this.cancelDialog()
-          })
-          .catch((error) => {
-            reject(error)
-            _this.cancelDialog()
-          })
-      })
+        exportTableTrackInfo(_this.exportParams).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          console.log(blob);
+          let fileName;
+          if (_this.exportForm.fileType === '.xls') {
+            fileName = '检测问题跟踪信息.xls';
+          }
+          if (_this.exportForm.fileType === '.csv') {
+            fileName = '检测问题跟踪信息.csv';
+          }
+          if (_this.exportForm.fileType === '.doc') {
+            fileName = '检测问题跟踪信息.doc';
+          }
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+          _this.cancelDialog();
+        }).
+        catch((error) => {
+          reject(error);
+          _this.cancelDialog();
+        });
+      });
     },
     //提交审批信息
     submitStatusInfo(formName, type) {
@@ -679,42 +679,41 @@ export default {
                 '{y}-{m}-{d} {h}:{i}:{s}'
               ),
               status: type,
-              exceptionTrackID: this.statusId,
+              exceptionTrackID: this.statusId
             },
-            _this = this
+            _this = this;
           return new Promise((resolve, reject) => {
-            saveOrUpdateAudit(param)
-              .then((response) => {
-                _this.sendMessage(response.message, 'success')
-                this.getDetectionExceptionInfoList()
-              })
-              .catch((error) => {
-                reject(error)
-              })
-          })
+            saveOrUpdateAudit(param).
+            then((response) => {
+              _this.sendMessage(response.message, 'success');
+              this.getDetectionExceptionInfoList();
+            }).
+            catch((error) => {
+              reject(error);
+            });
+          });
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     //  固定弹窗n
     setDialogIsFixed(status) {
       if (status == '是') {
-        this.isFixedDialog = false
-        this.isControlStyle = true
+        this.isFixedDialog = false;
+        this.isControlStyle = true;
       } else {
-        this.isFixedDialog = true
-        this.isControlStyle = false
+        this.isFixedDialog = true;
+        this.isControlStyle = false;
       }
     },
     closeStatusDialog() {
-      this.isHightLight = false
-      this.statusDialogVisible = false
-      this.$refs['auditForm'].resetFields()
-    },
-  },
-}
-</script>
+      this.isHightLight = false;
+      this.statusDialogVisible = false;
+      this.$refs['auditForm'].resetFields();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

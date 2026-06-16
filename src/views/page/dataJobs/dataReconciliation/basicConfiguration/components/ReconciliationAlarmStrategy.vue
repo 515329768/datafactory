@@ -127,28 +127,28 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
+
 import {
   saveOrUpdatePolicy,
   saveOrUpdatePolicyList,
   getRes,
-  getPolicyById,
-} from '@/api/dataJob/dataReconciliation'
-import { objectFreeze } from '@/utils/index'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import { TYPE_CONFIG, AlarmLevelOptions } from './config.js'
+  getPolicyById } from
+'@/api/dataJob/dataReconciliation';
+import { objectFreeze } from '@/utils/index';
+import { DfBaseDialog } from '@/components/df-base-dialog';
+import { TYPE_CONFIG, AlarmLevelOptions } from './config.js';
 
 const OPTIONS = {
-  AlarmLevelOptions,
-}
+  AlarmLevelOptions
+};
 
 const DefaultFormValue = {
   alarmLevel: 'serious',
   accDefeat: false,
   recordCount: 0,
   totalSize: 0,
-  fingerMark: false,
-}
+  fingerMark: false
+};
 
 //<!--对账内容(recordCount(数据条数)、totalSize(数据大小)、fingerMark(数据指纹))-->
 
@@ -157,45 +157,45 @@ export default {
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     selectionData: {
       type: Array,
-      default: () => [],
+      default: () => []
     },
     baseData: {
       type: Array,
       default: () => {
-        ;[]
-      },
-    },
+        ;[];
+      }
+    }
   },
   components: {
-    DfSubTitle,
-    DfBaseDialog,
+
+    DfBaseDialog
   },
   computed: {
     typeConfig() {
-      return TYPE_CONFIG
+      return TYPE_CONFIG;
     },
     options() {
-      return OPTIONS
+      return OPTIONS;
     },
     isMultiple() {
-      return this.selectionData && this.selectionData.length > 1
-    },
+      return this.selectionData && this.selectionData.length > 1;
+    }
   },
   watch: {
     baseData: {
       handler(val) {
-        this.initData(val)
+        this.initData(val);
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   created() {},
   data() {
@@ -209,7 +209,7 @@ export default {
         //fingerMarkChecked: false,
         recordCount: 0,
         totalSize: 0,
-        fingerMark: false,
+        fingerMark: false
       },
       catchParams: {}, // 接口返回的数据
       taskTrigger: {
@@ -223,21 +223,21 @@ export default {
         intervalInput: '', // 周期的值：多久执行一次
         intervalType: '', // 周期的单位：hour(小时)/minute(分钟)/second(秒)
         scheduleType: '', // 定时配置
-        unit: 'day',
+        unit: 'day'
       },
       resOptions: [], // 推送数据库options
       rules: {
         alarmLevel: [
-          { required: true, message: '告警级别', trigger: 'change' },
-        ],
+        { required: true, message: '告警级别', trigger: 'change' }],
+
         pushDetailLac: [
-          { required: true, message: '请选择推送位置', trigger: 'change' },
-        ],
+        { required: true, message: '请选择推送位置', trigger: 'change' }],
+
         accFrom: [
-          { required: true, message: '请选择推送位置', trigger: 'change' },
-        ],
-      },
-    }
+        { required: true, message: '请选择推送位置', trigger: 'change' }]
+
+      }
+    };
   },
   methods: {
     /**
@@ -248,12 +248,12 @@ export default {
         list.forEach((item) => {
           // 中文判断取值
           if (item.name === '对账告警策略') {
-            const thresholdValue = item.thresholdValue
-              ? JSON.parse(item.thresholdValue)
-              : DefaultFormValue
-            this.initFormData(thresholdValue)
+            const thresholdValue = item.thresholdValue ?
+            JSON.parse(item.thresholdValue) :
+            DefaultFormValue;
+            this.initFormData(thresholdValue);
           }
-        })
+        });
       }
     },
     /**
@@ -261,61 +261,60 @@ export default {
      * @param {Object} obj 传入的数据
      */
     initFormData(data) {
-      if (data.recordCount) data.recordCountChecked = true
-      if (data.totalSize) data.totalSizeChecked = true
+      if (data.recordCount) data.recordCountChecked = true;
+      if (data.totalSize) data.totalSizeChecked = true;
       Object.keys(this.form).forEach((key) => {
-        this.form[key] = data[key]
-      })
+        this.form[key] = data[key];
+      });
     },
     /**
      * @description 处理数据条数
      * @param {Boolean} val 传入的数据
      */
     handleChangeRecordCountChecked(val) {
-      const recordCount = this.catchParams.recordCount || 1
-      this.form.recordCount = val ? recordCount : 0
-      this.changeData()
+      const recordCount = this.catchParams.recordCount || 1;
+      this.form.recordCount = val ? recordCount : 0;
+      this.changeData();
     },
     /**
      * @description 处理数据大小
      * @param {Boolean} val 传入的数据
      */
     handleChangeRecordTotalSizeChecked(val) {
-      const totalSize = this.catchParams.totalSize || 1
-      this.form.totalSize = val ? totalSize : 0
-      this.changeData()
+      const totalSize = this.catchParams.totalSize || 1;
+      this.form.totalSize = val ? totalSize : 0;
+      this.changeData();
     },
     /**
      * @description 获取参数，校验参数
      */
     getParams() {
-      if (this.checkedParams(this.form)) return false
+      if (this.checkedParams(this.form)) return false;
       const params = {
         ...this.catchParams,
-        ...this.form,
-      }
-      if (!params.totalSizeChecked) params.totalSize = 0
-      if (!params.recordCountChecked) params.recordCount = 0
-      delete params.recordCountChecked
-      delete params.totalSizeChecked
-      console.log(params, 'params')
-      return params
+        ...this.form
+      };
+      if (!params.totalSizeChecked) params.totalSize = 0;
+      if (!params.recordCountChecked) params.recordCount = 0;
+      delete params.recordCountChecked;
+      delete params.totalSizeChecked;
+      console.log(params, 'params');
+      return params;
     },
     /**
      * @description 校验参数
      */
     checkedParams(params) {
-      return false
+      return false;
     },
     changeData() {
-      this.$emit('updateValue', this.getParams(), '对账告警策略')
+      this.$emit('updateValue', this.getParams(), '对账告警策略');
     },
     emitData(data, typeName) {
-      this.$emit('updateValue', data, typeName)
-    },
-  },
-}
-</script>
+      this.$emit('updateValue', data, typeName);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .push-setting-wrap {

@@ -337,7 +337,7 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
+import { Search as ElIconSearch } from '@element-plus/icons';
 import {
   unitOrganizationTree,
   searchUnitOrganizationTable,
@@ -346,24 +346,24 @@ import {
   getAreaInfo,
   addOneUnitOrganization,
   updateOneUnitOrganization,
-  getLevelFilterObject,
-} from '@/api/dataStandardManager/elementCodeSetManage'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
-import SimpleSearch from '@/components/df-commons/df-search'
+  getLevelFilterObject } from
+'@/api/dataStandardManager/elementCodeSetManage';
+import SimpleButton from '@/components/df-commons/df-button';
+import baseTable from '@/components/df-base-table/index';
+
 export default {
   data() {
     var numberLen = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请输入6位数字'))
+        callback(new Error('请输入6位数字'));
       } else {
         if (value.length != 6) {
-          callback(new Error('请输入6位数字'))
+          callback(new Error('请输入6位数字'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     return {
       loading: false,
       filterText: '',
@@ -373,11 +373,11 @@ export default {
         label: 'unitName',
         value: 'id',
         expandTrigger: 'hover',
-        checkStrictly: true,
+        checkStrictly: true
       },
       treeId: {
         id: '',
-        unitType: '',
+        unitType: ''
       },
       currentInputVal: '',
       tableData: [],
@@ -386,7 +386,7 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       handleType: 'add',
       dialogTitle: '新建机构',
@@ -402,140 +402,140 @@ export default {
         unitAreaId: '',
         unitCode: '',
         unitName: '',
-        memo: '',
+        memo: ''
       },
       dialogRules: {
         unitType: [{ required: true, message: '请选择', trigger: 'change' }],
         unitAreaId: [{ required: true, message: '请选择', trigger: 'change' }],
         unitName: [{ required: true, message: '请输入', trigger: 'change' }],
         unitCode: [
-          {
-            required: true,
-            validator: numberLen,
-            message: '请输入6位数字',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          validator: numberLen,
+          message: '请输入6位数字',
+          trigger: 'blur'
+        }]
+
       },
       //等级筛选框
       unitLevelFilter: [],
       unitLevelFilterList: [],
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       iconSelect: 'el-icon-arrow-down',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'unitOrganizationManage',
   components: {
     SimpleButton,
-    baseTable,
-    SimpleSearch,
+    baseTable
+
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   mounted() {
-    this.unitOrganizationTree()
-    this.getAreaInfo()
-    this.getTableData()
-    this.getLevelFilterObject()
+    this.unitOrganizationTree();
+    this.getAreaInfo();
+    this.getTableData();
+    this.getLevelFilterObject();
   },
   methods: {
     // 获取左侧树
     unitOrganizationTree() {
       return new Promise(() => {
         unitOrganizationTree().then((response) => {
-          this.treeData = response.data
-        })
-      })
+          this.treeData = response.data;
+        });
+      });
     },
     filterMethod() {
-      return true
+      return true;
     },
     levelFormatter(row) {
-      let name = ''
+      let name = '';
       this.unitLevelFilter.forEach((item) => {
         if (row.unitLevel == item.value) {
-          name = item.value
+          name = item.value;
         }
-      })
-      return name
+      });
+      return name;
     },
     getLevelFilterObject() {
       return new Promise(() => {
         getLevelFilterObject().then((response) => {
-          this.unitLevelFilter = response.data
-        })
-      })
+          this.unitLevelFilter = response.data;
+        });
+      });
     },
     filterChange(filters) {
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       if (row === 'unitLevel') {
-        this.unitLevelFilterList = filters.unitLevel
+        this.unitLevelFilterList = filters.unitLevel;
       }
-      this.getTableData()
+      this.getTableData();
     },
     searchVal() {
-      this.$refs.nodeTree.filter(this.filterText)
+      this.$refs.nodeTree.filter(this.filterText);
     },
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.unitName.indexOf(val.toUpperCase()) !== -1 ||
-        data.unitName.indexOf(val.toLowerCase()) !== -1
-      )
+        data.unitName.indexOf(val.toLowerCase()) !== -1);
+
     },
     handleNodeClick(data) {
-      this.treeId = data
-      this.dialogForm.unitLevel = data.unitLevel + 1
+      this.treeId = data;
+      this.dialogForm.unitLevel = data.unitLevel + 1;
       if (!this.checkIsNull(data.unitType)) {
-        this.dialogForm.unitType = data.unitType
+        this.dialogForm.unitType = data.unitType;
       }
       if (data.unitName.includes('(')) {
-        this.dialogForm.parentUnitName = data.unitName.split('(')[0]
+        this.dialogForm.parentUnitName = data.unitName.split('(')[0];
       }
-      this.currentInputVal = ''
-      this.page.currentpage = 1
-      this.page.pagesize = 20
-      this.getTableData()
+      this.currentInputVal = '';
+      this.page.currentpage = 1;
+      this.page.pagesize = 20;
+      this.getTableData();
     },
     //判断是否为空
     checkIsNull(value) {
       if (
-        value == 'undefine' ||
-        value == undefined ||
-        value == null ||
-        value == 'NaN' ||
-        value == '' ||
-        value == []
-      ) {
-        return true
+      value == 'undefine' ||
+      value == undefined ||
+      value == null ||
+      value == 'NaN' ||
+      value == '' ||
+      value == [])
+      {
+        return true;
       }
-      return false
+      return false;
     },
     // 获取列表
     getTableData() {
-      this.loading = true
+      this.loading = true;
       let params = {
         pageIndex: this.page.currentpage,
         pageSize: this.page.pagesize,
@@ -543,267 +543,266 @@ export default {
         unitLevelFilterList: this.unitLevelFilterList,
         sortOrder: this.sortTableDict.order ? this.sortTableDict.order : 'asc',
         unitCode:
-          this.treeId.id == 1 || this.treeId.id == 2 ? '' : this.treeId.id,
-        unitType: this.treeId.unitType,
-      }
+        this.treeId.id == 1 || this.treeId.id == 2 ? '' : this.treeId.id,
+        unitType: this.treeId.unitType
+      };
 
-      const { currentpage, pagesize } = this.page
+      const { currentpage, pagesize } = this.page;
 
       return new Promise(() => {
         searchUnitOrganizationTable(params).then((response) => {
-          this.loading = false
-          const rows = response.data.rows || []
+          this.loading = false;
+          const rows = response.data.rows || [];
 
           const arr = rows.map((item, index) => {
             return {
               ...item,
-              sIndex: (currentpage - 1) * pagesize + index + 1,
-            }
-          })
+              sIndex: (currentpage - 1) * pagesize + index + 1
+            };
+          });
 
-          this.tableData = arr
+          this.tableData = arr;
 
-          this.page.total = response.data.total
-        })
-      })
+          this.page.total = response.data.total;
+        });
+      });
     },
     // 搜索
     search(val) {
-      this.currentInputVal = val
-      this.getTableData()
+      this.currentInputVal = val;
+      this.getTableData();
     },
     // 排序
     sortChange(data) {
-      this.sortTableDict.column = data.prop == 'unitLevel' ? '' : 'unitLevel'
-      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc'
+      this.sortTableDict.column = data.prop == 'unitLevel' ? '' : 'unitLevel';
+      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc';
       // 重新获取列表
-      this.getTableData()
+      this.getTableData();
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getTableData()
+      this.page.currentpage = val;
+      this.getTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getTableData()
+      this.page.pagesize = val;
+      this.getTableData();
     },
 
     // 单个删除
     handleDeleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll(row.unitCode)
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll(row.unitCode);
+      }).
+      catch(() => {});
     },
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          let unitCode = this.multipleSelection
-            .map((item) => item.unitCode)
-            .join(',')
-          this.handleDeleteAll(unitCode)
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        let unitCode = this.multipleSelection.
+        map((item) => item.unitCode).
+        join(',');
+        this.handleDeleteAll(unitCode);
+      }).
+      catch(() => {});
     },
     // 删除
     handleDeleteAll(unitCode) {
-      this.loading = true
+      this.loading = true;
       let params = {
-        unitCode: unitCode,
-      }
-      deleteOneUnitOrganization(params)
-        .then(() => {
-          this.loading = false
-          this.$message.success('删除成功')
-          this.getTableData()
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        unitCode: unitCode
+      };
+      deleteOneUnitOrganization(params).
+      then(() => {
+        this.loading = false;
+        this.$message.success('删除成功');
+        this.getTableData();
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
 
     // 所属地区下拉
     getAreaInfo() {
       getAreaInfo().then((response) => {
-        let arr = response.data || []
-        arr.forEach((item) => this.handel(item, 'children'))
-        this.areaList = arr
-      })
+        let arr = response.data || [];
+        arr.forEach((item) => this.handel(item, 'children'));
+        this.areaList = arr;
+      });
     },
     handel(item, attr) {
-      item[attr] && item[attr].length
-        ? item[attr].forEach((row) => this.handel(row, attr))
-        : delete item[attr]
+      item[attr] && item[attr].length ?
+      item[attr].forEach((row) => this.handel(row, attr)) :
+      delete item[attr];
     },
 
     // 导出
     handleExport() {
       return new Promise((resolve, reject) => {
-        downloadUnitOrganization(this.tableData)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '单位机构管理信息.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadUnitOrganization(this.tableData).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '单位机构管理信息.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 父级机构 input-tree
     hover() {
       if (!!this.dialogForm.parentUnitName) {
-        this.iconSelect = 'el-icon-circle-close'
+        this.iconSelect = 'el-icon-circle-close';
       }
     },
     leave() {
       if (this.$refs.selectBoard.showPopper) {
-        this.iconSelect = 'el-icon-arrow-up'
+        this.iconSelect = 'el-icon-arrow-up';
       } else {
-        this.iconSelect = 'el-icon-arrow-down'
+        this.iconSelect = 'el-icon-arrow-down';
       }
     },
     showPopver() {
-      this.iconSelect = 'el-icon-arrow-up'
+      this.iconSelect = 'el-icon-arrow-up';
       this.$nextTick(() => {
         if (!!this.dialogForm.parentUnitCode) {
-          this.$refs.inputTree.setCurrentKey(this.dialogForm.parentUnitCode)
+          this.$refs.inputTree.setCurrentKey(this.dialogForm.parentUnitCode);
         } else {
-          this.$refs.inputTree.setCurrentKey(null)
+          this.$refs.inputTree.setCurrentKey(null);
         }
-      })
+      });
     },
     hidePopver() {
-      this.iconSelect = 'el-icon-arrow-down'
+      this.iconSelect = 'el-icon-arrow-down';
     },
     iconClick(e) {
       if (this.iconSelect == 'el-icon-circle-close') {
-        this.dialogForm.parentUnitName = ''
-        this.dialogForm.parentUnitCode = ''
-        e.stopPropagation()
+        this.dialogForm.parentUnitName = '';
+        this.dialogForm.parentUnitCode = '';
+        e.stopPropagation();
       }
     },
     nodeDbClick(node) {
       this.dialogForm.parentUnitName =
-        node.data.id == 1 || node.data.id == 2
-          ? node.data.unitName.split('(')[0]
-          : node.data.unitName
-      this.dialogForm.parentUnitCode = node.data.id
-      this.dialogForm.unitLevel = node.data.unitLevel + 1
-      this.$refs.selectBoard.doClose()
+      node.data.id == 1 || node.data.id == 2 ?
+      node.data.unitName.split('(')[0] :
+      node.data.unitName;
+      this.dialogForm.parentUnitCode = node.data.id;
+      this.dialogForm.unitLevel = node.data.unitLevel + 1;
+      this.$refs.selectBoard.doClose();
     },
 
     areaInfoChange() {
-      let node = this.$refs.areaCascader.getCheckedNodes()[0]
-      this.dialogForm.unitArea = node.label
+      let node = this.$refs.areaCascader.getCheckedNodes()[0];
+      this.dialogForm.unitArea = node.label;
     },
 
     // 编辑
     handleEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.handleType = 'edit'
-      this.dialogVisible = true
-      this.dialogTitle = '编辑机构'
+      this.handleType = 'edit';
+      this.dialogVisible = true;
+      this.dialogTitle = '编辑机构';
       this.$nextTick(() => {
-        let len = row.unitCode.length
+        let len = row.unitCode.length;
         this.dialogForm = Object.assign({}, row, {
-          unitCode: row.unitCode.substring(len - 6, len),
-        })
-      })
+          unitCode: row.unitCode.substring(len - 6, len)
+        });
+      });
     },
 
     // 新增
     addUnit() {
-      this.handleType = 'add'
-      this.dialogVisible = true
-      this.dialogTitle = '新建机构'
+      this.handleType = 'add';
+      this.dialogVisible = true;
+      this.dialogTitle = '新建机构';
       Object.assign(this.dialogForm, {
         unitType: this.treeId.unitType || '',
         parentUnitCode: this.treeId.id || '',
-        parentUnitName: this.treeId.unitName || '',
-      })
+        parentUnitName: this.treeId.unitName || ''
+      });
     },
 
     addOrUpdateUnitOrganization() {
-      let methodsUrl = addOneUnitOrganization
+      let methodsUrl = addOneUnitOrganization;
       if (this.handleType == 'edit') {
-        methodsUrl = updateOneUnitOrganization
+        methodsUrl = updateOneUnitOrganization;
       }
       let params = Object.assign({}, this.dialogForm, {
         unitTypeCh: this.dialogForm.unitType == 1 ? '政府机构' : '非政府机构',
-        unitCode: this.dialogForm.unitAreaId + this.dialogForm.unitCode,
-      })
+        unitCode: this.dialogForm.unitAreaId + this.dialogForm.unitCode
+      });
       if (this.dialogForm.parentUnitName.includes('(')) {
-        params.parentUnitName = this.dialogForm.parentUnitName.split('(')[0]
+        params.parentUnitName = this.dialogForm.parentUnitName.split('(')[0];
       }
       return new Promise((resolve, reject) => {
-        methodsUrl(params)
-          .then((response) => {
-            this.$message.success(response.message)
-            this.getTableData()
-            this.unitOrganizationTree()
-            this.closeDialogVisible()
+        methodsUrl(params).
+        then((response) => {
+          this.$message.success(response.message);
+          this.getTableData();
+          this.unitOrganizationTree();
+          this.closeDialogVisible();
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     /** 关闭弹窗 */
     closeDialogVisible() {
-      this.$refs.dialogForm.resetFields()
-      this.dialogVisible = false
+      this.$refs.dialogForm.resetFields();
+      this.dialogVisible = false;
     },
     /** 保存 */
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.addOrUpdateUnitOrganization()
+          this.addOrUpdateUnitOrganization();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
-    },
-  },
-}
-</script>
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

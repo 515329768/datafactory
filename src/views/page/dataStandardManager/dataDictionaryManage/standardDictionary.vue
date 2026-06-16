@@ -378,9 +378,9 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
-import BaseUrl from '@/utils/baseUrl'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
+import BaseUrl from '@/utils/baseUrl';
 import {
   getCodeTable,
   delAllSelectCode,
@@ -389,12 +389,12 @@ import {
   addOneCodeValMessage,
   getCodeValIdList,
   uploadCodeValXlsFile,
-  downloadStandardDictionaryFieldExcel,
-} from '@/api/dataStandardManager/elementCodeSetManage'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseTable from '@/components/df-base-table/index'
-import cloneDeep from 'lodash/cloneDeep'
+  downloadStandardDictionaryFieldExcel } from
+'@/api/dataStandardManager/elementCodeSetManage';
+
+
+
+import cloneDeep from 'lodash/cloneDeep';
 export default {
   data() {
     return {
@@ -404,7 +404,7 @@ export default {
       treeData: [],
       defaultProps: {
         children: 'children',
-        label: 'codeText',
+        label: 'codeText'
       },
       showContent: false,
       elementCodeForm: {
@@ -412,7 +412,7 @@ export default {
         codeName: '',
         codeText: '',
         parcodeId: '',
-        brotherCodeId: '',
+        brotherCodeId: ''
       },
       parcodeIdOptions: [],
       brotherCodeIdOptions: [],
@@ -421,55 +421,55 @@ export default {
       elementConfigData: [],
       elementConfigDataAll: [],
       columns: [
-        {
-          show: true,
-          prop: 'rowNum',
-          label: '序号',
-          minWidth: '50',
-        },
-        {
-          show: true,
-          prop: 'codeValId',
-          label: '代码主键ID',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'valText',
-          label: '代码中文名',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'valValue',
-          label: '代码值',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'valTextTitle',
-          label: '英文缩写',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'sortIndex',
-          label: '代码值顺序',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'memo',
-          label: '备注',
-          minWidth: '150',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'rowNum',
+        label: '序号',
+        minWidth: '50'
+      },
+      {
+        show: true,
+        prop: 'codeValId',
+        label: '代码主键ID',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'valText',
+        label: '代码中文名',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'valValue',
+        label: '代码值',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'valTextTitle',
+        label: '英文缩写',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'sortIndex',
+        label: '代码值顺序',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'memo',
+        label: '备注',
+        minWidth: '150',
+        align: 'left'
+      }],
+
       multipleSelection: [],
       dictionaryFieldList: [],
       dictionaryFieldListFilter: [],
@@ -478,7 +478,7 @@ export default {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       dialogTitle: '添加代码值',
       dialogVisible: false,
@@ -488,27 +488,27 @@ export default {
         valValue: '',
         sortIndex: null,
         valTextTitle: '',
-        memo: '',
+        memo: ''
       },
       importDialogVisible: false,
       fileList: [],
       fileName: '',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'standardDictionary',
-  components: {
-    baseTable: BaseTable,
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
-  },
+
+
+
+
+
   created() {
-    this.getTreeData()
+    this.getTreeData();
   },
   methods: {
     getImageUrl,
     searchTree() {
-      this.getTreeData()
+      this.getTreeData();
     },
     // 获取左侧树
     getTreeData(id) {
@@ -517,118 +517,118 @@ export default {
         pageIndex: 1,
         codeName: this.searchInput,
         codeText: this.searchInput,
-        codeId: '',
-      }
+        codeId: ''
+      };
       return new Promise((resolve) => {
         getCodeTable(params).then((response) => {
-          resolve(response)
-          this.treeData = response.data.rows
-        })
-      })
+          resolve(response);
+          this.treeData = response.data.rows;
+        });
+      });
     },
     manageDelete() {
       if (this.elementCodeForm.codeId == '') {
         this.$confirm('是否确定删除新增字典信息?', '删除', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'error',
-        })
-          .then(() => {
-            this.clearConfig()
-            this.showContent = false
-          })
-          .catch(() => {})
+          type: 'error'
+        }).
+        then(() => {
+          this.clearConfig();
+          this.showContent = false;
+        }).
+        catch(() => {});
       } else {
         this.$confirm('是否确定删除这条字典?', '删除', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'error',
-        })
-          .then(() => {
-            this.delAllSelectCode()
-          })
-          .catch(() => {})
+          type: 'error'
+        }).
+        then(() => {
+          this.delAllSelectCode();
+        }).
+        catch(() => {});
       }
     },
     delAllSelectCode() {
-      let params = []
-      params.push(this.elementCodeForm)
-      this.loading = true
-      delAllSelectCode(JSON.stringify(params))
-        .then((response) => {
-          this.loading = false
-          this.$message.success(response.data)
-          this.getTreeData()
-          this.clearConfig()
-        })
-        .catch(() => {
-          this.loading = false
-        })
+      let params = [];
+      params.push(this.elementCodeForm);
+      this.loading = true;
+      delAllSelectCode(JSON.stringify(params)).
+      then((response) => {
+        this.loading = false;
+        this.$message.success(response.data);
+        this.getTreeData();
+        this.clearConfig();
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     handleNodeClick(data) {
-      if (data.level == 1) return
-      this.showContent = true
-      this.elementCodeForm = { ...data }
-      this.getCodeValTable(data)
+      if (data.level == 1) return;
+      this.showContent = true;
+      this.elementCodeForm = { ...data };
+      this.getCodeValTable(data);
     },
     getCodeValTable(data) {
       let params = {
-        codeId: data.codeId,
-      }
-      this.loading = true
+        codeId: data.codeId
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getCodeValTable(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            this.elementConfigDataAll = response.data
-            this.elementConfigData = cloneDeep(this.elementConfigDataAll)
-            this.page.pageNo = 1
-            this.elementConfigData.forEach((element, index) => {
-              element.rowNum =
-                (this.page.pageNo - 1) * this.page.limit + (index + 1)
-            })
-            this.elementConfigDataAll.forEach((element, index) => {
-              element.rowNum =
-                (this.page.pageNo - 1) * this.page.limit + (index + 1)
-            })
-            this.page.total = response.data.length
-            this.searchHandle('')
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getCodeValTable(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          this.elementConfigDataAll = response.data;
+          this.elementConfigData = cloneDeep(this.elementConfigDataAll);
+          this.page.pageNo = 1;
+          this.elementConfigData.forEach((element, index) => {
+            element.rowNum =
+            (this.page.pageNo - 1) * this.page.limit + (index + 1);
+          });
+          this.elementConfigDataAll.forEach((element, index) => {
+            element.rowNum =
+            (this.page.pageNo - 1) * this.page.limit + (index + 1);
+          });
+          this.page.total = response.data.length;
+          this.searchHandle('');
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     remoteParcodeId(query) {
       let params = {
-        condition: query,
-      }
-      this.parcodeIdLoading = true
+        condition: query
+      };
+      this.parcodeIdLoading = true;
       return new Promise((resolve, reject) => {
-        getCodeValIdList(params)
-          .then((response) => {
-            resolve(response)
-            this.parcodeIdOptions = response.data
-            this.brotherCodeIdOptions = response.data
+        getCodeValIdList(params).
+        then((response) => {
+          resolve(response);
+          this.parcodeIdOptions = response.data;
+          this.brotherCodeIdOptions = response.data;
 
-            this.parcodeIdLoading = false
-          })
-          .catch((error) => {
-            this.parcodeIdLoading = false
-            reject(error)
-          })
-      })
+          this.parcodeIdLoading = false;
+        }).
+        catch((error) => {
+          this.parcodeIdLoading = false;
+          reject(error);
+        });
+      });
     },
     // 新增字典
     addDictionary() {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.showContent = true
-      this.clearConfig()
-      this.$refs.nodeTree.setCurrentKey(null)
+      this.showContent = true;
+      this.clearConfig();
+      this.$refs.nodeTree.setCurrentKey(null);
     },
     // 置空当前字典配置信息
     clearConfig() {
@@ -637,154 +637,154 @@ export default {
         codeName: '',
         codeText: '',
         parcodeId: '',
-        brotherCodeId: '',
-      })
-      this.elementConfigData = []
-      this.elementConfigDataAll = []
+        brotherCodeId: ''
+      });
+      this.elementConfigData = [];
+      this.elementConfigDataAll = [];
     },
     searchHandle(val) {
-      let tableData = this.elementConfigDataAll
-      this.page.pageNo = 1
+      let tableData = this.elementConfigDataAll;
+      this.page.pageNo = 1;
       if (val.trim()) {
         tableData = tableData.filter(
           (item) =>
-            item.codeId == val || item.codeValId == val || item.valValue == val
-        )
+          item.codeId == val || item.codeValId == val || item.valValue == val
+        );
         this.elementConfigData = tableData.slice(
           (this.page.pageNo - 1) * this.page.limit,
           this.page.pageNo * this.page.limit
-        )
+        );
       } else {
-        this.elementConfigData = this.elementConfigDataAll
+        this.elementConfigData = this.elementConfigDataAll;
       }
-      this.page.total = this.elementConfigData.length
+      this.page.total = this.elementConfigData.length;
     },
     // 添加
     handleAdd() {
-      this.dialogTitle = '添加代码值'
-      this.dialogVisible = true
+      this.dialogTitle = '添加代码值';
+      this.dialogVisible = true;
     },
     handleEdit(row) {
-      Object.assign(this.dialogForm, row)
-      this.dialogTitle = '编辑代码值'
-      this.dialogVisible = true
+      Object.assign(this.dialogForm, row);
+      this.dialogTitle = '编辑代码值';
+      this.dialogVisible = true;
     },
     // 删除
     handleDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
       for (
-        let deleteNum = 0;
-        deleteNum < this.multipleSelection.length;
-        deleteNum++
-      ) {
-        var row = this.multipleSelection[deleteNum]
-        this.deleteRow(row)
+      let deleteNum = 0;
+      deleteNum < this.multipleSelection.length;
+      deleteNum++)
+      {
+        var row = this.multipleSelection[deleteNum];
+        this.deleteRow(row);
       }
     },
     deleteRow(row) {
-      var codeValId = row.codeValId
-      let deleteI = this.getDeleteI(this.elementConfigData, codeValId)
-      let deleteAllI = this.getDeleteI(this.elementConfigDataAll, codeValId)
+      var codeValId = row.codeValId;
+      let deleteI = this.getDeleteI(this.elementConfigData, codeValId);
+      let deleteAllI = this.getDeleteI(this.elementConfigDataAll, codeValId);
       if (deleteI != null) {
-        this.elementConfigData.splice(deleteI, 1)
+        this.elementConfigData.splice(deleteI, 1);
       }
       if (deleteAllI != null) {
-        this.elementConfigDataAll.splice(deleteAllI, 1)
+        this.elementConfigDataAll.splice(deleteAllI, 1);
       }
-      this.page.total = this.elementConfigData.length
-      let rowNum = 1
+      this.page.total = this.elementConfigData.length;
+      let rowNum = 1;
       this.elementConfigData.forEach(function (value) {
-        value.rowNum = rowNum
-        rowNum = rowNum + 1
-      })
-      let rowNum1 = 1
+        value.rowNum = rowNum;
+        rowNum = rowNum + 1;
+      });
+      let rowNum1 = 1;
       this.elementConfigDataAll.forEach(function (value) {
-        value.rowNum = rowNum1
-        rowNum1 = rowNum1 + 1
-      })
+        value.rowNum = rowNum1;
+        rowNum1 = rowNum1 + 1;
+      });
     },
     getDeleteI(data, codeValId) {
-      var deleteI = null
+      var deleteI = null;
       for (var i = 0; i < data.length; i++) {
         if (data[i].codeValId.toLowerCase() === codeValId.toLowerCase()) {
-          deleteI = i
-          break
+          deleteI = i;
+          break;
         }
       }
-      return deleteI
+      return deleteI;
     },
     handleDeleteRow(row) {
       this.$confirm('是否要删除选择的代码集基本信息？', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.deleteRow(row)
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消删除',
-          })
-        })
+        type: 'error'
+      }).
+      then(() => {
+        this.deleteRow(row);
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
     },
 
     handleSizeChange() {},
     handleCurrentChange() {},
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.dialogTitle == '编辑代码值') {
-            let codeValIdModalBack = this.dialogForm.codeValId
-            console.log(codeValIdModalBack)
+            let codeValIdModalBack = this.dialogForm.codeValId;
+            console.log(codeValIdModalBack);
             this.elementConfigData.forEach((element, index) => {
               if (
-                element.codeValId.toLowerCase() ==
-                codeValIdModalBack.toLowerCase()
-              ) {
-                let row = { ...this.dialogForm }
-                row.codeValId = codeValIdModalBack.trim()
-                row.codeId = this.elementCodeForm.codeId
-                this.elementConfigData[index] = row
+              element.codeValId.toLowerCase() ==
+              codeValIdModalBack.toLowerCase())
+              {
+                let row = { ...this.dialogForm };
+                row.codeValId = codeValIdModalBack.trim();
+                row.codeId = this.elementCodeForm.codeId;
+                this.elementConfigData[index] = row;
               }
-            })
+            });
           } else {
             let codeValIdModalBack =
-              this.elementCodeForm.codeId + this.dialogForm.valValue
-            let obj = { ...this.dialogForm }
-            obj.rowNum = this.elementConfigData.length + 1
-            obj.codeValId = codeValIdModalBack.trim()
-            obj.codeId = this.elementCodeForm.codeId
-            this.elementConfigData.push(obj)
+            this.elementCodeForm.codeId + this.dialogForm.valValue;
+            let obj = { ...this.dialogForm };
+            obj.rowNum = this.elementConfigData.length + 1;
+            obj.codeValId = codeValIdModalBack.trim();
+            obj.codeId = this.elementCodeForm.codeId;
+            this.elementConfigData.push(obj);
           }
-          this.dialogVisible = false
-          this.$refs.dialogForm.resetFields()
+          this.dialogVisible = false;
+          this.$refs.dialogForm.resetFields();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     closeDialogVisible() {
       this.dialogForm = {
@@ -793,134 +793,134 @@ export default {
         valValue: '',
         sortIndex: null,
         valTextTitle: '',
-        memo: '',
-      }
-      this.$refs.dialogForm.resetFields()
-      this.dialogVisible = false
+        memo: ''
+      };
+      this.$refs.dialogForm.resetFields();
+      this.dialogVisible = false;
     },
 
     // 新增/编辑
     addOrUpdateOneOriginalDictionary() {
       if (!this.elementCodeForm.codeId && this.disabledAdd) {
-        return
+        return;
       }
       if (this.elementCodeForm.codeId && this.disabledEdit) {
-        return
+        return;
       }
-      let flag = true
+      let flag = true;
       this.$refs.dictionaryForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return
-      let elementCodeForm = {}
-      elementCodeForm.codeId = this.elementCodeForm.codeId
-      elementCodeForm.codeName = this.elementCodeForm.codeName
-      elementCodeForm.codeText = this.elementCodeForm.codeText
-      elementCodeForm.parcodeId = this.elementCodeForm.parcodeId || ''
-      elementCodeForm.brotherCodeId = this.elementCodeForm.brotherCodeId || ''
+      });
+      if (!flag) return;
+      let elementCodeForm = {};
+      elementCodeForm.codeId = this.elementCodeForm.codeId;
+      elementCodeForm.codeName = this.elementCodeForm.codeName;
+      elementCodeForm.codeText = this.elementCodeForm.codeText;
+      elementCodeForm.parcodeId = this.elementCodeForm.parcodeId || '';
+      elementCodeForm.brotherCodeId = this.elementCodeForm.brotherCodeId || '';
       let params = {
         oneFieldcode: elementCodeForm,
-        oneFieldCodeVal: this.elementConfigData,
-      }
-      this.loading = true
+        oneFieldCodeVal: this.elementConfigData
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        addOneCodeValMessage(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            this.$message.success(response.data)
-            this.getTreeData()
-            this.loading = false
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        addOneCodeValMessage(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          this.$message.success(response.data);
+          this.getTreeData();
+          this.loading = false;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     //导出模板文件
     downTemplateFile() {
-      window.location.href = BaseUrl.downElementCodeTemplateFileUrl
+      window.location.href = BaseUrl.downElementCodeTemplateFileUrl;
     },
     // 导出
     downloadStandardDictionaryFieldExcel() {
       let params = {
         id: this.elementCodeForm.codeId,
-        standardDictionaryFieldPojoList: this.multipleSelection,
-      }
+        standardDictionaryFieldPojoList: this.multipleSelection
+      };
       return new Promise((resolve, reject) => {
-        downloadStandardDictionaryFieldExcel(params)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '标准字典管理信息.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadStandardDictionaryFieldExcel(params).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '标准字典管理信息.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 导入
     httpUpload(file) {
-      this.file = file
-      let formData = new FormData()
-      formData.append('codeValXlsFile', this.file.file)
+      this.file = file;
+      let formData = new FormData();
+      formData.append('codeValXlsFile', this.file.file);
       uploadCodeValXlsFile(formData).then((response) => {
-        this.$message.success('文件上传成功')
-        this.fileName = file.file.name
-        this.fileList = [...response.data]
-      })
+        this.$message.success('文件上传成功');
+        this.fileName = file.file.name;
+        this.fileList = [...response.data];
+      });
     },
     // 导入确定
     uploadFile() {
       if (this.fileList.length == 0 || this.fileName == '') {
-        this.$message.success('请选择要上传的文件', 'warning')
-        return
+        this.$message.success('请选择要上传的文件', 'warning');
+        return;
       }
-      let _this = this
-      let codeValIdList = []
+      let _this = this;
+      let codeValIdList = [];
       _this.elementConfigData.forEach(function (value) {
-        codeValIdList.push(value.codeValId)
-      })
+        codeValIdList.push(value.codeValId);
+      });
       if (this.fileList != null && this.fileList.length >= 1) {
         this.fileList.forEach(function (value) {
-          let codeValId = value.codeValId
+          let codeValId = value.codeValId;
           if (codeValIdList.indexOf(codeValId) === -1) {
-            _this.elementConfigData.push(value)
+            _this.elementConfigData.push(value);
           }
-        })
-        this.$message.success('文件导入成功')
-        var rowNum = 1
+        });
+        this.$message.success('文件导入成功');
+        var rowNum = 1;
         _this.elementConfigData.forEach(function (value) {
-          value.rowNum = rowNum
-          rowNum = rowNum + 1
-        })
+          value.rowNum = rowNum;
+          rowNum = rowNum + 1;
+        });
       } else {
-        this.$message.error('文件中没有数据能插入')
+        this.$message.error('文件中没有数据能插入');
       }
-      this.cancelImportDialog()
+      this.cancelImportDialog();
     },
     // 取消
     cancelImportDialog() {
-      this.importDialogVisible = false
-      this.fileName = ''
-      this.fileList = []
+      this.importDialogVisible = false;
+      this.fileName = '';
+      this.fileList = [];
     },
 
     // 取消（关闭此tab页）
@@ -928,14 +928,14 @@ export default {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
     },
 
     /**
@@ -943,37 +943,36 @@ export default {
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
-    },
+      return userName;
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 290
+      return window.innerHeight - 290;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
-  },
-}
-</script>
+      return !this.operateAuth.includes('查询');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .original-dictionary {

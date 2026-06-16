@@ -187,29 +187,29 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
 import {
   resourceManageObjectDetail,
-  getDataResourceInformation,
-} from '@/api/dataDefinition/dataDefinition'
+  getDataResourceInformation } from
+'@/api/dataDefinition/dataDefinition';
 import {
   getSysToSelect,
   getAllClassifyLayui,
   queryTableIsExist,
   getEnFlagByChnType,
   getOrganizationTableId,
-  getSecurityLevel,
-} from '@/api/dataStandardManager/resourceManage'
+  getSecurityLevel } from
+'@/api/dataStandardManager/resourceManage';
 import {
   getLabelTypeList,
-  getLabelSelectByClassId,
-} from '@/api/resourceTagManage'
-import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
+  getLabelSelectByClassId } from
+'@/api/resourceTagManage';
+
 
 export default {
   components: {
-    CasderTreeSelect,
-    ElIconQuestion,
+
+    ElIconQuestion
   },
   name: 'dataSet',
   data() {
@@ -238,215 +238,215 @@ export default {
         sjzybq3: '',
         sjzybq4: '',
         sjzybq5: '',
-        sjzybq6: '',
+        sjzybq6: ''
       },
       backFilePojo: {
         mianClassfical: '',
         subClassfical: '',
         dataName: '',
-        tableName: '',
+        tableName: ''
       },
       labelLevelOptions: [
-        {
-          prop: 'sjzybq1',
-          labelCodeOption: [],
-          labelLevel: '1',
-          labelLevel: '标签一',
-        },
-        {
-          prop: 'sjzybq2',
-          labelCodeOption: [],
-          labelLevel: '2',
-          labelLevel: '标签二',
-        },
-        {
-          prop: 'sjzybq3',
-          labelCodeOption: [],
-          labelLevel: '3',
-          labelLevel: '标签三',
-        },
-        {
-          prop: 'sjzybq4',
-          labelCodeOption: [],
-          labelLevel: '4',
-          labelLevel: '标签四',
-        },
-        {
-          prop: 'sjzybq5',
-          labelCodeOption: [],
-          labelLevel: '5',
-          labelLevel: '标签五',
-        },
-        {
-          prop: 'sjzybq6',
-          labelCodeOption: [],
-          labelLevel: '6',
-          labelLevel: '标签六',
-        },
-      ],
+      {
+        prop: 'sjzybq1',
+        labelCodeOption: [],
+        labelLevel: '1',
+        labelLevel: '标签一'
+      },
+      {
+        prop: 'sjzybq2',
+        labelCodeOption: [],
+        labelLevel: '2',
+        labelLevel: '标签二'
+      },
+      {
+        prop: 'sjzybq3',
+        labelCodeOption: [],
+        labelLevel: '3',
+        labelLevel: '标签三'
+      },
+      {
+        prop: 'sjzybq4',
+        labelCodeOption: [],
+        labelLevel: '4',
+        labelLevel: '标签四'
+      },
+      {
+        prop: 'sjzybq5',
+        labelCodeOption: [],
+        labelLevel: '5',
+        labelLevel: '标签五'
+      },
+      {
+        prop: 'sjzybq6',
+        labelCodeOption: [],
+        labelLevel: '6',
+        labelLevel: '标签六'
+      }],
+
       rules: {
         dataSourceName: [
-          { required: true, message: '请输入', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入', trigger: 'blur' }],
+
         realTablename: [{ required: true, message: '请输入', trigger: 'blur' }],
         tableId: [{ required: true, message: '请输入', trigger: 'blur' }],
         codeTextTd: [{ required: true, message: '请选择', trigger: 'change' }],
         organizationClassifyId: [
-          { required: true, message: '请选择', trigger: 'change' },
-        ],
+        { required: true, message: '请选择', trigger: 'change' }],
+
         classIds: [{ required: true, message: '请选择', trigger: 'change' }],
         sourceClassIds: [
-          { required: true, message: '请选择', trigger: 'change' },
-        ],
+        { required: true, message: '请选择', trigger: 'change' }],
+
         dataLevel: [{ required: true, message: '请选择', trigger: 'change' }],
         sjzybq1: [{ required: true, message: '请选择', trigger: 'change' }],
-        sjzybq2: [{ required: true, message: '请选择', trigger: 'change' }],
+        sjzybq2: [{ required: true, message: '请选择', trigger: 'change' }]
       },
       codeTextTdDisabled: false,
       statusList: ['已发布', '未发布', '停用'],
       systemList: [],
       dataLevelOptions: [], // 数据分级数组
       organizationClassifyArray: [],
-      sourceClassifyArray: [],
-    }
+      sourceClassifyArray: []
+    };
   },
   watch: {
     'dataInfoForm.dataLevel'(val) {
-      this.$store.commit('dataStandardDefinition/SET_DATA_LEVEL', val)
+      this.$store.commit('dataStandardDefinition/SET_DATA_LEVEL', val);
     },
     'dataInfoForm.storageTableStatus'(val) {
-      this.$store.commit('dataStandardDefinition/SET_STORAGE_STATUS', val)
-    },
+      this.$store.commit('dataStandardDefinition/SET_STORAGE_STATUS', val);
+    }
   },
   mounted() {
-    this.initSetPage(true)
+    this.initSetPage(true);
   },
   methods: {
     initSetPage(isFirst) {
       // 系统名称下拉
-      this.getSysChiNum()
+      this.getSysChiNum();
       // 数据分级下拉
-      this.getDataLevel()
+      this.getDataLevel();
       // 资源标签下拉
-      this.getLabelTypeList()
+      this.getLabelTypeList();
       // 数据组织分类下拉
-      this.getOrganizationClassify()
+      this.getOrganizationClassify();
       // 数据来源分类下拉
-      this.getSourceClassify()
+      this.getSourceClassify();
       // 获取数据集信息 (才调用)
       // 1.从数据定义进来、探查进来(编辑)
       if (this.$route.query.jumpType == 'edit') {
         if (isFirst) {
-          this.dataInfoForm.tableId = this.$route.query.tableId
+          this.dataInfoForm.tableId = this.$route.query.tableId;
         }
-        this.resourceManageObjectDetail()
+        this.resourceManageObjectDetail();
       }
       // 2.从探查进来(新建)
       else {
-        this.dataInfoForm.sourceClassIds = this.getSecondSourceClassId()
+        this.dataInfoForm.sourceClassIds = this.getSecondSourceClassId();
         if (isFirst) {
-          this.realTablenameDisabled = false
-          ;(this.dataInfoForm.dataSourceName =
-            this.$route.query.dataSourceName || ''),
-            (this.dataInfoForm.realTablename =
-              this.$route.query.realTablename || ''),
-            (this.dataInfoForm.codeTextTd = this.$route.query.codeTextTd || ''),
-            (this.dataInfoForm.dataLevel = this.$route.query.dataLevel || '01')
+          this.realTablenameDisabled = false;
+          this.dataInfoForm.dataSourceName =
+          this.$route.query.dataSourceName || '',
+          this.dataInfoForm.realTablename =
+          this.$route.query.realTablename || '',
+          this.dataInfoForm.codeTextTd = this.$route.query.codeTextTd || '',
+          this.dataInfoForm.dataLevel = this.$route.query.dataLevel || '01';
 
-          this.dataInfoForm.tableId = this.$route.query.sourceId || ''
-          this.originalTableIdChange()
+          this.dataInfoForm.tableId = this.$route.query.sourceId || '';
+          this.originalTableIdChange();
         } else {
-          this.resourceManageObjectDetail()
+          this.resourceManageObjectDetail();
         }
-        this.realTableNameChange()
-        this.$forceUpdate()
+        this.realTableNameChange();
+        this.$forceUpdate();
       }
     },
     getSecondSourceClassId() {
       let sourceClassId = this.$route.query.sourceClassIds,
-        tempArr = []
+        tempArr = [];
       for (let element = 0; element < sourceClassId.length; element++) {
         if (element == 0) {
-          let firstSourceClassId = 'GACODE000404' + sourceClassId[element]
-          tempArr.push(firstSourceClassId)
+          let firstSourceClassId = 'GACODE000404' + sourceClassId[element];
+          tempArr.push(firstSourceClassId);
         }
         if (element == 1) {
-          let secondSourceClassId = tempArr[0] + sourceClassId[element]
-          tempArr.push(secondSourceClassId)
+          let secondSourceClassId = tempArr[0] + sourceClassId[element];
+          tempArr.push(secondSourceClassId);
         }
       }
-      return tempArr
+      return tempArr;
     },
 
     /**判断表是否已经存在实际表*/
     queryTableIsExist() {
       // tableId(数据集编码)禁用逻辑同步数据集管理
-      this.tableIdDisabled = this.dataInfoForm.objectId === '' ? false : true
+      this.tableIdDisabled = this.dataInfoForm.objectId === '' ? false : true;
       if (this.checkIsNull(this.dataInfoForm.realTablename)) {
-        this.realTablenameDisabled = false
-        return
+        this.realTablenameDisabled = false;
+        return;
       }
       let params = {
-        tableName: this.dataInfoForm.realTablename,
-      }
+        tableName: this.dataInfoForm.realTablename
+      };
       return new Promise((resolve, reject) => {
-        queryTableIsExist(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              this.realTablenameDisabled = true
-            } else {
-              this.realTablenameDisabled = false
-            }
-          })
-          .catch((error) => {
-            this.realTablenameDisabled = false
-            reject(error)
-          })
-      })
+        queryTableIsExist(params).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            this.realTablenameDisabled = true;
+          } else {
+            this.realTablenameDisabled = false;
+          }
+        }).
+        catch((error) => {
+          this.realTablenameDisabled = false;
+          reject(error);
+        });
+      });
     },
     /** 标准协议编码自动生成(原始数据时) */
     originalTableIdChange() {
       if (this.realTablenameDisabled) {
-        return
+        return;
       }
-      let dataSourceClassifyStr = this.dataInfoForm.sourceClassify
-      dataSourceClassifyStr = dataSourceClassifyStr
-        ? dataSourceClassifyStr
-        : this.dataInfoForm.tableId.split('_')[2]
+      let dataSourceClassifyStr = this.dataInfoForm.sourceClassify;
+      dataSourceClassifyStr = dataSourceClassifyStr ?
+      dataSourceClassifyStr :
+      this.dataInfoForm.tableId.split('_')[2];
       if (dataSourceClassifyStr !== '') {
-        let code = this.dataInfoForm.tableId.split('_')[3]
+        let code = this.dataInfoForm.tableId.split('_')[3];
         let params = {
           dataSourceClassify: dataSourceClassifyStr,
-          code: code,
-        }
+          code: code
+        };
         return new Promise((resolve, reject) => {
-          getOrganizationTableId(params)
-            .then((response) => {
-              if (response.data != null) {
-                this.dataInfoForm.tableId = response.data
-              }
-              resolve(response)
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+          getOrganizationTableId(params).
+          then((response) => {
+            if (response.data != null) {
+              this.dataInfoForm.tableId = response.data;
+            }
+            resolve(response);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       } else {
-        this.tableIdDisabled = false
+        this.tableIdDisabled = false;
       }
     },
     //物理表名(真实表名、表英文名)
     realTableNameChange() {
       if (this.realTablenameDisabled) {
-        return
+        return;
       }
-      let tableName = this.dataInfoForm.realTablename
+      let tableName = this.dataInfoForm.realTablename;
       //根据数据组织 和数据名来回填真实表名
-      let oldTableNameList = tableName.split('_')
-      this.dataInfoForm.sourceClassify = this.dataInfoForm.sourceClassify
-        ? this.dataInfoForm.sourceClassify
-        : this.dataInfoForm.tableId.split('_')[2]
+      let oldTableNameList = tableName.split('_');
+      this.dataInfoForm.sourceClassify = this.dataInfoForm.sourceClassify ?
+      this.dataInfoForm.sourceClassify :
+      this.dataInfoForm.tableId.split('_')[2];
       if (!this.checkIsNull(this.dataInfoForm.organizationClassify)) {
         this.fillBackRealName(
           this.dataInfoForm.organizationClassify,
@@ -457,121 +457,121 @@ export default {
           )
         ).then((result) => {
           if (result.status == 1) {
-            this.backFilePojo.tableName = result.data.toLowerCase()
+            this.backFilePojo.tableName = result.data.toLowerCase();
             if (
-              !this.checkIsNull(oldTableNameList) &&
-              oldTableNameList[oldTableNameList.length - 1]
-                .trim()
-                .toLowerCase() !== 'xxx'
-            ) {
+            !this.checkIsNull(oldTableNameList) &&
+            oldTableNameList[oldTableNameList.length - 1].
+            trim().
+            toLowerCase() !== 'xxx')
+            {
               if (oldTableNameList.length === 4) {
                 this.dataInfoForm.realTablename =
-                  this.backFilePojo.tableName +
-                  oldTableNameList[oldTableNameList.length - 1].trim()
+                this.backFilePojo.tableName +
+                oldTableNameList[oldTableNameList.length - 1].trim();
               } else {
                 this.dataInfoForm.realTablename =
-                  this.backFilePojo.tableName + '001'
+                this.backFilePojo.tableName + '001';
               }
             } else {
               this.dataInfoForm.realTablename =
-                this.backFilePojo.tableName + '001'
+              this.backFilePojo.tableName + '001';
             }
           } else {
-            this.$message.error(result.message)
+            this.$message.error(result.message);
           }
-        })
+        });
       } else {
-        this.dataInfoForm.realTablename = this.backFilePojo.tableName + '001'
+        this.dataInfoForm.realTablename = this.backFilePojo.tableName + '001';
       }
     },
     fillBackRealName(organizationClassifys, sourceClassifys, dataSourceName) {
       if (!this.checkIsNull(organizationClassifys)) {
-        let organizationArray = organizationClassifys.split('/')
-        let flag = '原始库' === organizationArray[0] ? true : false
+        let organizationArray = organizationClassifys.split('/');
+        let flag = '原始库' === organizationArray[0] ? true : false;
         let params = {
           organizationClassifys: organizationClassifys,
           sourceClassifys: sourceClassifys,
           dataSourceName: dataSourceName,
-          flag: flag,
-        }
+          flag: flag
+        };
         return new Promise((resolve, reject) => {
-          getEnFlagByChnType(params)
-            .then((response) => {
-              resolve(response)
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+          getEnFlagByChnType(params).
+          then((response) => {
+            resolve(response);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       }
     },
     //判断是否为空
     checkIsNull(value) {
       if (
-        value == 'undefine' ||
-        value == null ||
-        value == 'NaN' ||
-        value == ''
-      ) {
-        return true
+      value == 'undefine' ||
+      value == null ||
+      value == 'NaN' ||
+      value == '')
+      {
+        return true;
       }
-      return false
+      return false;
     },
     // 获取数据集信息
     resourceManageObjectDetail() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        tableId: this.dataInfoForm.tableId,
-      }
+        tableId: this.dataInfoForm.tableId
+      };
       return new Promise((resolve, reject) => {
-        resourceManageObjectDetail(params)
-          .then((response) => {
-            if (response.data) {
-              Object.assign(this.dataInfoForm, response.data, {
-                codeTextTd:
-                  !!response.data.parentCodeTextId && !!response.data.codeTextTd
-                    ? [response.data.parentCodeTextId, response.data.codeTextTd]
-                    : [],
-                classIds: response.data.classIds.split(','),
-                sourceClassIds: response.data.sourceClassIds.split(','),
-                dataLevel: !!response.data.dataLevel
-                  ? response.data.dataLevel
-                  : '01', // 数据分级设置默认值
-                creator: !!response.data.creator
-                  ? response.data.creator
-                  : this.getUserName(), // 创建人设置默认值
-                createTime: !!response.data.createTime
-                  ? response.data.createTime
-                  : new Date(), // 创建时间设置默认值
-              })
-              // 获得数据集后，用于数据集对标的显示控制
-              this.$bus.emit(
-                'getResourceManageObjectDetail',
-                this.dataInfoForm
-              )
-              // 存储数据集定义tab中的值
-              this.$store.commit(
-                'dataStandardDefinition/SET_DATASET_INFO',
-                this.dataInfoForm
-              )
-              this.realTableNameChange()
-              this.queryTableIsExist()
-            }
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        resourceManageObjectDetail(params).
+        then((response) => {
+          if (response.data) {
+            Object.assign(this.dataInfoForm, response.data, {
+              codeTextTd:
+              !!response.data.parentCodeTextId && !!response.data.codeTextTd ?
+              [response.data.parentCodeTextId, response.data.codeTextTd] :
+              [],
+              classIds: response.data.classIds.split(','),
+              sourceClassIds: response.data.sourceClassIds.split(','),
+              dataLevel: !!response.data.dataLevel ?
+              response.data.dataLevel :
+              '01', // 数据分级设置默认值
+              creator: !!response.data.creator ?
+              response.data.creator :
+              this.getUserName(), // 创建人设置默认值
+              createTime: !!response.data.createTime ?
+              response.data.createTime :
+              new Date() // 创建时间设置默认值
+            });
+            // 获得数据集后，用于数据集对标的显示控制
+            this.$bus.emit(
+              'getResourceManageObjectDetail',
+              this.dataInfoForm
+            );
+            // 存储数据集定义tab中的值
+            this.$store.commit(
+              'dataStandardDefinition/SET_DATASET_INFO',
+              this.dataInfoForm
+            );
+            this.realTableNameChange();
+            this.queryTableIsExist();
+          }
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     dataSetChange() {
       this.$store.commit(
         'dataStandardDefinition/SET_DATASET_INFO',
         this.dataInfoForm
-      )
-      this.realTableNameChange()
+      );
+      this.realTableNameChange();
     },
     // 获取保存时所需的数据集定义中的数据
     getResourceManageObject() {
@@ -580,17 +580,17 @@ export default {
         tableId: this.dataInfoForm.tableId, // 标准协议编码
         sourceId: this.dataInfoForm.sourceId, // 来源协议编码
         classIds:
-          this.dataInfoForm.classIds && this.dataInfoForm.classIds.join(','), // 组织分类id
+        this.dataInfoForm.classIds && this.dataInfoForm.classIds.join(','), // 组织分类id
         organizationClassify: this.dataInfoForm.organizationClassify, // 组织分类中文
         sourceClassIds:
-          this.dataInfoForm.sourceClassIds &&
-          this.dataInfoForm.sourceClassIds.join(','), // 数据来源分类id
+        this.dataInfoForm.sourceClassIds &&
+        this.dataInfoForm.sourceClassIds.join(','), // 数据来源分类id
         sourceClassify: this.dataInfoForm.sourceClassify, // 数据来源分类中文
         codeTextCh: this.dataInfoForm.codeTextCh, // 系统名称中文
         codeTextTd:
-          (this.dataInfoForm.codeTextTd.length > 1 &&
-            this.dataInfoForm.codeTextTd[1]) ||
-          '', // 源应用系统代码值
+        this.dataInfoForm.codeTextTd.length > 1 &&
+        this.dataInfoForm.codeTextTd[1] ||
+        '', // 源应用系统代码值
         dataLevel: this.dataInfoForm.dataLevel, // 数据分级代码值
         dataSourceName: this.dataInfoForm.dataSourceName, // 数据集中文名
         objectMemo: this.dataInfoForm.objectMemo, // 数据集描述
@@ -603,133 +603,133 @@ export default {
         sjzybq5: this.dataInfoForm.sjzybq5,
         sjzybq6: this.dataInfoForm.sjzybq6,
         creator: this.dataInfoForm.creator, // 创建人
-        updater: this.getUserName(), // 更新人(当前用户)
-      }
+        updater: this.getUserName() // 更新人(当前用户)
+      };
       if (this.$route.query.jumpUrl == 'dataDefinition') {
         Object.assign(params, {
-          standardType: 99,
-        })
+          standardType: 99
+        });
       }
-      return params
+      return params;
     },
     // 系统名称 change
     handleCodeTextTdChange(val, label, node) {
-      this.dataInfoForm.codeTextTd = val
-      this.dataInfoForm.codeTextCh = node.bakLabel || ''
+      this.dataInfoForm.codeTextTd = val;
+      this.dataInfoForm.codeTextCh = node.bakLabel || '';
     },
     // 数据组织分类 change
     handleOrganizationClassifyChange(val, label, node) {
-      this.dataInfoForm.classIds = val
-      this.dataInfoForm.organizationClassify = node.bakLabel || ''
+      this.dataInfoForm.classIds = val;
+      this.dataInfoForm.organizationClassify = node.bakLabel || '';
 
       // 数据集英文名生成规则与数据集管理统一
       if (val != null && val.length >= 1) {
-        this.realTableNameChange()
+        this.realTableNameChange();
       } else {
-        this.$message.error('数据组织回填的classid有问题，回填值为' + val)
+        this.$message.error('数据组织回填的classid有问题，回填值为' + val);
       }
     },
     // 数据来源分类 change
     handleSourceClassifyIdChange(val, label, node) {
-      this.dataInfoForm.sourceClassIds = val
+      this.dataInfoForm.sourceClassIds = val;
 
-      this.dataInfoForm.sourceClassify = node.bakLabel || ''
-      this.originalTableIdChange()
+      this.dataInfoForm.sourceClassify = node.bakLabel || '';
+      this.originalTableIdChange();
       // 数据集英文名生成规则与数据集管理统一
       if (val != null && val.length >= 1) {
-        this.realTableNameChange()
+        this.realTableNameChange();
       } else {
-        this.$message.error('数据来源回填的classid有问题，回填值为' + val)
+        this.$message.error('数据来源回填的classid有问题，回填值为' + val);
       }
     },
     /** 系统名称下拉 */
     getSysChiNum() {
-      getSysToSelect()
-        .then((response) => {
-          this.systemList = response.data
-          resolve(response)
-        })
-        .catch((error) => {})
+      getSysToSelect().
+      then((response) => {
+        this.systemList = response.data;
+        resolve(response);
+      }).
+      catch((error) => {});
     },
     /** 数据组织分类下拉 */
     getOrganizationClassify() {
       let params = {
-        mainClassifyCh: '数据组织分类',
-      }
-      getAllClassifyLayui(params)
-        .then((response) => {
-          let arr = response.data || []
-          // 只取原始库->原始汇聚层包含的所有三级选项
-          arr = arr.filter(
-            (item) =>
-              item.value == 'JZCODEGASJZZFL01' ||
-              item.value == 'JZCODEGASJZZFL04' ||
-              item.value == 'JZCODEJZSJZZFL01' ||
-              item.value == 'JZCODEJZSJZZFL04'
-          )
-          arr.forEach((item) => {
-            if (item.value == 'JZCODEGASJZZFL01') {
-              item.children = item.children.filter(
-                (childrenItem) => childrenItem.value == 'JZCODEGASJZZFL010191'
-              )
-            }
-            if (item.value == 'JZCODEJZSJZZFL01') {
-              item.children = item.children.filter(
-                (childrenItem) => childrenItem.value == 'JZCODEJZSJZZFL010191'
-              )
-            }
-          })
-          arr.forEach((item) => this.handel(item, 'children'))
-          this.organizationClassifyArray = arr
-        })
-        .catch((error) => {})
+        mainClassifyCh: '数据组织分类'
+      };
+      getAllClassifyLayui(params).
+      then((response) => {
+        let arr = response.data || [];
+        // 只取原始库->原始汇聚层包含的所有三级选项
+        arr = arr.filter(
+          (item) =>
+          item.value == 'JZCODEGASJZZFL01' ||
+          item.value == 'JZCODEGASJZZFL04' ||
+          item.value == 'JZCODEJZSJZZFL01' ||
+          item.value == 'JZCODEJZSJZZFL04'
+        );
+        arr.forEach((item) => {
+          if (item.value == 'JZCODEGASJZZFL01') {
+            item.children = item.children.filter(
+              (childrenItem) => childrenItem.value == 'JZCODEGASJZZFL010191'
+            );
+          }
+          if (item.value == 'JZCODEJZSJZZFL01') {
+            item.children = item.children.filter(
+              (childrenItem) => childrenItem.value == 'JZCODEJZSJZZFL010191'
+            );
+          }
+        });
+        arr.forEach((item) => this.handel(item, 'children'));
+        this.organizationClassifyArray = arr;
+      }).
+      catch((error) => {});
     },
     /** 数据来源分类下拉 */
     getSourceClassify() {
       let params = {
-        mainClassifyCh: '数据来源分类',
-      }
-      getAllClassifyLayui(params)
-        .then((response) => {
-          let arr = response.data || []
-          arr.forEach((item) => this.handel(item, 'children'))
-          this.sourceClassifyArray = arr
-        })
-        .catch((error) => {})
+        mainClassifyCh: '数据来源分类'
+      };
+      getAllClassifyLayui(params).
+      then((response) => {
+        let arr = response.data || [];
+        arr.forEach((item) => this.handel(item, 'children'));
+        this.sourceClassifyArray = arr;
+      }).
+      catch((error) => {});
     },
     handel(item, attr) {
-      item[attr] && item[attr].length
-        ? item[attr].forEach((row) => this.handel(row, attr))
-        : delete item[attr]
+      item[attr] && item[attr].length ?
+      item[attr].forEach((row) => this.handel(row, attr)) :
+      delete item[attr];
     },
     /** 获取标签类型下拉菜单 */
     getLabelTypeList() {
-      getLabelTypeList()
-        .then((response) => {
-          response.data.forEach((element, index) => {
-            this.labelLevelOptions[index].id = element.id
-            // 获取下拉标签
-            this.getLabelSelectByClassId(element.id, index)
-          })
-        })
-        .catch(() => {})
+      getLabelTypeList().
+      then((response) => {
+        response.data.forEach((element, index) => {
+          this.labelLevelOptions[index].id = element.id;
+          // 获取下拉标签
+          this.getLabelSelectByClassId(element.id, index);
+        });
+      }).
+      catch(() => {});
     },
     getLabelSelectByClassId(labelLevel, index) {
       let params = {
         classId: '',
-        labelLevel: labelLevel,
-      }
+        labelLevel: labelLevel
+      };
       getLabelSelectByClassId(params).then((response) => {
         if (response.data) {
-          this.labelLevelOptions[index].labelCodeOption = response.data.list || []
+          this.labelLevelOptions[index].labelCodeOption = response.data.list || [];
         }
-      })
+      });
     },
     /** 获取安全级别下拉信息 */
     getDataLevel() {
       getSecurityLevel().then((response) => {
-        this.dataLevelOptions = response.data
-      })
+        this.dataLevelOptions = response.data;
+      });
     },
 
     /**
@@ -737,17 +737,16 @@ export default {
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
-    },
-  },
-}
-</script>
+      return userName;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .set-tab {

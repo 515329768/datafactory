@@ -223,21 +223,21 @@
 </template>
 
 <script>
-import baseTable from '@/components/df-base-table/index'
-import SearchInput from '@/components/df-search-input'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
+
+import SearchInput from '@/components/df-search-input';
+
+import { parseTime } from '@/utils/index';
 import {
   getDeterminerTableData,
   getHistoryVersionFilterObject,
-  getOldDeterminer,
-} from '@/api/dataStandardManager/historyVersionInfo'
+  getOldDeterminer } from
+'@/api/dataStandardManager/historyVersionInfo';
 export default {
   name: 'Determiner',
   components: {
-    baseTable: baseTable,
-    SearchInput,
-    SimpleSearch,
+
+    SearchInput
+
   },
   data() {
     return {
@@ -253,97 +253,97 @@ export default {
         facturer: '',
         author: '',
         determinerTypeNum: 1,
-        memo: '',
+        memo: ''
       },
       determinerRules: {
         dchinseName: [
-          { required: true, message: '请输入中文名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入中文名称', trigger: 'blur' }],
+
         dname: [
-          {
-            required: true,
-            message: '请输入中文名称,回填标识符',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入中文名称,回填标识符',
+          trigger: 'blur'
+        }],
+
         determinerId: [
-          { required: true, message: '请输入内部标识符', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入内部标识符', trigger: 'blur' }],
+
         versions: [
-          { required: true, message: '请输入版本号', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入版本号', trigger: 'blur' }],
+
         regOrg: [
-          { required: true, message: '请输入提交机构', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入提交机构', trigger: 'blur' }],
+
         facturer: [
-          { required: true, message: '请输入制作厂商', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入制作厂商', trigger: 'blur' }],
+
         determinerTypeNum: [
-          { required: true, message: '请选择部标标准', trigger: 'change' },
-        ],
-        author: [{ required: true, message: '请输入修订人', trigger: 'blur' }],
+        { required: true, message: '请选择部标标准', trigger: 'change' }],
+
+        author: [{ required: true, message: '请输入修订人', trigger: 'blur' }]
       },
       // 限定词数据列
       columns: [
-        {
-          show: true,
-          prop: 'dchineseName',
-          label: '限定词名称',
-          sortable: 'custom',
-          minWidth: '120',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'version',
-          label: '小版本号',
-          sortable: 'custom',
-          minWidth: '100',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'versions',
-          label: '大版本号',
-          sortable: 'custom',
-          columnKey: 'versions',
-          minWidth: '100',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'updateTime',
-          label: '修订时间',
-          sortable: 'custom',
-          minWidth: '130',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'author',
-          label: '修订人',
-          sortable: 'custom',
-          columnKey: 'author',
-          minWidth: '100',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'memo',
-          label: '修订内容',
-          minWidth: '180',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'dchineseName',
+        label: '限定词名称',
+        sortable: 'custom',
+        minWidth: '120',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'version',
+        label: '小版本号',
+        sortable: 'custom',
+        minWidth: '100',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'versions',
+        label: '大版本号',
+        sortable: 'custom',
+        columnKey: 'versions',
+        minWidth: '100',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'updateTime',
+        label: '修订时间',
+        sortable: 'custom',
+        minWidth: '130',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'author',
+        label: '修订人',
+        sortable: 'custom',
+        columnKey: 'author',
+        minWidth: '100',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'memo',
+        label: '修订内容',
+        minWidth: '180',
+        align: 'left'
+      }],
+
       // 表格分页
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [1, 15, 20, 30],
-        total: 0,
+        total: 0
       },
       loading: false,
       tableDataList: [], // 表格数据列表
@@ -351,76 +351,76 @@ export default {
       // 日期控件
       pickerOptions: {
         shortcuts: [
-          {
-            text: '一周内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 7)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '一月内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 30)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '半年内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 180)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-        ],
+        {
+          text: '一周内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 7);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '一月内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 30);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '半年内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 180);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+
       },
       searchTime: '', // 数据最后更新时间
       searchTimeBegin: '', // 数据最后更新时间起始值
       searchTimeEnd: '', // 数据最后更新时间结束值
       searchText: '',
       versionsList: [], // 大版本号的筛选
-      authorList: [], // 修订人的筛选
-    }
+      authorList: [] // 修订人的筛选
+    };
   },
   created() {},
   mounted() {
-    this.initPage()
+    this.initPage();
   },
   methods: {
     initPage() {
-      this.initData()
+      this.initData();
     },
     initData() {
-      this.initParm()
-      this.getAllSourceTableData()
-      this.getHistoryVersionFilterObject()
+      this.initParm();
+      this.getAllSourceTableData();
+      this.getHistoryVersionFilterObject();
     },
     //查看按钮
     dialogShowChange(row) {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.fieldDeterminerDialogVisible = true
-      this.fieldDeterminerTitle = '查看限定词'
-      this.getTableInfo(row)
+      this.fieldDeterminerDialogVisible = true;
+      this.fieldDeterminerTitle = '查看限定词';
+      this.getTableInfo(row);
     },
     // 初始化参数值、
     initParm() {
+
+
       // this.storgaeSizeBegin = undefined;
       // this.storgaeSizeEnd = undefined;
-    },
-    // 初始化表格数据-数据信息
-    getAllSourceTableData() {
-      this.loading = true
+    }, // 初始化表格数据-数据信息
+    getAllSourceTableData() {this.loading = true;
       let param = {
         searchText: this.searchText,
         startTimeText: this.searchTimeBegin,
@@ -430,165 +430,164 @@ export default {
         // 修订人的 filter列表
         authorList: this.authorList,
         sort: this.sortName,
-        sortOrder: this.sortBy,
-      }
-      getDeterminerTableData(param)
-        .then((response) => {
-          this.loading = false
-          this.pager.total = response.data.length
-          this.tableDataList = response.data || []
-        })
-        .catch((error) => {
-          this.loading = false
-        })
+        sortOrder: this.sortBy
+      };
+      getDeterminerTableData(param).
+      then((response) => {
+        this.loading = false;
+        this.pager.total = response.data.length;
+        this.tableDataList = response.data || [];
+      }).
+      catch((error) => {
+        this.loading = false;
+      });
     },
     // 获取过滤项
     getHistoryVersionFilterObject() {
       let param = {
-        table: 'determinerField',
-      }
-      getHistoryVersionFilterObject(param)
-        .then((response) => {
-          this.columns.forEach((element) => {
-            if (element.columnKey) {
-              if (element.columnKey == 'versions') {
-                element.filters = response.data && response.data.versionsList
-              } else if (element.columnKey == 'author') {
-                element.filters = response.data && response.data.authorList
-              }
+        table: 'determinerField'
+      };
+      getHistoryVersionFilterObject(param).
+      then((response) => {
+        this.columns.forEach((element) => {
+          if (element.columnKey) {
+            if (element.columnKey == 'versions') {
+              element.filters = response.data && response.data.versionsList;
+            } else if (element.columnKey == 'author') {
+              element.filters = response.data && response.data.authorList;
             }
-          })
-        })
-        .catch((error) => {})
+          }
+        });
+      }).
+      catch((error) => {});
     },
     // 表格过滤
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 大版本列表
       if (row === 'versions') {
-        this.versionsList = filters.versions
+        this.versionsList = filters.versions;
       }
       // 修订人列表
       else if (row === 'author') {
-        this.authorList = filters.author
+        this.authorList = filters.author;
       }
-      this.getAllSourceTableData()
+      this.getAllSourceTableData();
     },
     // 点击的排序的字段
     sortChangeTable(result) {
-      let column = result.prop
-      let order = result.order
-      this.sortName = column
-      this.sortBy = order
-      this.getAllSourceTableData()
+      let column = result.prop;
+      let order = result.order;
+      this.sortName = column;
+      this.sortBy = order;
+      this.getAllSourceTableData();
     },
     // 点击下一页或者选择页数 val为点击后的第几页
     handleCurrentChange(val) {
-      this.pager.pageNo = val
+      this.pager.pageNo = val;
       // this.getAllSourceTableData();
     },
     // 每页几条的change size为点击选择后的pageSize
     handleSizeChange(size) {
-      this.pager.limit = size
+      this.pager.limit = size;
       // this.getAllSourceTableData();
     },
     // 改变后的日期
     dateChanged() {
       // 小版本号日期
       if (
-        this.searchTime === null ||
-        this.searchTime[0] === '' ||
-        this.searchTime[0] == null
-      ) {
-        this.searchTimeBegin = ''
+      this.searchTime === null ||
+      this.searchTime[0] === '' ||
+      this.searchTime[0] == null)
+      {
+        this.searchTimeBegin = '';
       } else {
         // this.searchTimeBegin = parseTime(this.searchTime[0],'{y}-{m}-{d} {h}:{i}:{s}');
-        this.searchTimeBegin = parseTime(this.searchTime[0], '{y}{m}{d}')
+        this.searchTimeBegin = parseTime(this.searchTime[0], '{y}{m}{d}');
       }
       if (
-        this.searchTime === null ||
-        this.searchTime[1] === '' ||
-        this.searchTime[1] == null
-      ) {
-        this.searchTimeEnd = ''
+      this.searchTime === null ||
+      this.searchTime[1] === '' ||
+      this.searchTime[1] == null)
+      {
+        this.searchTimeEnd = '';
       } else {
         // this.searchTimeEnd = parseTime(this.searchTime[1],'{y}-{m}-{d} {h}:{i}:{s}');
-        this.searchTimeEnd = parseTime(this.searchTime[1], '{y}{m}{d}')
+        this.searchTimeEnd = parseTime(this.searchTime[1], '{y}{m}{d}');
       }
     },
     messageBox() {
       this.$alert('一键更新完成', '提示', {
-        confirmButtonText: '确定',
-      })
+        confirmButtonText: '确定'
+      });
     },
     // 选中
     selectAll(selection) {
-      this.selectedRow = selection
+      this.selectedRow = selection;
     },
     rowClick(rowIndex, rowData, column) {
       if (rowIndex) {
-        this.$refs.myTable.$children[0].toggleRowSelection(rowIndex)
-        return
+        this.$refs.myTable.$children[0].toggleRowSelection(rowIndex);
+        return;
       }
     },
     handleSelectionChange(row) {
-      this.selectedRow = row
+      this.selectedRow = row;
     },
     textClickHandle() {},
     // 查询
     search(inputVal) {
-      this.searchText = inputVal
-      this.getAllSourceTableData()
+      this.searchText = inputVal;
+      this.getAllSourceTableData();
     },
     determinerSuggestions(queryString, cb) {
-      let resultList = []
+      let resultList = [];
       if (queryString == '' || this.tableDataList.length == 0) {
-        cb(resultList)
+        cb(resultList);
       }
       this.tableDataList.forEach((item, i) => {
         if (item.dchineseName.indexOf(queryString) != -1) {
           var temp = {
             key: item.dchineseName,
-            value: item.dchineseName,
-          }
-          resultList.push(temp)
+            value: item.dchineseName
+          };
+          resultList.push(temp);
         }
-      })
-      cb(resultList)
+      });
+      cb(resultList);
     },
     closeDeterminerDialog() {
-      this.fieldDeterminerDialogVisible = false
-      this.$refs.dialogDiv.scrollTop = 0
-      this.$refs['determinerForm'].resetFields()
+      this.fieldDeterminerDialogVisible = false;
+      this.$refs.dialogDiv.scrollTop = 0;
+      this.$refs['determinerForm'].resetFields();
     },
     /** 对话框内容回填 */
     getTableInfo(param) {
       getOldDeterminer(param).then((response) => {
-        this.determinerForm = response.data
-      })
-    },
+        this.determinerForm = response.data;
+      });
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 301 + 'px'
+      return window.innerHeight - 301 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 245
+      return window.innerHeight - 245;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
-  watch: {},
-}
-</script>
+  watch: {}
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

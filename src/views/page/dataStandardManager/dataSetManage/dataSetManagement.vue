@@ -925,12 +925,12 @@ import {
   ArrowDown as ElIconArrowDown,
   Document as ElIconDocument,
   Close as ElIconClose,
-  Refresh as ElIconRefresh,
-} from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
-import { parseTime } from '@/utils/index'
+  Refresh as ElIconRefresh } from
+'@element-plus/icons';
+import SimpleButton from '@/components/df-commons/df-button';
+
+
+import { parseTime } from '@/utils/index';
 import {
   getStandardPrimaryClassifyData,
   getResourceStatus,
@@ -947,16 +947,16 @@ import {
   getStandardThreeClassifyData,
   downloadObjectInfo,
   downloadObjectInfoSql,
-  importStandardExcel,
-} from '@/api/dataStandardManager/dataSetManagement'
-import { getAllClassifyLayui } from '@/api/dataStandardManager/resourceManage'
+  importStandardExcel } from
+'@/api/dataStandardManager/dataSetManagement';
+import { getAllClassifyLayui } from '@/api/dataStandardManager/resourceManage';
 import {
   getLabelTypeList,
-  getLabelSelectByClassId,
-} from '@/api/resourceTagManage'
-import { formatDate } from '@/utils/index'
-import { setTimeout } from 'timers'
-import XLSX from 'xlsx'
+  getLabelSelectByClassId } from
+'@/api/resourceTagManage';
+import { formatDate } from '@/utils/index';
+import { setTimeout } from 'timers';
+import XLSX from 'xlsx';
 export default {
   data() {
     return {
@@ -965,27 +965,27 @@ export default {
       organizationClassifyArray: [],
       sourceClassifyArray: [],
       hqfsOptions: [
-        {
-          label: '侦控',
-          value: '01',
-        },
-        {
-          label: '管控',
-          value: '02',
-        },
-        {
-          label: '管理',
-          value: '03',
-        },
-        {
-          label: '公开',
-          value: '04',
-        },
-      ],
+      {
+        label: '侦控',
+        value: '01'
+      },
+      {
+        label: '管控',
+        value: '02'
+      },
+      {
+        label: '管理',
+        value: '03'
+      },
+      {
+        label: '公开',
+        value: '04'
+      }],
+
       dataKindForm: {
         hqfs: '01',
         sourceClassIds: [],
-        classIds: [],
+        classIds: []
       },
       newAddDialogVisible: false,
       multipleSelection: [],
@@ -1049,15 +1049,15 @@ export default {
       activeDataElementPrimaryClassify: '',
       /** 搜索时间类型字段下拉菜单 */
       timeOptions: [
-        {
-          value: 'updateTimeType',
-          label: '最后更新时间',
-        },
-        {
-          value: 'createTimeType',
-          label: '创建时间',
-        },
-      ],
+      {
+        value: 'updateTimeType',
+        label: '最后更新时间'
+      },
+      {
+        value: 'createTimeType',
+        label: '创建时间'
+      }],
+
       timeValue: 'updateTimeType',
       searchCode: '',
       sort: '',
@@ -1070,173 +1070,173 @@ export default {
       endTimeText: '',
       pickerOptions: {
         shortcuts: [
-          {
-            text: '最近一周',
-            onClick(picker) {
-              const end = new Date()
-              const start = new Date()
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 7)
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '最近一个月',
-            onClick(picker) {
-              const end = new Date()
-              const start = new Date()
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 30)
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '最近三个月',
-            onClick(picker) {
-              const end = new Date()
-              const start = new Date()
-              start.setTime(start.getTime() - 3600 * 1000 * 24 * 90)
-              picker.$emit('pick', [start, end])
-            },
-          },
-        ],
+        {
+          text: '最近一周',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 7);
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '最近一个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 30);
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '最近三个月',
+          onClick(picker) {
+            const end = new Date();
+            const start = new Date();
+            start.setTime(start.getTime() - 3600 * 1000 * 24 * 90);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+
       },
       timeRangeValue: '',
       columns: [
-        {
-          show: true,
-          prop: 'objectName',
-          label: '中文名称',
-          minWidth: '150',
-          fixed: 'left',
-          align: 'left',
+      {
+        show: true,
+        prop: 'objectName',
+        label: '中文名称',
+        minWidth: '150',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableName',
+        label: '英文名称',
+        sortable: 'custom',
+        minWidth: '150',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableId',
+        label: '数据集编码',
+        sortable: 'custom',
+        minWidth: '150',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'dataOrganizationClassify',
+        label: '数据组织分类',
+        sortable: 'custom',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'dataSourceClassify',
+        label: '数据来源分类',
+        sortable: 'custom',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'objectStateStr',
+        label: '使用状态',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'objectStateStr',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'createdTables',
+        label: '已建物理表',
+        sortable: 'custom',
+        type: 'click',
+        templet: function (d) {
+          if (d.createdTables > 0) {
+            return true;
+          } else {
+            return false;
+          }
         },
-        {
-          show: true,
-          prop: 'tableName',
-          label: '英文名称',
-          sortable: 'custom',
-          minWidth: '150',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'tableId',
-          label: '数据集编码',
-          sortable: 'custom',
-          minWidth: '150',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'dataOrganizationClassify',
-          label: '数据组织分类',
-          sortable: 'custom',
-          minWidth: '140',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'dataSourceClassify',
-          label: '数据来源分类',
-          sortable: 'custom',
-          minWidth: '140',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'objectStateStr',
-          label: '使用状态',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'objectStateStr',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'createdTables',
-          label: '已建物理表',
-          sortable: 'custom',
-          type: 'click',
-          templet: function (d) {
-            if (d.createdTables > 0) {
-              return true
-            } else {
-              return false
-            }
-          },
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'dataSourceCh',
-          label: '应用系统',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'dataSourceCh',
-          width: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'creator',
-          label: '创建人',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'creator',
-          minWidth: '130',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'createTime',
-          label: '创建时间',
-          sortable: 'custom',
-          minWidth: '130',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'updater',
-          label: '最后修改人',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'updater',
-          minWidth: '160',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'updateTime',
-          label: '最后更新时间',
-          sortable: 'custom',
-          minWidth: '160',
-          align: 'left',
-        },
-      ],
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'dataSourceCh',
+        label: '应用系统',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'dataSourceCh',
+        width: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'creator',
+        label: '创建人',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'creator',
+        minWidth: '130',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'createTime',
+        label: '创建时间',
+        sortable: 'custom',
+        minWidth: '130',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'updater',
+        label: '最后修改人',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'updater',
+        minWidth: '160',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'updateTime',
+        label: '最后更新时间',
+        sortable: 'custom',
+        minWidth: '160',
+        align: 'left'
+      }],
+
       pager: {
         pageNo: 1,
         limit: 15,
         sizes: [15, 20, 35],
-        total: 0,
+        total: 0
       },
       loading: false,
       definitionListData: [],
       createTableOptions: [
-        {
-          value: '等于',
-          label: '等于',
-        },
-        {
-          value: '大于',
-          label: '大于',
-        },
-        {
-          value: '小于',
-          label: '小于',
-        },
-      ],
+      {
+        value: '等于',
+        label: '等于'
+      },
+      {
+        value: '大于',
+        label: '大于'
+      },
+      {
+        value: '小于',
+        label: '小于'
+      }],
+
       createTableValue: '等于',
       createTableInput: '',
       userId: '',
@@ -1251,7 +1251,7 @@ export default {
         dataSet: '',
         dataItem: '',
         fileName: '',
-        formDataFile: null,
+        formDataFile: null
       },
       maxFileLength: 0,
       sheetOptions: [
@@ -1285,193 +1285,193 @@ export default {
         // }
       ],
       sheetNames: [],
-      ElIconRefresh,
-    }
+      ElIconRefresh
+    };
   },
   components: {
     'simple-button': SimpleButton,
-    'simple-search': SimpleSearch,
-    baseTable: baseTable,
+
+
     ElIconDArrowLeft,
     ElIconDArrowRight,
     ElIconArrowDown,
     ElIconDocument,
-    ElIconClose,
+    ElIconClose
   },
   name: 'dataSetManagement',
   created() {},
   mounted() {
-    this.userId = sessionStorage.getItem('userId')
-    this.userName = sessionStorage.getItem('userName')
-    this.initPage()
-    this.getDataKindInfo()
-    this.getAnotherOrganizationClassifyData()
-    this.getElementClassifyData()
+    this.userId = sessionStorage.getItem('userId');
+    this.userName = sessionStorage.getItem('userName');
+    this.initPage();
+    this.getDataKindInfo();
+    this.getAnotherOrganizationClassifyData();
+    this.getElementClassifyData();
   },
   methods: {
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     handel(item, attr) {
-      item[attr] && item[attr].length
-        ? item[attr].forEach((row) => this.handel(row, attr))
-        : delete item[attr]
+      item[attr] && item[attr].length ?
+      item[attr].forEach((row) => this.handel(row, attr)) :
+      delete item[attr];
     },
     saveObjectClassifyEdit() {
-      let tableIdList = []
+      let tableIdList = [];
       this.multipleSelection.forEach((element) => {
-        tableIdList.push(element.tableId)
-      })
-      let params = {}
-      params = { ...this.dataKindForm }
-      params.classIds = this.transformArrayToStr(this.dataKindForm.classIds)
+        tableIdList.push(element.tableId);
+      });
+      let params = {};
+      params = { ...this.dataKindForm };
+      params.classIds = this.transformArrayToStr(this.dataKindForm.classIds);
       params.sourceClassIds = this.transformArrayToStr(
         this.dataKindForm.sourceClassIds
-      )
-      params.tableIdList = tableIdList
-      params.updater = sessionStorage.getItem('userName') || ''
+      );
+      params.tableIdList = tableIdList;
+      params.updater = sessionStorage.getItem('userName') || '';
       objectClassifyEdit(params).then((response) => {
-        this.$message.success(response.data)
-        this.closeDataKindForm()
-        this.initPage()
-      })
+        this.$message.success(response.data);
+        this.closeDataKindForm();
+        this.initPage();
+      });
     },
     /** 获取标签类型下拉菜单 */
     getLabelTypeList() {
       getLabelTypeList().then((response) => {
-        this.labelLevelOptions = response.data
+        this.labelLevelOptions = response.data;
         this.labelLevelOptions.forEach((element) => {
-          this.getLabelSelectByClassId('', element.id)
-        })
-      })
+          this.getLabelSelectByClassId('', element.id);
+        });
+      });
     },
     getLabelSelectByClassId(classId, labelLevel) {
       let params = {
         classId: classId,
-        labelLevel: labelLevel,
-      }
+        labelLevel: labelLevel
+      };
       getLabelSelectByClassId(params).then((response) => {
         this.labelLevelOptions.forEach((element) => {
           if (labelLevel == element.id) {
-            element.labelOptions = response.data && response.data.list
+            element.labelOptions = response.data && response.data.list;
           }
-        })
-      })
+        });
+      });
     },
     getDataKindInfo() {
       this.getAllClassifyLayui('数据组织分类').then((result) => {
         if (result.status == 1) {
-          let arr = result.data
-          arr.forEach((item) => this.handel(item, 'children'))
-          this.organizationClassifyArray = arr
+          let arr = result.data;
+          arr.forEach((item) => this.handel(item, 'children'));
+          this.organizationClassifyArray = arr;
         }
-      })
+      });
 
       this.getAllClassifyLayui('数据来源分类').then((result) => {
         if (result.status == 1) {
-          let arr = result.data
-          arr.forEach((item) => this.handel(item, 'children'))
-          this.sourceClassifyArray = arr
-          console.log(this.sourceClassifyArray)
+          let arr = result.data;
+          arr.forEach((item) => this.handel(item, 'children'));
+          this.sourceClassifyArray = arr;
+          console.log(this.sourceClassifyArray);
         }
-      })
-      this.getLabelTypeList()
+      });
+      this.getLabelTypeList();
     },
     /** 级联下拉菜单 */
     getAllClassifyLayui(mainClassifyCh) {
       let params = {
-        mainClassifyCh: mainClassifyCh,
-      }
+        mainClassifyCh: mainClassifyCh
+      };
       return new Promise((resolve, reject) => {
-        getAllClassifyLayui(params)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getAllClassifyLayui(params).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     closeDataKindForm() {
-      this.newAddDialogVisible = false
-      this.$refs['dataKindForm'].resetFields()
+      this.newAddDialogVisible = false;
+      this.$refs['dataKindForm'].resetFields();
     },
     openDataKind() {
       if (this.disabledEdit) {
-        return
+        return;
       }
       if (this.multipleSelection.length < 1) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
-      this.newAddDialogVisible = true
+      this.newAddDialogVisible = true;
     },
     changeStatus(type) {
       if (this.disabledAdd) {
-        return
+        return;
       }
       if (this.multipleSelection.length < 1) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
 
-      let tableIdList = []
+      let tableIdList = [];
       this.multipleSelection.forEach((element) => {
-        tableIdList.push(element.tableId)
-      })
+        tableIdList.push(element.tableId);
+      });
       let params = {
         tableIdList: tableIdList,
-        status: type,
-      }
+        status: type
+      };
       if (type == 1) {
         this.$confirm('确定启用所选中记录吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(() => {
-            this.objectStatusEdit(params)
-          })
-          .catch(() => {
-            this.$message.info('已取消启用')
-          })
+          type: 'warning'
+        }).
+        then(() => {
+          this.objectStatusEdit(params);
+        }).
+        catch(() => {
+          this.$message.info('已取消启用');
+        });
       } else {
         this.$confirm('确定停用所选中记录吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(() => {
-            this.objectStatusEdit(params)
-          })
-          .catch(() => {
-            this.$message.info('已取消停用')
-          })
+          type: 'warning'
+        }).
+        then(() => {
+          this.objectStatusEdit(params);
+        }).
+        catch(() => {
+          this.$message.info('已取消停用');
+        });
       }
     },
     objectStatusEdit(params) {
       objectStatusEdit(params).then((response) => {
-        this.sendMessage(response.data, 'success')
-        this.getResourceStatus()
-      })
+        this.sendMessage(response.data, 'success');
+        this.getResourceStatus();
+      });
     },
     handleCheckAllChange(val) {
       if (val) {
-        this.multipleSelection = this.definitionListData
+        this.multipleSelection = this.definitionListData;
       } else {
-        this.multipleSelection = []
+        this.multipleSelection = [];
       }
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
 
     //重置
@@ -1488,43 +1488,43 @@ export default {
       console.log(
         'dataOrganizationPrimaryClassifyList',
         this.dataOrganizationPrimaryClassifyList
-      )
+      );
       for (
-        let i = 0;
-        i < this.dataOrganizationPrimaryClassifyList.length;
-        i++
-      ) {
+      let i = 0;
+      i < this.dataOrganizationPrimaryClassifyList.length;
+      i++)
+      {
         this.organizationAllChange(
           false,
           i,
           this.dataOrganizationPrimaryClassifyList[i].label,
           this.dataOrganizationPrimaryClassifyList[i]
-        )
+        );
       }
       this.organizationAllChecked.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
       this.organizationIndeterminate.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
 
       for (
-        let i = 0;
-        i < this.labelsOrganizationPrimaryClassifyList.length;
-        i++
-      ) {
+      let i = 0;
+      i < this.labelsOrganizationPrimaryClassifyList.length;
+      i++)
+      {
         this.labelAllChange(
           false,
           i,
           this.labelsOrganizationPrimaryClassifyList[i].label
-        )
+        );
       }
       this.labelIndeterminate.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
       this.labelAllChecked.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
 
       for (let i = 0; i < this.dataElementPrimaryClassifyList.length; i++) {
         this.elementAllChange(
@@ -1532,311 +1532,311 @@ export default {
           i,
           this.dataElementPrimaryClassifyList[i].label,
           this.dataElementPrimaryClassifyList[i].value
-        )
+        );
       }
       this.elementAllChecked.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
       this.elementIndeterminate.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
 
       for (let i = 0; i < this.dataSourcePrimaryClassifyList.length; i++) {
         this.sourceAllChange(
           false,
           i,
           this.dataSourcePrimaryClassifyList[i].label
-        )
+        );
       }
       this.sourceAllChecked.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
+        arr[index] = false;
+      });
       this.sourceIndeterminate.forEach(function (item, index, arr) {
-        arr[index] = false
-      })
-      this.usingTags.splice(0, this.usingTags.length)
-      this.a = []
-      this.tempA = []
-      this.startTimeText = ''
-      this.endTimeText = ''
-      this.timeValue = 'updateTimeType'
-      this.timeRangeValue = ''
-      this.searchCode = ''
-      this.sort = ''
-      this.sortOrder = ''
-      this.dataSourceFilter = []
-      this.creatorFilter = []
-      this.updaterFilter = []
-      this.objectStatesFilter = []
-      this.activeDataOrganizationPrimaryClassify = ''
-      this.activeDataLabelPrimaryClassify = ''
-      this.activeDataSourcePrimaryClassify = ''
-      this.activeDataElementPrimaryClassify = ''
-      this.createTableInput = ''
-      this.createTableValue = '等于'
-      this.$refs.myTable.clearAllCondition()
-      this.$refs.simpleSearch.clearInputVal()
+        arr[index] = false;
+      });
+      this.usingTags.splice(0, this.usingTags.length);
+      this.a = [];
+      this.tempA = [];
+      this.startTimeText = '';
+      this.endTimeText = '';
+      this.timeValue = 'updateTimeType';
+      this.timeRangeValue = '';
+      this.searchCode = '';
+      this.sort = '';
+      this.sortOrder = '';
+      this.dataSourceFilter = [];
+      this.creatorFilter = [];
+      this.updaterFilter = [];
+      this.objectStatesFilter = [];
+      this.activeDataOrganizationPrimaryClassify = '';
+      this.activeDataLabelPrimaryClassify = '';
+      this.activeDataSourcePrimaryClassify = '';
+      this.activeDataElementPrimaryClassify = '';
+      this.createTableInput = '';
+      this.createTableValue = '等于';
+      this.$refs.myTable.clearAllCondition();
+      this.$refs.simpleSearch.clearInputVal();
       // this.queryDataContent();
-      this.getResourceStatus()
+      this.getResourceStatus();
     },
     updateDefinition() {
       let params = {
         tableId: this.tableId,
         userName: this.userName,
         userId: this.userId,
-        tableName: this.tableName,
-      }
+        tableName: this.tableName
+      };
       refreshCreateTable(params).then((response) => {
-        this.sendMessage(response.data, 'success')
-      })
+        this.sendMessage(response.data, 'success');
+      });
     },
     timeTypeChange() {
-      console.log(this.createTableValue)
+      console.log(this.createTableValue);
     },
     goToStandard(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
       this.$router.push({
         name: 'resourceManage',
         query: {
           executeMethod: 'query',
-          tableId: row.tableId,
-        },
-      })
+          tableId: row.tableId
+        }
+      });
     },
     goToQuality(query) {
       this.$router.push({
         name: 'knowledgeBaseConfig',
-        query: query,
-      })
+        query: query
+      });
     },
     goToProcess(row) {
-      let objChiName = row.objectName
-      let objName = row.tableId
-      let hostVisit = window.apiHostSetting.VUE_APP_DATAGOVERNACEMAINWEB
+      let objChiName = row.objectName;
+      let objName = row.tableId;
+      let hostVisit = window.apiHostSetting.VUE_APP_DATAGOVERNACEMAINWEB;
       let link =
-        '/standardize/index?resourceId=' +
-        row.objectId +
-        '&goToType=governance' +
-        '&fromObjChiName=' +
-        objChiName +
-        '&fromObjName=' +
-        objName
+      '/standardize/index?resourceId=' +
+      row.objectId +
+      '&goToType=governance' +
+      '&fromObjChiName=' +
+      objChiName +
+      '&fromObjName=' +
+      objName;
       window.open(
         hostVisit +
-          '?src=' +
-          encodeURIComponent(
-            window.protocol + window.ipConfig.governaceIp + link
-          )
-      )
+        '?src=' +
+        encodeURIComponent(
+          window.protocol + window.ipConfig.governaceIp + link
+        )
+      );
     },
     goToDataBloodLine(row) {
-      let tempObj = {}
-      tempObj.type = 'query'
-      tempObj.tablename = row.tableName
-      tempObj.bloodtype = 'dataprocess'
-      sessionStorage.setItem('queryBloodParameter', JSON.stringify(tempObj))
+      let tempObj = {};
+      tempObj.type = 'query';
+      tempObj.tablename = row.tableName;
+      tempObj.bloodtype = 'dataprocess';
+      sessionStorage.setItem('queryBloodParameter', JSON.stringify(tempObj));
       this.$router.push({
         name: 'dataBloodline',
         query: {
           tab: 'appTab',
-          tableNameEn: row.tableName,
-        },
-      })
+          tableNameEn: row.tableName
+        }
+      });
     },
     checkDataCommonConfigByTableId(row) {
       var params = {
-        tableId: row.tableId,
-      }
+        tableId: row.tableId
+      };
       return new Promise((resolve, reject) => {
-        checkDataCommonConfigByTableId(params)
-          .then((response) => {
-            let result = response.data
-            if (result) {
+        checkDataCommonConfigByTableId(params).
+        then((response) => {
+          let result = response.data;
+          if (result) {
+            let query = {
+              tableId: row.tableId,
+              operateType: 'view'
+            };
+            this.goToQuality(query);
+          } else {
+            this.$confirm('此数据定义无质量配置，是否新建?', '提示', {
+              confirmButtonText: '新建',
+              cancelButtonText: '取消',
+              type: 'warning'
+            }).
+            then(() => {
+              let uuid = this.uuid();
               let query = {
+                id: uuid,
                 tableId: row.tableId,
-                operateType: 'view',
-              }
-              this.goToQuality(query)
-            } else {
-              this.$confirm('此数据定义无质量配置，是否新建?', '提示', {
-                confirmButtonText: '新建',
-                cancelButtonText: '取消',
-                type: 'warning',
-              })
-                .then(() => {
-                  let uuid = this.uuid()
-                  let query = {
-                    id: uuid,
-                    tableId: row.tableId,
-                    operateType: 'new',
-                  }
-                  this.goToQuality(query)
-                })
-                .catch(() => {
-                  this.$message({
-                    type: 'info',
-                    message: '取消新建',
-                  })
-                })
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+                operateType: 'new'
+              };
+              this.goToQuality(query);
+            }).
+            catch(() => {
+              this.$message({
+                type: 'info',
+                message: '取消新建'
+              });
+            });
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     uuid() {
-      var s = []
-      var hexDigits = '0123456789abcdef'
+      var s = [];
+      var hexDigits = '0123456789abcdef';
       for (var i = 0; i < 36; i++) {
-        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1)
+        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1);
       }
-      s[14] = '4' // bits 12-15 of the time_hi_and_version field to 0010
-      s[19] = hexDigits.substr((s[19] & 0x3) | 0x8, 1) // bits 6-7 of the clock_seq_hi_and_reserved to 01
-      s[8] = s[13] = s[18] = s[23] = ''
-      var uuid = s.join('')
-      return uuid
+      s[14] = '4'; // bits 12-15 of the time_hi_and_version field to 0010
+      s[19] = hexDigits.substr(s[19] & 0x3 | 0x8, 1); // bits 6-7 of the clock_seq_hi_and_reserved to 01
+      s[8] = s[13] = s[18] = s[23] = '';
+      var uuid = s.join('');
+      return uuid;
     },
     timeRangeValueChange() {
       if (
-        this.timeRangeValue !== null &&
-        this.timeRangeValue !== '' &&
-        this.timeRangeValue.length > 0
-      ) {
-        this.startTimeText = parseTime(this.timeRangeValue[0], '{y}-{m}-{d}')
-        this.endTimeText = parseTime(this.timeRangeValue[1], '{y}-{m}-{d}')
+      this.timeRangeValue !== null &&
+      this.timeRangeValue !== '' &&
+      this.timeRangeValue.length > 0)
+      {
+        this.startTimeText = parseTime(this.timeRangeValue[0], '{y}-{m}-{d}');
+        this.endTimeText = parseTime(this.timeRangeValue[1], '{y}-{m}-{d}');
       } else {
-        this.startTimeText = ''
-        this.endTimeText = ''
+        this.startTimeText = '';
+        this.endTimeText = '';
       }
     },
     dataNameSuggestions(queryString, cb) {
       let params = {
-        searchValue: queryString,
-      }
-      queryConditionSuggestion(params)
-        .then((response) => {
-          let resultArray = []
-          response.data.forEach((element) => {
-            var resultObj = {}
-            resultObj.value = element
-            resultArray.push(resultObj)
-          })
-          cb(resultArray)
-        })
-        .catch(() => {
-          cb([])
-        })
+        searchValue: queryString
+      };
+      queryConditionSuggestion(params).
+      then((response) => {
+        let resultArray = [];
+        response.data.forEach((element) => {
+          var resultObj = {};
+          resultObj.value = element;
+          resultArray.push(resultObj);
+        });
+        cb(resultArray);
+      }).
+      catch(() => {
+        cb([]);
+      });
     },
     searchHandle(value) {
-      this.searchCode = value
-      this.queryDataContent()
+      this.searchCode = value;
+      this.queryDataContent();
     },
     addDefinition() {
       if (this.disabledAdd) {
-        return
+        return;
       }
       this.$router.push({
         name: 'resourceManage',
         query: {
-          executeMethod: 'edit',
-        },
-      })
+          executeMethod: 'edit'
+        }
+      });
     },
     exportDefinitionList() {
-      let exportList = []
-      exportList = this.definitionListData
+      let exportList = [];
+      exportList = this.definitionListData;
       return new Promise((resolve, reject) => {
-        downloadSummaryTableExcel(exportList)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
+        downloadSummaryTableExcel(exportList).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
 
-            fileName = '数据定义管理信息.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          fileName = '数据定义管理信息.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     openImportDialog() {},
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 应用系统
       if (row === 'dataSourceCh') {
-        this.dataSourceFilter = filters.dataSourceCh
+        this.dataSourceFilter = filters.dataSourceCh;
       } else if (row === 'objectStateStr') {
         // 数据状态
-        this.objectStatesFilter = filters.objectStateStr
+        this.objectStatesFilter = filters.objectStateStr;
       } else if (row === 'creator') {
         // 创建人
-        this.creatorFilter = filters.creator
+        this.creatorFilter = filters.creator;
       } else if (row === 'updater') {
         // 最后修改人
-        this.updaterFilter = filters.updater
+        this.updaterFilter = filters.updater;
       }
-      this.queryDataContent()
+      this.queryDataContent();
     },
 
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sort = column
-      this.sortOrder = order
-      this.queryDataContent()
+      let column = data.prop;
+      let order = data.order;
+      this.sort = column;
+      this.sortOrder = order;
+      this.queryDataContent();
     },
 
     //点击下一页或者选择页数 val为点击后的第几页
     handleCurrentChange(val) {
-      console.log('点击的页数:' + val)
+      console.log('点击的页数:' + val);
     },
     //每页几条的change size为点击选择后的pageSize
     handleSizeChange(size) {
-      console.log('...handleSizeChange...size:' + size)
+      console.log('...handleSizeChange...size:' + size);
     },
     textClickHandle(column, row, prop) {
       this.$router.push({
         name: 'formOrganizationIndex',
         query: {
-          tableNameEn: row.tableName,
-        },
-      })
+          tableNameEn: row.tableName
+        }
+      });
     },
     initPage() {
-      this.initData()
+      this.initData();
     },
     initData() {
-      this.promiseList.push(this.getAllOrganizationClassify())
-      Promise.all(this.promiseList)
-      this.getAllSourceClassify()
-      this.getResourceStatus()
+      this.promiseList.push(this.getAllOrganizationClassify());
+      Promise.all(this.promiseList);
+      this.getAllSourceClassify();
+      this.getResourceStatus();
     },
     queryDataContent() {
-      let usingTags = []
+      let usingTags = [];
       for (let i = 0; i < this.usingTags.length; i++) {
-        let obj = {}
-        obj.type = this.usingTags[i].type
-        obj.label = this.usingTags[i].label.split('(')[0]
-        usingTags.push(obj)
+        let obj = {};
+        obj.type = this.usingTags[i].type;
+        obj.label = this.usingTags[i].label.split('(')[0];
+        usingTags.push(obj);
       }
       let params = {
         tableId: '',
@@ -1853,289 +1853,289 @@ export default {
         classifyTags: this.classifyTags,
         usingTags: usingTags,
         createTableCondition: this.createTableValue,
-        createTableTotal: this.createTableInput,
-      }
-      this.loading = true
+        createTableTotal: this.createTableInput
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getStandardPrimarySummaryTable(params)
-          .then((response) => {
-            resolve(response)
-            this.definitionListData = response.data.summaryObjectTable
-            if (
-              this.definitionListData == null ||
-              this.definitionListData == ''
-            ) {
-              this.definitionListData = []
-            }
-            this.pager.total = response.data.tableCount
-            this.columns.forEach((element) => {
-              if (element.columnKey) {
-                if (element.columnKey == 'dataSourceCh') {
-                  element.filters = response.data.dataSourceFilter
-                } else if (element.columnKey == 'objectStateStr') {
-                  element.filters = response.data.objectStatesFilter
-                } else if (element.columnKey == 'objectStateStr') {
-                  element.filters = response.data.updaterFilter
-                } else if (element.columnKey == 'creator') {
-                  element.filters = response.data.creatorFilter
-                } else if (element.columnKey == 'updater') {
-                  element.filters = response.data.updaterFilter
-                }
+        getStandardPrimarySummaryTable(params).
+        then((response) => {
+          resolve(response);
+          this.definitionListData = response.data.summaryObjectTable;
+          if (
+          this.definitionListData == null ||
+          this.definitionListData == '')
+          {
+            this.definitionListData = [];
+          }
+          this.pager.total = response.data.tableCount;
+          this.columns.forEach((element) => {
+            if (element.columnKey) {
+              if (element.columnKey == 'dataSourceCh') {
+                element.filters = response.data.dataSourceFilter;
+              } else if (element.columnKey == 'objectStateStr') {
+                element.filters = response.data.objectStatesFilter;
+              } else if (element.columnKey == 'objectStateStr') {
+                element.filters = response.data.updaterFilter;
+              } else if (element.columnKey == 'creator') {
+                element.filters = response.data.creatorFilter;
+              } else if (element.columnKey == 'updater') {
+                element.filters = response.data.updaterFilter;
               }
-            })
+            }
+          });
 
-            this.loading = false
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     extendClickShow(arrow) {
       if (this.extendShow) {
-        this.extendShow = false
-        this.activeDataOrganizationPrimaryClassify = ''
+        this.extendShow = false;
+        this.activeDataOrganizationPrimaryClassify = '';
         if (this.organizationPrimaryClassifyShow) {
-          this.organizationPrimaryClassifyShow = false
+          this.organizationPrimaryClassifyShow = false;
         }
-        this.activeDataSourcePrimaryClassify = ''
+        this.activeDataSourcePrimaryClassify = '';
         if (this.sourcePrimaryClassifyShow) {
-          this.sourcePrimaryClassifyShow = false
+          this.sourcePrimaryClassifyShow = false;
         }
-        this.closeClassify(this.dataOrganizationPrimaryClassifyList)
-        this.closeClassify(this.dataSourcePrimaryClassifyList)
-        this.closeClassify(this.labelsOrganizationPrimaryClassifyList)
-        this.closeClassify(this.dataElementPrimaryClassifyList)
+        this.closeClassify(this.dataOrganizationPrimaryClassifyList);
+        this.closeClassify(this.dataSourcePrimaryClassifyList);
+        this.closeClassify(this.labelsOrganizationPrimaryClassifyList);
+        this.closeClassify(this.dataElementPrimaryClassifyList);
       } else {
-        this.extendShow = true
+        this.extendShow = true;
       }
     },
     closeClassify(list) {
       list.forEach((v) => {
-        v.classShow = true
-      })
+        v.classShow = true;
+      });
     },
 
     myIndexOf(arr, el) {
-      let result = false
+      let result = false;
       if (arr instanceof Array && el instanceof Object) {
         for (let i in arr) {
           if (this.checkLen(arr[i], el)) {
-            result = this.recursiveFunc(arr[i], el)
+            result = this.recursiveFunc(arr[i], el);
           }
           if (result) {
-            return i
+            return i;
           }
         }
-        return -1
+        return -1;
       }
-      return -1
+      return -1;
     },
     handleClose(tag) {
       if (
-        tag.type === 'organizationClassify' ||
-        tag.type === 'sourceClassify' ||
-        tag.type === 'labelClassify'
-      ) {
-        this.classifyTags.splice(this.myIndexOf(this.classifyTags, tag), 1)
+      tag.type === 'organizationClassify' ||
+      tag.type === 'sourceClassify' ||
+      tag.type === 'labelClassify')
+      {
+        this.classifyTags.splice(this.myIndexOf(this.classifyTags, tag), 1);
       } else if (tag.type === 'using') {
-        this.usingTags.splice(this.myIndexOf(this.usingTags, tag), 1)
+        this.usingTags.splice(this.myIndexOf(this.usingTags, tag), 1);
       }
     },
     tabOrganizationShow(tab, index, list) {
       if (!this.sourcePrimaryClassifyShow) {
-        this.activeDataSourcePrimaryClassify = ''
+        this.activeDataSourcePrimaryClassify = '';
       }
       if (!this.organizationPrimaryClassifyShow) {
         list.forEach((v) => {
-          v.classShow = true
-        })
-        list[index].classShow = false
-        this.organizationPrimaryClassifyShow = true
-        this.isOrganizationIndex = true
+          v.classShow = true;
+        });
+        list[index].classShow = false;
+        this.organizationPrimaryClassifyShow = true;
+        this.isOrganizationIndex = true;
       } else {
         if (this.isOrganizationIndex) {
-          list[index].classShow = true
-          this.organizationPrimaryClassifyShow = false
+          list[index].classShow = true;
+          this.organizationPrimaryClassifyShow = false;
         } else {
           list.forEach((v) => {
-            v.classShow = true
-          })
-          list[index].classShow = false
-          this.organizationPrimaryClassifyShow = true
-          this.isOrganizationIndex = true
+            v.classShow = true;
+          });
+          list[index].classShow = false;
+          this.organizationPrimaryClassifyShow = true;
+          this.isOrganizationIndex = true;
         }
       }
     },
     tabSourceShow(tab, index, list) {
       if (!this.organizationPrimaryClassifyShow) {
-        this.activeDataOrganizationPrimaryClassify = ''
+        this.activeDataOrganizationPrimaryClassify = '';
       }
       if (!this.sourcePrimaryClassifyShow) {
         list.forEach((v) => {
-          v.classShow = true
-        })
-        list[index].classShow = false
+          v.classShow = true;
+        });
+        list[index].classShow = false;
 
-        this.sourcePrimaryClassifyShow = true
-        this.isSourceIndex = true
+        this.sourcePrimaryClassifyShow = true;
+        this.isSourceIndex = true;
       } else {
         if (this.isSourceIndex) {
-          list[index].classShow = true
-          this.sourcePrimaryClassifyShow = false
+          list[index].classShow = true;
+          this.sourcePrimaryClassifyShow = false;
         } else {
           list.forEach((v) => {
-            v.classShow = true
-          })
-          list[index].classShow = false
-          this.sourcePrimaryClassifyShow = true
-          this.isSourceIndex = true
+            v.classShow = true;
+          });
+          list[index].classShow = false;
+          this.sourcePrimaryClassifyShow = true;
+          this.isSourceIndex = true;
         }
       }
     },
     tabLabelShow(tab, index, list) {
       if (!this.organizationPrimaryClassifyShow) {
-        this.activeDataOrganizationPrimaryClassify = ''
+        this.activeDataOrganizationPrimaryClassify = '';
       }
       if (!this.sourcePrimaryClassifyShow) {
-        this.activeDataSourcePrimaryClassify = ''
+        this.activeDataSourcePrimaryClassify = '';
       }
       if (!this.labelPrimaryClassifyShow) {
         list.forEach((v) => {
-          v.classShow = true
-        })
-        list[index].classShow = false
+          v.classShow = true;
+        });
+        list[index].classShow = false;
 
-        this.labelPrimaryClassifyShow = true
-        this.isLabelIndex = true
+        this.labelPrimaryClassifyShow = true;
+        this.isLabelIndex = true;
       } else {
         if (this.isLabelIndex) {
-          list[index].classShow = true
-          this.labelPrimaryClassifyShow = false
+          list[index].classShow = true;
+          this.labelPrimaryClassifyShow = false;
         } else {
           list.forEach((v) => {
-            v.classShow = true
-          })
-          list[index].classShow = false
-          this.labelPrimaryClassifyShow = true
-          this.isLabelIndex = true
+            v.classShow = true;
+          });
+          list[index].classShow = false;
+          this.labelPrimaryClassifyShow = true;
+          this.isLabelIndex = true;
         }
       }
     },
     tabElementShow(tab, index, list) {
       if (!this.elementPrimaryClassifyShow) {
         list.forEach((v) => {
-          v.classShow = true
-        })
-        list[index].classShow = false
+          v.classShow = true;
+        });
+        list[index].classShow = false;
 
-        this.elementPrimaryClassifyShow = true
-        this.isElementIndex = true
+        this.elementPrimaryClassifyShow = true;
+        this.isElementIndex = true;
       } else {
         if (this.isElementIndex) {
-          list[index].classShow = true
-          this.elementPrimaryClassifyShow = false
+          list[index].classShow = true;
+          this.elementPrimaryClassifyShow = false;
         } else {
           list.forEach((v) => {
-            v.classShow = true
-          })
-          list[index].classShow = false
-          this.elementPrimaryClassifyShow = true
-          this.isElementIndex = true
+            v.classShow = true;
+          });
+          list[index].classShow = false;
+          this.elementPrimaryClassifyShow = true;
+          this.isElementIndex = true;
         }
       }
     },
     organizationAllChange(val, index, primaryClassifyCh, firstItem) {
-      console.log('organizationAllChange', val)
-      console.log('二级', this.dataOrganizationSecondaryClassifyList)
+      console.log('organizationAllChange', val);
+      console.log('二级', this.dataOrganizationSecondaryClassifyList);
       console.log(
         'dataAllOrganizationSecondaryClassifyList[index]',
         this.dataAllOrganizationSecondaryClassifyList[index]
-      )
+      );
       // 原始库、主题库
       if (
-        firstItem.value == 'JZCODEGASJZZFL01' ||
-        firstItem.value == 'JZCODEGASJZZFL03' ||
-        firstItem.value == 'JZCODEJZSJZZFL01' ||
-        firstItem.value == 'JZCODEJZSJZZFL03'
-      ) {
+      firstItem.value == 'JZCODEGASJZZFL01' ||
+      firstItem.value == 'JZCODEGASJZZFL03' ||
+      firstItem.value == 'JZCODEJZSJZZFL01' ||
+      firstItem.value == 'JZCODEJZSJZZFL03')
+      {
         this.dataAllOrganizationSecondaryClassifyList[index].forEach(
           (secondItem) => {
-            secondItem.selected = val
-            this.twoOrganizationAllChange(val, secondItem, firstItem, index)
+            secondItem.selected = val;
+            this.twoOrganizationAllChange(val, secondItem, firstItem, index);
           }
-        )
-        return
+        );
+        return;
       }
       if (this.allOrganizationClassify[index].length === 0) {
-        let obj = new Object()
-        obj.mainClassify = 'dataOrganizationClassify'
-        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0]
-        obj.type = 'organizationClassify'
+        let obj = new Object();
+        obj.mainClassify = 'dataOrganizationClassify';
+        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0];
+        obj.type = 'organizationClassify';
 
         if (val) {
-          this.organizationAllChecked[index] = true
-          this.classifyTags.push(obj)
+          this.organizationAllChecked[index] = true;
+          this.classifyTags.push(obj);
         } else {
-          this.handleClose(obj)
+          this.handleClose(obj);
         }
-        return
+        return;
       }
-      this.organizationClassify[index] = val
-        ? this.allOrganizationClassify[index]
-        : []
-      this.organizationIndeterminate[index] = false
+      this.organizationClassify[index] = val ?
+      this.allOrganizationClassify[index] :
+      [];
+      this.organizationIndeterminate[index] = false;
       this.addTag(
         this.organizationClassify[index],
         'organizationClassify',
         'dataOrganizationClassify',
         primaryClassifyCh,
         index
-      )
+      );
     },
     sourceAllChange(val, index, primaryClassifyCh) {
       if (this.allSourceClassify[index].length === 0) {
-        let obj = new Object()
-        obj.mainClassify = 'dataSourceClassify'
-        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0]
-        obj.type = 'sourceClassify'
+        let obj = new Object();
+        obj.mainClassify = 'dataSourceClassify';
+        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0];
+        obj.type = 'sourceClassify';
         if (val) {
-          this.sourceAllChecked[index] = true
-          this.classifyTags.push(obj)
+          this.sourceAllChecked[index] = true;
+          this.classifyTags.push(obj);
         } else {
-          this.handleClose(obj)
+          this.handleClose(obj);
         }
-        return
+        return;
       }
-      this.sourceClassify[index] = val ? this.allSourceClassify[index] : []
-      this.sourceIndeterminate[index] = false
+      this.sourceClassify[index] = val ? this.allSourceClassify[index] : [];
+      this.sourceIndeterminate[index] = false;
       this.addTag(
         this.sourceClassify[index],
         'sourceClassify',
         'dataSourceClassify',
         primaryClassifyCh,
         index
-      )
+      );
     },
     labelAllChange(val, index, primaryClassifyCh) {
       if (this.allLabelClassify[index].length === 0) {
-        let obj = new Object()
-        obj.mainClassify = 'dataLabelClassify'
-        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0]
-        obj.type = 'labelClassify'
+        let obj = new Object();
+        obj.mainClassify = 'dataLabelClassify';
+        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0];
+        obj.type = 'labelClassify';
         if (val) {
-          this.labelAllChecked[index] = true
-          this.classifyTags.push(obj)
+          this.labelAllChecked[index] = true;
+          this.classifyTags.push(obj);
         } else {
-          this.handleClose(obj)
+          this.handleClose(obj);
         }
-        return
+        return;
       }
-      this.labelClassify[index] = val ? this.allLabelClassify[index] : []
-      this.labelIndeterminate[index] = false
+      this.labelClassify[index] = val ? this.allLabelClassify[index] : [];
+      this.labelIndeterminate[index] = false;
       let labelChildren =
-        this.labelsOrganizationPrimaryClassifyList[index].children
+      this.labelsOrganizationPrimaryClassifyList[index].children;
       this.addTag(
         this.labelClassify[index],
         'labelClassify',
@@ -2143,165 +2143,165 @@ export default {
         primaryClassifyCh,
         index,
         labelChildren
-      )
+      );
     },
     elementAllChange(val, index, primaryClassifyCh, primaryClassifyValue) {
       if (this.allElementClassify[index].length === 0) {
-        let obj = new Object()
-        obj.mainClassify = 'dataelementClassify'
-        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0]
-        obj.type = 'elementClssify'
+        let obj = new Object();
+        obj.mainClassify = 'dataelementClassify';
+        obj.primaryClassifyCh = primaryClassifyCh.split('(')[0];
+        obj.type = 'elementClssify';
         if (val) {
-          this.elementAllChecked[index] = true
-          this.classifyTags.push(obj)
+          this.elementAllChecked[index] = true;
+          this.classifyTags.push(obj);
         } else {
-          this.handleClose(obj)
+          this.handleClose(obj);
         }
-        return
+        return;
       }
-      console.log('11' + val)
-      this.elementClassify[index] = val ? this.allElementClassify[index] : []
-      this.elementIndeterminate[index] = false
+      console.log('11' + val);
+      this.elementClassify[index] = val ? this.allElementClassify[index] : [];
+      this.elementIndeterminate[index] = false;
       this.addTag(
         this.elementClassify[index],
         'elementClassify',
         'dataElementClassify',
         primaryClassifyCh,
         index
-      )
+      );
     },
     addTag(val, type, mainClassify, primaryClassifyCh, index, labelChildren) {
-      console.log(val)
-      let tag = []
-      let checkedCount = val.length
+      console.log(val);
+      let tag = [];
+      let checkedCount = val.length;
       if (type === 'organizationClassify') {
-        tag = val
-          .concat(this.tempOrganizationClassify[index])
-          .filter(function (v, i, arr) {
-            return arr.indexOf(v) === arr.lastIndexOf(v)
-          })
-        this.tempOrganizationClassify[index] = val
+        tag = val.
+        concat(this.tempOrganizationClassify[index]).
+        filter(function (v, i, arr) {
+          return arr.indexOf(v) === arr.lastIndexOf(v);
+        });
+        this.tempOrganizationClassify[index] = val;
         this.organizationAllChecked[index] =
-          checkedCount === this.allOrganizationClassify[index].length
+        checkedCount === this.allOrganizationClassify[index].length;
         this.organizationIndeterminate[index] =
-          checkedCount > 0 &&
-          checkedCount < this.allOrganizationClassify[index].length
+        checkedCount > 0 &&
+        checkedCount < this.allOrganizationClassify[index].length;
       }
       if (type === 'sourceClassify') {
-        tag = val
-          .concat(this.tempSourceClassify[index])
-          .filter(function (v, i, arr) {
-            return arr.indexOf(v) === arr.lastIndexOf(v)
-          })
-        this.tempSourceClassify[index] = val
+        tag = val.
+        concat(this.tempSourceClassify[index]).
+        filter(function (v, i, arr) {
+          return arr.indexOf(v) === arr.lastIndexOf(v);
+        });
+        this.tempSourceClassify[index] = val;
         this.sourceAllChecked[index] =
-          checkedCount === this.allSourceClassify[index].length
+        checkedCount === this.allSourceClassify[index].length;
         this.sourceIndeterminate[index] =
-          checkedCount > 0 &&
-          checkedCount < this.allSourceClassify[index].length
+        checkedCount > 0 &&
+        checkedCount < this.allSourceClassify[index].length;
       }
       if (type === 'labelClassify') {
-        tag = val
-          .concat(this.tempLabelClassify[index])
-          .filter(function (v, i, arr) {
-            return arr.indexOf(v) === arr.lastIndexOf(v)
-          })
-        this.tempLabelClassify[index] = val
+        tag = val.
+        concat(this.tempLabelClassify[index]).
+        filter(function (v, i, arr) {
+          return arr.indexOf(v) === arr.lastIndexOf(v);
+        });
+        this.tempLabelClassify[index] = val;
         this.labelAllChecked[index] =
-          checkedCount === this.allLabelClassify[index].length
+        checkedCount === this.allLabelClassify[index].length;
         this.labelIndeterminate[index] =
-          checkedCount > 0 && checkedCount < this.allLabelClassify[index].length
+        checkedCount > 0 && checkedCount < this.allLabelClassify[index].length;
       }
       if (type === 'elementClassify') {
-        this.checkedSecondElement[index] = val
-        tag = val
-          .concat(this.tempElementClassify[index])
-          .filter(function (v, i, arr) {
-            return arr.indexOf(v) === arr.lastIndexOf(v)
-          })
-        this.tempElementClassify[index] = val
+        this.checkedSecondElement[index] = val;
+        tag = val.
+        concat(this.tempElementClassify[index]).
+        filter(function (v, i, arr) {
+          return arr.indexOf(v) === arr.lastIndexOf(v);
+        });
+        this.tempElementClassify[index] = val;
         this.elementAllChecked[index] =
-          checkedCount === this.allElementClassify[index].length
+        checkedCount === this.allElementClassify[index].length;
         this.elementIndeterminate[index] =
-          checkedCount > 0 &&
-          checkedCount < this.allElementClassify[index].length
+        checkedCount > 0 &&
+        checkedCount < this.allElementClassify[index].length;
       }
       if (type === 'using') {
         tag = val.concat(this.tempA).filter(function (v, i, arr) {
-          return arr.indexOf(v) === arr.lastIndexOf(v)
-        })
-        this.tempA = val
+          return arr.indexOf(v) === arr.lastIndexOf(v);
+        });
+        this.tempA = val;
       }
 
       for (let i = 0; i < tag.length; i++) {
-        let obj = {}
-        let flag = false
-        obj.type = type
-        obj.label = tag[i]
+        let obj = {};
+        let flag = false;
+        obj.type = type;
+        obj.label = tag[i];
         if (
-          type === 'organizationClassify' ||
-          type === 'sourceClassify' ||
-          type === 'labelClassify' ||
-          type === 'elementClassify'
-        ) {
-          obj.mainClassify = mainClassify
-          obj.primaryClassifyCh = primaryClassifyCh.split('(')[0]
+        type === 'organizationClassify' ||
+        type === 'sourceClassify' ||
+        type === 'labelClassify' ||
+        type === 'elementClassify')
+        {
+          obj.mainClassify = mainClassify;
+          obj.primaryClassifyCh = primaryClassifyCh.split('(')[0];
           // obj.secondaryClassifyCh = tag[i].split('(')[0];
           if (tag[i].split(')(').length > 1) {
-            obj.secondaryClassifyCh = tag[i].split(')(')[0] + ')'
+            obj.secondaryClassifyCh = tag[i].split(')(')[0] + ')';
           } else {
-            obj.secondaryClassifyCh = tag[i].split('(')[0]
+            obj.secondaryClassifyCh = tag[i].split('(')[0];
           }
           if (type === 'labelClassify' && !this.checkIsNull(labelChildren)) {
             let labelObject = labelChildren.filter((item) => {
-              if (item.label.includes(tag[i])) return item
-            })
-            let labelCode = labelObject[0].value
-            obj.secondaryClassifyCh = labelCode
+              if (item.label.includes(tag[i])) return item;
+            });
+            let labelCode = labelObject[0].value;
+            obj.secondaryClassifyCh = labelCode;
           }
           if (this.classifyTags.length === 0) {
-            flag = true
+            flag = true;
           }
           for (let j = 0; j < this.classifyTags.length; j++) {
-            let current = this.classifyTags[j]
-            flag = false
+            let current = this.classifyTags[j];
+            flag = false;
             for (let key in current) {
               if (obj[key] !== current[key]) {
-                flag = true
-                break
+                flag = true;
+                break;
               }
             }
             if (!flag) {
-              break
+              break;
             }
           }
           if (flag) {
-            this.classifyTags.push(obj)
+            this.classifyTags.push(obj);
           } else {
-            this.handleClose(obj)
+            this.handleClose(obj);
           }
         } else if (type === 'using') {
-          console.log(this.usingTags)
+          console.log(this.usingTags);
           if (this.usingTags.length === 0) {
-            flag = true
+            flag = true;
           }
           for (let j = 0; j < this.usingTags.length; j++) {
-            let current = this.usingTags[j]
-            flag = false
+            let current = this.usingTags[j];
+            flag = false;
             for (let key in current) {
               if (obj[key] !== current[key]) {
-                flag = true
-                break
+                flag = true;
+                break;
               }
             }
             if (!flag) {
-              break
+              break;
             }
           }
           if (flag) {
-            this.usingTags.push(obj)
+            this.usingTags.push(obj);
           } else {
-            this.handleClose(obj)
+            this.handleClose(obj);
           }
         }
       }
@@ -2309,62 +2309,62 @@ export default {
     //判断是否为空
     checkIsNull(value) {
       if (
-        value == 'undefine' ||
-        value == null ||
-        value == 'NaN' ||
-        value == '' ||
-        value == []
-      ) {
-        return true
+      value == 'undefine' ||
+      value == null ||
+      value == 'NaN' ||
+      value == '' ||
+      value == [])
+      {
+        return true;
       }
-      return false
+      return false;
     },
     // 二级选择
     twoOrganizationAllChange(val, secondItem, firstItem, index) {
       let checkCount = this.dataAllOrganizationSecondaryClassifyList[
-        index
-      ].filter((item) => item.selected)
+      index].
+      filter((item) => item.selected);
       this.organizationIndeterminate[index] =
-        checkCount.length > 0 &&
-        checkCount.length <
-          this.dataAllOrganizationSecondaryClassifyList[index].length
+      checkCount.length > 0 &&
+      checkCount.length <
+      this.dataAllOrganizationSecondaryClassifyList[index].length;
       this.organizationAllChecked[index] =
-        checkCount.length ==
-        this.dataAllOrganizationSecondaryClassifyList[index].length
+      checkCount.length ==
+      this.dataAllOrganizationSecondaryClassifyList[index].length;
       console.log(
         '二级平级数据==',
         this.dataAllOrganizationSecondaryClassifyList[index]
-      )
-      console.log('twoOrganizationAllChange===val', val, secondItem, firstItem)
-      console.log('classifyTags', this.classifyTags)
+      );
+      console.log('twoOrganizationAllChange===val', val, secondItem, firstItem);
+      console.log('classifyTags', this.classifyTags);
       if (val) {
         if (
-          secondItem.children === undefined ||
-          secondItem.children.length === 0
-        ) {
+        secondItem.children === undefined ||
+        secondItem.children.length === 0)
+        {
           let tag = this.classifyTags.some((tagItem) => {
             return (
               tagItem.label == secondItem.label &&
-              tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]
-            )
-          })
+              tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]);
+
+          });
           if (!tag) {
             this.classifyTags.push({
               label: secondItem.label,
               mainClassify: 'dataOrganizationClassify',
               type: 'organizationClassify',
               primaryClassifyCh: firstItem.label.split('(')[0],
-              secondaryClassifyCh: secondItem.label.split('(')[0],
-            })
+              secondaryClassifyCh: secondItem.label.split('(')[0]
+            });
           }
         } else {
           secondItem.children.forEach((childrenItem) => {
             let tag = this.classifyTags.some((tagItem) => {
               return (
                 tagItem.label == childrenItem.label &&
-                tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]
-              )
-            })
+                tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]);
+
+            });
             if (!tag) {
               this.classifyTags.push({
                 label: childrenItem.label,
@@ -2372,54 +2372,54 @@ export default {
                 type: 'organizationClassify',
                 primaryClassifyCh: firstItem.label.split('(')[0],
                 secondaryClassifyCh: secondItem.label.split('(')[0],
-                threeClassifyCh: childrenItem.label.split('(')[0],
-              })
-              secondItem.checkList.push(childrenItem)
+                threeClassifyCh: childrenItem.label.split('(')[0]
+              });
+              secondItem.checkList.push(childrenItem);
             }
-          })
+          });
         }
-        secondItem.indeterminate = false
-        secondItem.selected = true
+        secondItem.indeterminate = false;
+        secondItem.selected = true;
       } else {
         this.classifyTags = this.classifyTags.filter((tagItem) => {
-          console.log('secondItem.children', secondItem.children)
+          console.log('secondItem.children', secondItem.children);
           // 针对主题库 二级三级都有的情况
           if (
-            secondItem.children === undefined ||
-            secondItem.children.length === 0
-          ) {
+          secondItem.children === undefined ||
+          secondItem.children.length === 0)
+          {
             return !(
-              secondItem.label == tagItem.label &&
-              tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]
-            )
+            secondItem.label == tagItem.label &&
+            tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]);
+
           }
           return (
             secondItem.children &&
             !secondItem.children.some((childrenItem) => {
               return (
                 childrenItem.label == tagItem.label &&
-                tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]
-              )
-            })
-          )
-        })
-        secondItem.indeterminate = false
-        secondItem.selected = false
-        secondItem.checkList = []
+                tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]);
+
+            }));
+
+        });
+        secondItem.indeterminate = false;
+        secondItem.selected = false;
+        secondItem.checkList = [];
       }
-      console.log('classifyTags===', this.classifyTags)
+      console.log('classifyTags===', this.classifyTags);
     },
 
     // 三级多选
     addTagThree(val, secondItem, firstItem) {
-      console.log('addTagThree===val', val, secondItem, firstItem)
+      console.log('addTagThree===val', val, secondItem, firstItem);
       val.forEach((item) => {
         let tag = this.classifyTags.some((tagItem) => {
           return (
             tagItem.label == item.label &&
-            tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]
-          )
-        })
+            tagItem.secondaryClassifyCh == secondItem.label.split('(')[0]);
+
+        });
         if (!tag) {
           this.classifyTags.push({
             label: item.label,
@@ -2427,429 +2427,429 @@ export default {
             type: 'organizationClassify',
             primaryClassifyCh: firstItem.label.split('(')[0],
             secondaryClassifyCh: secondItem.label.split('(')[0],
-            threeClassifyCh: item.label.split('(')[0],
-          })
+            threeClassifyCh: item.label.split('(')[0]
+          });
         }
-      })
+      });
       // 取消选择效果
-      let labelArrChildren = []
-      let labelArrCheckList = []
-      let labelArrDiff = []
+      let labelArrChildren = [];
+      let labelArrCheckList = [];
+      let labelArrDiff = [];
       secondItem.children.forEach((item) => {
-        labelArrChildren.push(item.label)
-      })
+        labelArrChildren.push(item.label);
+      });
       secondItem.checkList.forEach((item) => {
-        labelArrCheckList.push(item.label)
-      })
+        labelArrCheckList.push(item.label);
+      });
       labelArrChildren.findIndex((i) => {
         if (!labelArrCheckList.includes(i)) {
-          labelArrDiff.push(i)
+          labelArrDiff.push(i);
         }
-      })
+      });
       if (labelArrDiff.length > 0) {
         labelArrDiff.forEach((item) => {
           if (this.classifyTags.length > 0) {
             for (let i = 0; i < this.classifyTags.length; i++) {
               if (item === this.classifyTags[i].label) {
-                this.classifyTags.splice(i, 1)
-                break
+                this.classifyTags.splice(i, 1);
+                break;
               }
             }
           }
-        })
+        });
       }
       secondItem.indeterminate =
-        val.length > 0 && val.length < secondItem.children.length
-      secondItem.selected = val.length == secondItem.children.length
+      val.length > 0 && val.length < secondItem.children.length;
+      secondItem.selected = val.length == secondItem.children.length;
     },
     getResourceStatus() {
       return new Promise((resolve, reject) => {
-        getResourceStatus()
-          .then((response) => {
-            resolve(response)
-            const result = response.data
-            this.sourceStateNum = []
-            this.a = []
-            for (let i = 0; i < result.length; i++) {
-              this.sourceStateNum[result[i].value] = result[i].label
-              if (
-                result[i].label.indexOf('已发布') !== -1 ||
-                result[i].label.indexOf('未发布') !== -1
-              ) {
-                this.a.push(result[i].label)
-              }
-              this.$forceUpdate()
+        getResourceStatus().
+        then((response) => {
+          resolve(response);
+          const result = response.data;
+          this.sourceStateNum = [];
+          this.a = [];
+          for (let i = 0; i < result.length; i++) {
+            this.sourceStateNum[result[i].value] = result[i].label;
+            if (
+            result[i].label.indexOf('已发布') !== -1 ||
+            result[i].label.indexOf('未发布') !== -1)
+            {
+              this.a.push(result[i].label);
             }
-            this.addTag(this.a, 'using', '', '', '')
-            this.queryDataContent()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+            this.$forceUpdate();
+          }
+          this.addTag(this.a, 'using', '', '', '');
+          this.queryDataContent();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     organizationArrowResume() {
-      this.isOrganizationIndex = false
+      this.isOrganizationIndex = false;
     },
 
     sourceArrowResume() {
-      this.isSourceIndex = false
+      this.isSourceIndex = false;
     },
     labelArrowResume() {
-      this.isLabelIndex = false
+      this.isLabelIndex = false;
     },
     elementArrowResume() {
-      this.isElementIndex = false
+      this.isElementIndex = false;
     },
     tabOrganizationClick(tab) {
-      this.organizationIndex = tab.index
+      this.organizationIndex = tab.index;
       if (!this.isOrganizationIndex) {
         this.tabOrganizationShow(
           null,
           tab.index,
           this.dataOrganizationPrimaryClassifyList
-        )
+        );
       }
       this.dataOrganizationSecondaryClassifyList =
-        this.dataAllOrganizationSecondaryClassifyList[tab.index]
+      this.dataAllOrganizationSecondaryClassifyList[tab.index];
     },
     tabOraganizationSecondClick() {},
     tabSecondOrganizationShow(event, item, list) {
       if (item.value != this.activeSecondTab) {
-        console.log('!')
-        this.activeSecondTab = item.value
-        this.threeLevelShow = true
+        console.log('!');
+        this.activeSecondTab = item.value;
+        this.threeLevelShow = true;
       } else {
-        this.threeLevelShow = !this.threeLevelShow
+        this.threeLevelShow = !this.threeLevelShow;
       }
     },
     //获取原始库的三级分类信息(目前只有原始库有三级信息)
     getStandardThreeClassifyData(primaryClassifyCode, value, arr) {
       if (primaryClassifyCode && value) {
         return new Promise((resolve, reject) => {
-          getStandardThreeClassifyData(primaryClassifyCode, value)
-            .then((response) => {
-              resolve(response)
-              response.data.forEach((v, i) => {
-                v.classShow = true
-                v.indeterminate = false
-              })
-              this.dataOrganizationThreeClassifyList = response.data
-              arr.children = response.data || []
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+          getStandardThreeClassifyData(primaryClassifyCode, value).
+          then((response) => {
+            resolve(response);
+            response.data.forEach((v, i) => {
+              v.classShow = true;
+              v.indeterminate = false;
+            });
+            this.dataOrganizationThreeClassifyList = response.data;
+            arr.children = response.data || [];
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       }
     },
     getSecondaryList(type, value, i, list, classify, allSecList) {
       if (
-        type === 'dataOrganizationClassify' ||
-        type === 'dataSourceClassify'
-      ) {
+      type === 'dataOrganizationClassify' ||
+      type === 'dataSourceClassify')
+      {
         return new Promise((resolve, reject) => {
-          getStandardSecondaryClassifyData(type, value)
-            .then((response) => {
-              resolve(response)
-              if (i === 0) {
-                list = response.data
-              }
-              allSecList[i] = response.data
-              response.data.forEach((v) => {
-                classify[i].push(v.label)
-                //classify[i] = v.label;
-                if (
-                  value == 'JZCODEGASJZZFL01' ||
-                  value == 'JZCODEGASJZZFL03' ||
-                  value == 'JZCODEJZSJZZFL01' ||
-                  value == 'JZCODEJZSJZZFL03'
-                ) {
-                  v.indeterminate = false
-                  v.selected = false
-                  v.checkList = [] // 所选的三级数据
-                }
-              })
-              allSecList[i] = response.data
-
-              // 原始库（JZCODEGASJZZFL01）有三级
+          getStandardSecondaryClassifyData(type, value).
+          then((response) => {
+            resolve(response);
+            if (i === 0) {
+              list = response.data;
+            }
+            allSecList[i] = response.data;
+            response.data.forEach((v) => {
+              classify[i].push(v.label);
+              //classify[i] = v.label;
               if (
-                type === 'dataOrganizationClassify' &&
-                (value == 'JZCODEGASJZZFL01' ||
-                  value == 'JZCODEGASJZZFL03' ||
-                  value == 'JZCODEJZSJZZFL01' ||
-                  value == 'JZCODEJZSJZZFL03')
-              ) {
-                for (let j = 0; j < allSecList[i].length; j++) {
-                  this.getStandardThreeClassifyData(
-                    value,
-                    allSecList[i][j].value,
-                    allSecList[i][j]
-                  )
-                }
+              value == 'JZCODEGASJZZFL01' ||
+              value == 'JZCODEGASJZZFL03' ||
+              value == 'JZCODEJZSJZZFL01' ||
+              value == 'JZCODEJZSJZZFL03')
+              {
+                v.indeterminate = false;
+                v.selected = false;
+                v.checkList = []; // 所选的三级数据
               }
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+            });
+            allSecList[i] = response.data;
+
+            // 原始库（JZCODEGASJZZFL01）有三级
+            if (
+            type === 'dataOrganizationClassify' && (
+            value == 'JZCODEGASJZZFL01' ||
+            value == 'JZCODEGASJZZFL03' ||
+            value == 'JZCODEJZSJZZFL01' ||
+            value == 'JZCODEJZSJZZFL03'))
+            {
+              for (let j = 0; j < allSecList[i].length; j++) {
+                this.getStandardThreeClassifyData(
+                  value,
+                  allSecList[i][j].value,
+                  allSecList[i][j]
+                );
+              }
+            }
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       }
     },
     getAllOrganizationClassify() {
       return new Promise((resolve, reject) => {
-        getStandardPrimaryClassifyData('dataOrganizationClassify')
-          .then((response) => {
-            resolve(response)
-            this.dataOrganizationPrimaryClassifyList = response.data
+        getStandardPrimaryClassifyData('dataOrganizationClassify').
+        then((response) => {
+          resolve(response);
+          this.dataOrganizationPrimaryClassifyList = response.data;
 
-            this.dataOrganizationPrimaryClassifyList.forEach((v, i) => {
-              v.classShow = true
-              v.indeterminate = false
-              this.organizationClassify[i] = []
-              this.allOrganizationClassify[i] = []
-              this.tempOrganizationClassify[i] = []
-            })
+          this.dataOrganizationPrimaryClassifyList.forEach((v, i) => {
+            v.classShow = true;
+            v.indeterminate = false;
+            this.organizationClassify[i] = [];
+            this.allOrganizationClassify[i] = [];
+            this.tempOrganizationClassify[i] = [];
+          });
 
-            console.log(
-              '一级dataOrganizationPrimaryClassifyList',
-              this.dataOrganizationPrimaryClassifyList
-            )
-            for (
-              let i = 0;
-              i < this.dataOrganizationPrimaryClassifyList.length;
-              i++
-            ) {
-              this.getSecondaryList(
-                'dataOrganizationClassify',
-                this.dataOrganizationPrimaryClassifyList[i].value,
-                i,
-                this.dataOrganizationSecondaryClassifyList,
-                this.allOrganizationClassify,
-                this.dataAllOrganizationSecondaryClassifyList
-              )
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          console.log(
+            '一级dataOrganizationPrimaryClassifyList',
+            this.dataOrganizationPrimaryClassifyList
+          );
+          for (
+          let i = 0;
+          i < this.dataOrganizationPrimaryClassifyList.length;
+          i++)
+          {
+            this.getSecondaryList(
+              'dataOrganizationClassify',
+              this.dataOrganizationPrimaryClassifyList[i].value,
+              i,
+              this.dataOrganizationSecondaryClassifyList,
+              this.allOrganizationClassify,
+              this.dataAllOrganizationSecondaryClassifyList
+            );
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getAnotherOrganizationClassifyData() {
       getAnotherOrganizationClassifyData().then((response) => {
-        this.labelsOrganizationPrimaryClassifyList = response.data
+        this.labelsOrganizationPrimaryClassifyList = response.data;
         this.labelsOrganizationPrimaryClassifyList.forEach((v, i) => {
-          v.classShow = true
-          v.indeterminate = false
-          this.labelClassify[i] = []
-          this.allLabelClassify[i] = []
+          v.classShow = true;
+          v.indeterminate = false;
+          this.labelClassify[i] = [];
+          this.allLabelClassify[i] = [];
           if (v.children && v.children.length > 0) {
             v.children.forEach((x) => {
-              this.allLabelClassify[i].push(x.label)
-            })
+              this.allLabelClassify[i].push(x.label);
+            });
           }
-          this.tempLabelClassify[i] = []
-        })
-      })
+          this.tempLabelClassify[i] = [];
+        });
+      });
     },
     getElementClassifyData() {
       getDataElementClassifyData().then((response) => {
-        this.dataElementPrimaryClassifyList = response.data
+        this.dataElementPrimaryClassifyList = response.data;
         this.dataElementPrimaryClassifyList.forEach((v, i) => {
-          v.classShow = true
-          v.indeterminate = false
-          this.elementClassify[i] = []
-          this.allElementClassify[i] = []
+          v.classShow = true;
+          v.indeterminate = false;
+          this.elementClassify[i] = [];
+          this.allElementClassify[i] = [];
           if (v.children && v.children.length > 0) {
             v.children.forEach((x) => {
-              this.allElementClassify[i].push(x.value)
-            })
+              this.allElementClassify[i].push(x.value);
+            });
           }
-          this.tempElementClassify[i] = []
-        })
-      })
+          this.tempElementClassify[i] = [];
+        });
+      });
     },
     tabLabelClick(tab, event) {
-      this.labelIndex = tab.index
+      this.labelIndex = tab.index;
       if (!this.isLabelIndex) {
         this.tabLabelShow(
           null,
           tab.index,
           this.labelsOrganizationPrimaryClassifyList
-        )
+        );
       }
     },
     tabElementClick(tab, event) {
-      this.elementIndex = tab.index
+      this.elementIndex = tab.index;
       if (!this.isElementIndex) {
         this.tabElementShow(
           null,
           tab.index,
           this.dataElementPrimaryClassifyList
-        )
+        );
       }
     },
     tabSourceClick(tab, event) {
-      this.sourceIndex = tab.index
+      this.sourceIndex = tab.index;
       if (!this.isSourceIndex) {
-        this.tabSourceShow(null, tab.index, this.dataSourcePrimaryClassifyList)
+        this.tabSourceShow(null, tab.index, this.dataSourcePrimaryClassifyList);
       }
       this.dataSourceSecondaryClassifyList =
-        this.dataAllSourceSecondaryClassifyList[tab.index]
+      this.dataAllSourceSecondaryClassifyList[tab.index];
     },
     getAllSourceClassify() {
       return new Promise((resolve, reject) => {
-        getStandardPrimaryClassifyData('dataSourceClassify')
-          .then((response) => {
-            resolve(response)
-            this.dataSourcePrimaryClassifyList = response.data
-            this.dataSourcePrimaryClassifyList.forEach((v, i) => {
-              v.classShow = true
-              v.indeterminate = false
-              this.sourceClassify[i] = []
-              this.allSourceClassify[i] = []
-              this.tempSourceClassify[i] = []
-            })
+        getStandardPrimaryClassifyData('dataSourceClassify').
+        then((response) => {
+          resolve(response);
+          this.dataSourcePrimaryClassifyList = response.data;
+          this.dataSourcePrimaryClassifyList.forEach((v, i) => {
+            v.classShow = true;
+            v.indeterminate = false;
+            this.sourceClassify[i] = [];
+            this.allSourceClassify[i] = [];
+            this.tempSourceClassify[i] = [];
+          });
 
-            for (
-              let i = 0;
-              i < this.dataSourcePrimaryClassifyList.length;
-              i++
-            ) {
-              this.getSecondaryList(
-                'dataSourceClassify',
-                this.dataSourcePrimaryClassifyList[i].value,
-                i,
-                this.dataSourceSecondaryClassifyList,
-                this.allSourceClassify,
-                this.dataAllSourceSecondaryClassifyList
-              )
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          for (
+          let i = 0;
+          i < this.dataSourcePrimaryClassifyList.length;
+          i++)
+          {
+            this.getSecondaryList(
+              'dataSourceClassify',
+              this.dataSourcePrimaryClassifyList[i].value,
+              i,
+              this.dataSourceSecondaryClassifyList,
+              this.allSourceClassify,
+              this.dataAllSourceSecondaryClassifyList
+            );
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
+        type: type
+      });
     },
 
     // 标准数据导出
     handelExport() {
       if (this.disabledQuery) {
-        return
+        return;
       }
       if (this.multipleSelection.length == 0) {
-        this.$message.warning('请选择要导出的数据!')
-        return
+        this.$message.warning('请选择要导出的数据!');
+        return;
       }
-      this.exportVisible = true
+      this.exportVisible = true;
     },
     exportConfirm() {
-      let tableIdList = this.multipleSelection.map((item) => item.tableId)
+      let tableIdList = this.multipleSelection.map((item) => item.tableId);
       let APIUrl = downloadObjectInfo,
-        fileName = '数据标准导出.xls'
+        fileName = '数据标准导出.xls';
       if (this.exportRadio == 'SQL') {
-        APIUrl = downloadObjectInfoSql
-        fileName = '数据标准导出.sql'
+        APIUrl = downloadObjectInfoSql;
+        fileName = '数据标准导出.sql';
       }
       // 批量导出时zip格式
       if (tableIdList.length > 1) {
-        fileName = `数据标准导出${formatDate(new Date(), 'yyyyMMdd')}.zip`
+        fileName = `数据标准导出${formatDate(new Date(), 'yyyyMMdd')}.zip`;
       }
       return new Promise((resolve, reject) => {
-        APIUrl(tableIdList)
-          .then((response) => {
-            resolve(response)
-            this.cancelExportDialog()
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        APIUrl(tableIdList).
+        then((response) => {
+          resolve(response);
+          this.cancelExportDialog();
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     cancelExportDialog() {
-      this.exportVisible = false
-      this.exportRadio = 'Excel'
+      this.exportVisible = false;
+      this.exportRadio = 'Excel';
     },
 
     // 导入
     handleImport() {
       this.$refs.importForm.validate((valid) => {
         if (valid) {
-          let formData = new FormData()
+          let formData = new FormData();
           this.importForm.formDataFile.forEach((item) => {
-            formData.append('file', item.raw)
-          })
-          formData.append('objectSheetPage', this.importForm.dataSet)
-          formData.append('objectFieldSheetPage', this.importForm.dataItem)
+            formData.append('file', item.raw);
+          });
+          formData.append('objectSheetPage', this.importForm.dataSet);
+          formData.append('objectFieldSheetPage', this.importForm.dataItem);
           importStandardExcel(formData).then((response) => {
-            this.$message.success(response.message)
-            this.cancelImportDialog()
+            this.$message.success(response.message);
+            this.cancelImportDialog();
             // 重新获取列表
-            this.queryDataContent()
-          })
+            this.queryDataContent();
+          });
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     // 导入模式change (文件、文件夹)
     radioChange(val) {
-      this.importForm.fileName = ''
-      this.importForm.formDataFile = null
-      this.sheetOptions = []
-      this.importForm.dataSet = ''
-      this.importForm.dataItem = ''
+      this.importForm.fileName = '';
+      this.importForm.formDataFile = null;
+      this.sheetOptions = [];
+      this.importForm.dataSet = '';
+      this.importForm.dataItem = '';
       this.$nextTick(() => {
-        this.$refs.upload.clearFiles()
-        this.$refs.importForm.clearValidate()
-      })
+        this.$refs.upload.clearFiles();
+        this.$refs.importForm.clearValidate();
+      });
       if (val == 1) {
         document.getElementsByClassName(
           'el-upload__input'
-        )[0].webkitdirectory = true
+        )[0].webkitdirectory = true;
       } else {
         document.getElementsByClassName(
           'el-upload__input'
-        )[0].webkitdirectory = false
+        )[0].webkitdirectory = false;
       }
     },
     // 上传文件类型限制
     beforeUpload(file) {
       let isExcel =
-        file.name.toLocaleLowerCase().endsWith('.xlsx') ||
-        file.name.toLocaleLowerCase().endsWith('.xls')
+      file.name.toLocaleLowerCase().endsWith('.xlsx') ||
+      file.name.toLocaleLowerCase().endsWith('.xls');
       if (!isExcel) {
-        return false
+        return false;
       }
-      return true
+      return true;
     },
     httpUpload(file) {
       // console.log('httpUpload====',file)
       if (this.importForm.importRadio == 0) {
-        this.importForm.fileName = file.file.name
+        this.importForm.fileName = file.file.name;
       } else {
         this.importForm.fileName = file.file.webkitRelativePath.substring(
           0,
           file.file.webkitRelativePath.indexOf('/')
-        )
+        );
       }
     },
     // 上传文件change
@@ -2857,62 +2857,62 @@ export default {
       // console.log('filesChange==file', file)
       // console.log('filesChange==fileList', fileList)
       if (fileList.length == 0) {
-        this.importForm.fileName = ''
-        this.sheetOptions = []
-        this.importForm.dataSet = ''
-        this.importForm.dataItem = ''
+        this.importForm.fileName = '';
+        this.sheetOptions = [];
+        this.importForm.dataSet = '';
+        this.importForm.dataItem = '';
       }
-      let length = fileList.length
-      this.maxFileLength = Math.max(length, this.maxFileLength)
+      let length = fileList.length;
+      this.maxFileLength = Math.max(length, this.maxFileLength);
       setTimeout(() => {
         // 单文件上传方法：当上传到当前文件夹里的最后一个文件时，清空已上传的文件列表
         if (this.maxFileLength === length) {
-          this.importForm.formDataFile = fileList
-          this.maxFileLength = 0
+          this.importForm.formDataFile = fileList;
+          this.maxFileLength = 0;
           this.$nextTick(() => {
-            this.$refs.upload.clearFiles()
-          })
+            this.$refs.upload.clearFiles();
+          });
         }
         // console.log('this.importForm.formDataFile', this.importForm.formDataFile)
-      }, 0)
+      }, 0);
 
-      this.importForm.formDataFile = fileList
+      this.importForm.formDataFile = fileList;
       // 获取sheet列表名称
-      this.readSheet(file)
+      this.readSheet(file);
     },
     readSheet(file) {
       this.myReadFile(file.raw).then((res) => {
-        console.log(this.sheetOptions)
-      })
+        console.log(this.sheetOptions);
+      });
     },
     myReadFile(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader()
+        const reader = new FileReader();
         reader.onload = (ev) => {
-          let data = new Uint8Array(ev.target.result)
+          let data = new Uint8Array(ev.target.result);
           let workbook = XLSX.read(data, {
-            type: 'array',
-          })
-          let worksheet = workbook.SheetNames[workbook.SheetNames[0]]
-          let json = XLSX.utils.sheet_to_json(worksheet)
-          resolve(json)
-          let sheetLength = workbook.SheetNames.length
-          this.sheetOptions = []
+            type: 'array'
+          });
+          let worksheet = workbook.SheetNames[workbook.SheetNames[0]];
+          let json = XLSX.utils.sheet_to_json(worksheet);
+          resolve(json);
+          let sheetLength = workbook.SheetNames.length;
+          this.sheetOptions = [];
           if (sheetLength > 0) {
             for (let i = 0; i < sheetLength; i++) {
-              let opt = {}
-              opt.label = workbook.SheetNames[i]
-              opt.value = i.toString()
-              this.sheetOptions.push(opt)
+              let opt = {};
+              opt.label = workbook.SheetNames[i];
+              opt.value = i.toString();
+              this.sheetOptions.push(opt);
             }
           }
-        }
-        reader.readAsArrayBuffer(file)
-      })
+        };
+        reader.readAsArrayBuffer(file);
+      });
     },
     fileRemove(file, fileList) {
-      console.log('删除的--file', file)
-      console.log('删除后剩下的--fileList', fileList)
+      console.log('删除的--file', file);
+      console.log('删除后剩下的--fileList', fileList);
       // if (fileList.length == 0) {
       //   this.importForm.fileName = "";
       // }
@@ -2920,103 +2920,102 @@ export default {
 
       this.importForm.formDataFile = this.importForm.formDataFile.filter(
         (item) => item.uid != file.uid
-      )
+      );
       if (
-        this.importForm.formDataFile == null ||
-        this.importForm.formDataFile.length == 0
-      ) {
-        this.importForm.fileName = ''
+      this.importForm.formDataFile == null ||
+      this.importForm.formDataFile.length == 0)
+      {
+        this.importForm.fileName = '';
       }
     },
     handleClearFiles() {
-      this.$refs.upload.clearFiles()
+      this.$refs.upload.clearFiles();
     },
     showImportVisible() {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.importDialogVisible = true
+      this.importDialogVisible = true;
     },
     cancelImportDialog() {
-      this.importForm.importRadio = 0
-      this.importForm.fileName = ''
-      this.importForm.dataSet = ''
-      this.importForm.dataItem = ''
-      this.importForm.formDataFile = null
-      this.$refs.importForm && this.$refs.importForm.resetFields()
-      this.handleClearFiles()
-      this.sheetOptions = []
-      this.importForm.dataSet = ''
-      this.importForm.dataItem = ''
-      this.importDialogVisible = false
+      this.importForm.importRadio = 0;
+      this.importForm.fileName = '';
+      this.importForm.dataSet = '';
+      this.importForm.dataItem = '';
+      this.importForm.formDataFile = null;
+      this.$refs.importForm && this.$refs.importForm.resetFields();
+      this.handleClearFiles();
+      this.sheetOptions = [];
+      this.importForm.dataSet = '';
+      this.importForm.dataItem = '';
+      this.importDialogVisible = false;
     },
 
     //递归调用比较对象每个字段
     recursiveFunc(arr, o) {
-      var result = false
+      var result = false;
       if (o instanceof Object) {
         if (!(arr instanceof Object)) {
-          return false
+          return false;
         }
         for (var p in arr) {
           if (this.checkLen(arr[p], o[p])) {
-            result = this.recursiveFunc(arr[p], o[p])
+            result = this.recursiveFunc(arr[p], o[p]);
             if (!result) {
-              return false
+              return false;
             }
           }
         }
-        return true
+        return true;
       } else {
         if (arr == o) {
-          return true
+          return true;
         }
-        return false
+        return false;
       }
     },
     //判断两个对象长度是否相同。
     checkLen(o1, o2) {
       var count1 = 0,
-        count2 = 0
+        count2 = 0;
       if (o1 instanceof Object && o2 instanceof Object) {
         for (var i in o1) {
-          count1++
+          count1++;
         }
         for (var p in o2) {
-          count2++
+          count2++;
         }
       }
-      return count1 == count2
-    },
+      return count1 == count2;
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight
+      return window.innerHeight;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据定义'] || []
+      return this.$store.state.permission.operateAuth['数据定义'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   watch: {
     definitionListData(newVal, oldVal) {
-      this.pager.pageNo = 1
-      this.pager.limit = 15
-    },
-  },
-}
-</script>
+      this.pager.pageNo = 1;
+      this.pager.limit = 15;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

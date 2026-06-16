@@ -12,45 +12,45 @@
 </template>
 
 <script>
-import SubTitle from './SubTitle'
-import CommonChart from '@/components/df-common-chart/index.vue'
+import SubTitle from './SubTitle';
+
 export default {
   name: 'DataAccessVolume',
   components: {
-    SubTitle,
-    CommonChart,
+    SubTitle
+
   },
   props: {
     data: {
       type: Array,
       default: () => {
-        return []
-      },
-    },
+        return [];
+      }
+    }
   },
   watch: {
     data: {
       handler(newValue) {
-        this.option = this.getOption(newValue)
+        this.option = this.getOption(newValue);
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   mounted() {
-    this._resizeHandler()
-    window.addEventListener('resize', this._resizeHandler)
+    this._resizeHandler();
+    window.addEventListener('resize', this._resizeHandler);
   },
   beforeDestroy() {
-    window.removeEventListener('resize', this._resizeHandler)
-    clearTimeout(this.timer)
+    window.removeEventListener('resize', this._resizeHandler);
+    clearTimeout(this.timer);
   },
   data() {
     return {
       option: {},
       height: '220',
       rendering: true,
-      timer: null,
-    }
+      timer: null
+    };
   },
   created() {},
   methods: {
@@ -58,22 +58,22 @@ export default {
      * @description: 设置高度
      */
     _resizeHandler() {
-      this.height = document.documentElement.clientHeight > 980 ? '310' : '210'
-      this.rendering = false
-      clearTimeout(this.timer)
+      this.height = document.documentElement.clientHeight > 980 ? '310' : '210';
+      this.rendering = false;
+      clearTimeout(this.timer);
       this.timer = setTimeout(() => {
-        this.rendering = true
-      }, 200)
+        this.rendering = true;
+      }, 200);
     },
     /**
      * @description: 设置图表的option
      * @param {Object} data 接口返回的数据
      */
     getOption(data) {
-      if (!data || !data.length) data = []
-      const xAxisData = data[0].pushDates
-      const seriesData = []
-      const legendData = []
+      if (!data || !data.length) data = [];
+      const xAxisData = data[0].pushDates;
+      const seriesData = [];
+      const legendData = [];
       data.forEach((item) => {
         const seriesItem = {
           name: item.dataType,
@@ -81,22 +81,22 @@ export default {
           smooth: true,
           data: item.dataSums,
           symbol: 'circle',
-          symbolSize: 5,
+          symbolSize: 5
           //itemStyle: { color: "#00f2fe" },
-        }
-        seriesData.push(seriesItem)
-        legendData.push(item.dataType)
-      })
+        };
+        seriesData.push(seriesItem);
+        legendData.push(item.dataType);
+      });
       return {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           //位置
           x: '7%',
           y: '13%',
           x2: '1%',
-          y2: '10%',
+          y2: '10%'
         },
         legend: {
           //图例
@@ -110,8 +110,8 @@ export default {
           data: legendData,
           textStyle: {
             color: '#fff',
-            fontSize: 10,
-          },
+            fontSize: 10
+          }
         },
         calculable: true,
         xAxis: {
@@ -121,39 +121,39 @@ export default {
             show: true,
             lineStyle: {
               color: 'rgba(255, 255, 255, 0.1)',
-              width: 1,
-            },
+              width: 1
+            }
           },
           axisLabel: {
             formatter: '{value}',
             textStyle: {
-              color: '#fff',
+              color: '#fff'
             },
-            interval: 0,
+            interval: 0
           },
           splitLine: {
-            show: false,
-          },
+            show: false
+          }
         },
         yAxis: {
           type: 'value',
           axisLine: {
-            show: false,
+            show: false
           },
           axisLabel: {
             formatter: '{value}',
-            color: '#fff',
+            color: '#fff'
           },
           splitLine: {
             show: true,
             lineStyle: {
               color: 'rgba(255, 255, 255, 0.1)',
               width: 1,
-              type: 'dashed',
-            },
-          },
+              type: 'dashed'
+            }
+          }
         },
-        series: seriesData,
+        series: seriesData
         // series: [
         //   {
         //     name: "数据下发",
@@ -183,11 +183,10 @@ export default {
         //     itemStyle: { color: "#00e285" },
         //   }
         // ]
-      }
-    },
-  },
-}
-</script>
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .data-access-volume {

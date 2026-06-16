@@ -60,31 +60,31 @@
 </template>
 
 <script>
-import echarts from '@/plugins/echarts'
-import { DfTableMain } from '@/components/df-table-main'
-import { MultipleSelect } from './components'
-import { getIssueHistoryBill } from '@/api/distributeAccount'
-import { formatDateDayjs } from '@/utils/dayjs'
+import echarts from '@/plugins/echarts';
+
+import { MultipleSelect } from './components';
+import { getIssueHistoryBill } from '@/api/distributeAccount';
+import { formatDateDayjs } from '@/utils/dayjs';
 import {
   TableColumns,
   TimeTypeOptions,
   DataTypeOptions,
   ChartSeriesData,
   ChartOptions,
-  DayOptions,
-} from './config/historical-config'
-import errorMessage from './mxins/error-message'
-import { objectFreeze } from '@/utils'
-import isEqual from 'lodash/isEqual'
+  DayOptions } from
+'./config/historical-config';
+import errorMessage from './mxins/error-message';
+import { objectFreeze } from '@/utils';
+import isEqual from 'lodash/isEqual';
 
 export default {
   name: 'historicalComparisonAnalysis',
-  components: { DfTableMain, MultipleSelect },
+  components: { MultipleSelect },
   mixins: [errorMessage],
   computed: {
     title() {
-      return this.query.dataNameZh || this.query.dataNameEn
-    },
+      return this.query.dataNameZh || this.query.dataNameEn;
+    }
   },
   data() {
     return {
@@ -93,7 +93,7 @@ export default {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 40],
-        total: 0,
+        total: 0
       }, // 页脚数据
       tableData: [], // 表格数据
       tableColumns: objectFreeze(TableColumns), // 表格配置数据
@@ -107,197 +107,196 @@ export default {
       tableRendering: true, // 重新刷新表格
       tableTimer: null, // 时间
       query: {}, // 数据
-      chartAllData: {}, // 存储数据
-    }
+      chartAllData: {} // 存储数据
+    };
   },
   created() {
-    this.initChartData()
-    this.query = this.$route.query
+    this.initChartData();
+    this.query = this.$route.query;
   },
 
   activated() {
     if (!isEqual(this.queryValue, this.$route.query)) {
-      this.query = this.$route.query
-      this._getIssueHistoryBill(true)
+      this.query = this.$route.query;
+      this._getIssueHistoryBill(true);
     }
   },
 
   mounted() {
-    this._getIssueHistoryBill(true)
+    this._getIssueHistoryBill(true);
   },
   methods: {
     /**
      * @description 设置echarts一些数据
      */
     initChartData() {
-      ChartOptions.xAxis[0].data = []
+      ChartOptions.xAxis[0].data = [];
       this.dataTypeOptions.forEach((item) => {
-        this.dataTypes.push(item.value)
-        this.chartAllData[item.value] = []
-      })
+        this.dataTypes.push(item.value);
+        this.chartAllData[item.value] = [];
+      });
       this.timeTypeOptions.forEach((item) => {
-        this.timeTypes.push(item.value)
-        this.chartAllData[item.value] = []
-      })
-      this.chartAllData.baseTime = []
-      this.setSeriesData()
+        this.timeTypes.push(item.value);
+        this.chartAllData[item.value] = [];
+      });
+      this.chartAllData.baseTime = [];
+      this.setSeriesData();
     },
     /**
      * @description echarts 初始化
      */
     initChart() {
-      this.chart = echarts.init(document.getElementById('historicalEcharts'))
-      this.chart.setOption(ChartOptions)
+      this.chart = echarts.init(document.getElementById('historicalEcharts'));
+      this.chart.setOption(ChartOptions);
 
       window.addEventListener('resize', () => {
-        this.chart.resize()
-      })
-      this.rendering = true
+        this.chart.resize();
+      });
+      this.rendering = true;
     },
     /**
      * @description 设置SeriesData
      */
     setSeriesData() {
-      const currentKeys = [...this.dataTypes, ...this.timeTypes, 'baseTime']
-      const delSeries = []
+      const currentKeys = [...this.dataTypes, ...this.timeTypes, 'baseTime'];
+      const delSeries = [];
       ChartOptions.series = ChartSeriesData.filter((item) => {
-        const flag = currentKeys.includes(item.tagSelected)
-        if (!flag) delSeries.push(item.tagSelected)
-        return flag
-      })
-      this.chart && this.chart.setOption(ChartOptions, true)
+        const flag = currentKeys.includes(item.tagSelected);
+        if (!flag) delSeries.push(item.tagSelected);
+        return flag;
+      });
+      this.chart && this.chart.setOption(ChartOptions, true);
       this.chart.setOption({
         dataZoom: [
-          {
-            type: 'inside',
-            start: 0,
-            end: this.days === 7 ? 100 : 30,
-          },
-        ],
-      })
-      this.setTableColumns(delSeries)
+        {
+          type: 'inside',
+          start: 0,
+          end: this.days === 7 ? 100 : 30
+        }]
+
+      });
+      this.setTableColumns(delSeries);
     },
     /**
      * @description 设置tableColumns
      */
     setTableColumns(delSeries) {
-      this.tableRendering = false
+      this.tableRendering = false;
       this.tableColumns = TableColumns.filter((item) => {
-        return !delSeries.includes(item.prop)
-      })
-      if (this.tableTimer) clearTimeout(this.tableTimer)
+        return !delSeries.includes(item.prop);
+      });
+      if (this.tableTimer) clearTimeout(this.tableTimer);
       this.tableTimer = setTimeout(() => {
-        this.tableRendering = true
-      }, 200)
+        this.tableRendering = true;
+      }, 200);
     },
     /**
      * @description echarts options
      */
     getDataType(val) {
-      this.dataTypes = val
-      this.setSeriesData()
+      this.dataTypes = val;
+      this.setSeriesData();
     },
     /**
      * @description echarts options
      */
     getTimeType(val) {
-      this.timeTypes = val
-      this.setSeriesData()
+      this.timeTypes = val;
+      this.setSeriesData();
     },
 
     /**
      * @description echarts options
      */
     getDaysType(val) {
-      this.days = val
-      this._getIssueHistoryBill()
+      this.days = val;
+      this._getIssueHistoryBill();
     },
     /**
      * @description 获取接口入参
      */
     getParam(data) {
-      const { checkTime, relatedId } = this.$route.query
+      const { checkTime, relatedId } = this.$route.query;
 
       return {
         checkTime: formatDateDayjs(checkTime),
         relatedId,
         days: this.days,
-        ...data,
-      }
+        ...data
+      };
     },
     /**
      * @description 获取接口入参
      */
     setChartData(list) {
-      ChartOptions.xAxis[0].data = []
+      ChartOptions.xAxis[0].data = [];
       this.dataTypes.forEach((key) => {
-        this.chartAllData[key] = []
-      })
+        this.chartAllData[key] = [];
+      });
       this.timeTypes.forEach((key) => {
-        this.chartAllData[key] = []
-      })
-      this.chartAllData.baseTime = []
+        this.chartAllData[key] = [];
+      });
+      this.chartAllData.baseTime = [];
 
       list.forEach((item) => {
         item.checkTime &&
-          ChartOptions.xAxis[0].data.push(
-            formatDateDayjs(item.checkTime, 'MM-DD') //YYYY-MM-DD
-          )
+        ChartOptions.xAxis[0].data.push(
+          formatDateDayjs(item.checkTime, 'MM-DD') //YYYY-MM-DD
+        );
         this.dataTypes.forEach((key) => {
-          this.chartAllData[key].push(item[key])
-        })
+          this.chartAllData[key].push(item[key]);
+        });
         this.timeTypes.forEach((key) => {
-          this.chartAllData[key].push(formatDateDayjs(item[key], 'HH') || 0)
-        })
+          this.chartAllData[key].push(formatDateDayjs(item[key], 'HH') || 0);
+        });
         // 2023-09-13为前缀，方便转小时，页面中不展示
-        const baseTime = item.baseTime
-          ? formatDateDayjs('2023-09-13 ' + item.baseTime, 'HH')
-          : 0
-        this.chartAllData.baseTime.push(baseTime)
-      })
+        const baseTime = item.baseTime ?
+        formatDateDayjs('2023-09-13 ' + item.baseTime, 'HH') :
+        0;
+        this.chartAllData.baseTime.push(baseTime);
+      });
       ChartOptions.series.forEach((item) => {
-        item.data = this.chartAllData[item.tagSelected]
-      })
-      ChartOptions.__result = list
+        item.data = this.chartAllData[item.tagSelected];
+      });
+      ChartOptions.__result = list;
     },
 
     /**
      * @description 获取接口数据
      */
     _getIssueHistoryBill(init) {
-      const params = this.getParam()
+      const params = this.getParam();
 
-      getIssueHistoryBill(params)
-        .then((res) => {
-          if (res.status === 0) return this._showEorrMessage(res.message)
-          if (res && res.data) {
-            this.tableData = res.data
-            this.setChartData(res.data)
-            init && this.initChart()
-            if (!init) {
-              this.chart.setOption(ChartOptions)
-              this.chart.setOption({
-                dataZoom: [
-                  {
-                    type: 'inside',
-                    start: 0,
-                    end: this.days === 7 ? 100 : 30,
-                  },
-                ],
-              })
-            }
+      getIssueHistoryBill(params).
+      then((res) => {
+        if (res.status === 0) return this._showEorrMessage(res.message);
+        if (res && res.data) {
+          this.tableData = res.data;
+          this.setChartData(res.data);
+          init && this.initChart();
+          if (!init) {
+            this.chart.setOption(ChartOptions);
+            this.chart.setOption({
+              dataZoom: [
+              {
+                type: 'inside',
+                start: 0,
+                end: this.days === 7 ? 100 : 30
+              }]
+
+            });
           }
-        })
-        .catch((err) => {
-          this._showEorrMessage(err.message)
-        })
-        .finally(() => {
-          this.loading = false
-        })
-    },
-  },
-}
-</script>
+        }
+      }).
+      catch((err) => {
+        this._showEorrMessage(err.message);
+      }).
+      finally(() => {
+        this.loading = false;
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/main-content';

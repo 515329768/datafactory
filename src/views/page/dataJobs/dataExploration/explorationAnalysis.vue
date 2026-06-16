@@ -1995,19 +1995,19 @@ import {
   Download as ElIconDownload,
   Document as ElIconDocument,
   Upload as ElIconUpload,
-  Refresh as ElIconRefresh,
-} from '@element-plus/icons'
-import { _debounce } from '@/utils/index'
-import PinyinMatch from 'pinyin-match'
-import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
-import fieldBenchmarking from './fieldBenchmarking'
+  Refresh as ElIconRefresh } from
+'@element-plus/icons';
+import { _debounce } from '@/utils/index';
+import PinyinMatch from 'pinyin-match';
+import BaseUrl from '@/utils/baseUrl';
+import SimpleButton from '@/components/df-commons/df-button';
+
+import fieldBenchmarking from './fieldBenchmarking';
 import {
   getResourceById,
-  getConnectInfoByResId,
-} from '@/api/dataWarehouse/dataWarehouse'
-import { getOriginalDictionaryNameList } from '@/api/dataStandardManager/elementCodeSetManage'
+  getConnectInfoByResId } from
+'@/api/dataWarehouse/dataWarehouse';
+import { getOriginalDictionaryNameList } from '@/api/dataStandardManager/elementCodeSetManage';
 import {
   getTableDetectInfo,
   saveOrUpdateTableDetectInfo,
@@ -2035,24 +2035,24 @@ import {
   handleDatasetDetect,
   getDatasetDetectMapping,
   saveDatasetDetectMapping,
-  exportDatasetDetectMapping,
-} from '@/api/dataWarehouse/dataExploration'
-import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import 'swiper/css'
+  exportDatasetDetectMapping } from
+'@/api/dataWarehouse/dataExploration';
+
+import { Swiper, SwiperSlide } from 'swiper/vue';
+import 'swiper/css';
 
 export default {
   data() {
     let validateUnit = (rule, value, callback) => {
       if (value === '' || value === undefined || value === null) {
-        callback()
+        callback();
       }
       if (!this.validateUnitOne(value)) {
-        callback(new Error('不能选择第一级'))
+        callback(new Error('不能选择第一级'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     return {
       centerId: '',
       resourceId: '',
@@ -2129,140 +2129,140 @@ export default {
         isRecursion: 1,
         separator: '',
         detectQuestion: '',
-        detectedType: '',
+        detectedType: ''
       },
       connectInfo: {},
       formRules: {
         tableNameCN: [
-          { required: true, message: '请输入中文表名', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入中文表名', trigger: 'blur' }],
+
         dataFormat: [
-          { required: true, message: '请选择数据格式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据格式', trigger: 'change' }],
+
         provideType: [
-          { required: true, message: '请选择提供方式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择提供方式', trigger: 'change' }],
+
         centerName: [
-          { required: true, message: '请输入数据中心', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入数据中心', trigger: 'blur' }],
+
         resName: [
-          { required: true, message: '请输入数据仓库', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入数据仓库', trigger: 'blur' }],
+
         resType: [
-          { required: true, message: '请输入仓库类型', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入仓库类型', trigger: 'blur' }],
+
         projectName: [
-          {
-            required: true,
-            message:
-              this.resourceType == 'ftp' ? '请输入项目空间' : '请输入父目录',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message:
+          this.resourceType == 'ftp' ? '请输入项目空间' : '请输入父目录',
+          trigger: 'blur'
+        }],
+
         inceptType: [
-          { required: true, message: '请选择获取方式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择获取方式', trigger: 'change' }],
+
         dataLevel: [
-          { required: true, message: '请选择数据分级', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据分级', trigger: 'change' }],
+
         tradeClassify: [
-          { required: true, message: '请选择行业类别', trigger: 'change' },
-        ],
+        { required: true, message: '请选择行业类别', trigger: 'change' }],
+
         businessMark: [
-          { required: true, message: '请选择业务号段', trigger: 'change' },
-        ],
+        { required: true, message: '请选择业务号段', trigger: 'change' }],
+
         routineUnit: [
-          { required: true, message: '请选择事权单位名称', trigger: 'change' },
-          { required: true, validator: validateUnit, trigger: 'change' },
-        ],
+        { required: true, message: '请选择事权单位名称', trigger: 'change' },
+        { required: true, validator: validateUnit, trigger: 'change' }],
+
         routineCode: [
-          { required: true, message: '请输入事权单位代码', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入事权单位代码', trigger: 'blur' }],
+
         manageUnit: [
-          { required: true, message: '请选择管理单位名称', trigger: 'change' },
-          { required: true, validator: validateUnit, trigger: 'change' },
-        ],
+        { required: true, message: '请选择管理单位名称', trigger: 'change' },
+        { required: true, validator: validateUnit, trigger: 'change' }],
+
         appManageUnitName: [
-          {
-            required: false,
-            message: '请选择应用系统管理单位',
-            trigger: 'change',
-          },
-          { required: false, validator: validateUnit, trigger: 'change' },
-        ],
+        {
+          required: false,
+          message: '请选择应用系统管理单位',
+          trigger: 'change'
+        },
+        { required: false, validator: validateUnit, trigger: 'change' }],
+
         manageUnitCode: [
-          { required: true, message: '请输入管理单位代码', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入管理单位代码', trigger: 'blur' }],
+
         resPostion: [
-          { required: true, message: '请选择数据资源位置', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据资源位置', trigger: 'change' }],
+
         appName: [
-          { required: true, message: '请选择系统名称', trigger: 'change' },
-        ],
+        { required: true, message: '请选择系统名称', trigger: 'change' }],
+
         // appCode: [{required: true, message: '请输入应用系统编号', trigger: 'blur'}],
         appBuildUnit: [
-          {
-            required: true,
-            message: '请选择应用系统建设厂商',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择应用系统建设厂商',
+          trigger: 'change'
+        }],
+
         sourceClassify: [
-          { required: true, message: '请选择数据来源分类', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据来源分类', trigger: 'change' }],
+
         // sourceCode: [{required: true, message: '请输入来源数据协议', trigger: 'blur'}],
         wildcard: [
-          { required: true, message: '请输入文件名通配符', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入文件名通配符', trigger: 'blur' }],
+
         isRecursion: [
-          {
-            required: true,
-            message: '请选择是否递归子目录',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择是否递归子目录',
+          trigger: 'change'
+        }]
+
       },
       formCreate: {},
       options: {
         form: {
-          size: 'small',
+          size: 'small'
         },
         submitBtn: false,
-        resetBtn: false,
+        resetBtn: false
       },
       formCreateRule: [
-        {
-          type: 'input',
-          field: 'jdbcUrl',
-          title: 'url：',
-          value: '',
-          validate: { required: true, message: '请输入url' },
-          col: { md: { span: 6 } },
-        },
-        {
-          type: 'input',
-          field: 'username',
-          title: '用户名：',
-          value: '',
-          validate: { required: true, message: '请输入用户名' },
-          col: { md: { span: 6 } },
-        },
-        {
-          type: 'input',
-          field: 'password',
-          title: '密码：',
-          value: '',
-          validate: { required: true, message: '请输入密码' },
-          col: { md: { span: 6 } },
-        },
-        {
-          type: 'input',
-          field: 'connectStatus',
-          title: '连接状态：',
-          value: '',
-          col: { md: { span: 6 } },
-        },
-      ],
+      {
+        type: 'input',
+        field: 'jdbcUrl',
+        title: 'url：',
+        value: '',
+        validate: { required: true, message: '请输入url' },
+        col: { md: { span: 6 } }
+      },
+      {
+        type: 'input',
+        field: 'username',
+        title: '用户名：',
+        value: '',
+        validate: { required: true, message: '请输入用户名' },
+        col: { md: { span: 6 } }
+      },
+      {
+        type: 'input',
+        field: 'password',
+        title: '密码：',
+        value: '',
+        validate: { required: true, message: '请输入密码' },
+        col: { md: { span: 6 } }
+      },
+      {
+        type: 'input',
+        field: 'connectStatus',
+        title: '连接状态：',
+        value: '',
+        col: { md: { span: 6 } }
+      }],
+
       formLabelWidth: '130px',
       formLabelWidth140: '140px',
       formLabelWidth145: '145px',
@@ -2287,7 +2287,7 @@ export default {
         pageNo: 1,
         limit: 10,
         total: 0,
-        sizes: [10, 20, 30, 50, 100],
+        sizes: [10, 20, 30, 50, 100]
       },
       detailReadonly: true,
       fieldDeterminerDetail: {},
@@ -2318,7 +2318,7 @@ export default {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       importTitle: '提示',
       importDialogVisible: false,
@@ -2336,8 +2336,8 @@ export default {
         loopFillGroupWithBlank: true,
         navigation: {
           nextEl: '.swiper-button-next',
-          prevEl: '.swiper-button-prev',
-        },
+          prevEl: '.swiper-button-prev'
+        }
       },
       swiperFlag: 0,
       datasetFlag1: 'el-icon-edit-outline',
@@ -2360,53 +2360,53 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       datasetTable: [],
       datasetColumns: [
-        {
-          show: true,
-          prop: 'objectName',
-          label: '数据项集名称',
-          minWidth: '160',
-        },
-        {
-          show: true,
-          prop: 'protocolCode',
-          label: '数据项集编码',
-          minWidth: '160',
-        },
-        {
-          show: true,
-          prop: 'score',
-          label: '契合度',
-          minWidth: '160',
-        },
-        {
-          show: true,
-          prop: 'sourceMatchRate',
-          label: '原始数据项覆盖情况',
-          minWidth: '160',
-        },
-        {
-          show: true,
-          prop: 'standardMatchRate',
-          label: '标准数据元覆盖情况',
-          minWidth: '160',
-        },
-      ],
+      {
+        show: true,
+        prop: 'objectName',
+        label: '数据项集名称',
+        minWidth: '160'
+      },
+      {
+        show: true,
+        prop: 'protocolCode',
+        label: '数据项集编码',
+        minWidth: '160'
+      },
+      {
+        show: true,
+        prop: 'score',
+        label: '契合度',
+        minWidth: '160'
+      },
+      {
+        show: true,
+        prop: 'sourceMatchRate',
+        label: '原始数据项覆盖情况',
+        minWidth: '160'
+      },
+      {
+        show: true,
+        prop: 'standardMatchRate',
+        label: '标准数据元覆盖情况',
+        minWidth: '160'
+      }],
+
       benchmarkingDetail: false,
       datasetDetectInfo: {},
       explorationLoading: false,
       ElIconUpload,
-      ElIconRefresh,
-    }
+      ElIconRefresh
+    };
   },
   components: {
     'simple-button': SimpleButton,
-    baseTable: baseTable,
+
     fieldBenchmarking,
-    CasderTreeSelect,
+
     Swiper,
     SwiperSlide,
     ElIconStatusNormal,
@@ -2415,57 +2415,57 @@ export default {
     ElIconArrowDown,
     ElIconView,
     ElIconDownload,
-    ElIconDocument,
+    ElIconDocument
   },
   name: 'dataExploration',
   mounted() {
     // 路由传递参数
-    this.resourceId = this.$route.query.resourceId
-    this.resourceType = this.$route.query.resourceType
-    this.detectId = this.$route.query.detectId
-    this.project = this.$route.query.project
-    this.tableNameEN = this.$route.query.tableNameEN
-    this.tableNameCN = this.$route.query.tableNameCN
-    this.tableType = this.$route.query.tableType
+    this.resourceId = this.$route.query.resourceId;
+    this.resourceType = this.$route.query.resourceType;
+    this.detectId = this.$route.query.detectId;
+    this.project = this.$route.query.project;
+    this.tableNameEN = this.$route.query.tableNameEN;
+    this.tableNameCN = this.$route.query.tableNameCN;
+    this.tableType = this.$route.query.tableType;
     // 获取探查信息
-    this.getTableDetectInfo()
+    this.getTableDetectInfo();
     // 下拉项
-    this.getDetectCodeTable('provideType')
-    this.getDetectCodeTable('dataFormat')
-    this.getDetectCodeTable('inceptType')
-    this.getDetectCodeTable('resPostion')
+    this.getDetectCodeTable('provideType');
+    this.getDetectCodeTable('dataFormat');
+    this.getDetectCodeTable('inceptType');
+    this.getDetectCodeTable('resPostion');
     // 标准下拉项
-    this.getFieldCodeVal('appBuildUnit')
-    this.getFieldCodeVal('businessMark')
-    this.getFieldCodeVal('tradeClassify')
-    this.getFieldCodeVal('dataLevel')
-    this.getFieldCodeVal('appName')
+    this.getFieldCodeVal('appBuildUnit');
+    this.getFieldCodeVal('businessMark');
+    this.getFieldCodeVal('tradeClassify');
+    this.getFieldCodeVal('dataLevel');
+    this.getFieldCodeVal('appName');
     // 获取数据结构
-    this.getTableStructure()
+    this.getTableStructure();
     // 获取限定词
-    this.getFieldDeterminers()
+    this.getFieldDeterminers();
     // 获取数据要素
-    this.getElementList()
+    this.getElementList();
     // 获取数据集标准探查列表
-    this.getDatasetDetectList()
+    this.getDatasetDetectList();
     //获取原始字典
-    this.getOriginalDictionaryNameList()
+    this.getOriginalDictionaryNameList();
   },
   methods: {
     // 校验管理单位、事权单位、应用系统管理单位不能只选一级
     validateUnitOne(value) {
       if (value && value.length == 1) {
-        return false
+        return false;
       } else {
-        return true
+        return true;
       }
     },
     // 映射查看
     benchmarkingDetailShow(row) {
-      this.benchmarkingDetail = true
-      this.datasetDetectInfo = row
-      this.datasetDetectInfo.sourceName = this.tableNameCN
-      this.datasetDetectInfo.fieldInfoList = this.fieldTableDataAll
+      this.benchmarkingDetail = true;
+      this.datasetDetectInfo = row;
+      this.datasetDetectInfo.sourceName = this.tableNameCN;
+      this.datasetDetectInfo.fieldInfoList = this.fieldTableDataAll;
     },
     // 数据集标准探查获取
     getDatasetDetectList() {
@@ -2474,31 +2474,31 @@ export default {
           resId: _this.resourceId,
           projectName: _this.project,
           tableNameEn: _this.tableNameEN,
-          fieldInfoList: _this.fieldTableDataAll,
-        }
-      _this.datasetTableLoading = true
+          fieldInfoList: _this.fieldTableDataAll
+        };
+      _this.datasetTableLoading = true;
       return new Promise((resolve, reject) => {
-        getDatasetDetectList(params)
-          .then((response) => {
-            resolve(response)
-            let data = response.data
-            if (null == data && response.message == 'DETECT_ING') {
-              _this.getDatasetDetectList()
-            } else {
-              _this.datasetTableLoading = false
-              _this.datasetTable = data ? data : []
-              _this.datasetPager.total = _this.datasetTable.length
-            }
-          })
-          .catch((error) => {
-            _this.datasetTableLoading = false
-            if (error && error.message == 'Detect Canceled') {
-              console.log('Detect Canceled.')
-            } else {
-              reject(error)
-            }
-          })
-      })
+        getDatasetDetectList(params).
+        then((response) => {
+          resolve(response);
+          let data = response.data;
+          if (null == data && response.message == 'DETECT_ING') {
+            _this.getDatasetDetectList();
+          } else {
+            _this.datasetTableLoading = false;
+            _this.datasetTable = data ? data : [];
+            _this.datasetPager.total = _this.datasetTable.length;
+          }
+        }).
+        catch((error) => {
+          _this.datasetTableLoading = false;
+          if (error && error.message == 'Detect Canceled') {
+            console.log('Detect Canceled.');
+          } else {
+            reject(error);
+          }
+        });
+      });
     },
     // 数据集标准探查操作
     handleDetect() {
@@ -2506,14 +2506,14 @@ export default {
         this.$confirm('是否重新探查?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(() => {
-            this.startDetect()
-          })
-          .catch(() => {})
+          type: 'warning'
+        }).
+        then(() => {
+          this.startDetect();
+        }).
+        catch(() => {});
       } else {
-        this.startDetect()
+        this.startDetect();
       }
     },
     // 数据集标准探查开始
@@ -2525,26 +2525,26 @@ export default {
           tableNameEn: _this.tableNameEN,
           tableNameCn: _this.tableNameCN,
           exampleDataStr: JSON.stringify(_this.sampleData),
-          fieldInfoList: _this.fieldTableDataAll,
-        }
-      _this.datasetTableLoading = true
+          fieldInfoList: _this.fieldTableDataAll
+        };
+      _this.datasetTableLoading = true;
       return new Promise((resolve, reject) => {
-        handleDatasetDetect(params)
-          .then((response) => {
-            resolve(response)
-            _this.datasetTableLoading = false
-            this.getDatasetDetectList()
-          })
-          .catch((error) => {
-            _this.datasetTableLoading = false
-            reject(error)
-          })
-      })
+        handleDatasetDetect(params).
+        then((response) => {
+          resolve(response);
+          _this.datasetTableLoading = false;
+          this.getDatasetDetectList();
+        }).
+        catch((error) => {
+          _this.datasetTableLoading = false;
+          reject(error);
+        });
+      });
     },
     // 结束探查
     stopDetect() {
       if (typeof window.cancelWay == 'function') {
-        window.cancelWay('Detect Canceled')
+        window.cancelWay('Detect Canceled');
       }
     },
     // 保存映射
@@ -2557,19 +2557,19 @@ export default {
         sourceName: row.sourceName,
         objectName: row.objectName,
         matchInfo: row.matchInfo,
-        fieldInfoList: this.fieldTableDataAll,
-      }
+        fieldInfoList: this.fieldTableDataAll
+      };
       return new Promise((resolve, reject) => {
-        saveDatasetDetectMapping(param)
-          .then((response) => {
-            resolve(response)
-            this.detailData = response.data
-            this.sendMessage('保存成功', 'success')
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        saveDatasetDetectMapping(param).
+        then((response) => {
+          resolve(response);
+          this.detailData = response.data;
+          this.sendMessage('保存成功', 'success');
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 导出映射
     exportMapping(row) {
@@ -2581,234 +2581,234 @@ export default {
         sourceName: row.sourceName,
         objectName: row.objectName,
         matchInfo: row.matchInfo,
-        fieldInfoList: this.fieldTableDataAll,
-      }
+        fieldInfoList: this.fieldTableDataAll
+      };
       return new Promise((resolve, reject) => {
-        exportDatasetDetectMapping(param)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '数据集标准探查映射关系.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-            this.sendMessage('导出成功', 'success')
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        exportDatasetDetectMapping(param).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '数据集标准探查映射关系.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+          this.sendMessage('导出成功', 'success');
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     numberPercentFormat(row) {
-      return (row.numPercent * 100).toFixed(2)
+      return (row.numPercent * 100).toFixed(2);
     },
     // 数据集规模探查校验
     datasetClick(flag) {
       if (flag == 'datasetFlag1') {
         if (this.datasetFlag1 == 'el-icon-check') {
           if (!this.form.recordCounts) {
-            this.sendMessage('请输入存量数据记录规模数量', 'warning')
-            return false
+            this.sendMessage('请输入存量数据记录规模数量', 'warning');
+            return false;
           }
           if (!this.form.recordUnit) {
-            this.sendMessage('请选择存量数据记录规模单位', 'warning')
-            return false
+            this.sendMessage('请选择存量数据记录规模单位', 'warning');
+            return false;
           }
         }
         this.datasetFlag1 =
-          this.datasetFlag1 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag1 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       } else if (flag == 'datasetFlag2') {
         if (this.datasetFlag2 == 'el-icon-check') {
           if (!this.form.physicalSize) {
-            this.sendMessage('请输入存量数据存储规模数量', 'warning')
-            return false
+            this.sendMessage('请输入存量数据存储规模数量', 'warning');
+            return false;
           }
           if (!this.form.physicalUnit) {
-            this.sendMessage('请选择存量数据存储规模单位', 'warning')
-            return false
+            this.sendMessage('请选择存量数据存储规模单位', 'warning');
+            return false;
           }
         }
         this.datasetFlag2 =
-          this.datasetFlag2 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag2 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       } else if (flag == 'datasetFlag3') {
         if (this.datasetFlag3 == 'el-icon-check') {
           if (!this.form.incRecordCounts) {
-            this.sendMessage('请输入增量数据记录规模数量', 'warning')
-            return false
+            this.sendMessage('请输入增量数据记录规模数量', 'warning');
+            return false;
           }
           if (!this.form.incRecordUnit) {
-            this.sendMessage('请选择增量数据记录规模单位', 'warning')
-            return false
+            this.sendMessage('请选择增量数据记录规模单位', 'warning');
+            return false;
           }
         }
         this.datasetFlag3 =
-          this.datasetFlag3 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag3 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       } else if (flag == 'datasetFlag4') {
         if (this.datasetFlag4 == 'el-icon-check') {
           if (!this.form.incPhysicalSize) {
-            this.sendMessage('请输入增量数据存储规模数量', 'warning')
-            return false
+            this.sendMessage('请输入增量数据存储规模数量', 'warning');
+            return false;
           }
           if (!this.form.incPhysicalUnit) {
-            this.sendMessage('请选择增量数据存储规模单位', 'warning')
-            return false
+            this.sendMessage('请选择增量数据存储规模单位', 'warning');
+            return false;
           }
         }
         this.datasetFlag4 =
-          this.datasetFlag4 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag4 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       } else if (flag == 'datasetFlag5') {
         if (this.datasetFlag5 == 'el-icon-check') {
           if (!this.form.storeCycle && !this.storeCycleDisabled) {
-            this.sendMessage('请输入数据资源存储周期数量', 'warning')
-            return false
+            this.sendMessage('请输入数据资源存储周期数量', 'warning');
+            return false;
           }
           if (!this.form.storeCycleUnit) {
-            this.sendMessage('请选择数据资源存储周期单位', 'warning')
-            return false
+            this.sendMessage('请选择数据资源存储周期单位', 'warning');
+            return false;
           }
         }
         this.datasetFlag5 =
-          this.datasetFlag5 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag5 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       } else if (flag == 'datasetFlag6') {
         if (this.datasetFlag6 == 'el-icon-check') {
           if (!this.form.updateCycle) {
-            this.sendMessage('请选择数据资源更新周期', 'warning')
-            return false
+            this.sendMessage('请选择数据资源更新周期', 'warning');
+            return false;
           }
         }
         this.datasetFlag6 =
-          this.datasetFlag6 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag6 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       } else if (flag == 'datasetFlag7') {
         if (this.datasetFlag7 == 'el-icon-check') {
           if (!this.form.updateType) {
-            this.sendMessage('请选择数据资源更新模式', 'warning')
-            return false
+            this.sendMessage('请选择数据资源更新模式', 'warning');
+            return false;
           }
           if (!this.form.updateDesc && this.form.updateType != '停更') {
-            this.sendMessage('请输入数据资源更新时间点', 'warning')
-            return false
+            this.sendMessage('请输入数据资源更新时间点', 'warning');
+            return false;
           }
         }
         this.datasetFlag7 =
-          this.datasetFlag7 == 'el-icon-edit-outline'
-            ? 'el-icon-check'
-            : 'el-icon-edit-outline'
+        this.datasetFlag7 == 'el-icon-edit-outline' ?
+        'el-icon-check' :
+        'el-icon-edit-outline';
       }
-      return true
+      return true;
     },
     // TAB切换
     showTypeChange(type) {
-      this.showType = type
-      this.cancelDetect()
+      this.showType = type;
+      this.cancelDetect();
     },
     // 探查取消
     cancelDetect() {
       if (this.fieldTableLoading) {
         if (typeof window.cancelWay == 'function') {
-          window.cancelWay('Request Canceled')
-          this.getTableStructure()
+          window.cancelWay('Request Canceled');
+          this.getTableStructure();
         }
       }
     },
     // 系统名称选择
     appNameChange(val, label, node) {
-      this.form.appName = val
+      this.form.appName = val;
 
-      this.form.appCode = node ? node.value : ''
+      this.form.appCode = node ? node.value : '';
     },
     // 事权单位名称选择
     routineUnitChange(val, label, node) {
-      this.form.routineUnit = val
-      this.form.routineCode = node ? node.value : ''
+      this.form.routineUnit = val;
+      this.form.routineCode = node ? node.value : '';
     },
     // 管理单位名称选择
     manageUnitChange(val, label, node) {
-      this.form.manageUnitCode = node ? node.value : ''
-      this.form.manageUnit = val
+      this.form.manageUnitCode = node ? node.value : '';
+      this.form.manageUnit = val;
     },
     appManageUnitChange(val, label, node) {
-      this.form.appManageUnitName = val
-      this.form.appManageUnit = node ? node.value : ''
-      this.$forceUpdate()
+      this.form.appManageUnitName = val;
+      this.form.appManageUnit = node ? node.value : '';
+      this.$forceUpdate();
 
-      this.$refs.businessForm.validateField('appManageUnitName')
+      this.$refs.businessForm.validateField('appManageUnitName');
     },
     // 数据来源分类选择
     sourceClassifyChange(val) {
-      this.form.sourceClassify = val
+      this.form.sourceClassify = val;
     },
     // 存储周期选择
     storeCycleUnitChange(val) {
       if (val == '永久') {
-        this.form.storeCycle = ''
-        this.storeCycleDisabled = true
+        this.form.storeCycle = '';
+        this.storeCycleDisabled = true;
       } else {
-        this.storeCycleDisabled = false
+        this.storeCycleDisabled = false;
       }
     },
     // 字段分隔符选择
     separatorChange(val) {
-      this.separatorOther = ''
+      this.separatorOther = '';
     },
     // 字段分隔符设置
     handleSeparatorSetting() {
       if (this.form.separatorOther) {
-        this.isSeparatorSettingVisible = true
-        this.getExampleData()
+        this.isSeparatorSettingVisible = true;
+        this.getExampleData();
       } else {
-        this.sendMessage('请设置字段分隔符', 'warning')
+        this.sendMessage('请设置字段分隔符', 'warning');
       }
     },
     // 取消
     handleCancel() {
-      window.opener = null
-      window.open('about:blank', '_top').close()
+      window.opener = null;
+      window.open('about:blank', '_top').close();
     },
     // 转到数据定义
     jumpStandardPage() {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.standardDialogVisible = true
+      this.standardDialogVisible = true;
       let params = {
         sourceId: this.form.sourceCode,
         sourceCode: this.form.appCode,
-        sourceFirmCode: this.form.appBuildUnit,
-      }
+        sourceFirmCode: this.form.appBuildUnit
+      };
       return new Promise((resolve, reject) => {
-        getStandardOutTableIdBySourceId(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data && response.data.length > 0) {
-              this.standardNameList = response.data
-              this.standardNameCode = response.data[0].value
-              this.standardName = response.data[0].label
-              this.standardType = 'query'
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getStandardOutTableIdBySourceId(params).
+        then((response) => {
+          resolve(response);
+          if (response.data && response.data.length > 0) {
+            this.standardNameList = response.data;
+            this.standardNameCode = response.data[0].value;
+            this.standardName = response.data[0].label;
+            this.standardType = 'query';
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 带参数跳转数据集标准定义
     jumpToStandardPage() {
@@ -2827,15 +2827,15 @@ export default {
         sourceId: this.form.sourceCode,
         codeTextTd: this.form.appName,
         sourceClassIds: this.form.sourceClassify,
-        dataLevel: this.form.dataLevel,
-      }
-      console.log('param===', param)
+        dataLevel: this.form.dataLevel
+      };
+      console.log('param===', param);
       let routeData = this.$router.resolve({
         name: 'dataStandardDefinition',
-        query: param,
-      })
-      window.open(routeData.href, '_blank')
-      this.standardDialogVisible = false
+        query: param
+      });
+      window.open(routeData.href, '_blank');
+      this.standardDialogVisible = false;
     },
     // 转到数据集成
     jumpIntegrationPage() {},
@@ -2850,65 +2850,65 @@ export default {
                   // 数据集探查校验
                   if (this.datasetFlag1 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag1')) {
-                      return false
+                      return false;
                     }
                   }
                   if (this.datasetFlag2 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag2')) {
-                      return false
+                      return false;
                     }
                   }
                   if (this.datasetFlag3 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag3')) {
-                      return false
+                      return false;
                     }
                   }
                   if (this.datasetFlag4 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag4')) {
-                      return false
+                      return false;
                     }
                   }
                   if (this.datasetFlag5 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag5')) {
-                      return false
+                      return false;
                     }
                   }
                   if (this.datasetFlag6 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag6')) {
-                      return false
+                      return false;
                     }
                   }
                   if (this.datasetFlag7 == 'el-icon-check') {
                     if (!this.datasetClick('datasetFlag7')) {
-                      return false
+                      return false;
                     }
                   }
 
                   this.form.sourceClassify =
-                    this.$refs['sourceClassify'].getNodeLabel().value
+                  this.$refs['sourceClassify'].getNodeLabel().value;
                   this.form.manageUnitCode =
-                    this.$refs['manageUnit'].getNodeLabel().value
+                  this.$refs['manageUnit'].getNodeLabel().value;
 
                   this.form.routineCode =
-                    this.$refs['routineUnit'].getNodeLabel().value
-                  this.form.appCode = this.$refs['appName'].getNodeLabel().value
+                  this.$refs['routineUnit'].getNodeLabel().value;
+                  this.form.appCode = this.$refs['appName'].getNodeLabel().value;
 
-                  this.saveData() // 改成同步调用
+                  this.saveData(); // 改成同步调用
                 } else {
-                  this.sendMessage('请填写必填项', 'warning')
-                  return false
+                  this.sendMessage('请填写必填项', 'warning');
+                  return false;
                 }
-              })
+              });
             } else {
-              this.sendMessage('请填写必填项', 'warning')
-              return false
+              this.sendMessage('请填写必填项', 'warning');
+              return false;
             }
-          })
+          });
         } else {
-          this.sendMessage('请填写必填项', 'warning')
-          return false
+          this.sendMessage('请填写必填项', 'warning');
+          return false;
         }
-      })
+      });
     },
     /**
      * @description 判断status是否为1，不为1返回true,并设置explorationLoading为false
@@ -2916,86 +2916,86 @@ export default {
      */
     checkStatus(status) {
       if (status !== 1) {
-        this.explorationLoading = false
-        return true
+        this.explorationLoading = false;
+        return true;
       }
-      return false
+      return false;
     },
     /**
      * @Description 保存数据，改成同步依次调用接口，报错提示走原来的逻辑
      */
     async saveData() {
-      this.explorationLoading = true
-      const { checkStatus } = this
+      this.explorationLoading = true;
+      const { checkStatus } = this;
       try {
-        const { status: infoStatus } = await this.handleInfoSave()
-        if (checkStatus(infoStatus)) return false
-        const { status: fieldStatus } = await this.handleFieldSave()
-        if (checkStatus(fieldStatus)) return false
-        const { status: sampleStatus } = await this.handleSampleSave()
-        if (checkStatus(sampleStatus)) return false
-        this.explorationLoading = false
-        this.sendMessage('保存成功', 'success')
+        const { status: infoStatus } = await this.handleInfoSave();
+        if (checkStatus(infoStatus)) return false;
+        const { status: fieldStatus } = await this.handleFieldSave();
+        if (checkStatus(fieldStatus)) return false;
+        const { status: sampleStatus } = await this.handleSampleSave();
+        if (checkStatus(sampleStatus)) return false;
+        this.explorationLoading = false;
+        this.sendMessage('保存成功', 'success');
       } catch (error) {
-        this.explorationLoading = false
-        this.sendMessage(error.message || '出错了', 'error')
+        this.explorationLoading = false;
+        this.sendMessage(error.message || '出错了', 'error');
       }
     },
     // 探查信息保存
     handleInfoSave() {
       let params = {
-        ...this.form,
-      }
-      params.manageUnit = this.$refs['manageUnit']
-        ? this.$refs['manageUnit'].getNodeLabel().bakLabel
-        : ''
-      params.routineUnit = this.$refs['routineUnit']
-        ? this.$refs['routineUnit'].getNodeLabel().bakLabel
-        : ''
-      params.appName = this.$refs['appName']
-        ? this.$refs['appName'].getNodeLabel().bakLabel
-        : ''
+        ...this.form
+      };
+      params.manageUnit = this.$refs['manageUnit'] ?
+      this.$refs['manageUnit'].getNodeLabel().bakLabel :
+      '';
+      params.routineUnit = this.$refs['routineUnit'] ?
+      this.$refs['routineUnit'].getNodeLabel().bakLabel :
+      '';
+      params.appName = this.$refs['appName'] ?
+      this.$refs['appName'].getNodeLabel().bakLabel :
+      '';
 
       return new Promise((resolve, reject) => {
-        saveOrUpdateTableDetectInfo(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              // 保存值回填
-              this.tableNameCN = response.data.tableNameCN
-              this.tableNameEN = response.data.tableNameEN
-              this.form.detectId = response.data.detectId
-              this.form.detectedType = response.data.detectedType
-              this.detectId = response.data.detectId
-              this.form.sourceCode = response.data.sourceCode
-              this.form.tableType = response.data.tableType
-              // this.sendMessage('保存成功', 'success');
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        saveOrUpdateTableDetectInfo(params).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            // 保存值回填
+            this.tableNameCN = response.data.tableNameCN;
+            this.tableNameEN = response.data.tableNameEN;
+            this.form.detectId = response.data.detectId;
+            this.form.detectedType = response.data.detectedType;
+            this.detectId = response.data.detectId;
+            this.form.sourceCode = response.data.sourceCode;
+            this.form.tableType = response.data.tableType;
+            // this.sendMessage('保存成功', 'success');
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 探查字段保存
     handleFieldSave() {
-      let fieldInfos = this.fieldTableDataAll
+      let fieldInfos = this.fieldTableDataAll;
       fieldInfos.forEach((v) => {
-        v.resId = this.resourceId
-        v.projectName = this.project
-        v.tableName = this.tableNameEN
-      })
+        v.resId = this.resourceId;
+        v.projectName = this.project;
+        v.tableName = this.tableNameEN;
+      });
       return new Promise((resolve, reject) => {
-        saveOrUpdateFieldDetectInfo(fieldInfos)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        saveOrUpdateFieldDetectInfo(fieldInfos).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 样例数据保存
     handleSampleSave() {
@@ -3003,65 +3003,65 @@ export default {
         resId: this.resourceId,
         projectName: this.project,
         tableNameEN: this.tableNameEN,
-        dataList: this.sampleData,
-      }
+        dataList: this.sampleData
+      };
       return new Promise((resolve, reject) => {
-        saveTableExampleData(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        saveTableExampleData(params).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取数据源信息
     getResourceById(resourceId) {
       let params = { resourceId: resourceId },
-        _this = this
+        _this = this;
       return new Promise((resolve, reject) => {
-        getResourceById(params)
-          .then((response) => {
-            resolve(response)
-            _this.centerId = response.data.centerId
-            _this.form.resName = response.data.resName
-            _this.form.resType = response.data.resType
-            _this.form.centerName = response.data.centerName
-            _this.form.connectStatus = response.data.status
-            // 生成数据资源描述
-            if (!_this.form.detectId || _this.form.detectedType == 1) {
-              _this.form.resDesc =
-                '数据源名称：' +
-                _this.form.resName +
-                '\n数据源类型：' +
-                _this.form.resType +
-                '\n' +
-                _this.form.resDesc
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getResourceById(params).
+        then((response) => {
+          resolve(response);
+          _this.centerId = response.data.centerId;
+          _this.form.resName = response.data.resName;
+          _this.form.resType = response.data.resType;
+          _this.form.centerName = response.data.centerName;
+          _this.form.connectStatus = response.data.status;
+          // 生成数据资源描述
+          if (!_this.form.detectId || _this.form.detectedType == 1) {
+            _this.form.resDesc =
+            '数据源名称：' +
+            _this.form.resName +
+            '\n数据源类型：' +
+            _this.form.resType +
+            '\n' +
+            _this.form.resDesc;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取数据源连接信息
     getConnectInfoByResId(resourceId) {
       let params = { resourceId: resourceId },
-        _this = this
+        _this = this;
       return new Promise((resolve, reject) => {
-        getConnectInfoByResId(params)
-          .then((response) => {
-            resolve(response)
-            _this.form.userName = response.data.userName
-            _this.form.password = response.data.password
-            _this.form.jdbcUrl = response.data.jdbcUrl
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getConnectInfoByResId(params).
+        then((response) => {
+          resolve(response);
+          _this.form.userName = response.data.userName;
+          _this.form.password = response.data.password;
+          _this.form.jdbcUrl = response.data.jdbcUrl;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取探查信息
     getTableDetectInfo() {
@@ -3069,199 +3069,199 @@ export default {
         params = {
           resourceId: _this.resourceId,
           project: _this.project,
-          tableNameEN: _this.tableNameEN,
-        }
+          tableNameEN: _this.tableNameEN
+        };
       return new Promise((resolve, reject) => {
-        getTableDetectInfo(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              _this.form = response.data
-            }
-            this.$nextTick(() => {
-              this.$refs.inceptForm.clearValidate()
-              this.$refs.serviceForm.clearValidate()
-              this.$refs.businessForm.clearValidate()
-            })
-            _this.form.resId = this.resourceId
-            _this.form.projectName = this.project
-            _this.form.tableNameEN = this.tableNameEN
-            if (this.tableType) {
-              _this.form.tableType = this.tableType
-            }
-            if (_this.form.detectId) {
-              this.detectId = _this.form.detectId
-              this.tableNameCN = _this.form.tableNameCN
-            } else {
-              _this.form.detectId = this.detectId
-              _this.form.tableNameCN = this.tableNameCN
-            }
-            // 默认值
-            if (_this.form.isRecursion == 0) {
-              _this.form.isRecursion = 1
-            }
-            if (!_this.form.wildcard) {
-              _this.form.wildcard = '*'
-            }
-            _this.storeCycleUnitChange(_this.form.storeCycleUnit)
-            _this.form = JSON.parse(JSON.stringify(_this.form))
+        getTableDetectInfo(params).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            _this.form = response.data;
+          }
+          this.$nextTick(() => {
+            this.$refs.inceptForm.clearValidate();
+            this.$refs.serviceForm.clearValidate();
+            this.$refs.businessForm.clearValidate();
+          });
+          _this.form.resId = this.resourceId;
+          _this.form.projectName = this.project;
+          _this.form.tableNameEN = this.tableNameEN;
+          if (this.tableType) {
+            _this.form.tableType = this.tableType;
+          }
+          if (_this.form.detectId) {
+            this.detectId = _this.form.detectId;
+            this.tableNameCN = _this.form.tableNameCN;
+          } else {
+            _this.form.detectId = this.detectId;
+            _this.form.tableNameCN = this.tableNameCN;
+          }
+          // 默认值
+          if (_this.form.isRecursion == 0) {
+            _this.form.isRecursion = 1;
+          }
+          if (!_this.form.wildcard) {
+            _this.form.wildcard = '*';
+          }
+          _this.storeCycleUnitChange(_this.form.storeCycleUnit);
+          _this.form = JSON.parse(JSON.stringify(_this.form));
 
-            // 生成数据资源描述
-            if (!_this.form.detectId || _this.form.detectedType == 1) {
-              _this.form.resDesc =
-                '连接信息：' +
-                (_this.form.jdbcUrl ? _this.form.jdbcUrl : '') +
-                '\n项目名：' +
-                _this.project
-            }
-            // 获取仓库概况信息
-            this.getResourceById(this.resourceId)
-            // 级联下拉
-            this.getFieldCodeVal('routineUnit')
-            this.getFieldCodeVal('sourceClassify')
-            this.getFieldCodeVal('appName')
-          })
-          .catch((error) => {
-            // 级联下拉
-            this.getFieldCodeVal('routineUnit')
-            this.getFieldCodeVal('sourceClassify')
-            this.getFieldCodeVal('appName')
-            reject(error)
-          })
-      })
+          // 生成数据资源描述
+          if (!_this.form.detectId || _this.form.detectedType == 1) {
+            _this.form.resDesc =
+            '连接信息：' + (
+            _this.form.jdbcUrl ? _this.form.jdbcUrl : '') +
+            '\n项目名：' +
+            _this.project;
+          }
+          // 获取仓库概况信息
+          this.getResourceById(this.resourceId);
+          // 级联下拉
+          this.getFieldCodeVal('routineUnit');
+          this.getFieldCodeVal('sourceClassify');
+          this.getFieldCodeVal('appName');
+        }).
+        catch((error) => {
+          // 级联下拉
+          this.getFieldCodeVal('routineUnit');
+          this.getFieldCodeVal('sourceClassify');
+          this.getFieldCodeVal('appName');
+          reject(error);
+        });
+      });
     },
     // 下拉框数据
     getDetectCodeTable(type) {
       let _this = this,
         params = {
-          queryKey: type,
-        }
+          queryKey: type
+        };
       return new Promise((resolve, reject) => {
-        getDetectCodeTable(params)
-          .then((response) => {
-            resolve(response)
-            if (type == 'provideType') {
-              _this.provideTypeList = response.data
-            } else if (type == 'dataFormat') {
-              _this.dataFormatList = response.data
-            } else if (type == 'inceptType') {
-              _this.inceptTypeList = response.data
-            } else if (type == 'resPostion') {
-              _this.resPostionList = response.data
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDetectCodeTable(params).
+        then((response) => {
+          resolve(response);
+          if (type == 'provideType') {
+            _this.provideTypeList = response.data;
+          } else if (type == 'dataFormat') {
+            _this.dataFormatList = response.data;
+          } else if (type == 'inceptType') {
+            _this.inceptTypeList = response.data;
+          } else if (type == 'resPostion') {
+            _this.resPostionList = response.data;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getFieldCodeVal(type) {
       let _this = this,
         params = {
-          queryKey: type,
-        }
+          queryKey: type
+        };
       return new Promise((resolve, reject) => {
-        getFieldCodeVal(params)
-          .then((response) => {
-            resolve(response)
-            if (type == 'dataLevel') {
-              _this.dataLevelList = response.data
-            } else if (type == 'tradeClassify') {
-              _this.tradeClassifyList = response.data
-            } else if (type == 'businessMark') {
-              _this.businessMarkList = response.data
-            } else if (type == 'appBuildUnit') {
-              _this.appBuildUnitList = response.data
-            } else if (type == 'appName') {
-              _this.appNameList = response.data
-              _this.handleCascader(_this.appNameList)
-              if (this.form.appCode) {
-                let appNameArray = _this.fillBackTheCascader(
-                  this.form.appCode,
-                  _this.appNameList
-                )
-                appNameArray.push(this.form.appCode)
-                this.form.appName = appNameArray
-              }
-            } else if (type == 'routineUnit') {
-              const arr = response.data || []
-
-              _this.routineUnitList = arr.map((item) => {
-                return { ...item, disabled: true }
-              })
-
-              _this.handleCascader(_this.routineUnitList)
-              if (this.form.routineCode) {
-                let routineUnitArray = _this.fillBackTheCascader(
-                  this.form.routineCode,
-                  _this.routineUnitList
-                )
-                routineUnitArray.push(this.form.routineCode)
-                this.form.routineUnit = routineUnitArray
-              }
-              if (this.form.manageUnitCode) {
-                let manageUnitArray = _this.fillBackTheCascader(
-                  this.form.manageUnitCode,
-                  _this.routineUnitList
-                )
-                manageUnitArray.push(this.form.manageUnitCode)
-                this.form.manageUnit = manageUnitArray
-              }
-              if (this.form.appManageUnit) {
-                let appManageUnitArray = _this.fillBackTheCascader(
-                  this.form.appManageUnit,
-                  _this.routineUnitList
-                )
-                appManageUnitArray.push(this.form.appManageUnit)
-                this.form.appManageUnitName = appManageUnitArray
-              }
-            } else if (type == 'sourceClassify') {
-              _this.sourceClassifyList = response.data
-              _this.handleCascader(_this.sourceClassifyList)
-              if (this.form.sourceClassify) {
-                let sourceClassifyArray = _this.fillBackTheCascader(
-                  this.form.sourceClassify,
-                  _this.sourceClassifyList
-                )
-                sourceClassifyArray.push(this.form.sourceClassify)
-                this.form.sourceClassify = sourceClassifyArray
-              }
+        getFieldCodeVal(params).
+        then((response) => {
+          resolve(response);
+          if (type == 'dataLevel') {
+            _this.dataLevelList = response.data;
+          } else if (type == 'tradeClassify') {
+            _this.tradeClassifyList = response.data;
+          } else if (type == 'businessMark') {
+            _this.businessMarkList = response.data;
+          } else if (type == 'appBuildUnit') {
+            _this.appBuildUnitList = response.data;
+          } else if (type == 'appName') {
+            _this.appNameList = response.data;
+            _this.handleCascader(_this.appNameList);
+            if (this.form.appCode) {
+              let appNameArray = _this.fillBackTheCascader(
+                this.form.appCode,
+                _this.appNameList
+              );
+              appNameArray.push(this.form.appCode);
+              this.form.appName = appNameArray;
             }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          } else if (type == 'routineUnit') {
+            const arr = response.data || [];
+
+            _this.routineUnitList = arr.map((item) => {
+              return { ...item, disabled: true };
+            });
+
+            _this.handleCascader(_this.routineUnitList);
+            if (this.form.routineCode) {
+              let routineUnitArray = _this.fillBackTheCascader(
+                this.form.routineCode,
+                _this.routineUnitList
+              );
+              routineUnitArray.push(this.form.routineCode);
+              this.form.routineUnit = routineUnitArray;
+            }
+            if (this.form.manageUnitCode) {
+              let manageUnitArray = _this.fillBackTheCascader(
+                this.form.manageUnitCode,
+                _this.routineUnitList
+              );
+              manageUnitArray.push(this.form.manageUnitCode);
+              this.form.manageUnit = manageUnitArray;
+            }
+            if (this.form.appManageUnit) {
+              let appManageUnitArray = _this.fillBackTheCascader(
+                this.form.appManageUnit,
+                _this.routineUnitList
+              );
+              appManageUnitArray.push(this.form.appManageUnit);
+              this.form.appManageUnitName = appManageUnitArray;
+            }
+          } else if (type == 'sourceClassify') {
+            _this.sourceClassifyList = response.data;
+            _this.handleCascader(_this.sourceClassifyList);
+            if (this.form.sourceClassify) {
+              let sourceClassifyArray = _this.fillBackTheCascader(
+                this.form.sourceClassify,
+                _this.sourceClassifyList
+              );
+              sourceClassifyArray.push(this.form.sourceClassify);
+              this.form.sourceClassify = sourceClassifyArray;
+            }
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 级联回显
     fillBackTheCascader(code, data) {
       function dfs(data, code, parents) {
         for (let i = 0; i < data.length; i++) {
-          let item = data[i]
+          let item = data[i];
           if (code == item.value) {
-            return parents
+            return parents;
           }
           if (!item.children || !item.children.length) {
-            continue
+            continue;
           }
-          parents.push(item.value)
+          parents.push(item.value);
           if (item.children && dfs(item.children, code, parents).length) {
-            return parents
+            return parents;
           }
-          parents.pop()
+          parents.pop();
         }
-        return []
+        return [];
       }
-      return dfs(data, code, [])
+      return dfs(data, code, []);
     },
     // 级联空节点处理
     handleCascader(data) {
       for (let i = 0; i < data.length; i++) {
         if (data[i].children) {
           if (data[i].children.length == 0) {
-            data[i].children = undefined
+            data[i].children = undefined;
           } else {
-            this.handleCascader(data[i].children)
+            this.handleCascader(data[i].children);
           }
         }
       }
@@ -3269,13 +3269,13 @@ export default {
     // 探查选择
     detectTypeChange(val) {
       if (val == '空值率探查') {
-        this.detectNulls()
+        this.detectNulls();
       } else if (val == '取值范围探查') {
-        this.detectRange()
+        this.detectRange();
       } else if (val == '数据元探查') {
-        this.detectMeta()
+        this.detectMeta();
       } else if (val == '全部探查') {
-        this.detectAll()
+        this.detectAll();
       }
     },
     // 空值率探查
@@ -3284,48 +3284,48 @@ export default {
         params = {
           resId: _this.resourceId,
           project: _this.project,
-          tableNameEN: _this.tableNameEN,
-        }
-      _this.fieldTableLoading = true
+          tableNameEN: _this.tableNameEN
+        };
+      _this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        detectFieldNulls(params)
-          .then((response) => {
-            resolve(response)
-            _this.fieldTableLoading = false
-            let data = response.data
-            data.forEach((v) => {
-              let item = this.fieldTableDataAll.find(
-                (e) => e.fieldName === v.fieldName
-              )
-              if (item) {
-                v.valueRange = item.valueRange
-                v.originalDxnry = item.originalDxnry
-                v.determinerId = item.determinerId
-                v.determiner = item.determiner
-                v.synFieldName = item.synFieldName
-                v.synFieldType = item.synFieldType
-                v.synFieldLength = item.synFieldLength
-                v.elementId = item.elementId
-                v.elementName = item.elementName
-                v.entityId = item.entityId
-                v.entityName = item.entityName
-                v.dataDxnry = item.dataDxnry
-                v.dataDxnryId = item.dataDxnryId
-                v.gadsjFieldId = item.gadsjFieldId
-              }
-            })
-            this.fieldTableDataAll = data
-            _this.handleFieldInfos(response.data)
-          })
-          .catch((error) => {
-            _this.fieldTableLoading = false
-            if (error && error.message == 'Request Canceled') {
-              console.log('Request canceled.')
-            } else {
-              reject(error)
+        detectFieldNulls(params).
+        then((response) => {
+          resolve(response);
+          _this.fieldTableLoading = false;
+          let data = response.data;
+          data.forEach((v) => {
+            let item = this.fieldTableDataAll.find(
+              (e) => e.fieldName === v.fieldName
+            );
+            if (item) {
+              v.valueRange = item.valueRange;
+              v.originalDxnry = item.originalDxnry;
+              v.determinerId = item.determinerId;
+              v.determiner = item.determiner;
+              v.synFieldName = item.synFieldName;
+              v.synFieldType = item.synFieldType;
+              v.synFieldLength = item.synFieldLength;
+              v.elementId = item.elementId;
+              v.elementName = item.elementName;
+              v.entityId = item.entityId;
+              v.entityName = item.entityName;
+              v.dataDxnry = item.dataDxnry;
+              v.dataDxnryId = item.dataDxnryId;
+              v.gadsjFieldId = item.gadsjFieldId;
             }
-          })
-      })
+          });
+          this.fieldTableDataAll = data;
+          _this.handleFieldInfos(response.data);
+        }).
+        catch((error) => {
+          _this.fieldTableLoading = false;
+          if (error && error.message == 'Request Canceled') {
+            console.log('Request canceled.');
+          } else {
+            reject(error);
+          }
+        });
+      });
     },
     // 取值范围探查
     detectRange() {
@@ -3333,48 +3333,48 @@ export default {
         params = {
           resId: _this.resourceId,
           project: _this.project,
-          tableNameEN: _this.tableNameEN,
-        }
-      this.fieldTableLoading = true
+          tableNameEN: _this.tableNameEN
+        };
+      this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        detectFieldRange(params)
-          .then((response) => {
-            resolve(response)
-            this.fieldTableLoading = false
-            let data = response.data
-            data.forEach((v) => {
-              let item = this.fieldTableDataAll.find(
-                (e) => e.fieldName === v.fieldName
-              )
-              if (item) {
-                v.numPercent = item.numPercent
-                v.originalDxnry = item.originalDxnry
-                v.determinerId = item.determinerId
-                v.determiner = item.determiner
-                v.synFieldName = item.synFieldName
-                v.synFieldType = item.synFieldType
-                v.synFieldLength = item.synFieldLength
-                v.elementId = item.elementId
-                v.elementName = item.elementName
-                v.entityId = item.entityId
-                v.entityName = item.entityName
-                v.dataDxnry = item.dataDxnry
-                v.dataDxnryId = item.dataDxnryId
-                v.gadsjFieldId = item.gadsjFieldId
-              }
-            })
-            this.fieldTableDataAll = data
-            this.handleFieldInfos(response.data)
-          })
-          .catch((error) => {
-            this.fieldTableLoading = false
-            if (error && error.message == 'Request Canceled') {
-              console.log('Request canceled.')
-            } else {
-              reject(error)
+        detectFieldRange(params).
+        then((response) => {
+          resolve(response);
+          this.fieldTableLoading = false;
+          let data = response.data;
+          data.forEach((v) => {
+            let item = this.fieldTableDataAll.find(
+              (e) => e.fieldName === v.fieldName
+            );
+            if (item) {
+              v.numPercent = item.numPercent;
+              v.originalDxnry = item.originalDxnry;
+              v.determinerId = item.determinerId;
+              v.determiner = item.determiner;
+              v.synFieldName = item.synFieldName;
+              v.synFieldType = item.synFieldType;
+              v.synFieldLength = item.synFieldLength;
+              v.elementId = item.elementId;
+              v.elementName = item.elementName;
+              v.entityId = item.entityId;
+              v.entityName = item.entityName;
+              v.dataDxnry = item.dataDxnry;
+              v.dataDxnryId = item.dataDxnryId;
+              v.gadsjFieldId = item.gadsjFieldId;
             }
-          })
-      })
+          });
+          this.fieldTableDataAll = data;
+          this.handleFieldInfos(response.data);
+        }).
+        catch((error) => {
+          this.fieldTableLoading = false;
+          if (error && error.message == 'Request Canceled') {
+            console.log('Request canceled.');
+          } else {
+            reject(error);
+          }
+        });
+      });
     },
     // 数据元探查
     detectMeta(param) {
@@ -3385,43 +3385,43 @@ export default {
           tableNameEn: _this.tableNameEN,
           tableNameCn: _this.tableNameCN,
           exampleDataStr: JSON.stringify(_this.sampleData),
-          fieldInfoList: _this.fieldTableDataAll,
-        }
-      this.fieldTableLoading = true
+          fieldInfoList: _this.fieldTableDataAll
+        };
+      this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        detectFieldMetaInfo(param ? param : params)
-          .then((response) => {
-            resolve(response)
-            this.fieldTableLoading = false
-            let data = response.data
-            if (null == data && response.message == 'DETECTED') {
-              this.confirmDetectMeta(params)
-            } else {
-              console.log('数据元探查结束')
-            }
-          })
-          .catch((error) => {
-            this.fieldTableLoading = false
-            if (error && error.message == 'Request Canceled') {
-              console.log('Request canceled.')
-            } else {
-              reject(error)
-            }
-          })
-      })
+        detectFieldMetaInfo(param ? param : params).
+        then((response) => {
+          resolve(response);
+          this.fieldTableLoading = false;
+          let data = response.data;
+          if (null == data && response.message == 'DETECTED') {
+            this.confirmDetectMeta(params);
+          } else {
+            console.log('数据元探查结束');
+          }
+        }).
+        catch((error) => {
+          this.fieldTableLoading = false;
+          if (error && error.message == 'Request Canceled') {
+            console.log('Request canceled.');
+          } else {
+            reject(error);
+          }
+        });
+      });
     },
     // 是否重新进行数据元探查
     confirmDetectMeta(params) {
       this.$confirm('是否重新进行数据元探查?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          params.key = 'Y'
-          this.detectMeta(params)
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        params.key = 'Y';
+        this.detectMeta(params);
+      }).
+      catch(() => {});
     },
     // 全部探查
     detectAll() {
@@ -3433,211 +3433,211 @@ export default {
           tableNameCn: _this.tableNameCN,
           exampleDataStr: JSON.stringify(_this.sampleData),
           fieldInfoList: _this.fieldTableDataAll,
-          key: 'Y',
-        }
-      this.fieldTableLoading = true
+          key: 'Y'
+        };
+      this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        detectFieldAll(params)
-          .then((response) => {
-            resolve(response)
-            this.fieldTableLoading = false
-            let data = response.data
-            data.forEach((v) => {
-              let item = this.fieldTableDataAll.find(
-                (e) => e.fieldName === v.fieldName
-              )
-              if (item) {
-                v.originalDxnry = item.originalDxnry
-                v.determinerId = item.determinerId
-                v.determiner = item.determiner
-                v.synFieldName = item.synFieldName
-                v.synFieldType = item.synFieldType
-                v.synFieldLength = item.synFieldLength
-                v.elementId = item.elementId
-                v.elementName = item.elementName
-                v.entityId = item.entityId
-                v.entityName = item.entityName
-                v.dataDxnry = item.dataDxnry
-                v.dataDxnryId = item.dataDxnryId
-                v.gadsjFieldId = item.gadsjFieldId
-              }
-            })
-            this.fieldTableDataAll = data
-            this.handleFieldInfos(response.data)
-          })
-          .catch((error) => {
-            this.fieldTableLoading = false
-            if (error && error.message == 'Request Canceled') {
-              console.log('Request canceled.')
-            } else {
-              reject(error)
+        detectFieldAll(params).
+        then((response) => {
+          resolve(response);
+          this.fieldTableLoading = false;
+          let data = response.data;
+          data.forEach((v) => {
+            let item = this.fieldTableDataAll.find(
+              (e) => e.fieldName === v.fieldName
+            );
+            if (item) {
+              v.originalDxnry = item.originalDxnry;
+              v.determinerId = item.determinerId;
+              v.determiner = item.determiner;
+              v.synFieldName = item.synFieldName;
+              v.synFieldType = item.synFieldType;
+              v.synFieldLength = item.synFieldLength;
+              v.elementId = item.elementId;
+              v.elementName = item.elementName;
+              v.entityId = item.entityId;
+              v.entityName = item.entityName;
+              v.dataDxnry = item.dataDxnry;
+              v.dataDxnryId = item.dataDxnryId;
+              v.gadsjFieldId = item.gadsjFieldId;
             }
-          })
-      })
+          });
+          this.fieldTableDataAll = data;
+          this.handleFieldInfos(response.data);
+        }).
+        catch((error) => {
+          this.fieldTableLoading = false;
+          if (error && error.message == 'Request Canceled') {
+            console.log('Request canceled.');
+          } else {
+            reject(error);
+          }
+        });
+      });
     },
     // 导入弹框关闭
     closeImportDialog() {
-      this.importDialogVisible = false
-      this.uploadSetting = [1]
-      this.fileList = []
-      this.fileName = ''
+      this.importDialogVisible = false;
+      this.uploadSetting = [1];
+      this.fileList = [];
+      this.fileName = '';
     },
     // 导入
     importData() {
-      this.cancelDetect()
-      this.importDialogVisible = true
+      this.cancelDetect();
+      this.importDialogVisible = true;
     },
     // 上传
     uploadFile() {
       if (this.fileList.length == 0) {
-        this.sendMessage('请选择要上传的文件', 'warning')
-        return
+        this.sendMessage('请选择要上传的文件', 'warning');
+        return;
       }
-      let formData = new FormData()
-      formData.append('multipartFile', this.fileList[0])
+      let formData = new FormData();
+      formData.append('multipartFile', this.fileList[0]);
       // 默认字段对标信息
-      formData.append('type', 2)
-      formData.append('fieldsInfo', JSON.stringify(this.fieldTableDataAll))
+      formData.append('type', 2);
+      formData.append('fieldsInfo', JSON.stringify(this.fieldTableDataAll));
       return new Promise((resolve, reject) => {
-        uploadFile(formData)
-          .then((response) => {
-            resolve(response)
-            this.sendMessage('导入成功', 'success')
-            this.closeImportDialog()
-            this.fieldTableDataAll = response.data
-            this.handleFieldInfos(response.data)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        uploadFile(formData).
+        then((response) => {
+          resolve(response);
+          this.sendMessage('导入成功', 'success');
+          this.closeImportDialog();
+          this.fieldTableDataAll = response.data;
+          this.handleFieldInfos(response.data);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 选择文件
     uploadChange(file, fileList) {
-      let fileName = file.name
+      let fileName = file.name;
       if (!fileName.endsWith('xls') && !fileName.endsWith('xlsx')) {
-        this.sendMessage('只支持"xls、xlsx"类型文件上传', 'warning')
-        fileList = []
-        this.fileList = []
-        return false
+        this.sendMessage('只支持"xls、xlsx"类型文件上传', 'warning');
+        fileList = [];
+        this.fileList = [];
+        return false;
       } else {
-        this.fileName = fileName
-        this.fileList = fileList.length > 0 ? [file.raw] : []
+        this.fileName = fileName;
+        this.fileList = fileList.length > 0 ? [file.raw] : [];
       }
     },
     // 重选文件
     uploadExceed(files, fileList) {
-      fileList[0].raw = files[0]
-      fileList[0].name = files[0].name
-      this.$refs['fileUpload'].clearFiles()
-      this.$refs['fileUpload'].handleStart(files[0])
+      fileList[0].raw = files[0];
+      fileList[0].name = files[0].name;
+      this.$refs['fileUpload'].clearFiles();
+      this.$refs['fileUpload'].handleStart(files[0]);
     },
     // 取消
     cancelImportDialog() {
-      this.importDialogVisible = false
-      this.fileName = ''
-      this.fileList = []
-      this.uploadSetting = [1]
+      this.importDialogVisible = false;
+      this.fileName = '';
+      this.fileList = [];
+      this.uploadSetting = [1];
     },
     // 下载模板
     downloadTemplate() {
       return new Promise((resolve, reject) => {
-        downloadTemplate()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '源数据物理结构模板.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadTemplate().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '源数据物理结构模板.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 同步
     refresh() {
       if (this.fieldTableLoading) {
         if (typeof window.cancelWay == 'function') {
-          window.cancelWay('Request Canceled')
+          window.cancelWay('Request Canceled');
         }
       }
-      this.searchName = ''
-      this.fieldPager.pageNo = 1
+      this.searchName = '';
+      this.fieldPager.pageNo = 1;
       let params = {
         detectId: this.detectId,
         resourceId: this.resourceId,
         project: this.project,
-        tableNameEN: this.tableNameEN,
-      }
-      this.fieldTableLoading = true
+        tableNameEN: this.tableNameEN
+      };
+      this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        refreshTableStructure(params)
-          .then((response) => {
-            resolve(response)
-            this.fieldTableLoading = false
-            if (response.data) {
-              let data = response.data.fieldInfos
-              data.forEach((v) => {
-                let item = this.fieldTableDataAll.find(
-                  (e) => e.fieldName === v.fieldName
-                )
-                if (item) {
-                  v.originalDxnry = item.originalDxnry
-                  v.determinerId = item.determinerId
-                  v.determiner = item.determiner
-                  v.synFieldName = item.synFieldName
-                  v.synFieldType = item.synFieldType
-                  v.synFieldLength = item.synFieldLength
-                  v.elementId = item.elementId
-                  v.elementName = item.elementName
-                  v.entityId = item.entityId
-                  v.entityName = item.entityName
-                  v.dataDxnry = item.dataDxnry
-                  v.dataDxnryId = item.dataDxnryId
-                  v.gadsjFieldId = item.gadsjFieldId
-                }
-              })
-              this.fieldTableDataAll = data
-              this.handleFieldInfos(data)
-            }
-          })
-          .catch((error) => {
-            this.fieldTableLoading = false
-            reject(error)
-          })
-      })
+        refreshTableStructure(params).
+        then((response) => {
+          resolve(response);
+          this.fieldTableLoading = false;
+          if (response.data) {
+            let data = response.data.fieldInfos;
+            data.forEach((v) => {
+              let item = this.fieldTableDataAll.find(
+                (e) => e.fieldName === v.fieldName
+              );
+              if (item) {
+                v.originalDxnry = item.originalDxnry;
+                v.determinerId = item.determinerId;
+                v.determiner = item.determiner;
+                v.synFieldName = item.synFieldName;
+                v.synFieldType = item.synFieldType;
+                v.synFieldLength = item.synFieldLength;
+                v.elementId = item.elementId;
+                v.elementName = item.elementName;
+                v.entityId = item.entityId;
+                v.entityName = item.entityName;
+                v.dataDxnry = item.dataDxnry;
+                v.dataDxnryId = item.dataDxnryId;
+                v.gadsjFieldId = item.gadsjFieldId;
+              }
+            });
+            this.fieldTableDataAll = data;
+            this.handleFieldInfos(data);
+          }
+        }).
+        catch((error) => {
+          this.fieldTableLoading = false;
+          reject(error);
+        });
+      });
     },
     // 每页数量调整
     handleSizeChangeField(val) {
-      this.fieldPager.limit = val
+      this.fieldPager.limit = val;
       this.fieldTableData = this.fieldTableDataAll.slice(
         (this.fieldPager.pageNo - 1) * this.fieldPager.limit,
         this.fieldPager.pageNo * this.fieldPager.limit
-      )
+      );
     },
     // 翻页
     handleCurrentChangeField(val) {
-      this.fieldPager.pageNo = val
+      this.fieldPager.pageNo = val;
       this.fieldTableData = this.fieldTableDataAll.slice(
         (this.fieldPager.pageNo - 1) * this.fieldPager.limit,
         this.fieldPager.pageNo * this.fieldPager.limit
-      )
+      );
     },
     // 数据结构获取
     getTableStructure() {
       if (this.detectId) {
-        this.getFieldDetectInfo()
+        this.getFieldDetectInfo();
       } else {
-        this.getInitTableStructure()
+        this.getInitTableStructure();
       }
     },
     // 初始数据结构获取
@@ -3646,49 +3646,49 @@ export default {
         params = {
           resourceId: _this.resourceId,
           project: _this.project,
-          tableNameEn: _this.tableNameEN,
-        }
-      _this.fieldTableLoading = true
+          tableNameEn: _this.tableNameEN
+        };
+      _this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        getTableStructure(params)
-          .then((response) => {
-            resolve(response)
-            _this.fieldTableLoading = false
-            if (response.data) {
-              _this.fieldTableDataAll = response.data.fieldInfos
-              this.handleFieldInfos(response.data.fieldInfos)
-            }
-          })
-          .catch((error) => {
-            _this.fieldTableLoading = false
-            reject(error)
-          })
-      })
+        getTableStructure(params).
+        then((response) => {
+          resolve(response);
+          _this.fieldTableLoading = false;
+          if (response.data) {
+            _this.fieldTableDataAll = response.data.fieldInfos;
+            this.handleFieldInfos(response.data.fieldInfos);
+          }
+        }).
+        catch((error) => {
+          _this.fieldTableLoading = false;
+          reject(error);
+        });
+      });
     },
     // 处理表结构数据
     handleFieldInfos(data) {
       this.fieldTableData = this.fieldTableDataAll.slice(
         (this.fieldPager.pageNo - 1) * this.fieldPager.limit,
         this.fieldPager.pageNo * this.fieldPager.limit
-      )
-      this.fieldPager.total = this.fieldTableDataAll.length
-      this.fieldPager.pageNo = 1
-      this.sampleColumns = []
+      );
+      this.fieldPager.total = this.fieldTableDataAll.length;
+      this.fieldPager.pageNo = 1;
+      this.sampleColumns = [];
       if (data.length > 0) {
         let fieldNames = data.map((item) => {
-          return item.fieldName
-        })
+          return item.fieldName;
+        });
         for (let i = 0; i < fieldNames.length; i++) {
           let column = {
             show: true,
             prop: fieldNames[i],
             label: fieldNames[i],
-            minWidth: fieldNames[i].length * 10 + 25,
-          }
-          this.sampleColumns.push(column)
+            minWidth: fieldNames[i].length * 10 + 25
+          };
+          this.sampleColumns.push(column);
         }
         // 获取样例数据
-        this.getExampleData()
+        this.getExampleData();
       }
     },
     // 已探查字段
@@ -3697,142 +3697,142 @@ export default {
         params = {
           resourceId: _this.resourceId,
           project: _this.project,
-          tableNameEN: _this.tableNameEN,
-        }
-      _this.fieldTableLoading = true
+          tableNameEN: _this.tableNameEN
+        };
+      _this.fieldTableLoading = true;
       return new Promise((resolve, reject) => {
-        getFieldDetectInfo(params)
-          .then((response) => {
-            resolve(response)
-            _this.fieldTableLoading = false
-            if (response.data) {
-              _this.fieldTableDataAll = response.data
-              _this.fieldTableDataAll.forEach((f) => {
-                if (f.synFieldId) {
-                  let tempList = [
-                    {
-                      synFieldId: f.synFieldId,
-                      synFieldName: f.synFieldName,
-                      fieldName: f.fieldName,
-                    },
-                  ]
-                  _this.sjyysMap[f.fieldName] = tempList
-                }
-              })
-              this.handleFieldInfos(response.data)
-            }
-          })
-          .catch((error) => {
-            _this.fieldTableLoading = false
-            reject(error)
-          })
-      })
+        getFieldDetectInfo(params).
+        then((response) => {
+          resolve(response);
+          _this.fieldTableLoading = false;
+          if (response.data) {
+            _this.fieldTableDataAll = response.data;
+            _this.fieldTableDataAll.forEach((f) => {
+              if (f.synFieldId) {
+                let tempList = [
+                {
+                  synFieldId: f.synFieldId,
+                  synFieldName: f.synFieldName,
+                  fieldName: f.fieldName
+                }];
+
+                _this.sjyysMap[f.fieldName] = tempList;
+              }
+            });
+            this.handleFieldInfos(response.data);
+          }
+        }).
+        catch((error) => {
+          _this.fieldTableLoading = false;
+          reject(error);
+        });
+      });
     },
     // 搜索
     queryTableStructure() {
       let _this = this,
-        tempList = []
+        tempList = [];
       if (_this.searchName) {
         tempList = _this.fieldTableDataAll.filter(
           (item) =>
-            (item.comments && item.comments.indexOf(_this.searchName) != -1) ||
-            (item.fieldName &&
-              item.fieldName.indexOf(_this.searchName) != -1) ||
-            (item.comments &&
-              PinyinMatch.match(item.comments, _this.searchName))
-        )
+          item.comments && item.comments.indexOf(_this.searchName) != -1 ||
+          item.fieldName &&
+          item.fieldName.indexOf(_this.searchName) != -1 ||
+          item.comments &&
+          PinyinMatch.match(item.comments, _this.searchName)
+        );
       } else {
-        tempList = _this.fieldTableDataAll
+        tempList = _this.fieldTableDataAll;
       }
-      _this.fieldPager.pageNo = 1
+      _this.fieldPager.pageNo = 1;
       _this.fieldTableData = tempList.slice(
         (_this.fieldPager.pageNo - 1) * _this.fieldPager.limit,
         this.fieldPager.pageNo * _this.fieldPager.limit
-      )
+      );
     },
     //原始字典下拉项
     getOriginalDictionaryNameList() {
-      let _this = this
+      let _this = this;
       return new Promise((resolve, reject) => {
-        getOriginalDictionaryNameList()
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              _this.originalDxnryList = response.data
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getOriginalDictionaryNameList().
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            _this.originalDxnryList = response.data;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 限定词下拉项
     getFieldDeterminers() {
-      let _this = this
+      let _this = this;
       return new Promise((resolve, reject) => {
-        getFieldDeterminers()
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              _this.xdcysList = response.data
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getFieldDeterminers().
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            _this.xdcysList = response.data;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 限定词详情获取
     getFieldDeterminerDetails(row) {
       let _this = this,
         params = {
-          determinerId: row.determinerId,
-        }
-      _this.determinerDialogVisible = true
+          determinerId: row.determinerId
+        };
+      _this.determinerDialogVisible = true;
       return new Promise((resolve, reject) => {
-        getFieldDeterminerDetails(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              _this.fieldDeterminerDetail = response.data
-              // 是否部标标准
-              _this.fieldDeterminerDetail.determinerType =
-                _this.fieldDeterminerDetail.determinerType == 1 ? '是' : '否'
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getFieldDeterminerDetails(params).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            _this.fieldDeterminerDetail = response.data;
+            // 是否部标标准
+            _this.fieldDeterminerDetail.determinerType =
+            _this.fieldDeterminerDetail.determinerType == 1 ? '是' : '否';
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 数据元详情获取
     getSynlteFieldDetails(row) {
       let _this = this,
         params = {
-          fieldId: row.synFieldId,
-        }
-      _this.synlteFieldDialogVisible = true
+          fieldId: row.synFieldId
+        };
+      _this.synlteFieldDialogVisible = true;
       return new Promise((resolve, reject) => {
-        getSynlteFieldDetails(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              _this.synlteFieldDetail = response.data
-              // 是否部标标准
-              _this.synlteFieldDetail.standard =
-                _this.synlteFieldDetail.standard == 1 ? '是' : '否'
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getSynlteFieldDetails(params).
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            _this.synlteFieldDetail = response.data;
+            // 是否部标标准
+            _this.synlteFieldDetail.standard =
+            _this.synlteFieldDetail.standard == 1 ? '是' : '否';
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 搜索数据元
     filterMethod(query) {
-      this.sjyysMap[this.fieldName] = []
-      this.pageNum = 1
-      this.queryInfo = query
+      this.sjyysMap[this.fieldName] = [];
+      this.pageNum = 1;
+      this.queryInfo = query;
       let params = {
         resId: this.resourceId,
         projectName: this.project,
@@ -3840,13 +3840,13 @@ export default {
         fieldName: this.fieldName,
         pageNum: this.pageNum,
         queryInfo: query,
-        fieldInfos: this.fieldTableDataAll,
-      }
-      this.getSynlteFields(params)
+        fieldInfos: this.fieldTableDataAll
+      };
+      this.getSynlteFields(params);
     },
     // 加载更多
     loadMore() {
-      this.pageNum++
+      this.pageNum++;
       let params = {
         resId: this.resourceId,
         projectName: this.project,
@@ -3854,18 +3854,18 @@ export default {
         fieldName: this.fieldName,
         pageNum: this.pageNum,
         queryInfo: this.queryInfo,
-        fieldInfos: this.fieldTableDataAll,
-      }
-      this.getSynlteFields(params)
+        fieldInfos: this.fieldTableDataAll
+      };
+      this.getSynlteFields(params);
     },
     // 数据元下拉项
     synlteFieldsFocus(e, fieldName) {
-      this.fieldName = fieldName
-      this.sjyysVisible = e
+      this.fieldName = fieldName;
+      this.sjyysVisible = e;
       if (!e) {
-        return
+        return;
       }
-      this.sjyysMap[fieldName] = []
+      this.sjyysMap[fieldName] = [];
       let params = {
         resId: this.resourceId,
         projectName: this.project,
@@ -3873,47 +3873,47 @@ export default {
         fieldName: fieldName,
         pageNum: 1,
         queryInfo: '',
-        fieldInfos: this.fieldTableDataAll,
-      }
-      this.getSynlteFields(params)
+        fieldInfos: this.fieldTableDataAll
+      };
+      this.getSynlteFields(params);
     },
     getSynlteFields(params) {
-      let _this = this
-      _this.sjyysLoading = true
+      let _this = this;
+      _this.sjyysLoading = true;
       return new Promise((resolve, reject) => {
-        getSynlteFields(params)
-          .then((response) => {
-            resolve(response)
-            _this.sjyysLoading = false
-            if (response.data) {
-              let result = response.data
-              _this.sjyysMap[params.fieldName] =
-                _this.sjyysMap[params.fieldName].concat(result)
-            }
-          })
-          .catch((error) => {
-            _this.sjyysLoading = false
-            reject(error)
-          })
-      })
+        getSynlteFields(params).
+        then((response) => {
+          resolve(response);
+          _this.sjyysLoading = false;
+          if (response.data) {
+            let result = response.data;
+            _this.sjyysMap[params.fieldName] =
+            _this.sjyysMap[params.fieldName].concat(result);
+          }
+        }).
+        catch((error) => {
+          _this.sjyysLoading = false;
+          reject(error);
+        });
+      });
     },
     // 数据元选择
     synlteFieldsChange(row) {
       let arr = this.sjyysMap[row.fieldName].filter(
         (item) => item.synFieldId == row.synFieldId
-      )
+      );
       if (null != arr && arr.length > 0) {
-        row['entityId'] = arr[0].entityId
-        row['dataDxnry'] = arr[0].dataDxnry
-        row['synFieldName'] = arr[0].synFieldName
-        row['synFieldLength'] = arr[0].synFieldLength
-        row['synFieldType'] = arr[0].synFieldType
+        row['entityId'] = arr[0].entityId;
+        row['dataDxnry'] = arr[0].dataDxnry;
+        row['synFieldName'] = arr[0].synFieldName;
+        row['synFieldLength'] = arr[0].synFieldLength;
+        row['synFieldType'] = arr[0].synFieldType;
       }
     },
     // 限定词映射加载
     determinerLoadMore(n) {
       // 每次滚动到底部新增条数
-      return () => (this.xdcysRangeNumber += 50)
+      return () => this.xdcysRangeNumber += 50;
     },
     // 限定词筛选方法
     determinerFilterMethod: _debounce(function (filterVal) {
@@ -3921,73 +3921,73 @@ export default {
         let filterArr = this.xdcysList.filter((item) => {
           return (
             item.dChinseName.toLowerCase().includes(filterVal.toLowerCase()) ||
-            item.determinerId.toLowerCase().includes(filterVal.toLowerCase())
-          )
-        })
-        this.xdcysOptions = filterArr
+            item.determinerId.toLowerCase().includes(filterVal.toLowerCase()));
+
+        });
+        this.xdcysOptions = filterArr;
       } else {
-        this.xdcysOptions = this.xdcysList
+        this.xdcysOptions = this.xdcysList;
       }
     }, 500),
     // 限定词下拉框出现时，调用过滤方法
     determinerVisibleChange(flag) {
       if (flag) {
-        this.determinerFilterMethod()
+        this.determinerFilterMethod();
       }
     },
     // 限定词选择
     determinerChange(val, row) {
-      row['determiner'] = val
-        ? this.xdcysList.find((item) => item.determinerId == val).dChinseName
-        : ''
+      row['determiner'] = val ?
+      this.xdcysList.find((item) => item.determinerId == val).dChinseName :
+      '';
     },
     // 限定词详情弹框关闭
     closeDeterminerDialog() {
-      this.determinerDialogVisible = false
-      this.$refs.determinerForm.resetFields()
+      this.determinerDialogVisible = false;
+      this.$refs.determinerForm.resetFields();
     },
     // 数据元详情弹框关闭
     closeSynlteFieldDialog() {
-      this.synlteFieldDialogVisible = false
-      this.$refs.synlteFieldForm.resetFields()
+      this.synlteFieldDialogVisible = false;
+      this.$refs.synlteFieldForm.resetFields();
     },
     // 数据要素加载
     elementLoadMore(n) {
       // 每次滚动到底部新增条数
-      return () => (this.elementRangeNumber += 50)
+      return () => this.elementRangeNumber += 50;
     },
     // 数据要素筛选方法
     elementFilterMethod: _debounce(function (filterVal) {
       if (filterVal) {
         let filterArr = this.elementList.filter((item) => {
-          return item.valText.toLowerCase().includes(filterVal.toLowerCase())
-        })
-        this.elementOptions = filterArr
+          return item.valText.toLowerCase().includes(filterVal.toLowerCase());
+        });
+        this.elementOptions = filterArr;
       } else {
-        this.elementOptions = this.elementList
+        this.elementOptions = this.elementList;
       }
     }, 500),
     // 数据要素下拉框出现时，调用过滤方法
     elementVisibleChange(flag) {
       if (flag) {
-        this.elementFilterMethod()
+        this.elementFilterMethod();
       }
     },
     // 数据要素获取
     getElementList() {
-      let _this = this
+      let _this = this;
       return new Promise((resolve, reject) => {
-        getElementList()
-          .then((response) => {
-            resolve(response)
-            if (response.data) {
-              _this.elementList = response.data
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getElementList().
+        then((response) => {
+          resolve(response);
+          if (response.data) {
+            _this.elementList = response.data;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 样例数据获取
     getExampleData() {
@@ -3995,65 +3995,64 @@ export default {
         params = {
           resourceId: _this.resourceId,
           project: _this.project,
-          tableNameEn: _this.tableNameEN,
-        }
-      _this.sampleTableLoading = true
+          tableNameEn: _this.tableNameEN
+        };
+      _this.sampleTableLoading = true;
       return new Promise((resolve, reject) => {
-        getExampleData(params)
-          .then((response) => {
-            resolve(response)
-            _this.sampleTableLoading = false
-            if (response.data) {
-              _this.sampleData = response.data
-              _this.samplePager.total = response.data.length
-            }
-          })
-          .catch((error) => {
-            _this.sampleTableLoading = false
-            reject(error)
-          })
-      })
+        getExampleData(params).
+        then((response) => {
+          resolve(response);
+          _this.sampleTableLoading = false;
+          if (response.data) {
+            _this.sampleData = response.data;
+            _this.samplePager.total = response.data.length;
+          }
+        }).
+        catch((error) => {
+          _this.sampleTableLoading = false;
+          reject(error);
+        });
+      });
     },
     // 关闭数据定义弹框
     closeStandardDialog() {
-      this.standardDialogVisible = false
-      this.standardNameCode = ''
-      this.standardName = ''
-      this.standardType = 'add'
-      this.standardNameList = []
+      this.standardDialogVisible = false;
+      this.standardNameCode = '';
+      this.standardName = '';
+      this.standardType = 'add';
+      this.standardNameList = [];
     },
     // 提示语
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
-    },
+        type: type
+      });
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight
+      return window.innerHeight;
     },
     tableHeight: function () {
-      return window.innerHeight - 125 + 'px'
+      return window.innerHeight - 125 + 'px';
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据仓库'] || []
+      return this.$store.state.permission.operateAuth['数据仓库'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
-    },
+      return !this.operateAuth.includes('新增');
+    }
   },
   watch: {
     standardNameCode(newVal, oldVal) {
-      this.standardName = newVal
-        ? this.standardNameList.find((e) => e.value === newVal).label
-        : ''
-      console.log(this.standardName)
-    },
-  },
-}
-</script>
+      this.standardName = newVal ?
+      this.standardNameList.find((e) => e.value === newVal).label :
+      '';
+      console.log(this.standardName);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

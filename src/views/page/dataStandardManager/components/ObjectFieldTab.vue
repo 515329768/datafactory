@@ -2105,11 +2105,11 @@ import {
   RefreshRight as ElIconRefreshRight,
   Search as ElIconSearch,
   Check as ElIconCheck,
-  Close as ElIconClose,
-} from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import SearchInput from '@/components/df-search-input'
-import baseTable from '@/components/df-base-table/index'
+  Close as ElIconClose } from
+'@element-plus/icons';
+
+import SearchInput from '@/components/df-search-input';
+
 import {
   getDataResourceInfo,
   getDataCenter,
@@ -2139,200 +2139,200 @@ import {
   objectFieldEdit,
   searchObjectBySourceId,
   downloadTemplate,
-  uploadFile,
-} from '@/api/dataStandardManager/resourceManage'
+  uploadFile } from
+'@/api/dataStandardManager/resourceManage';
 import {
   searchDeterminerNameList,
   searchGroupName,
-  searchPublicDataByGroupName,
-} from '@/api/dataStandardManager/dataSetManagement'
-import { getSelectObjectByName } from '@/api/dataElementManage'
-import BaseUrl from '@/utils/baseUrl'
-import uuidv1 from 'uuid/v1'
+  searchPublicDataByGroupName } from
+'@/api/dataStandardManager/dataSetManagement';
+import { getSelectObjectByName } from '@/api/dataElementManage';
+import BaseUrl from '@/utils/baseUrl';
+import uuidv1 from 'uuid/v1';
 export default {
   data() {
     var checkCkLifeCycle = (rule, value, callback) => {
       if (value === '' || value == null) {
-        return callback()
+        return callback();
       }
       if (!Number.isInteger(value)) {
-        return callback(new Error('生命周期必须是数字'))
+        return callback(new Error('生命周期必须是数字'));
       }
       if (value < 0 || value > 32767) {
-        return callback(new Error('【生命周期】的取值范围为[0,32767]'))
+        return callback(new Error('【生命周期】的取值范围为[0,32767]'));
       }
       let listLength = this.objectFieldData.filter(function (e) {
-        return e.columnName.toUpperCase() === 'CAPTURE_TIME'
-      }).length
+        return e.columnName.toUpperCase() === 'CAPTURE_TIME';
+      }).length;
       if (listLength === 0) {
         return callback(
           new Error('当设置生命周期值时，建表字段中必须存在【capture_time】')
-        )
+        );
       }
-      callback()
-    }
+      callback();
+    };
     var checkLifecycle = (rule, value, callback) => {
       if (value != 0) {
         if (value == '' || value == null) {
-          return callback(new Error('生命周期不能为空'))
+          return callback(new Error('生命周期不能为空'));
         }
       }
       if (!Number.isInteger(value)) {
-        callback(new Error('生命周期必须是数字'))
+        callback(new Error('生命周期必须是数字'));
       } else {
         if (value < 0 || value > 32767) {
-          callback(new Error('【生命周期】的取值范围为[0,32767]'))
+          callback(new Error('【生命周期】的取值范围为[0,32767]'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkEsShards = (rule, value, callback) => {
       if (value != 0) {
         if (value == '' || value == null) {
-          return callback(new Error('ES单索引分片数不能为空'))
+          return callback(new Error('ES单索引分片数不能为空'));
         }
       }
       if (!Number.isInteger(value)) {
-        callback(new Error('ES单索引分片数必须是数字'))
+        callback(new Error('ES单索引分片数必须是数字'));
       } else {
         if (value < 0 || value > 32767) {
-          callback(new Error('【ES单索引分片数】的取值范围为[0,32767]'))
+          callback(new Error('【ES单索引分片数】的取值范围为[0,32767]'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkEsSplitCount = (rule, value, callback) => {
       if (value != 0) {
         if (value == '' || value == null) {
-          return callback(new Error('ES单索引天数不能为空'))
+          return callback(new Error('ES单索引天数不能为空'));
         }
       }
       if (!Number.isInteger(value)) {
-        callback(new Error('ES单索引天数必须是数字'))
+        callback(new Error('ES单索引天数必须是数字'));
       } else {
         if (value < -1 || value > 32767) {
-          callback(new Error('【ES单索引天数】的取值范围为[-1,32767]'))
+          callback(new Error('【ES单索引天数】的取值范围为[-1,32767]'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkRegionCount = (rule, value, callback) => {
       if (value != 0) {
         if (value == '' || value == null) {
-          return callback(new Error('HBASE分区天数不能为空'))
+          return callback(new Error('HBASE分区天数不能为空'));
         }
       }
       if (!Number.isInteger(value)) {
-        callback(new Error('HBASE分区天数必须是数字'))
+        callback(new Error('HBASE分区天数必须是数字'));
       } else {
         if (value < -1 || value > 32767) {
-          callback(new Error('【HBASE分区天数】的取值范围为[-1,32767]'))
+          callback(new Error('【HBASE分区天数】的取值范围为[-1,32767]'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkFieldId = (rule, value, callback) => {
       if (value == '' || value == null) {
-        callback(new Error('数据元不能为空'))
+        callback(new Error('数据元不能为空'));
       } else {
         if (this.checkIsChinese(value)) {
-          callback(new Error('元素编码不能存在中文'))
+          callback(new Error('元素编码不能存在中文'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkFieldName = (rule, value, callback) => {
       if (value == '' || value == null) {
-        callback(new Error('标准列名不能为空'))
+        callback(new Error('标准列名不能为空'));
       } else {
         if (this.checkIsChinese(value)) {
-          callback(new Error('标准列名不能存在中文'))
+          callback(new Error('标准列名不能存在中文'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkLifeDays = (rule, value, callback) => {
       if (this.createTableDialogForm.life == '非永久') {
         if (value == '' || value == null) {
-          return callback(new Error('生命周期天数不能为空'))
+          return callback(new Error('生命周期天数不能为空'));
         } else {
           // this.createTableDialogForm.lifeDays = "";
-          callback()
+          callback();
         }
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     var checkPartitionFirst = (rule, value, callback) => {
       if (value == '' || value == null) {
-        return callback(new Error('一级分区字段不能为空'))
+        return callback(new Error('一级分区字段不能为空'));
       } else {
         if (!this.createTableDialogForm.partitionFirstNum) {
-          return callback(new Error('选择分区字段后，分区数不能为空'))
+          return callback(new Error('选择分区字段后，分区数不能为空'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkCkOrderByColumn = (rule, value, callback) => {
       if (value.length < 1) {
-        callback(new Error('选择分区字段后，分区数不能为空'))
+        callback(new Error('选择分区字段后，分区数不能为空'));
       } else {
         // 验证数据是否已经选择
         value.forEach((element) => {
           if (element.columnName === '') {
-            callback(new Error('排序字段的字段名不能为空'))
+            callback(new Error('排序字段的字段名不能为空'));
           }
           if (
-            element.partitionType === 'dateFunction' &&
-            element.partitionFunction === ''
-          ) {
-            callback(new Error('当选择函数时，函数名不能为空'))
+          element.partitionType === 'dateFunction' &&
+          element.partitionFunction === '')
+          {
+            callback(new Error('当选择函数时，函数名不能为空'));
           }
-        })
-        callback()
+        });
+        callback();
       }
-    }
+    };
     var checkCkPartitionColumn = (rule, value, callback) => {
       if (value.length < 1) {
-        callback()
+        callback();
       } else {
         // 验证数据是否已经选择
         value.forEach((element) => {
           if (element.columnName === '') {
-            callback(new Error('分区字段的字段名不能为空'))
+            callback(new Error('分区字段的字段名不能为空'));
           }
           if (
-            element.partitionType === 'dateFunction' &&
-            element.partitionFunction === ''
-          ) {
-            callback(new Error('当选择函数时，函数名不能为空'))
+          element.partitionType === 'dateFunction' &&
+          element.partitionFunction === '')
+          {
+            callback(new Error('当选择函数时，函数名不能为空'));
           }
-        })
-        callback()
+        });
+        callback();
       }
-    }
+    };
     return {
       //数据安全级别下拉框
       securityLevelOptions: [],
       //限定词下拉列表
       fieldDeterminerOptions: [],
       subscribeOptions: [
-        {
-          label: '是',
-          value: 1,
-        },
-        {
-          label: '否',
-          value: 0,
-        },
-      ],
+      {
+        label: '是',
+        value: 1
+      },
+      {
+        label: '否',
+        value: 0
+      }],
+
       allDialogForm: {
         securityLevel: '', //数据安全分级
         columnNameState: '', // 表字段是否可用
@@ -2340,22 +2340,22 @@ export default {
         fieldClassArr: '', //字段分类（回显用）
         sensitivityLevel: '', //敏感度
         query: '', // 是否查询
-        subscribe: '', // 是否订阅
+        subscribe: '' // 是否订阅
       },
       allDialogFormRules: {
         columnNameState: [
-          {
-            required: true,
-            message: '请选择表字段是否可用',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择表字段是否可用',
+          trigger: 'change'
+        }],
+
         query: [
-          { required: true, message: '请选择是否查询', trigger: 'change' },
-        ],
+        { required: true, message: '请选择是否查询', trigger: 'change' }],
+
         subscribe: [
-          { required: true, message: '请选择是否订阅', trigger: 'change' },
-        ],
+        { required: true, message: '请选择是否订阅', trigger: 'change' }]
+
       },
       //新增公共数据项弹窗可视化
       addVisible: false,
@@ -2380,58 +2380,58 @@ export default {
       registerTableOptions: [],
       createdTableColumnsEmpty: [],
       createdTableColumns: [
-        {
-          show: true,
-          prop: 'fieldChineseName',
-          label: '字段中文名',
-          minWidth: '140',
-          align: 'left',
+      {
+        show: true,
+        prop: 'fieldChineseName',
+        label: '字段中文名',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'columnName',
+        label: '建表字段',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldtypes',
+        label: '源字段类型',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldType',
+        label: '标准字段类型',
+        formatter: function (row) {
+          let value = '';
+          if (row.fieldType == '0') {
+            value = 'integer(' + row.fieldLen + ')';
+          } else if (row.fieldType == '1') {
+            value = 'float(' + row.fieldLen + ')';
+          } else if (row.fieldType == '2') {
+            value = 'string(' + row.fieldLen + ')';
+          } else if (row.fieldType == '3') {
+            value = 'date(' + row.fieldLen + ')';
+          } else if (row.fieldType == '4') {
+            value = 'datetime(' + row.fieldLen + ')';
+          } else if (row.fieldType == '6') {
+            value = 'long(' + row.fieldLen + ')';
+          } else if (row.fieldType == '7') {
+            value = 'double(' + row.fieldLen + ')';
+          }
+          return value;
         },
-        {
-          show: true,
-          prop: 'columnName',
-          label: '建表字段',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldtypes',
-          label: '源字段类型',
-          minWidth: '140',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldType',
-          label: '标准字段类型',
-          formatter: function (row) {
-            let value = ''
-            if (row.fieldType == '0') {
-              value = 'integer(' + row.fieldLen + ')'
-            } else if (row.fieldType == '1') {
-              value = 'float(' + row.fieldLen + ')'
-            } else if (row.fieldType == '2') {
-              value = 'string(' + row.fieldLen + ')'
-            } else if (row.fieldType == '3') {
-              value = 'date(' + row.fieldLen + ')'
-            } else if (row.fieldType == '4') {
-              value = 'datetime(' + row.fieldLen + ')'
-            } else if (row.fieldType == '6') {
-              value = 'long(' + row.fieldLen + ')'
-            } else if (row.fieldType == '7') {
-              value = 'double(' + row.fieldLen + ')'
-            }
-            return value
-          },
-          minWidth: '140',
-        },
-      ],
+        minWidth: '140'
+      }],
+
       createdTablePager: {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 40, 50],
-        total: 0,
+        total: 0
       },
       createdTableData: [],
       columnType: '',
@@ -2442,73 +2442,73 @@ export default {
       createTableDialogVisible: false,
       createTableDialogRules: {
         dataCentName: [
-          { required: true, message: '请选择数据中心', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据中心', trigger: 'change' }],
+
         dataResourceType: [
-          { required: true, message: '请选择数据源类型', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据源类型', trigger: 'change' }],
+
         dataResourceName: [
-          { required: true, message: '请选择数据源名称', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据源名称', trigger: 'change' }],
+
         projectName: [
-          { required: true, message: '请选择项目名称', trigger: 'change' },
-        ],
+        { required: true, message: '请选择项目名称', trigger: 'change' }],
+
         tableName: [
-          { required: true, message: '表名不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '表名不能为空', trigger: 'blur' }],
+
         odpsPartition: [
-          { required: true, message: '分区字段不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '分区字段不能为空', trigger: 'blur' }],
+
         regionType: [
-          { required: true, message: '请选择HBASE分区类型', trigger: 'change' },
-        ],
+        { required: true, message: '请选择HBASE分区类型', trigger: 'change' }],
+
         regionCount: [{ validator: checkRegionCount, trigger: 'blur' }],
         esSplitType: [
-          { required: true, message: '请选择ES索引类型', trigger: 'change' },
-        ],
+        { required: true, message: '请选择ES索引类型', trigger: 'change' }],
+
         esSplitCount: [{ validator: checkEsSplitCount, trigger: 'blur' }],
         esShards: [{ validator: checkEsShards, trigger: 'blur' }],
         geoRedundant: [
-          {
-            required: true,
-            message: '请选择Geohash是否冗余',
-            trigger: 'change',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择Geohash是否冗余',
+          trigger: 'change'
+        }],
+
         lifecycle: [{ validator: checkLifecycle, trigger: 'blur' }],
         createTableMemo: [
-          {
-            min: 0,
-            max: 3000,
-            message: '建表描述的长度不能超过3000',
-            trigger: 'blur',
-          },
-        ],
+        {
+          min: 0,
+          max: 3000,
+          message: '建表描述的长度不能超过3000',
+          trigger: 'blur'
+        }],
+
         life: [
-          { required: true, message: '请选择生命周期', trigger: 'change' },
-        ],
+        { required: true, message: '请选择生命周期', trigger: 'change' }],
+
         lifeDays: [{ validator: checkLifeDays, trigger: 'blur' }],
         partitionFirst: [{ validator: checkPartitionFirst, trigger: 'change' }],
         dataHublifeCycle: [
-          { required: true, message: '请填写生命周期数', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写生命周期数', trigger: 'blur' }],
+
         shardCount: [
-          { required: true, message: '请填写通道数', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写通道数', trigger: 'blur' }],
+
         topicName: [
-          { required: true, message: '请填写topicName', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写topicName', trigger: 'blur' }],
+
         comment: [{ required: true, message: '请填写备注', trigger: 'blur' }],
         engine: [
-          { required: true, message: '请选择表引擎信息', trigger: 'change' },
-        ],
+        { required: true, message: '请选择表引擎信息', trigger: 'change' }],
+
         ckOrderByColumn: [
-          { validator: checkCkOrderByColumn, trigger: 'change' },
-        ],
+        { validator: checkCkOrderByColumn, trigger: 'change' }],
+
         ckPartitionColumn: [
-          { validator: checkCkPartitionColumn, trigger: 'change' },
-        ],
-        ckLifeCycle: [{ validator: checkCkLifeCycle, trigger: 'blur' }],
+        { validator: checkCkPartitionColumn, trigger: 'change' }],
+
+        ckLifeCycle: [{ validator: checkCkLifeCycle, trigger: 'blur' }]
       },
       createTableDialogForm: {
         dataCentName: '', // 数据中心
@@ -2538,10 +2538,10 @@ export default {
         comment: '',
         engine: 'MergeTree',
         ckOrderByColumn: [
-          { partitionType: 'column', partitionFunction: '', columnName: '' },
-        ],
+        { partitionType: 'column', partitionFunction: '', columnName: '' }],
+
         ckPartitionColumn: [],
-        ckLifeCycle: '',
+        ckLifeCycle: ''
       },
       columnNameOptions: [],
       partitionSecondDisabled: false,
@@ -2553,277 +2553,277 @@ export default {
       dataResourceNameOptions: [],
       projectNameOptions: [],
       regionTypeOptions: [
-        { label: '多天一个分区', value: 3 },
-        { label: '每天一个分区', value: 0 },
-        { label: '一天多个分区', value: 2 },
-        { label: '无效分区', value: -1 },
-        { label: '固定分区', value: 1 },
-      ],
+      { label: '多天一个分区', value: 3 },
+      { label: '每天一个分区', value: 0 },
+      { label: '一天多个分区', value: 2 },
+      { label: '无效分区', value: -1 },
+      { label: '固定分区', value: 1 }],
+
       esSplitTypeOptions: [
-        { label: '多天一个索引', value: 3 },
-        { label: '每天一个索引', value: 0 },
-        { label: '无效索引', value: -1 },
-        { label: '总共一个索引', value: 1 },
-      ],
+      { label: '多天一个索引', value: 3 },
+      { label: '每天一个索引', value: 0 },
+      { label: '无效索引', value: -1 },
+      { label: '总共一个索引', value: 1 }],
+
       geoRedundantOptions: [
-        { label: '是', value: true },
-        { label: '否', value: false },
-      ],
+      { label: '是', value: true },
+      { label: '否', value: false }],
+
       esSplitCountDisabled: false,
       regionCountDisabled: false,
       lifecycleDisabled: false,
       isChildEdit: this.isEdit,
       showOtherParamer: false,
       columns: [
-        {
-          show: true,
-          prop: 'recno',
-          label: '序号',
-          width: '50',
+      {
+        show: true,
+        prop: 'recno',
+        label: '序号',
+        width: '50'
+      },
+      {
+        show: true,
+        prop: 'columnName',
+        label: '建表字段',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldChineseName',
+        label: '字段中文名',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldId',
+        label: '数据项唯一编码',
+        width: '160',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'gadsjFieldId',
+        label: '数据元',
+        width: '160',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'determinerId',
+        label: '限定词',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldClassCh',
+        label: '字段分类',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'sameWordType',
+        label: '语义类型',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'elementName',
+        label: '数据要素',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'securityLevelCh',
+        label: '数据安全级别',
+        align: 'left',
+        minWidth: '140'
+      },
+      {
+        show: true,
+        prop: 'fieldType',
+        label: '字段类型',
+        formatter: function (row) {
+          if (row.fieldType == '0') {
+            return '整型';
+          } else if (row.fieldType == '1') {
+            return '浮点型';
+          } else if (row.fieldType == '2') {
+            return '字符串类型';
+          } else if (row.fieldType == '3') {
+            return '日期型，格式为yyyyMMdd';
+          } else if (row.fieldType == '4') {
+            return '日期型，格式为yyyyMMddHH:mm:ss';
+          } else if (row.fieldType == '5') {
+            return '二级制类型';
+          } else {
+            return ' ';
+          }
         },
-        {
-          show: true,
-          prop: 'columnName',
-          label: '建表字段',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldChineseName',
-          label: '字段中文名',
-          minWidth: '140',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldId',
-          label: '数据项唯一编码',
-          width: '160',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'gadsjFieldId',
-          label: '数据元',
-          width: '160',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'determinerId',
-          label: '限定词',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldClassCh',
-          label: '字段分类',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'sameWordType',
-          label: '语义类型',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'elementName',
-          label: '数据要素',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'securityLevelCh',
-          label: '数据安全级别',
-          align: 'left',
-          minWidth: '140',
-        },
-        {
-          show: true,
-          prop: 'fieldType',
-          label: '字段类型',
-          formatter: function (row) {
-            if (row.fieldType == '0') {
-              return '整型'
-            } else if (row.fieldType == '1') {
-              return '浮点型'
-            } else if (row.fieldType == '2') {
-              return '字符串类型'
-            } else if (row.fieldType == '3') {
-              return '日期型，格式为yyyyMMdd'
-            } else if (row.fieldType == '4') {
-              return '日期型，格式为yyyyMMddHH:mm:ss'
-            } else if (row.fieldType == '5') {
-              return '二级制类型'
-            } else {
-              return ' '
-            }
-          },
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldLen',
-          label: '字段长度',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'isIndex',
-          label: '索引',
-          filters: [
-            { text: '是', value: 1 },
-            { text: '否', value: 0 },
-          ],
-          columnKey: 'isIndex',
-          formatter: function (row) {
-            if (row.isIndex == '0') {
-              return '否'
-            } else if (row.isIndex == '1') {
-              return '是'
-            }
-          },
-          align: 'center',
-          minWidth: '80',
-        },
-        {
-          show: true,
-          prop: 'needValue',
-          label: '必填',
-          filters: [
-            { text: '是', value: 1 },
-            { text: '否', value: 0 },
-          ],
-          columnKey: 'needValue',
-          formatter: function (row) {
-            if (row.needValue == '0') {
-              return '否'
-            } else if (row.needValue == '1') {
-              return '是'
-            }
-          },
-          align: 'center',
-          minWidth: '80',
-        },
-        {
-          show: true,
-          prop: 'codeText',
-          label: '代码中文名',
-          minWidth: '140',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '标准列名',
-          align: 'left',
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'fieldSourceType',
-          label: '属于原始库',
-          filters: [
-            { text: '是', value: 1 },
-            { text: '否', value: 0 },
-          ],
-          columnKey: 'fieldSourceType',
-          minWidth: '110',
-          formatter: function (row) {
-            if (row.fieldSourceType == '0') {
-              return '否'
-            } else if (row.fieldSourceType == '1') {
-              return '是'
-            }
-          },
-          minWidth: '120',
-        },
-        {
-          show: true,
-          prop: 'sjlygcfl',
-          label: '数据项类型',
-          filters: [
-            { text: '原始数据项', value: 0 },
-            { text: '标签数据项', value: 1 },
-            { text: '关联数据项', value: 2 },
-            { text: '标准化数据项', value: 3 },
-            { text: '回溯数据项', value: 4 },
-            { text: '公共数据项', value: 5 },
-          ],
-          columnKey: 'sjlygcfl',
-          minWidth: '130',
-          formatter: function (row) {
-            if (row.sjlygcfl == 0) {
-              return '原始数据项'
-            } else if (row.sjlygcfl == 1) {
-              return '标签数据项'
-            } else if (row.sjlygcfl == 2) {
-              return '关联数据项'
-            } else if (row.sjlygcfl == 3) {
-              return '标准化数据项'
-            } else if (row.sjlygcfl == 4) {
-              return '回溯数据项'
-            } else if (row.sjlygcfl == 5) {
-              return '公共数据项'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'partitionRecno',
-          label: '分区列标示',
-          filters: [
-            { text: '一级分区列', value: 1 },
-            { text: '二级分区列', value: 2 },
-            { text: '非分区列', value: null },
-          ],
-          columnKey: 'partitionRecno',
-          minWidth: '120',
-          formatter: function (row) {
-            if (row.partitionRecno == 1) {
-              return '一级分区列'
-            } else if (row.partitionRecno == 2) {
-              return '二级分区列'
-            } else {
-              return '非分区列'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'reconciliationType',
-          label: '对账标识',
-          columnKey: 'reconciliationType',
-          minWidth: '120',
-          formatter: function (row) {
-            if (row.reconciliationType == 1) {
-              return '对账标识字段'
-            } else if (row.reconciliationType == 2) {
-              return '对账时间字段'
-            } else if (row.reconciliationType == 0) {
-              return ''
-            } else {
-              return ''
-            }
-          },
-        },
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldLen',
+        label: '字段长度',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'isIndex',
+        label: '索引',
+        filters: [
+        { text: '是', value: 1 },
+        { text: '否', value: 0 }],
 
-        {
-          show: true,
-          prop: 'memo',
-          label: '备注',
-          align: 'left',
-          minWidth: '180',
+        columnKey: 'isIndex',
+        formatter: function (row) {
+          if (row.isIndex == '0') {
+            return '否';
+          } else if (row.isIndex == '1') {
+            return '是';
+          }
         },
-      ],
+        align: 'center',
+        minWidth: '80'
+      },
+      {
+        show: true,
+        prop: 'needValue',
+        label: '必填',
+        filters: [
+        { text: '是', value: 1 },
+        { text: '否', value: 0 }],
+
+        columnKey: 'needValue',
+        formatter: function (row) {
+          if (row.needValue == '0') {
+            return '否';
+          } else if (row.needValue == '1') {
+            return '是';
+          }
+        },
+        align: 'center',
+        minWidth: '80'
+      },
+      {
+        show: true,
+        prop: 'codeText',
+        label: '代码中文名',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '标准列名',
+        align: 'left',
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'fieldSourceType',
+        label: '属于原始库',
+        filters: [
+        { text: '是', value: 1 },
+        { text: '否', value: 0 }],
+
+        columnKey: 'fieldSourceType',
+        minWidth: '110',
+        formatter: function (row) {
+          if (row.fieldSourceType == '0') {
+            return '否';
+          } else if (row.fieldSourceType == '1') {
+            return '是';
+          }
+        },
+        minWidth: '120'
+      },
+      {
+        show: true,
+        prop: 'sjlygcfl',
+        label: '数据项类型',
+        filters: [
+        { text: '原始数据项', value: 0 },
+        { text: '标签数据项', value: 1 },
+        { text: '关联数据项', value: 2 },
+        { text: '标准化数据项', value: 3 },
+        { text: '回溯数据项', value: 4 },
+        { text: '公共数据项', value: 5 }],
+
+        columnKey: 'sjlygcfl',
+        minWidth: '130',
+        formatter: function (row) {
+          if (row.sjlygcfl == 0) {
+            return '原始数据项';
+          } else if (row.sjlygcfl == 1) {
+            return '标签数据项';
+          } else if (row.sjlygcfl == 2) {
+            return '关联数据项';
+          } else if (row.sjlygcfl == 3) {
+            return '标准化数据项';
+          } else if (row.sjlygcfl == 4) {
+            return '回溯数据项';
+          } else if (row.sjlygcfl == 5) {
+            return '公共数据项';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'partitionRecno',
+        label: '分区列标示',
+        filters: [
+        { text: '一级分区列', value: 1 },
+        { text: '二级分区列', value: 2 },
+        { text: '非分区列', value: null }],
+
+        columnKey: 'partitionRecno',
+        minWidth: '120',
+        formatter: function (row) {
+          if (row.partitionRecno == 1) {
+            return '一级分区列';
+          } else if (row.partitionRecno == 2) {
+            return '二级分区列';
+          } else {
+            return '非分区列';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'reconciliationType',
+        label: '对账标识',
+        columnKey: 'reconciliationType',
+        minWidth: '120',
+        formatter: function (row) {
+          if (row.reconciliationType == 1) {
+            return '对账标识字段';
+          } else if (row.reconciliationType == 2) {
+            return '对账时间字段';
+          } else if (row.reconciliationType == 0) {
+            return '';
+          } else {
+            return '';
+          }
+        }
+      },
+
+      {
+        show: true,
+        prop: 'memo',
+        label: '备注',
+        align: 'left',
+        minWidth: '180'
+      }],
+
       targetObjectFieldData: [],
       objectFieldData: [],
       resultTable: [],
@@ -2831,29 +2831,29 @@ export default {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 40, 50],
-        total: 0,
+        total: 0
       },
       loading: false,
       needValue: '',
       searchVal: '',
       needValueOptions: [
-        {
-          value: 'fieldId',
-          label: '元素编码',
-        },
-        {
-          value: 'columnName',
-          label: '建表字段名',
-        },
-        {
-          value: 'fieldName',
-          label: '标准字段名',
-        },
-        {
-          value: 'fieldChineseName',
-          label: '字段中文名',
-        },
-      ],
+      {
+        value: 'fieldId',
+        label: '元素编码'
+      },
+      {
+        value: 'columnName',
+        label: '建表字段名'
+      },
+      {
+        value: 'fieldName',
+        label: '标准字段名'
+      },
+      {
+        value: 'fieldChineseName',
+        label: '字段中文名'
+      }],
+
       fieldTitle: '新增字段',
       fieldDialogVisible: false,
       isShowLable: false,
@@ -2895,285 +2895,285 @@ export default {
         oraShow: 0, // 是否近线显示
         odpsPattition: ' ', // hive 分区列
         proType: '1', // 属性类型
-        reconciliationType: '', // 对账标识
+        reconciliationType: '' // 对账标识
       },
       fieldDialogRules: {
         fieldChineseName: [
-          { required: true, message: '字段中文名不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '字段中文名不能为空', trigger: 'blur' }],
+
         columnName: [
-          { required: true, message: '建表字段不能为空', trigger: 'blur' },
-        ],
+        { required: true, message: '建表字段不能为空', trigger: 'blur' }],
+
         gadsjFieldId: [{ validator: checkFieldId, trigger: 'change' }],
-        fieldName: [{ validator: checkFieldName, trigger: 'change' }],
+        fieldName: [{ validator: checkFieldName, trigger: 'change' }]
       },
       determinerLoading: false,
       fieldIdLoading: false,
       fieldIdOptions: [],
       fieldNameOptions: [],
       fieldTypeOptions: [
-        {
-          label: 'integer',
-          value: '0',
-        },
-        {
-          label: 'float',
-          value: '1',
-        },
-        {
-          label: 'string',
-          value: '2',
-        },
-        {
-          label: 'date',
-          value: '3',
-        },
-        {
-          label: 'datetime',
-          value: '4',
-        },
-        {
-          label: 'blob',
-          value: '5',
-        },
-      ],
+      {
+        label: 'integer',
+        value: '0'
+      },
+      {
+        label: 'float',
+        value: '1'
+      },
+      {
+        label: 'string',
+        value: '2'
+      },
+      {
+        label: 'date',
+        value: '3'
+      },
+      {
+        label: 'datetime',
+        value: '4'
+      },
+      {
+        label: 'blob',
+        value: '5'
+      }],
+
       F: [],
       fieldClassChOptions: [],
       fieldSourceTypeOptions: [
-        {
-          label: '否',
-          value: 0,
-        },
-        {
-          label: '是',
-          value: 1,
-        },
-      ],
+      {
+        label: '否',
+        value: 0
+      },
+      {
+        label: '是',
+        value: 1
+      }],
+
       sjlygcflOptions: [
-        {
-          label: '原始数据项',
-          value: 0,
-        },
-        {
-          label: '标签数据项',
-          value: 1,
-        },
-        {
-          label: '关联数据项',
-          value: 2,
-        },
-        {
-          label: '标准化数据项',
-          value: 3,
-        },
-        {
-          label: '回溯数据项',
-          value: 4,
-        },
-        {
-          label: '公共数据项',
-          value: 5,
-        },
-      ],
+      {
+        label: '原始数据项',
+        value: 0
+      },
+      {
+        label: '标签数据项',
+        value: 1
+      },
+      {
+        label: '关联数据项',
+        value: 2
+      },
+      {
+        label: '标准化数据项',
+        value: 3
+      },
+      {
+        label: '回溯数据项',
+        value: 4
+      },
+      {
+        label: '公共数据项',
+        value: 5
+      }],
+
       tableIndexOptions: [
-        {
-          label: '不建立',
-          value: 0,
-        },
-        {
-          label: '建立索引可以通过HBASE查询',
-          value: 1,
-        },
-        {
-          label: '建立索引不建议查询',
-          value: 2,
-        },
-      ],
+      {
+        label: '不建立',
+        value: 0
+      },
+      {
+        label: '建立索引可以通过HBASE查询',
+        value: 1
+      },
+      {
+        label: '建立索引不建议查询',
+        value: 2
+      }],
+
       isIndexOptions: [
-        {
-          label: '不存在',
-          value: 0,
-        },
-        {
-          label: '存在',
-          value: 1,
-        },
-      ],
+      {
+        label: '不存在',
+        value: 0
+      },
+      {
+        label: '存在',
+        value: 1
+      }],
+
       indexTypeOptions: [
-        {
-          label: '不建立索引',
-          value: 0,
-        },
-        {
-          label: '建立分词索引',
-          value: 1,
-        },
-        {
-          label: '建立非分词索引',
-          value: 2,
-        },
-        {
-          label: '为位图索引',
-          value: 3,
-        },
-      ],
+      {
+        label: '不建立索引',
+        value: 0
+      },
+      {
+        label: '建立分词索引',
+        value: 1
+      },
+      {
+        label: '建立非分词索引',
+        value: 2
+      },
+      {
+        label: '为位图索引',
+        value: 3
+      }],
+
       needValueAddModelOptions: [
-        {
-          label: '否',
-          value: 0,
-        },
-        {
-          label: '是',
-          value: 1,
-        },
-      ],
+      {
+        label: '否',
+        value: 0
+      },
+      {
+        label: '是',
+        value: 1
+      }],
+
       isContorlOptions: [
-        {
-          label: '否',
-          value: 0,
-        },
-        {
-          label: '是',
-          value: 1,
-        },
-      ],
+      {
+        label: '否',
+        value: 0
+      },
+      {
+        label: '是',
+        value: 1
+      }],
+
       isQueryOptions: [
-        {
-          label: '否',
-          value: 0,
-        },
-        {
-          label: '是',
-          value: 1,
-        },
-      ],
+      {
+        label: '否',
+        value: 0
+      },
+      {
+        label: '是',
+        value: 1
+      }],
+
       columnNameStateOptions: [
-        {
-          label: '不可用',
-          value: 0,
-        },
-        {
-          label: '可用',
-          value: 1,
-        },
-        {
-          label: '临时可用',
-          value: 2,
-        },
-        {
-          label: 'ads可用odps不可用',
-          value: 3,
-        },
-      ],
+      {
+        label: '不可用',
+        value: 0
+      },
+      {
+        label: '可用',
+        value: 1
+      },
+      {
+        label: '临时可用',
+        value: 2
+      },
+      {
+        label: 'ads可用odps不可用',
+        value: 3
+      }],
+
       md5IndexStatusOptions: [
-        {
-          label: '否',
-          value: false,
-        },
-        {
-          label: '是',
-          value: true,
-        },
-      ],
+      {
+        label: '否',
+        value: false
+      },
+      {
+        label: '是',
+        value: true
+      }],
+
       isPrivateOptions: [
-        {
-          label: '公有协议',
-          value: '0',
-        },
-        {
-          label: '私有协议',
-          value: '1',
-        },
-        {
-          label: '标准协议',
-          value: '',
-        },
-      ],
+      {
+        label: '公有协议',
+        value: '0'
+      },
+      {
+        label: '私有协议',
+        value: '1'
+      },
+      {
+        label: '标准协议',
+        value: ''
+      }],
+
       pkRecnoStatusOptions: [
-        {
-          label: '否',
-          value: false,
-        },
-        {
-          label: '是',
-          value: true,
-        },
-      ],
+      {
+        label: '否',
+        value: false
+      },
+      {
+        label: '是',
+        value: true
+      }],
+
       partitionRecnoOptions: [
-        {
-          label: '非分区列',
-          value: '0',
-          disabled: false,
-        },
-        {
-          label: '一级分区列',
-          value: '1',
-          disabled: false,
-        },
-        {
-          label: '二级分区列',
-          value: '2',
-          disabled: false,
-        },
-      ],
+      {
+        label: '非分区列',
+        value: '0',
+        disabled: false
+      },
+      {
+        label: '一级分区列',
+        value: '1',
+        disabled: false
+      },
+      {
+        label: '二级分区列',
+        value: '2',
+        disabled: false
+      }],
+
       clustRecnoStatusOptions: [
-        {
-          label: '否',
-          value: false,
-        },
-        {
-          label: '是',
-          value: true,
-        },
-      ],
+      {
+        label: '否',
+        value: false
+      },
+      {
+        label: '是',
+        value: true
+      }],
+
       oraShowOptions: [
-        {
-          label: '不显示',
-          value: 0,
-        },
-        {
-          label: '显示',
-          value: 1,
-        },
-      ],
+      {
+        label: '不显示',
+        value: 0
+      },
+      {
+        label: '显示',
+        value: 1
+      }],
+
       odpsPattitionOptions: [
-        {
-          label: '非分区列',
-          value: ' ',
-        },
-        {
-          label: '分区列',
-          value: '1',
-        },
-      ],
+      {
+        label: '非分区列',
+        value: ' '
+      },
+      {
+        label: '分区列',
+        value: '1'
+      }],
+
       reconciliationTypeOptions: [
-        {
-          label: '对账标识字段',
-          value: 1,
-        },
-        {
-          label: '对账时间字段',
-          value: 2,
-        },
-      ],
+      {
+        label: '对账标识字段',
+        value: 1
+      },
+      {
+        label: '对账时间字段',
+        value: 2
+      }],
+
       proTypeOptions: [
-        {
-          label: '属性值',
-          value: '1',
-        },
-        {
-          label: '统计值',
-          value: '2',
-        },
-        {
-          label: '标签值',
-          value: '3',
-        },
-        {
-          label: '关联集合',
-          value: '4',
-        },
-      ],
+      {
+        label: '属性值',
+        value: '1'
+      },
+      {
+        label: '统计值',
+        value: '2'
+      },
+      {
+        label: '标签值',
+        value: '3'
+      },
+      {
+        label: '关联集合',
+        value: '4'
+      }],
+
       //限定词可编辑属性
       determinerDisabled: false,
       //建表字段可编辑属性
@@ -3196,7 +3196,7 @@ export default {
       multipleSelection: [],
       dataBaseType: '',
       relationSelectEtlOptions:
-        [] /** 跳转用的，也不知道跳转为啥要搞这么复杂 */,
+      [] /** 跳转用的，也不知道跳转为啥要搞这么复杂 */,
       jumpRelationEtlVisable: false,
       relationSelectEtlValue: '',
       relationSelectOptions: [],
@@ -3219,47 +3219,47 @@ export default {
       filterTableFieldData: [],
       ElIconSearch,
       ElIconCheck,
-      ElIconClose,
-    }
+      ElIconClose
+    };
   },
   components: {
-    SimpleButton,
+
     SearchInput,
-    baseTable: baseTable,
+
     ElIconQuestion,
-    ElIconRefreshRight,
+    ElIconRefreshRight
   },
   name: 'ObjectFieldTab',
   props: {
     createdInfoTabAndSearchbarIsShow: {
       type: Boolean,
-      default: true,
+      default: true
     },
     isEdit: {
       type: Boolean,
-      default: false,
+      default: false
     },
     isGoTo: {
       type: Boolean,
-      default: false,
+      default: false
     },
     editButtonDisabled: {
       type: Boolean,
-      default: false,
+      default: false
     },
     objectFieldList: {
       type: Array,
       default: () => {
-        return []
-      },
+        return [];
+      }
     },
     createApprovalId: {
       type: String,
-      default: '',
+      default: ''
     },
     oldStorageTableStatus: {
       type: String,
-      default: '',
+      default: ''
     },
     dataInfoForm: {
       type: Object,
@@ -3284,9 +3284,9 @@ export default {
           sourceClassifyId: [], // 数据来源分类ids
           sourceId: '', // 表ID的数据信息
           objectId: '', //
-          dataLevel: '', // 数据分级
-        }
-      },
+          dataLevel: '' // 数据分级
+        };
+      }
     },
     GLOBAL: {
       type: Object,
@@ -3298,347 +3298,347 @@ export default {
           sourceFirm: '',
           sourceSystem: '',
           belongSystemCode: '',
-          centerId: '',
+          centerId: ''
         },
         tableID: 'JZ_RESOURCE_MEE',
         tableStructJsonStr: '', //列信息
         dwTableInfo: {},
         isFlow: true, //是否是流程
-        turnIndex: '', //审批流程被驳回重新编辑后跳转在办列表
-      },
-    },
+        turnIndex: '' //审批流程被驳回重新编辑后跳转在办列表
+      }
+    }
   },
   methods: {
     clearData() {
-      this.filterTableFieldData = []
-      this.objectFieldData = []
-      this.needValue = ''
-      this.searchVal = ''
+      this.filterTableFieldData = [];
+      this.objectFieldData = [];
+      this.needValue = '';
+      this.searchVal = '';
     },
     // 数据项类型改变，联动属性类型
     sjlygcflChange(val) {
-      console.log(val)
+      console.log(val);
       if (this.checkIsNull(this.fieldDialogForm.proType)) {
         if (val === 0 || val === 3 || val === 4 || val === 5) {
-          this.fieldDialogForm.proType = '1'
+          this.fieldDialogForm.proType = '1';
         } else if (val === 1) {
-          this.fieldDialogForm.proType = '3'
+          this.fieldDialogForm.proType = '3';
         } else if (val === 2) {
-          this.fieldDialogForm.proType = '4'
+          this.fieldDialogForm.proType = '4';
         }
       }
     },
     // 字段分类选择
     zdflChange(val, type) {
-      console.log(val)
+      console.log(val);
       if (!this.checkIsNull(val) && val.length >= 2) {
         if (type == 'batch') {
-          this.allDialogForm.fieldClassId = val[1]
+          this.allDialogForm.fieldClassId = val[1];
         } else {
-          this.fieldDialogForm.fieldClassId = val[1]
-          let strCh = this.$refs.fieldClassIdForm
-            .getCheckedNodes()[0]
-            .pathLabels.join('/')
+          this.fieldDialogForm.fieldClassId = val[1];
+          let strCh = this.$refs.fieldClassIdForm.
+          getCheckedNodes()[0].
+          pathLabels.join('/');
           if (typeof strCh == 'string' && strCh.includes('/')) {
-            strCh = strCh.split('/')[1]
-            console.log(strCh)
-            this.fieldDialogForm.fieldClassCh = strCh
+            strCh = strCh.split('/')[1];
+            console.log(strCh);
+            this.fieldDialogForm.fieldClassCh = strCh;
           }
         }
       } else {
         if (type == 'batch') {
-          this.allDialogForm.fieldClassId = '90'
+          this.allDialogForm.fieldClassId = '90';
         } else {
-          this.fieldDialogForm.fieldClassId = '90'
+          this.fieldDialogForm.fieldClassId = '90';
         }
       }
     },
     // 获取数据项分组
     getGroupList() {
       return new Promise((resolve, reject) => {
-        searchGroupName()
-          .then((response) => {
-            this.groupList = [...response.data]
+        searchGroupName().
+        then((response) => {
+          this.groupList = [...response.data];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     groupChange(val) {
       let params = {
-        groupName: val.label,
-      }
+        groupName: val.label
+      };
       return new Promise((resolve, reject) => {
-        searchPublicDataByGroupName(params)
-          .then((response) => {
-            this.publicDataFieldList = response.data.publicDataFieldList || []
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        searchPublicDataByGroupName(params).
+        then((response) => {
+          this.publicDataFieldList = response.data.publicDataFieldList || [];
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /**
      * 增加公共数据项
      */
     addPublicData() {
       if (!this.groupName || Object.keys(this.groupName).length == 0) {
-        this.$message.warning('请选择公共数据项分组')
-        return
+        this.$message.warning('请选择公共数据项分组');
+        return;
       }
       if (this.publicDataFieldList.length == 0) {
-        this.$message.warning('选择的公共数据项为空，无法添加')
-        return
+        this.$message.warning('选择的公共数据项为空，无法添加');
+        return;
       }
-      this.addVisible = false
-      let arr = this.publicDataFieldList
+      this.addVisible = false;
+      let arr = this.publicDataFieldList;
 
       arr.forEach((item) => {
         // 1、解析fieldId的值来回显数据元gadsjId
-        let gadsjId = ''
+        let gadsjId = '';
         if (!!item.fieldId) {
-          let indexFlag = item.fieldId.indexOf('_') > -1
-          gadsjId = indexFlag
-            ? item.fieldId.substring(item.fieldId.indexOf('_') + 1)
-            : item.fieldId
+          let indexFlag = item.fieldId.indexOf('_') > -1;
+          gadsjId = indexFlag ?
+          item.fieldId.substring(item.fieldId.indexOf('_') + 1) :
+          item.fieldId;
         }
         // 2、gadsjFieldId为空时不回显
         if (!item.gadsjFieldId) {
-          gadsjId = ''
+          gadsjId = '';
         }
-        item.gadsjId = gadsjId
-        item.updateStatus = 1 // 新增
-        item.uuid = uuidv1()
-        item.sjlygcfl = 5
-        item.gadsjFieldId = item.fieldId
+        item.gadsjId = gadsjId;
+        item.updateStatus = 1; // 新增
+        item.uuid = uuidv1();
+        item.sjlygcfl = 5;
+        item.gadsjFieldId = item.fieldId;
         if (!this.checkIsNull(item.determinerId)) {
-          let fieldId = this.createFieldId(item.determinerId, item.gadsjFieldId)
-          item.fieldId = fieldId
+          let fieldId = this.createFieldId(item.determinerId, item.gadsjFieldId);
+          item.fieldId = fieldId;
         }
-      })
+      });
 
-      const len = this.publicDataFieldList.length
+      const len = this.publicDataFieldList.length;
 
       const brr = this.objectFieldList.map((item, index) => {
         return {
           ...item,
-          recno: len + index + 1,
-        }
-      })
+          recno: len + index + 1
+        };
+      });
 
-      let listData = [...arr, ...brr]
-      this.objectFieldData = listData
-      this.pager.total = listData.length
+      let listData = [...arr, ...brr];
+      this.objectFieldData = listData;
+      this.pager.total = listData.length;
     },
     closeAddPublicData() {
-      this.groupName = ''
-      this.publicDataFieldList = []
+      this.groupName = '';
+      this.publicDataFieldList = [];
     },
     /**
      * 根据是否有sourceId判断限定词是否可以编辑
      */
     searchCountObjectBySourceId(tableId) {
       if (!tableId) {
-        return
+        return;
       }
       let param = {
-        tableId: tableId,
-      }
+        tableId: tableId
+      };
       return new Promise((resolve, reject) => {
-        searchObjectBySourceId(param)
-          .then((response) => {
-            resolve(response)
-            if (response.data > 0) {
-              this.determinerDisabled = true
-            } else {
-              this.determinerDisabled = false
-            }
-          })
-          .catch((error) => {
-            this.determinerDisabled = false
-            reject(error)
-          })
-      })
+        searchObjectBySourceId(param).
+        then((response) => {
+          resolve(response);
+          if (response.data > 0) {
+            this.determinerDisabled = true;
+          } else {
+            this.determinerDisabled = false;
+          }
+        }).
+        catch((error) => {
+          this.determinerDisabled = false;
+          reject(error);
+        });
+      });
     },
     /**
      * 根据数据中心id和数据源类型 获取数据源名称
      */
     getDataResourceInfo() {
-      this.createTableDialogForm.dataResourceName = ''
-      this.createTableDialogForm.projectName = ''
-      this.dataResourceNameOptions = []
+      this.createTableDialogForm.dataResourceName = '';
+      this.createTableDialogForm.projectName = '';
+      this.dataResourceNameOptions = [];
       let param = {
         centerId: this.createTableDialogForm.dataCentName,
-        type: this.createTableDialogForm.dataResourceType,
-      }
+        type: this.createTableDialogForm.dataResourceType
+      };
       return new Promise((resolve, reject) => {
-        getDataResourceInfo(param)
-          .then((response) => {
-            resolve(response)
-            this.dataResourceNameOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDataResourceInfo(param).
+        then((response) => {
+          resolve(response);
+          this.dataResourceNameOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     getSelectObjectByName(name) {
       let params = {
-        name: name,
-      }
+        name: name
+      };
       return new Promise((resolve, reject) => {
-        getSelectObjectByName(params)
-          .then((response) => {
-            resolve(response)
-            if (name === 'CLICKHOUSE_FUNCTION') {
-              this.functionNameList = response.data
-            } else {
-              this.$message.error(
-                '获取【' + name + '】码表没有配置对应的处理方法'
-              )
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getSelectObjectByName(params).
+        then((response) => {
+          resolve(response);
+          if (name === 'CLICKHOUSE_FUNCTION') {
+            this.functionNameList = response.data;
+          } else {
+            this.$message.error(
+              '获取【' + name + '】码表没有配置对应的处理方法'
+            );
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     addColumn(val) {
       if (val.length > 5) {
-        this.$message.warning('排序字段或分区字段最多只能同时选择5个!!!')
+        this.$message.warning('排序字段或分区字段最多只能同时选择5个!!!');
       } else {
         val.push({
           partitionType: 'column',
           partitionFunction: '',
-          columnName: '',
-        })
+          columnName: ''
+        });
       }
     },
     delColumn(value, item, index) {
-      value.splice(index, 1)
+      value.splice(index, 1);
     },
     addColumnChange(value, oneOptions, index) {
       // 验证选择的字段是否已经存在 或者重复
       let list = value.filter(function (e) {
-        return e.columnName === oneOptions
-      })
+        return e.columnName === oneOptions;
+      });
       if (list.length > 1) {
-        this.$message.error('字段[' + oneOptions + ']已经存在，不能重复选择')
-        value[index].columnName = ''
+        this.$message.error('字段[' + oneOptions + ']已经存在，不能重复选择');
+        value[index].columnName = '';
       }
     },
     handleCheckAllChange(val) {
       if (val) {
-        this.multipleSelection = this.objectFieldData
+        this.multipleSelection = this.objectFieldData;
       } else {
-        this.multipleSelection = []
+        this.multipleSelection = [];
       }
     },
     allUpdateObjectField() {
-      let _this = this
+      let _this = this;
       if (this.buttonDisabled == true) {
-        return
+        return;
       }
       this.checkIsEdit(() => {
         if (this.multipleSelection.length <= 0) {
-          this.$message.warning('请至少选择一条数据进行编辑!')
-          return
+          this.$message.warning('请至少选择一条数据进行编辑!');
+          return;
         }
-        this.allDialogVisible = true
-      })
+        this.allDialogVisible = true;
+      });
     },
     submitAllDialog(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          let columnList = []
+          let columnList = [];
           this.multipleSelection.forEach((element) => {
-            columnList.push(element.columnName)
-          })
+            columnList.push(element.columnName);
+          });
 
           columnList.forEach((element) => {
             this.objectFieldData.forEach((ele) => {
               if (element == ele.columnName) {
-                ele.columnNameState = this.allDialogForm.columnNameState
-                ele.fieldClassId = this.allDialogForm.fieldClassId
-                ele.fieldClassCh = this.$refs.allFieldClassIdForm.selectedLabel
-                ele.securityLevel = this.allDialogForm.securityLevel
-                ele.sensitivityLevel = this.allDialogForm.sensitivityLevel
+                ele.columnNameState = this.allDialogForm.columnNameState;
+                ele.fieldClassId = this.allDialogForm.fieldClassId;
+                ele.fieldClassCh = this.$refs.allFieldClassIdForm.selectedLabel;
+                ele.securityLevel = this.allDialogForm.securityLevel;
+                ele.sensitivityLevel = this.allDialogForm.sensitivityLevel;
                 ele.securityLevelCh =
-                  this.$refs.allsecurityLevelForm.selectedLabel
-                ele.isQuery = this.allDialogForm.query
-                ele.isContorl = this.allDialogForm.subscribe
-                ele.updateStatus = 2
+                this.$refs.allsecurityLevelForm.selectedLabel;
+                ele.isQuery = this.allDialogForm.query;
+                ele.isContorl = this.allDialogForm.subscribe;
+                ele.updateStatus = 2;
               }
-            })
-          })
-          this.closeAllDialog()
+            });
+          });
+          this.closeAllDialog();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     closeAllDialog() {
-      this.allDialogVisible = false
-      this.$refs['allDialogForm'].resetFields()
+      this.allDialogVisible = false;
+      this.$refs['allDialogForm'].resetFields();
     },
     /** 跳转到数据接入 */
     jumpEtlPage() {
       if (this.isChildEdit) {
-        this.$message.warning('请先保存该数据')
-        return
+        this.$message.warning('请先保存该数据');
+        return;
       }
-      let objectId = this.dataInfoForm.objectId
+      let objectId = this.dataInfoForm.objectId;
       if (this.checkIsNull(objectId)) {
-        this.$message.warning('请选择具体的标准表')
-        return
+        this.$message.warning('请选择具体的标准表');
+        return;
       }
-      this.isGoToVisible = false
-      this.jumpEtlDialogVisable = true
-      this.relationSelectEtlOptions = []
-      let obj = {}
+      this.isGoToVisible = false;
+      this.jumpEtlDialogVisable = true;
+      this.relationSelectEtlOptions = [];
+      let obj = {};
       this.resourceShipData.forEach((element) => {
         if (!this.checkIsNull(element.dataId)) {
           obj = {
             label: element.dataSourceName,
-            value: element.sourceSystem + '|' + element.sourceProtocol,
-          }
-          this.relationSelectEtlOptions.push(obj)
+            value: element.sourceSystem + '|' + element.sourceProtocol
+          };
+          this.relationSelectEtlOptions.push(obj);
         }
         if (this.relationSelectEtlOptions.length > 0) {
-          this.relationSelectEtlValue = this.relationSelectEtlOptions[0].value
+          this.relationSelectEtlValue = this.relationSelectEtlOptions[0].value;
         }
-      })
-      this.checkTaskInfoBySourceId()
+      });
+      this.checkTaskInfoBySourceId();
     },
     checkTaskInfoBySourceId() {
       let params = {
-        sourceId: this.dataInfoForm.sourceId || '',
-      }
+        sourceId: this.dataInfoForm.sourceId || ''
+      };
       return new Promise((resolve, reject) => {
-        checkTaskInfoBySourceId(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data == true) {
-              this.isEtlTask = false
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        checkTaskInfoBySourceId(params).
+        then((response) => {
+          resolve(response);
+          if (response.data == true) {
+            this.isEtlTask = false;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     closeSkipNewTask() {
-      this.jumpEtlDialogVisable = false
-      this.isEtlTask = true
+      this.jumpEtlDialogVisable = false;
+      this.isEtlTask = true;
     },
     skipNewTaskPage() {
-      console.log(this.dataInfoForm)
+      console.log(this.dataInfoForm);
       let params = {
         sourceId: this.dataInfoForm.sourceId,
         inSourceFirmCode: '',
@@ -3654,166 +3654,166 @@ export default {
         outTableName: this.dataInfoForm.tableId,
         tableId: '',
         tableNameEn: this.dataInfoForm.realTablename,
-        inSourceProtocol: '',
-      }
+        inSourceProtocol: ''
+      };
 
       if (this.dataInfoForm.organizationClassify) {
-        params.firstLevel = this.dataInfoForm.organizationClassify.split('/')[0]
+        params.firstLevel = this.dataInfoForm.organizationClassify.split('/')[0];
         params.secondLevel =
-          this.dataInfoForm.organizationClassify.split('/')[1]
+        this.dataInfoForm.organizationClassify.split('/')[1];
       }
       if (this.isEtlTask) {
         // 新建
-        let sourceRelationList = this.resourceShipData
-        let relationSelectEtlValue = this.relationSelectEtlValue
+        let sourceRelationList = this.resourceShipData;
+        let relationSelectEtlValue = this.relationSelectEtlValue;
         if (sourceRelationList.length > 0) {
           sourceRelationList.forEach(function (value) {
             if (
-              value.sourceSystem + '|' + value.sourceProtocol ===
-              relationSelectEtlValue
-            ) {
-              let dataId = value.dataId
-              let tableId = value.tableId
-              let centerId = value.centerId
-              params.inSourceFirmCode = value.sourceFirm
-              params.centerId = value.centerId
-              params.dataId = value.dataId
-              params.tableId = value.tableId
-              params.inSourceProtocol = value.sourceProtocol
+            value.sourceSystem + '|' + value.sourceProtocol ===
+            relationSelectEtlValue)
+            {
+              let dataId = value.dataId;
+              let tableId = value.tableId;
+              let centerId = value.centerId;
+              params.inSourceFirmCode = value.sourceFirm;
+              params.centerId = value.centerId;
+              params.dataId = value.dataId;
+              params.tableId = value.tableId;
+              params.inSourceProtocol = value.sourceProtocol;
             }
-          })
+          });
         }
       } else {
-        params.title = '接入任务管理'
+        params.title = '接入任务管理';
       }
-      console.log(this.isEtlTask)
-      console.log(this.resourceShipData)
+      console.log(this.isEtlTask);
+      console.log(this.resourceShipData);
       return new Promise((resolve, reject) => {
-        skipNewTask(params)
-          .then((response) => {
-            resolve(response)
-            window.open(response.data, '_blank')
-            this.jumpEtlDialogVisable = false
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        skipNewTask(params).
+        then((response) => {
+          resolve(response);
+          window.open(response.data, '_blank');
+          this.jumpEtlDialogVisable = false;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     checkIsChinese(temp) {
-      var re = /.*[\u4e00-\u9fa5]+.*/
-      if (re.test(temp)) return true
-      return false
+      var re = /.*[\u4e00-\u9fa5]+.*/;
+      if (re.test(temp)) return true;
+      return false;
     },
     getUserId() {
-      let userId
+      let userId;
       try {
-        userId = sessionStorage.getItem('userId')
+        userId = sessionStorage.getItem('userId');
       } catch (e) {
-        userId = ''
+        userId = '';
       }
-      return userId
+      return userId;
     },
     /**
      *  获取用户登录名称
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
+      return userName;
     },
     goPrestoExposition(id) {
       this.$router.push({
         name: 'prestoExposition',
         query: {
-          id: id,
-        },
-      })
+          id: id
+        }
+      });
     },
     /** 主键改变 */
     changePK() {
-      let columnText = this.fieldDialogForm.fieldName
+      let columnText = this.fieldDialogForm.fieldName;
       if (this.fieldDialogForm.pkRecnoStatus) {
         if (columnText.trim().toUpperCase() == 'DT') {
           this.partitionRecnoOptions.forEach((element) => {
-            element.disabled = false
+            element.disabled = false;
             if (element.label == '一级分区列') {
-              element.disabled = true
+              element.disabled = true;
             }
-          })
+          });
         } else {
           this.partitionRecnoOptions.forEach((element) => {
-            element.disabled = false
+            element.disabled = false;
             if (element.label == '二级分区列') {
-              element.disabled = true
+              element.disabled = true;
             }
-          })
+          });
         }
       } else {
         this.partitionRecnoOptions.forEach((element) => {
           if (element.label == '二级分区列' || element.label == '一级分区列') {
-            element.disabled = true
+            element.disabled = true;
           }
-        })
-        this.fieldDialogForm.partitionRecno = '0'
+        });
+        this.fieldDialogForm.partitionRecno = '0';
       }
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
     selectAttribute(row, column, cell, event) {
       if (event.target.tagName === 'INPUT') {
-        return
+        return;
       }
-      let element
+      let element;
       this.createdTableData.forEach((e) => {
         if (e == row) {
-          element = e
+          element = e;
         }
-      })
+      });
       if (column.property == 'isRowkey') {
         this.createdTableData.forEach((ele) => {
-          ele.isRowkey = 0
-        })
-        element.isRowkey = element.isRowkey ? !element.isRowkey : 1
-        console.log(element.isRowkey)
+          ele.isRowkey = 0;
+        });
+        element.isRowkey = element.isRowkey ? !element.isRowkey : 1;
+        console.log(element.isRowkey);
       }
       if (column.property == 'indexs') {
-        element.indexs = element.indexs ? !element.indexs : 1
+        element.indexs = element.indexs ? !element.indexs : 1;
       }
       if (column.property == 'isStore') {
-        element.isStore = element.isStore ? !element.isStore : 1
+        element.isStore = element.isStore ? !element.isStore : 1;
       }
       if (column.property == 'isDocval') {
-        element.isDocval = element.isDocval ? !element.isDocval : 1
+        element.isDocval = element.isDocval ? !element.isDocval : 1;
       }
       if (column.property == 'isFilter') {
-        element.isFilter = element.isFilter ? !element.isFilter : 1
+        element.isFilter = element.isFilter ? !element.isFilter : 1;
       }
-      console.log(this.createdTableData)
+      console.log(this.createdTableData);
     },
     /**
      *  判断 datahub 数据库类型的参数是否为空
      */
     checkDatahubMessageIsNull() {
       // Dt字段必须存在，且是最后一个字段
-      let tableSize = this.objectFieldData.length
-      console.log(this.createTableDialogForm.dataHublifeCycle)
+      let tableSize = this.objectFieldData.length;
+      console.log(this.createTableDialogForm.dataHublifeCycle);
       if (this.checkIsNull(this.createTableDialogForm.dataHublifeCycle)) {
-        this.$message.error('生命周期不能为空')
-        return true
+        this.$message.error('生命周期不能为空');
+        return true;
       }
       if (tableSize === 0) {
-        this.$message.error('字段不能为空')
-        return true
+        this.$message.error('字段不能为空');
+        return true;
       }
-      let columnNameLast = this.objectFieldData[tableSize - 1]
+      let columnNameLast = this.objectFieldData[tableSize - 1];
       if ('DT' !== columnNameLast.columnName.toUpperCase()) {
-        this.$message.error('Dt字段必须存在，且是最后一个字段')
-        return true
+        this.$message.error('Dt字段必须存在，且是最后一个字段');
+        return true;
       }
     },
 
@@ -3831,233 +3831,233 @@ export default {
           //         return;
           //     }
           // }
-          let dataResourceType = this.createTableDialogForm.dataResourceType
+          let dataResourceType = this.createTableDialogForm.dataResourceType;
           if (dataResourceType == 'HBASE') {
-            let count = 0
+            let count = 0;
             this.createdTableData.forEach(function (value) {
               if (value.isRowkey == 1) {
-                count = count + 1
+                count = count + 1;
               }
-            })
+            });
             if (count != 1) {
               this.$message.error(
                 '列rowKey有且只能有一个，请在高级配置页面指定rowkey'
-              )
-              return
+              );
+              return;
             }
           }
-          let obj = new Object()
-          let userId = this.getUserId()
-          let userName = this.getUserName()
+          let obj = new Object();
+          let userId = this.getUserId();
+          let userName = this.getUserName();
           let createTableMemo =
-            this.createTableDialogForm.createTableMemo.trim()
+          this.createTableDialogForm.createTableMemo.trim();
           if (createTableMemo.length > 3000) {
-            this.$message.error('建表描述的长度不能超过3000')
-            return
+            this.$message.error('建表描述的长度不能超过3000');
+            return;
           }
 
           if (
-            dataResourceType === 'ODPS' ||
-            dataResourceType === 'ADS' ||
-            dataResourceType === 'DATAHUB'
-          ) {
-            obj.isActiveTable = this.dataInfoForm.isActiveTable
-            obj.dataCenterName = this.createTableDialogForm.dataCentName
-            obj.dataResourceName = this.createTableDialogForm.dataResourceName
+          dataResourceType === 'ODPS' ||
+          dataResourceType === 'ADS' ||
+          dataResourceType === 'DATAHUB')
+          {
+            obj.isActiveTable = this.dataInfoForm.isActiveTable;
+            obj.dataCenterName = this.createTableDialogForm.dataCentName;
+            obj.dataResourceName = this.createTableDialogForm.dataResourceName;
 
             obj.primaryOrganizationCh =
-              this.dataInfoForm.organizationClassify.split('/')[0]
+            this.dataInfoForm.organizationClassify.split('/')[0];
             obj.secondaryOrganizationCh =
-              this.dataInfoForm.organizationClassify.split('/')[1]
+            this.dataInfoForm.organizationClassify.split('/')[1];
             if (
-              this.dataInfoForm.organizationClassify.split('/').length === 3
-            ) {
+            this.dataInfoForm.organizationClassify.split('/').length === 3)
+            {
               obj.threeOrganizationCh =
-                this.dataInfoForm.organizationClassify.split('/')[2]
+              this.dataInfoForm.organizationClassify.split('/')[2];
             } else {
-              obj.threeOrganizationCh = ''
+              obj.threeOrganizationCh = '';
             }
             obj.primaryDatasourceCh =
-              this.dataInfoForm.sourceClassify.split('/')[0]
+            this.dataInfoForm.sourceClassify.split('/')[0];
             obj.secondaryDatasourceCh =
-              this.dataInfoForm.sourceClassify.split('/')[1]
-            obj.dataId = this.createTableDialogForm.dataResourceName
-            obj.tableNameCH = this.dataInfoForm.dataSourceName
-            obj.tableId = this.dataInfoForm.tableId
-            obj.dsType = dataResourceType
-            obj.schema = this.createTableDialogForm.projectName
-            obj.tableName = this.createTableDialogForm.tableName
-            obj.objectId = this.dataInfoForm.objectId
-            obj.lifeCycle = this.createTableDialogForm.lifeDays
+            this.dataInfoForm.sourceClassify.split('/')[1];
+            obj.dataId = this.createTableDialogForm.dataResourceName;
+            obj.tableNameCH = this.dataInfoForm.dataSourceName;
+            obj.tableId = this.dataInfoForm.tableId;
+            obj.dsType = dataResourceType;
+            obj.schema = this.createTableDialogForm.projectName;
+            obj.tableName = this.createTableDialogForm.tableName;
+            obj.objectId = this.dataInfoForm.objectId;
+            obj.lifeCycle = this.createTableDialogForm.lifeDays;
             if (dataResourceType === 'ADS') {
-              obj.isPartition = 0
-              obj.isActiveTable = this.dataInfoForm.isActiveTable
+              obj.isPartition = 0;
+              obj.isActiveTable = this.dataInfoForm.isActiveTable;
               obj.partitionFirst =
-                this.createTableDialogForm.partitionFirst || null
+              this.createTableDialogForm.partitionFirst || null;
               obj.partitionFirstNum =
-                this.createTableDialogForm.partitionFirstNum
+              this.createTableDialogForm.partitionFirstNum;
               obj.partitionSecond =
-                this.createTableDialogForm.partitionSecond || null
+              this.createTableDialogForm.partitionSecond || null;
               obj.partitionSecondNum =
-                this.createTableDialogForm.partitionSecondNum
+              this.createTableDialogForm.partitionSecondNum;
               if (this.checkIsNull(obj.partitionFirst)) {
-                this.$message.error('一级分区字段不能为空')
-                return
+                this.$message.error('一级分区字段不能为空');
+                return;
               }
               if (
-                !obj.partitionFirst ||
-                !obj.partitionFirstNum ||
-                (obj.partitionSecond && !obj.partitionSecondNum)
-              ) {
-                this.$message.error('选择分区字段后，分区数不能为空')
-                return
+              !obj.partitionFirst ||
+              !obj.partitionFirstNum ||
+              obj.partitionSecond && !obj.partitionSecondNum)
+              {
+                this.$message.error('选择分区字段后，分区数不能为空');
+                return;
               }
             } else if (dataResourceType === 'DATAHUB') {
-              let checkFlag = this.checkDatahubMessageIsNull()
+              let checkFlag = this.checkDatahubMessageIsNull();
               if (checkFlag) {
-                this.loading = false
-                return
+                this.loading = false;
+                return;
               }
-              obj.topicName = this.createTableDialogForm.topicName
+              obj.topicName = this.createTableDialogForm.topicName;
               // 通道数
-              obj.shardCount = this.createTableDialogForm.shardCount
+              obj.shardCount = this.createTableDialogForm.shardCount;
 
               // 备注
-              obj.comment = this.createTableDialogForm.comment
-              obj.lifeCycle = this.createTableDialogForm.dataHublifeCycle
+              obj.comment = this.createTableDialogForm.comment;
+              obj.lifeCycle = this.createTableDialogForm.dataHublifeCycle;
             }
 
-            this.columnCorrespondClick(obj)
-            obj.columnData = this.createdTableData
-            obj.approvalId = this.createApprovalId
-            obj.userId = userId
-            obj.userName = userName
-            obj.createTableMemo = this.createTableDialogForm.createTableMemo
-            obj.isActiveTable = this.dataInfoForm.isActiveTable
+            this.columnCorrespondClick(obj);
+            obj.columnData = this.createdTableData;
+            obj.approvalId = this.createApprovalId;
+            obj.userId = userId;
+            obj.userName = userName;
+            obj.createTableMemo = this.createTableDialogForm.createTableMemo;
+            obj.isActiveTable = this.dataInfoForm.isActiveTable;
           } else if (
-            dataResourceType === 'HBASE' ||
-            dataResourceType.toUpperCase().includes('HIVE') ||
-            dataResourceType === 'CLICKHOUSE' ||
-            dataResourceType.toUpperCase() === 'ORACLE'
-          ) {
-            obj.isActiveTable = this.dataInfoForm.isActiveTable
-            obj.dsType = dataResourceType
-            obj.tableName = this.createTableDialogForm.tableName
-            obj.dataId = this.createTableDialogForm.dataResourceName
-            obj.dataCenterName = this.createTableDialogForm.dataCentName
-            obj.dataResourceName = this.createTableDialogForm.dataResourceName
-            obj.tableId = this.dataInfoForm.tableId
-            obj.objectId = this.dataInfoForm.objectId
+          dataResourceType === 'HBASE' ||
+          dataResourceType.toUpperCase().includes('HIVE') ||
+          dataResourceType === 'CLICKHOUSE' ||
+          dataResourceType.toUpperCase() === 'ORACLE')
+          {
+            obj.isActiveTable = this.dataInfoForm.isActiveTable;
+            obj.dsType = dataResourceType;
+            obj.tableName = this.createTableDialogForm.tableName;
+            obj.dataId = this.createTableDialogForm.dataResourceName;
+            obj.dataCenterName = this.createTableDialogForm.dataCentName;
+            obj.dataResourceName = this.createTableDialogForm.dataResourceName;
+            obj.tableId = this.dataInfoForm.tableId;
+            obj.objectId = this.dataInfoForm.objectId;
             obj.primaryOrganizationCh =
-              this.dataInfoForm.organizationClassify.split('/')[0]
+            this.dataInfoForm.organizationClassify.split('/')[0];
             obj.secondaryOrganizationCh =
-              this.dataInfoForm.organizationClassify.split('/')[1]
+            this.dataInfoForm.organizationClassify.split('/')[1];
             obj.primaryDatasourceCh =
-              this.dataInfoForm.sourceClassify.split('/')[0]
+            this.dataInfoForm.sourceClassify.split('/')[0];
             obj.secondaryDatasourceCh =
-              this.dataInfoForm.sourceClassify.split('/')[1]
+            this.dataInfoForm.sourceClassify.split('/')[1];
             if (
-              this.dataInfoForm.organizationClassify.split('/').length === 3
-            ) {
+            this.dataInfoForm.organizationClassify.split('/').length === 3)
+            {
               obj.threeOrganizationCh =
-                this.dataInfoForm.organizationClassify.split('/')[2]
+              this.dataInfoForm.organizationClassify.split('/')[2];
             } else {
-              obj.threeOrganizationCh = ''
+              obj.threeOrganizationCh = '';
             }
             if (dataResourceType === 'CLICKHOUSE') {
-              obj.isPartition = 0
+              obj.isPartition = 0;
 
-              obj.lifeCycle = this.createTableDialogForm.ckLifeCycle
-              obj.engine = this.createTableDialogForm.engine
-              obj.ckOrderByColumn = this.createTableDialogForm.ckOrderByColumn
+              obj.lifeCycle = this.createTableDialogForm.ckLifeCycle;
+              obj.engine = this.createTableDialogForm.engine;
+              obj.ckOrderByColumn = this.createTableDialogForm.ckOrderByColumn;
               obj.ckPartitionColumn =
-                this.createTableDialogForm.ckPartitionColumn
+              this.createTableDialogForm.ckPartitionColumn;
             }
             if (dataResourceType === 'HBASE') {
-              obj.isPartition = 0
-              Object.assign(obj, this.getPrestoTableMessage())
+              obj.isPartition = 0;
+              Object.assign(obj, this.getPrestoTableMessage());
               // obj = this.getPrestoTableMessage();
-              obj.tableNameCH = this.createTableDialogForm.prestoMemo
+              obj.tableNameCH = this.createTableDialogForm.prestoMemo;
             } else {
-              obj.tableNameCH = this.dataInfoForm.dataSourceName
-              obj.schema = this.createTableDialogForm.projectName
-              obj.projectName = this.createTableDialogForm.projectName
-              obj.partitionFirst = this.createTableDialogForm.partitionFirst
+              obj.tableNameCH = this.dataInfoForm.dataSourceName;
+              obj.schema = this.createTableDialogForm.projectName;
+              obj.projectName = this.createTableDialogForm.projectName;
+              obj.partitionFirst = this.createTableDialogForm.partitionFirst;
             }
-            this.columnCorrespondClick(obj)
+            this.columnCorrespondClick(obj);
 
-            obj.approvalId = this.createApprovalId
-            obj.userId = userId
-            obj.userName = userName
-            obj.createTableMemo = this.createTableDialogForm.createTableMemo
+            obj.approvalId = this.createApprovalId;
+            obj.userId = userId;
+            obj.userName = userName;
+            obj.createTableMemo = this.createTableDialogForm.createTableMemo;
           }
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     createHuaWeiTableHandle(params) {
       return new Promise((resolve, reject) => {
-        createHuaWeiTable(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            if (response.data.approvalInfo === 'true') {
-              this.$emit('openIframe', response.data.message)
-              this.closeCreateTable()
-            } else {
-              this.$message.info('建表： ' + response.data.message)
-              this.closeCreateTable()
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        createHuaWeiTable(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          if (response.data.approvalInfo === 'true') {
+            this.$emit('openIframe', response.data.message);
+            this.closeCreateTable();
+          } else {
+            this.$message.info('建表： ' + response.data.message);
+            this.closeCreateTable();
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     buildTable(params) {
       return new Promise((resolve, reject) => {
-        buildTable(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            if (response.switchFlag) {
-              this.$emit('openIframe', response.data)
-              this.closeCreateTable()
-            } else {
-              setTimeout(() => {
-                this.$message.info('建表： ' + response.message)
-              }, 4000)
-              this.closeCreateTable()
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        buildTable(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          if (response.switchFlag) {
+            this.$emit('openIframe', response.data);
+            this.closeCreateTable();
+          } else {
+            setTimeout(() => {
+              this.$message.info('建表： ' + response.message);
+            }, 4000);
+            this.closeCreateTable();
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     closeCreateTable() {
-      this.highFlag = false
-      this.$refs.createTableDialogForm.resetFields()
-      this.createdTableData = []
-      this.createSqlTextarea = ''
-      this.createTableDialogVisible = false
+      this.highFlag = false;
+      this.$refs.createTableDialogForm.resetFields();
+      this.createdTableData = [];
+      this.createSqlTextarea = '';
+      this.createTableDialogVisible = false;
     },
     createTablePreviousStep() {
-      this.highFlag = false
+      this.highFlag = false;
     },
     getPrestoTableMessage() {
-      var obj = new Object()
-      obj.schemaName = this.createTableDialogForm.projectName
-      obj.schema = this.createTableDialogForm.projectName
-      obj.regionType = this.createTableDialogForm.regionType
-      obj.regionCount = this.createTableDialogForm.regionCount
-      obj.esSplitType = this.createTableDialogForm.esSplitType
-      obj.esSplitCount = this.createTableDialogForm.esSplitCount
-      obj.esShards = this.createTableDialogForm.esShards
-      obj.lifeCycle = this.createTableDialogForm.lifecycle
-      obj.prestoMemo = this.createTableDialogForm.prestoMemo
-      obj.geoRedundant = this.createTableDialogForm.geoRedundant
-      return obj
+      var obj = new Object();
+      obj.schemaName = this.createTableDialogForm.projectName;
+      obj.schema = this.createTableDialogForm.projectName;
+      obj.regionType = this.createTableDialogForm.regionType;
+      obj.regionCount = this.createTableDialogForm.regionCount;
+      obj.esSplitType = this.createTableDialogForm.esSplitType;
+      obj.esSplitCount = this.createTableDialogForm.esSplitCount;
+      obj.esShards = this.createTableDialogForm.esShards;
+      obj.lifeCycle = this.createTableDialogForm.lifecycle;
+      obj.prestoMemo = this.createTableDialogForm.prestoMemo;
+      obj.geoRedundant = this.createTableDialogForm.geoRedundant;
+      return obj;
     },
     /** 生成SQL */
     showCreateTableSql() {
@@ -4071,426 +4071,426 @@ export default {
       //     return;
       //   }
       // }
-      let obj = {}
-      let dataBaseType = this.createTableDialogForm.dataResourceType
+      let obj = {};
+      let dataBaseType = this.createTableDialogForm.dataResourceType;
       if (dataBaseType === 'HBASE') {
-        obj = this.getPrestoTableMessage()
-        obj.dsType = dataBaseType
-        obj.columnData = this.createdTableData
-        obj.tableName = this.createTableDialogForm.tableName
+        obj = this.getPrestoTableMessage();
+        obj.dsType = dataBaseType;
+        obj.columnData = this.createdTableData;
+        obj.tableName = this.createTableDialogForm.tableName;
       } else if (
-        dataBaseType === 'ODPS' ||
-        dataBaseType === 'ADS' ||
-        dataBaseType === 'HIVE' ||
-        dataBaseType === 'CLICKHOUSE' ||
-        dataBaseType === 'ORACLE'
-      ) {
-        obj.dsType = dataBaseType
-        obj.tableName = this.createTableDialogForm.tableName
-        obj.projectName = this.createTableDialogForm.projectName
-        obj.columnData = this.createdTableData
-        obj.tableNameCH = this.dataInfoForm.dataSourceName
+      dataBaseType === 'ODPS' ||
+      dataBaseType === 'ADS' ||
+      dataBaseType === 'HIVE' ||
+      dataBaseType === 'CLICKHOUSE' ||
+      dataBaseType === 'ORACLE')
+      {
+        obj.dsType = dataBaseType;
+        obj.tableName = this.createTableDialogForm.tableName;
+        obj.projectName = this.createTableDialogForm.projectName;
+        obj.columnData = this.createdTableData;
+        obj.tableNameCH = this.dataInfoForm.dataSourceName;
         if (dataBaseType === 'ODPS') {
-          obj.lifeCycle = this.createTableDialogForm.lifeDays
+          obj.lifeCycle = this.createTableDialogForm.lifeDays;
         }
         if (dataBaseType === 'ADS') {
-          obj.partitionFirst = this.createTableDialogForm.partitionFirst
-          obj.partitionFirstNum = this.createTableDialogForm.partitionFirstNum
-          obj.partitionSecond = this.createTableDialogForm.partitionSecond
-          obj.partitionSecondNum = this.createTableDialogForm.partitionSecondNum
+          obj.partitionFirst = this.createTableDialogForm.partitionFirst;
+          obj.partitionFirstNum = this.createTableDialogForm.partitionFirstNum;
+          obj.partitionSecond = this.createTableDialogForm.partitionSecond;
+          obj.partitionSecondNum = this.createTableDialogForm.partitionSecondNum;
         }
         if (dataBaseType === 'CLICKHOUSE') {
-          obj.lifeCycle = this.createTableDialogForm.ckLifeCycle
-          obj.engine = this.createTableDialogForm.engine
-          obj.ckOrderByColumn = this.createTableDialogForm.ckOrderByColumn
-          obj.ckPartitionColumn = this.createTableDialogForm.ckPartitionColumn
+          obj.lifeCycle = this.createTableDialogForm.ckLifeCycle;
+          obj.engine = this.createTableDialogForm.engine;
+          obj.ckOrderByColumn = this.createTableDialogForm.ckOrderByColumn;
+          obj.ckPartitionColumn = this.createTableDialogForm.ckPartitionColumn;
         }
       } else if (dataBaseType === 'DATAHUB') {
-        this.$message.info(dataBaseType + '不能使用SQL来创建topic')
-        return
+        this.$message.info(dataBaseType + '不能使用SQL来创建topic');
+        return;
       } else {
         this.$message.error(
           '数据库类型' + dataBaseType + '没有编写生成建表sql方法'
-        )
-        return
+        );
+        return;
       }
-      this.showCreateTableSqlHandle(obj)
+      this.showCreateTableSqlHandle(obj);
     },
     showCreateTableSqlHandle(params) {
       return new Promise((resolve, reject) => {
-        showCreateTableSql(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            this.$message.success('生成建表SQL结束。')
-            this.createSqlTextarea = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        showCreateTableSql(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          this.$message.success('生成建表SQL结束。');
+          this.createSqlTextarea = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 字段类型匹配 */
     columnCorrespondClick(obj) {
       let params = {
         dataBaseType: this.createTableDialogForm.dataResourceType,
-        columnData: this.createdTableData,
-      }
+        columnData: this.createdTableData
+      };
       return new Promise((resolve, reject) => {
-        columnCorrespondClick(JSON.stringify(params))
-          .then((response) => {
-            resolve(response)
-            this.$message.success('字段一键对应结束。')
-            this.createdTableData = response.data
-            if (obj) {
-              if (
-                this.createTableDialogForm.dataResourceType !== 'HIVE' &&
-                this.createTableDialogForm.dataResourceType !== 'HBASE' &&
-                this.createTableDialogForm.dataResourceType !== 'CLICKHOUSE' &&
-                this.createTableDialogForm.dataResourceType !== 'ORACLE'
-              ) {
-                obj.columnData = this.createdTableData
-                this.buildTable(obj)
-              } else {
-                obj.columnData = this.createdTableData
-                this.createHuaWeiTableHandle(obj)
-              }
+        columnCorrespondClick(JSON.stringify(params)).
+        then((response) => {
+          resolve(response);
+          this.$message.success('字段一键对应结束。');
+          this.createdTableData = response.data;
+          if (obj) {
+            if (
+            this.createTableDialogForm.dataResourceType !== 'HIVE' &&
+            this.createTableDialogForm.dataResourceType !== 'HBASE' &&
+            this.createTableDialogForm.dataResourceType !== 'CLICKHOUSE' &&
+            this.createTableDialogForm.dataResourceType !== 'ORACLE')
+            {
+              obj.columnData = this.createdTableData;
+              this.buildTable(obj);
+            } else {
+              obj.columnData = this.createdTableData;
+              this.createHuaWeiTableHandle(obj);
             }
-            this.getColumnTypeByBase(
-              this.createTableDialogForm.dataResourceType
-            )
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          }
+          this.getColumnTypeByBase(
+            this.createTableDialogForm.dataResourceType
+          );
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getColumnTypeByBase(dataBaseType) {
       let params = {
-        dataBaseType: dataBaseType,
-      }
+        dataBaseType: dataBaseType
+      };
       return new Promise((resolve, reject) => {
-        getColumnType(params)
-          .then((response) => {
-            resolve(response)
-            this.columnDataList = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getColumnType(params).
+        then((response) => {
+          resolve(response);
+          this.columnDataList = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 高级 */
     createTableNextStep(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          ;(this.highFlag = true),
-            this.getColumnTypeByBase(
-              this.createTableDialogForm.dataResourceType
-            )
+          ;this.highFlag = true,
+          this.getColumnTypeByBase(
+            this.createTableDialogForm.dataResourceType
+          );
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     updateColumnType(params, index) {
-      params.createColumnType = this.columnType
-      this.$refs[index].doClose()
+      params.createColumnType = this.columnType;
+      this.$refs[index].doClose();
     },
     updateCreateColumnLen(params, index) {
       if (!Number.isInteger(Number(this.createColumnLen))) {
-        this.errorTips = '请输入数字'
-        return
+        this.errorTips = '请输入数字';
+        return;
       } else {
         if (Number(this.createColumnLen) < 0) {
-          this.errorTips = '请输入大于或等于0的数字'
-          return
+          this.errorTips = '请输入大于或等于0的数字';
+          return;
         }
-        params.createColumnLen = Number(this.createColumnLen)
-        this.$refs[index].doClose()
+        params.createColumnLen = Number(this.createColumnLen);
+        this.$refs[index].doClose();
       }
     },
     closePopover(index) {
-      this.$refs[index].doClose()
-      this.$message.info('取消修改')
+      this.$refs[index].doClose();
+      this.$message.info('取消修改');
     },
     openCreateColumnLenPopover(createColumnLen, index) {
-      this.createColumnLen = createColumnLen
+      this.createColumnLen = createColumnLen;
     },
     standardFieldType(row) {
-      let value = ''
+      let value = '';
       if (row.fieldType == '0') {
-        value = 'integer(' + row.fieldLen + ')'
+        value = 'integer(' + row.fieldLen + ')';
       } else if (row.fieldType == '1') {
-        value = 'float(' + row.fieldLen + ')'
+        value = 'float(' + row.fieldLen + ')';
       } else if (row.fieldType == '2') {
-        value = 'string(' + row.fieldLen + ')'
+        value = 'string(' + row.fieldLen + ')';
       } else if (row.fieldType == '3') {
-        value = 'date(' + row.fieldLen + ')'
+        value = 'date(' + row.fieldLen + ')';
       } else if (row.fieldType == '4') {
-        value = 'datetime(' + row.fieldLen + ')'
+        value = 'datetime(' + row.fieldLen + ')';
       } else if (row.fieldType == '6') {
-        value = 'long(' + row.fieldLen + ')'
+        value = 'long(' + row.fieldLen + ')';
       } else if (row.fieldType == '7') {
-        value = 'double(' + row.fieldLen + ')'
+        value = 'double(' + row.fieldLen + ')';
       }
-      return value
+      return value;
     },
     openColumnTypePopover(columnType, index) {
-      console.log(columnType)
-      this.columnType = columnType
+      console.log(columnType);
+      this.columnType = columnType;
     },
     checkIsEdit(callBack) {
       if (!this.isChildEdit) {
         this.$confirm('是否进入编辑状态？', '提示', {
           confirmButtonText: '是',
           cancelButtonText: '否',
-          type: 'warning',
-        })
-          .then(() => {
-            this.$emit('editContent')
-          })
-          .catch(() => {})
+          type: 'warning'
+        }).
+        then(() => {
+          this.$emit('editContent');
+        }).
+        catch(() => {});
       } else {
-        callBack()
+        callBack();
       }
     },
     cancelRelationJumpEtl() {
-      this.relationSelectEtlValue = ''
-      this.jumpRelationEtlVisable = false
+      this.relationSelectEtlValue = '';
+      this.jumpRelationEtlVisable = false;
     },
     cancelRelationJump() {
-      this.relationSelectValue = ''
-      this.jumpRelationVisable = false
+      this.relationSelectValue = '';
+      this.jumpRelationVisable = false;
     },
     cancelTableRegister() {
-      this.registerTableDialogVisible = false
-      this.registerTableValue = ''
+      this.registerTableDialogVisible = false;
+      this.registerTableValue = '';
     },
     getTableRegister() {
       if (!this.dataInfoForm.tableId || !this.dataInfoForm.objectId) {
-        this.$message.error('数据的tableId为空，不能进行表登记')
-        return
+        this.$message.error('数据的tableId为空，不能进行表登记');
+        return;
       }
       let params = {
         tableName: this.registerTableValue,
         tableId: this.dataInfoForm.tableId,
-        objectId: this.dataInfoForm.objectId,
-      }
+        objectId: this.dataInfoForm.objectId
+      };
       return new Promise((resolve, reject) => {
-        getTableRegisterUrl(params)
-          .then((response) => {
-            resolve(response)
-            window.open(response.data)
-            this.registerTableDialogVisible = false
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getTableRegisterUrl(params).
+        then((response) => {
+          resolve(response);
+          window.open(response.data);
+          this.registerTableDialogVisible = false;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getAllStandardTableCreatedList(tableId) {
       let params = {
-        tableId: tableId,
-      }
+        tableId: tableId
+      };
       return new Promise((resolve, reject) => {
-        getAllStandardTableCreatedList(params)
-          .then((response) => {
-            resolve(response)
-            if (!response.data || response.data.length == 0) {
-              this.$message.error(
-                '该数据没有通过标准管理工具创建表，不能进行表登记'
-              )
-              return
-            } else {
-              this.registerTableOptions = response.data
-              this.registerTableValue =
-                this.registerTableOptions[0].tableBase +
-                '|' +
-                this.registerTableOptions[0].tableProject +
-                '.' +
-                this.registerTableOptions[0].tableName
-            }
-            this.registerTableDialogVisible = true
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getAllStandardTableCreatedList(params).
+        then((response) => {
+          resolve(response);
+          if (!response.data || response.data.length == 0) {
+            this.$message.error(
+              '该数据没有通过标准管理工具创建表，不能进行表登记'
+            );
+            return;
+          } else {
+            this.registerTableOptions = response.data;
+            this.registerTableValue =
+            this.registerTableOptions[0].tableBase +
+            '|' +
+            this.registerTableOptions[0].tableProject +
+            '.' +
+            this.registerTableOptions[0].tableName;
+          }
+          this.registerTableDialogVisible = true;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /* 限定词改变 */
     changeDeterminer(val) {
       if (!this.checkIsNull(this.fieldDialogForm.gadsjFieldId)) {
-        let fieldId = this.createFieldId(val, this.fieldDialogForm.gadsjFieldId)
-        this.fieldDialogForm.fieldId = fieldId
+        let fieldId = this.createFieldId(val, this.fieldDialogForm.gadsjFieldId);
+        this.fieldDialogForm.fieldId = fieldId;
       }
-      this.$forceUpdate()
+      this.$forceUpdate();
     },
     /** 元素编码 标准列名改变 */
     getAddColumnDataChanged(val, type) {
       if (!val) {
-        return
+        return;
       }
       let params = {
-        type: type,
-      }
+        type: type
+      };
       if (type == 'columnName') {
         this.fieldNameOptions.forEach((element) => {
           if (element.value == val) {
-            params.inputValue = element.fieldId
+            params.inputValue = element.fieldId;
           }
-        })
+        });
       } else {
-        params.inputValue = this.fieldDialogForm.gadsjFieldId
+        params.inputValue = this.fieldDialogForm.gadsjFieldId;
       }
       return new Promise((resolve, reject) => {
-        getAddColumnByInput(params)
-          .then((response) => {
-            resolve(response)
-            if (this.addUpdateColumn == 'add') {
-              this.fieldDialogForm.columnName = response.data.columnname
+        getAddColumnByInput(params).
+        then((response) => {
+          resolve(response);
+          if (this.addUpdateColumn == 'add') {
+            this.fieldDialogForm.columnName = response.data.columnname;
+            this.fieldDialogForm.fieldChineseName =
+            response.data.fieldchinesename;
+            this.fieldDialogForm.fieldDescribe = response.data.fielddescribe;
+            this.fieldDialogForm.fieldLen = response.data.fieldlen;
+            // this.fieldDialogForm.gadsjFieldId = response.data.gadsjFieldId;
+          }
+          if (this.addUpdateColumn == 'edit') {
+            if (!this.fieldDialogForm.fieldChineseName) {
               this.fieldDialogForm.fieldChineseName =
-                response.data.fieldchinesename
-              this.fieldDialogForm.fieldDescribe = response.data.fielddescribe
-              this.fieldDialogForm.fieldLen = response.data.fieldlen
-              // this.fieldDialogForm.gadsjFieldId = response.data.gadsjFieldId;
+              response.data.fieldchinesename;
             }
-            if (this.addUpdateColumn == 'edit') {
-              if (!this.fieldDialogForm.fieldChineseName) {
-                this.fieldDialogForm.fieldChineseName =
-                  response.data.fieldchinesename
-              }
-              if (!this.fieldDialogForm.fieldDescribe) {
-                this.fieldDialogForm.fieldDescribe = response.data.fielddescribe
-              }
-              if (!this.fieldDialogForm.fieldLen) {
-                this.fieldDialogForm.fieldLen = response.data.fieldlen
-              } else {
-                if (
-                  Number(response.data.fieldlen) >=
-                  Number(this.fieldDialogForm.fieldLen)
-                ) {
-                  this.fieldDialogForm.fieldLen = response.data.fieldlen
-                }
-              }
+            if (!this.fieldDialogForm.fieldDescribe) {
+              this.fieldDialogForm.fieldDescribe = response.data.fielddescribe;
             }
-
-            this.fieldDialogForm.gadsjFieldId = response.data.fieldid
-            if (!this.checkIsNull(this.fieldDialogForm.fieldDeterminer)) {
-              let fieldId = this.createFieldId(
-                this.fieldDialogForm.fieldDeterminer,
-                this.fieldDialogForm.gadsjFieldId
-              )
-              this.fieldDialogForm.fieldId = fieldId
+            if (!this.fieldDialogForm.fieldLen) {
+              this.fieldDialogForm.fieldLen = response.data.fieldlen;
             } else {
-              this.fieldDialogForm.fieldId = response.data.fieldid
-            }
-            this.fieldDialogForm.fieldName = response.data.fieldname
-            this.fieldDialogForm.fieldType = response.data.fieldtype + ''
-            this.fieldDialogForm.fieldClassId = response.data.fieldClass
-            this.fieldDialogForm.fieldClassCh = response.data.fieldClassCh
-            this.fieldDialogForm.securityLevel = response.data.securityLevel
-            this.fieldDialogForm.sensitivityLevel = response.data.secretClass
-            let fieldTypeModel =
-              response.data.fieldtypeName === null
-                ? ''
-                : response.data.fieldtypeName
-            if (
-              this.checkIsNull(fieldTypeModel) ||
-              response.data.fieldtype === -1
-            ) {
-              this.fieldDialogForm.fieldType = '-1'
-              this.fieldTypeDisabled = false // 字段类型
-              this.fieldLenDisabled = false
-            }
-
-            this.fieldDialogForm.pkRecnoStatus = false
-            let columnText = this.fieldDialogForm.columnName
-            this.fieldDialogForm.partitionRecno = '0'
-            if (this.fieldDialogForm.pkRecnoStatus) {
-              if (columnText.trim().toUpperCase() == 'DT') {
-                this.partitionRecnoOptions.forEach((element) => {
-                  element.disabled = false
-                  if (element.label == '一级分区列') {
-                    element.disabled = true
-                  }
-                })
-              } else {
-                this.partitionRecnoOptions.forEach((element) => {
-                  element.disabled = false
-                  if (element.label == '二级分区列') {
-                    element.disabled = true
-                  }
-                })
+              if (
+              Number(response.data.fieldlen) >=
+              Number(this.fieldDialogForm.fieldLen))
+              {
+                this.fieldDialogForm.fieldLen = response.data.fieldlen;
               }
+            }
+          }
+
+          this.fieldDialogForm.gadsjFieldId = response.data.fieldid;
+          if (!this.checkIsNull(this.fieldDialogForm.fieldDeterminer)) {
+            let fieldId = this.createFieldId(
+              this.fieldDialogForm.fieldDeterminer,
+              this.fieldDialogForm.gadsjFieldId
+            );
+            this.fieldDialogForm.fieldId = fieldId;
+          } else {
+            this.fieldDialogForm.fieldId = response.data.fieldid;
+          }
+          this.fieldDialogForm.fieldName = response.data.fieldname;
+          this.fieldDialogForm.fieldType = response.data.fieldtype + '';
+          this.fieldDialogForm.fieldClassId = response.data.fieldClass;
+          this.fieldDialogForm.fieldClassCh = response.data.fieldClassCh;
+          this.fieldDialogForm.securityLevel = response.data.securityLevel;
+          this.fieldDialogForm.sensitivityLevel = response.data.secretClass;
+          let fieldTypeModel =
+          response.data.fieldtypeName === null ?
+          '' :
+          response.data.fieldtypeName;
+          if (
+          this.checkIsNull(fieldTypeModel) ||
+          response.data.fieldtype === -1)
+          {
+            this.fieldDialogForm.fieldType = '-1';
+            this.fieldTypeDisabled = false; // 字段类型
+            this.fieldLenDisabled = false;
+          }
+
+          this.fieldDialogForm.pkRecnoStatus = false;
+          let columnText = this.fieldDialogForm.columnName;
+          this.fieldDialogForm.partitionRecno = '0';
+          if (this.fieldDialogForm.pkRecnoStatus) {
+            if (columnText.trim().toUpperCase() == 'DT') {
+              this.partitionRecnoOptions.forEach((element) => {
+                element.disabled = false;
+                if (element.label == '一级分区列') {
+                  element.disabled = true;
+                }
+              });
             } else {
               this.partitionRecnoOptions.forEach((element) => {
-                element.disabled = false
-                if (
-                  element.label == '二级分区列' ||
-                  element.label == '一级分区列'
-                ) {
-                  element.disabled = true
+                element.disabled = false;
+                if (element.label == '二级分区列') {
+                  element.disabled = true;
                 }
-              })
+              });
             }
-            if (columnText.trim().toUpperCase() == 'DT') {
-              this.fieldDialogForm.odpsPattition = '1'
-            } else {
-              this.fieldDialogForm.odpsPattition = ' '
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          } else {
+            this.partitionRecnoOptions.forEach((element) => {
+              element.disabled = false;
+              if (
+              element.label == '二级分区列' ||
+              element.label == '一级分区列')
+              {
+                element.disabled = true;
+              }
+            });
+          }
+          if (columnText.trim().toUpperCase() == 'DT') {
+            this.fieldDialogForm.odpsPattition = '1';
+          } else {
+            this.fieldDialogForm.odpsPattition = ' ';
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 获取字段定义列表 */
     resourceManageObjectField(tableId) {
       let params = {
-        tableId: tableId,
-      }
-      this.loading = true
+        tableId: tableId
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        resourceManageObjectField(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            if (!response) {
-              this.objectFieldData = []
-              this.resultTable = []
-            } else {
-              this.objectFieldData = response.data
-              this.resultTable = response.data
-              this.objectFieldData.forEach((item) => {
-                // 字段分类el-Cascader回显
-                let fieldClassArr =
-                  this.getParentsById(
-                    this.fieldClassChOptions,
-                    item.fieldClassId
-                  ) || []
-                item.fieldClassArr = fieldClassArr
-              })
-            }
-            this.allFilters = []
-            this.pager.total = this.objectFieldData.length
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        resourceManageObjectField(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          if (!response) {
+            this.objectFieldData = [];
+            this.resultTable = [];
+          } else {
+            this.objectFieldData = response.data;
+            this.resultTable = response.data;
+            this.objectFieldData.forEach((item) => {
+              // 字段分类el-Cascader回显
+              let fieldClassArr =
+              this.getParentsById(
+                this.fieldClassChOptions,
+                item.fieldClassId
+              ) || [];
+              item.fieldClassArr = fieldClassArr;
+            });
+          }
+          this.allFilters = [];
+          this.pager.total = this.objectFieldData.length;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 根据二级节点value查找对应的一级节点
     getParentsById(list, id) {
       for (let i in list) {
         if (list[i].value == id) {
-          return [list[i].value]
+          return [list[i].value];
         }
         if (list[i].children) {
-          let node = this.getParentsById(list[i].children, id)
+          let node = this.getParentsById(list[i].children, id);
           if (node !== undefined) {
-            node.unshift(list[i].value)
-            return node
+            node.unshift(list[i].value);
+            return node;
           }
         }
       }
@@ -4498,31 +4498,31 @@ export default {
     /** 建表 */
     createTable() {
       if (this.buttonDisabled == true) {
-        return
+        return;
       }
       if (this.isChildEdit) {
-        this.$message.warning('只有点击保存之后才能建表')
-        return
+        this.$message.warning('只有点击保存之后才能建表');
+        return;
       }
       if (this.objectFieldData.length == 0) {
-        this.$message.error('无字段信息')
-        return
+        this.$message.error('无字段信息');
+        return;
       }
       if (!this.dataInfoForm.realTablename || !this.dataInfoForm.tableId) {
-        this.$message.error('真实表名或表协议未填')
-        return
+        this.$message.error('真实表名或表协议未填');
+        return;
       }
       if (!this.dataInfoForm.dataSourceName) {
-        this.$message.error('数据名未填')
-        return
+        this.$message.error('数据名未填');
+        return;
       }
       if (!this.dataInfoForm.isActiveTable) {
-        this.$message.error('更新表类型未填')
-        return
+        this.$message.error('更新表类型未填');
+        return;
       }
       if (!this.dataInfoForm.objectId) {
-        this.$message.error('请先保存该表信息')
-        return
+        this.$message.error('请先保存该表信息');
+        return;
       }
       // this.createdTableData = this.objectFieldData;
       // this.createdTablePager.total = this.createdTableData.length;
@@ -4535,1505 +4535,1504 @@ export default {
       this.$router.push({
         name: 'dataTableBuilding',
         query: {
-          tableId: this.dataInfoForm.tableId,
-        },
-      })
+          tableId: this.dataInfoForm.tableId
+        }
+      });
     },
     getDataPlatFormTypeVueHandle() {
       return new Promise((resolve, reject) => {
-        getDataPlatFormTypeVue()
-          .then((response) => {
-            resolve(response)
-            this.dataResourceTypeOptions = response.data
-            this.createTableDialogForm.dataResourceType =
-              response.data && response.data[0]
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDataPlatFormTypeVue().
+        then((response) => {
+          resolve(response);
+          this.dataResourceTypeOptions = response.data;
+          this.createTableDialogForm.dataResourceType =
+          response.data && response.data[0];
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getDataCenterInfo() {
       getDataCenter().then((response) => {
-        this.createTableDialogVisible = true
-        this.dataCentNameOptions = response.data
-      })
+        this.createTableDialogVisible = true;
+        this.dataCentNameOptions = response.data;
+      });
     },
     /**
      * 数据源类型ads:加载分区字段
      */
     loadPartitionSecond() {
-      this.partitionSecondDisabled = false
-      this.createTableDialogForm.partitionSecond = ''
-      let dataResourceTypeVal = this.createTableDialogForm.dataResourceType
-      let partitionFirstVal = this.createTableDialogForm.partitionFirst
+      this.partitionSecondDisabled = false;
+      this.createTableDialogForm.partitionSecond = '';
+      let dataResourceTypeVal = this.createTableDialogForm.dataResourceType;
+      let partitionFirstVal = this.createTableDialogForm.partitionFirst;
       if (partitionFirstVal) {
-        this.partitionFirstNumDisabled = false
+        this.partitionFirstNumDisabled = false;
       } else {
-        this.partitionFirstNumDisabled = true
+        this.partitionFirstNumDisabled = true;
       }
       if (dataResourceTypeVal === 'ADS') {
-        let partitionSecondOptions = []
+        let partitionSecondOptions = [];
         for (let i = 0; i < this.objectFieldData.length; i++) {
           if (
-            this.objectFieldData[i].partitionRecno == 2 &&
-            this.objectFieldData[i].columnName.toUpperCase() == 'DT' &&
-            this.objectFieldData[i].pkRecno >= 1
-          ) {
+          this.objectFieldData[i].partitionRecno == 2 &&
+          this.objectFieldData[i].columnName.toUpperCase() == 'DT' &&
+          this.objectFieldData[i].pkRecno >= 1)
+          {
             let obj = {
               value: this.objectFieldData[i].columnName,
-              label: this.objectFieldData[i].columnName,
-            }
-            partitionSecondOptions.push(obj)
+              label: this.objectFieldData[i].columnName
+            };
+            partitionSecondOptions.push(obj);
           }
         }
-        console.log(partitionSecondOptions)
-        this.partitionSecondOptions = partitionSecondOptions
+        console.log(partitionSecondOptions);
+        this.partitionSecondOptions = partitionSecondOptions;
       }
     },
     /**
      * 加载数据源名称
      */
     async loadDataResourceName() {
-      let dataCenterNum = 0
-      let dataResourceTypeVal = this.createTableDialogForm.dataResourceType
-      let dataCentNameVal = this.createTableDialogForm.dataCentName
+      let dataCenterNum = 0;
+      let dataResourceTypeVal = this.createTableDialogForm.dataResourceType;
+      let dataCentNameVal = this.createTableDialogForm.dataCentName;
       if (dataCentNameVal == '') {
-        return
+        return;
       }
-      console.log('dataResourceTypeVal:', dataResourceTypeVal)
+      console.log('dataResourceTypeVal:', dataResourceTypeVal);
       if (
-        dataResourceTypeVal === 'ODPS' ||
-        dataResourceTypeVal === 'ADS' ||
-        dataResourceTypeVal.toUpperCase().includes('HIVE')
-      ) {
+      dataResourceTypeVal === 'ODPS' ||
+      dataResourceTypeVal === 'ADS' ||
+      dataResourceTypeVal.toUpperCase().includes('HIVE'))
+      {
         if (dataResourceTypeVal === 'ODPS') {
           await this.getDataResourceInfo().then((result) => {
             if (
-              this.dataResourceNameOptions &&
-              this.dataResourceNameOptions.length > 0
-            ) {
+            this.dataResourceNameOptions &&
+            this.dataResourceNameOptions.length > 0)
+            {
               // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-              dataCenterNum++
+              dataCenterNum++;
             } else {
-              this.createTableDialogForm.dataResourceName = ''
+              this.createTableDialogForm.dataResourceName = '';
             }
-          })
+          });
           // this.dataResourceNameOptions =  this.getList(arr,dataCentNameVal,"ODPS");
 
-          this.loadProjectName(this.createTableDialogForm.dataResourceName)
+          this.loadProjectName(this.createTableDialogForm.dataResourceName);
         } else if (dataResourceTypeVal === 'ADS') {
           await this.getDataResourceInfo().then((result) => {
             // this.dataResourceNameOptions =  this.getList(arr,dataCentNameVal,"ADS");
             if (
-              this.dataResourceNameOptions &&
-              this.dataResourceNameOptions.length > 0
-            ) {
+            this.dataResourceNameOptions &&
+            this.dataResourceNameOptions.length > 0)
+            {
               // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-              dataCenterNum++
+              dataCenterNum++;
             } else {
-              this.createTableDialogForm.dataResourceName = ''
+              this.createTableDialogForm.dataResourceName = '';
             }
-          })
-          this.loadProjectName(this.createTableDialogForm.dataResourceName)
-          let partitionFirstOptions = []
+          });
+          this.loadProjectName(this.createTableDialogForm.dataResourceName);
+          let partitionFirstOptions = [];
           this.objectFieldData.forEach((element) => {
             if (element.partitionRecno === 1 && element.pkRecno >= 1) {
-              partitionFirstOptions.push(element.columnName)
+              partitionFirstOptions.push(element.columnName);
             }
-          })
-          this.partitionFirstOptions = partitionFirstOptions
+          });
+          this.partitionFirstOptions = partitionFirstOptions;
         } else if (dataResourceTypeVal.toUpperCase().indexOf('HIVE') !== -1) {
           await this.getDataResourceInfo().then((result) => {
             // this.dataResourceNameOptions =  this.getList(arr,dataCentNameVal,"HIVE");
             if (
-              this.dataResourceNameOptions &&
-              this.dataResourceNameOptions.length > 0
-            ) {
+            this.dataResourceNameOptions &&
+            this.dataResourceNameOptions.length > 0)
+            {
               // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-              dataCenterNum++
+              dataCenterNum++;
             } else {
-              this.createTableDialogForm.dataResourceName = ''
+              this.createTableDialogForm.dataResourceName = '';
             }
-          })
-          this.loadProjectName(this.createTableDialogForm.dataResourceName)
+          });
+          this.loadProjectName(this.createTableDialogForm.dataResourceName);
         }
       } else if (dataResourceTypeVal.toUpperCase().indexOf('HBASE') !== -1) {
         await this.getDataResourceInfo().then((result) => {
           // this.dataResourceNameOptions =  this.getList(arr,dataCentNameVal,"HBASE");
           if (
-            this.dataResourceNameOptions &&
-            this.dataResourceNameOptions.length > 0
-          ) {
+          this.dataResourceNameOptions &&
+          this.dataResourceNameOptions.length > 0)
+          {
             // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-            dataCenterNum++
+            dataCenterNum++;
           } else {
-            this.createTableDialogForm.dataResourceName = ''
+            this.createTableDialogForm.dataResourceName = '';
           }
-        })
-        this.loadProjectName(this.createTableDialogForm.dataResourceName)
-        this.esSplitTypeChange()
-        this.createTableDialogForm.prestoMemo = this.dataInfoForm.dataSourceName
+        });
+        this.loadProjectName(this.createTableDialogForm.dataResourceName);
+        this.esSplitTypeChange();
+        this.createTableDialogForm.prestoMemo = this.dataInfoForm.dataSourceName;
       } else if (dataResourceTypeVal === 'DATAHUB') {
         await this.getDataResourceInfo().then((result) => {
           // this.dataResourceNameOptions =  this.getList(arr,dataCentNameVal,"DATAHUB");
           if (
-            this.dataResourceNameOptions &&
-            this.dataResourceNameOptions.length > 0
-          ) {
+          this.dataResourceNameOptions &&
+          this.dataResourceNameOptions.length > 0)
+          {
             // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-            dataCenterNum++
+            dataCenterNum++;
           } else {
-            this.createTableDialogForm.dataResourceName = ''
+            this.createTableDialogForm.dataResourceName = '';
           }
-        })
-        this.createTableDialogForm.projectName = ''
-        this.createTableDialogForm.comment = this.dataInfoForm.dataSourceName
-        this.loadProjectName(this.createTableDialogForm.dataResourceName)
+        });
+        this.createTableDialogForm.projectName = '';
+        this.createTableDialogForm.comment = this.dataInfoForm.dataSourceName;
+        this.loadProjectName(this.createTableDialogForm.dataResourceName);
       } else if (dataResourceTypeVal === 'CLICKHOUSE') {
-        this.columnNameOptions = []
+        this.columnNameOptions = [];
         this.objectFieldData.forEach((element) => {
-          this.columnNameOptions.push(element.columnName)
-        })
+          this.columnNameOptions.push(element.columnName);
+        });
         await this.getDataResourceInfo().then((result) => {
           // this.dataResourceNameOptions =  this.getList(arr,dataCentNameVal,"CLICKHOUSE");
           if (
-            this.dataResourceNameOptions &&
-            this.dataResourceNameOptions.length > 0
-          ) {
+          this.dataResourceNameOptions &&
+          this.dataResourceNameOptions.length > 0)
+          {
             // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-            dataCenterNum++
+            dataCenterNum++;
           } else {
-            this.createTableDialogForm.dataResourceName = ''
+            this.createTableDialogForm.dataResourceName = '';
           }
-        })
+        });
 
-        this.createTableDialogForm.projectName = ''
-        this.createTableDialogForm.ckPartitionColumn = []
+        this.createTableDialogForm.projectName = '';
+        this.createTableDialogForm.ckPartitionColumn = [];
         this.createTableDialogForm.ckOrderByColumn = [
-          { partitionType: 'column', partitionFunction: '', columnName: '' },
-        ]
-        this.createTableDialogForm.ckLifeCycle = ''
-        this.createTableDialogForm.comment = this.dataInfoForm.dataSourceName
-        this.loadProjectName(this.createTableDialogForm.dataResourceName)
+        { partitionType: 'column', partitionFunction: '', columnName: '' }];
+
+        this.createTableDialogForm.ckLifeCycle = '';
+        this.createTableDialogForm.comment = this.dataInfoForm.dataSourceName;
+        this.loadProjectName(this.createTableDialogForm.dataResourceName);
       } else if (dataResourceTypeVal === 'ORACLE') {
         await this.getDataResourceInfo().then((result) => {
           if (
-            this.dataResourceNameOptions &&
-            this.dataResourceNameOptions.length > 0
-          ) {
+          this.dataResourceNameOptions &&
+          this.dataResourceNameOptions.length > 0)
+          {
             // this.createTableDialogForm.dataResourceName = this.dataResourceNameOptions[0].value;
-            dataCenterNum++
+            dataCenterNum++;
           } else {
-            this.createTableDialogForm.dataResourceName = ''
+            this.createTableDialogForm.dataResourceName = '';
           }
-        })
-        this.loadProjectName(this.createTableDialogForm.dataResourceName)
+        });
+        this.loadProjectName(this.createTableDialogForm.dataResourceName);
       }
       if (dataCenterNum === 0) {
         if (dataResourceTypeVal !== undefined) {
           this.$nextTick(() => {
-            let dataCentNameLabel = this.$refs.dataCentName.selectedLabel
+            let dataCentNameLabel = this.$refs.dataCentName.selectedLabel;
             if (dataResourceTypeVal === '') {
               this.$message.error(
                 '在数据中心【' + dataCentNameLabel + '】请选择具体的数据源类型'
-              )
+              );
             } else {
               this.$message.error(
                 '数据中心【' +
-                  dataCentNameLabel +
-                  '】中没有' +
-                  dataResourceTypeVal +
-                  '类型的数据源'
-              )
+                dataCentNameLabel +
+                '】中没有' +
+                dataResourceTypeVal +
+                '类型的数据源'
+              );
             }
-          })
+          });
         }
       }
     },
     regionTypeChange() {
-      let regionTypeValue = this.createTableDialogForm.regionType
+      let regionTypeValue = this.createTableDialogForm.regionType;
       // 如果为 -1 表示 是无效分区 则 label要改成 无效分区 值设置为-1 且不可以修改
       if (regionTypeValue == '-1') {
-        this.createTableDialogForm.regionCount = -1
-        this.regionCountDisabled = true
+        this.createTableDialogForm.regionCount = -1;
+        this.regionCountDisabled = true;
       } else if (regionTypeValue == '3') {
       } else if (regionTypeValue == '1') {
         // 固定分区
         // 当选择固定分区时，生命周期要设置为0
-        this.lifecycleDisabled = true
-        this.createTableDialogForm.lifecycle = 0
+        this.lifecycleDisabled = true;
+        this.createTableDialogForm.lifecycle = 0;
       } else if (regionTypeValue == '2') {
+
         // 一天多个分区
-      } else if (regionTypeValue == '0') {
-        // 每天一个分区
-        this.createTableDialogForm.regionCount = 1
-        this.regionCountDisabled = true
+      } else if (regionTypeValue == '0') {// 每天一个分区
+        this.createTableDialogForm.regionCount = 1;
+        this.regionCountDisabled = true;
       } else {
-        this.$message.error('没有对应的分区类型的选择事件')
+        this.$message.error('没有对应的分区类型的选择事件');
       }
     },
     /**
      * HBASE类型的ES索引改变
      */
     esSplitTypeChange() {
-      let esSplitTypeValue = this.createTableDialogForm.esSplitType
+      let esSplitTypeValue = this.createTableDialogForm.esSplitType;
       if (esSplitTypeValue == '0' || esSplitTypeValue == '1') {
-        this.createTableDialogForm.esSplitCount = 1
-        this.esSplitCountDisabled = true
+        this.createTableDialogForm.esSplitCount = 1;
+        this.esSplitCountDisabled = true;
       } else if (esSplitTypeValue == '-1') {
-        this.createTableDialogForm.esSplitCount = -1
-        this.esSplitCountDisabled = true
+        this.createTableDialogForm.esSplitCount = -1;
+        this.esSplitCountDisabled = true;
       }
       // 对于这个值变化  ES单索引分片数
       if (esSplitTypeValue == '-1') {
-        this.createTableDialogForm.esShards = 0
+        this.createTableDialogForm.esShards = 0;
       } else if (esSplitTypeValue == '3') {
-        this.createTableDialogForm.esShards = 2
+        this.createTableDialogForm.esShards = 2;
       } else {
-        this.createTableDialogForm.esShards = ''
+        this.createTableDialogForm.esShards = '';
       }
     },
     /**
      * 1.7中 从左侧树数据中 获取数据源名称
      */
     getList(arr, dataCentNameVal, NAME) {
-      let dataCentNameOptions = []
+      let dataCentNameOptions = [];
       for (var i = 0; i < arr.length; i++) {
         if (
-          arr[i].pId === dataCentNameVal &&
-          arr[i].name.split('(')[0].toUpperCase() === NAME
-        ) {
+        arr[i].pId === dataCentNameVal &&
+        arr[i].name.split('(')[0].toUpperCase() === NAME)
+        {
           for (var j = 0; j < arr.length; j++) {
             if (arr[j].pId === arr[i].id) {
-              dataCentNameOptions.push(arr[j])
+              dataCentNameOptions.push(arr[j]);
             }
           }
-          break
+          break;
         }
       }
-      return dataCentNameOptions
+      return dataCentNameOptions;
     },
     /**
      * 根据数据源名称获取项目空间名称
      */
     loadProjectName(dataId) {
       if (!dataId) {
-        return
+        return;
       }
       let params = {
-        dataId: this.createTableDialogForm.dataResourceName,
-      }
+        dataId: this.createTableDialogForm.dataResourceName
+      };
       return new Promise((resolve, reject) => {
-        getSchemaApproved(params)
-          .then((response) => {
-            resolve(response)
-            let projectList = response.data
-            if (!projectList || projectList.length === 0) {
-              this.createTableDialogForm.projectName = ''
-              this.projectNameOptions = []
-              this.$message.error('通过审批的项目名为空，请去数据仓库页面查看')
-            } else {
-              this.projectNameOptions = projectList
-              this.createTableDialogForm.projectName = ''
-              if (
-                this.projectNameOptions &&
-                this.projectNameOptions.length > 0
-              ) {
-                this.createTableDialogForm.projectName =
-                  this.projectNameOptions[0]
-              }
+        getSchemaApproved(params).
+        then((response) => {
+          resolve(response);
+          let projectList = response.data;
+          if (!projectList || projectList.length === 0) {
+            this.createTableDialogForm.projectName = '';
+            this.projectNameOptions = [];
+            this.$message.error('通过审批的项目名为空，请去数据仓库页面查看');
+          } else {
+            this.projectNameOptions = projectList;
+            this.createTableDialogForm.projectName = '';
+            if (
+            this.projectNameOptions &&
+            this.projectNameOptions.length > 0)
+            {
+              this.createTableDialogForm.projectName =
+              this.projectNameOptions[0];
             }
-          })
-          .catch((error) => {
-            this.createTableDialogForm.projectName = ''
-            this.projectNameOptions = []
-            reject(error)
-          })
-      })
+          }
+        }).
+        catch((error) => {
+          this.createTableDialogForm.projectName = '';
+          this.projectNameOptions = [];
+          reject(error);
+        });
+      });
     },
     // 导入
     importField() {
-      this.importDialogVisible = true
+      this.importDialogVisible = true;
     },
     // 导入弹框关闭
     closeImportDialog() {
-      this.importDialogVisible = false
-      this.uploadSetting = [1]
-      this.fileList = []
-      this.uploadFileName = ''
+      this.importDialogVisible = false;
+      this.uploadSetting = [1];
+      this.fileList = [];
+      this.uploadFileName = '';
     },
     // 下载模板
     downloadTemplate() {
       return new Promise((resolve, reject) => {
-        downloadTemplate()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '源数据物理结构模板.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadTemplate().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '源数据物理结构模板.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 选择文件
     uploadChange(file, fileList) {
-      let fileName = file.name
+      let fileName = file.name;
       if (!fileName.endsWith('xls') && !fileName.endsWith('xlsx')) {
-        this.sendMessage('只支持"xls、xlsx"类型文件上传', 'warning')
-        fileList = []
-        this.fileList = []
-        return false
+        this.sendMessage('只支持"xls、xlsx"类型文件上传', 'warning');
+        fileList = [];
+        this.fileList = [];
+        return false;
       } else {
-        this.uploadFileName = fileName
-        this.fileList = fileList.length > 0 ? [file.raw] : []
+        this.uploadFileName = fileName;
+        this.fileList = fileList.length > 0 ? [file.raw] : [];
       }
     },
     // 重选文件
     uploadExceed(files, fileList) {
-      fileList[0].raw = files[0]
-      fileList[0].name = files[0].name
-      this.$refs['fieldUpload'].clearFiles()
-      this.$refs['fieldUpload'].handleStart(files[0])
+      fileList[0].raw = files[0];
+      fileList[0].name = files[0].name;
+      this.$refs['fieldUpload'].clearFiles();
+      this.$refs['fieldUpload'].handleStart(files[0]);
     },
     // 取消
     cancelImportDialog() {
-      this.importDialogVisible = false
-      this.uploadFileName = ''
-      this.fileList = []
-      this.uploadSetting = [1]
+      this.importDialogVisible = false;
+      this.uploadFileName = '';
+      this.fileList = [];
+      this.uploadSetting = [1];
     },
     uploadFile() {
       if (this.fileList.length == 0) {
-        this.sendMessage('请选择要上传的文件', 'warning')
-        return
+        this.sendMessage('请选择要上传的文件', 'warning');
+        return;
       }
-      let formData = new FormData()
-      formData.append('multipartFile', this.fileList[0])
+      let formData = new FormData();
+      formData.append('multipartFile', this.fileList[0]);
       // 默认字段信息
-      formData.append('type', 1)
-      this.loadingStructure = true
+      formData.append('type', 1);
+      this.loadingStructure = true;
       return new Promise((resolve, reject) => {
-        uploadFile(formData)
-          .then((response) => {
-            resolve(response)
-            this.loadingStructure = false
-            this.sendMessage('导入成功', 'success')
-            this.closeImportDialog()
+        uploadFile(formData).
+        then((response) => {
+          resolve(response);
+          this.loadingStructure = false;
+          this.sendMessage('导入成功', 'success');
+          this.closeImportDialog();
 
-            const arr = response.data || []
-            const len = this.objectFieldData.length
-            const brr = arr.map((item, index) => {
-              return {
-                ...item,
-                recno: len + index + 1,
-              }
-            })
-            this.objectFieldData = this.objectFieldData.concat(brr)
-            this.objectFieldData.forEach((item) => {
-              item.sjlygcfl = 0
-            })
-          })
-          .catch((error) => {
-            this.loadingStructure = false
-            reject(error)
-          })
-      })
+          const arr = response.data || [];
+          const len = this.objectFieldData.length;
+          const brr = arr.map((item, index) => {
+            return {
+              ...item,
+              recno: len + index + 1
+            };
+          });
+          this.objectFieldData = this.objectFieldData.concat(brr);
+          this.objectFieldData.forEach((item) => {
+            item.sjlygcfl = 0;
+          });
+        }).
+        catch((error) => {
+          this.loadingStructure = false;
+          reject(error);
+        });
+      });
     },
     // 提示语
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
+        type: type
+      });
     },
     /** 新增公共字段 */
     addCommonColumn() {
-      let self = this
+      let self = this;
       if (this.buttonDisabled == true) {
-        return
+        return;
       }
       this.checkIsEdit(() => {
         return new Promise((resolve, reject) => {
-          getCommonColumn(JSON.stringify(this.objectFieldData))
-            .then((response) => {
-              resolve(response)
-              let needColumnList = response.data
+          getCommonColumn(JSON.stringify(this.objectFieldData)).
+          then((response) => {
+            resolve(response);
+            let needColumnList = response.data;
 
-              if (needColumnList !== null && needColumnList.length > 0) {
-                needColumnList.forEach(function (value) {
-                  self.objectFieldData.push(value)
-                })
-                self.pager.total = self.objectFieldData.length
-                self.$message.success('获取公共字段信息成功')
-              } else {
-                self.$message.warning('公共字段已经存在')
-              }
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
-      })
+            if (needColumnList !== null && needColumnList.length > 0) {
+              needColumnList.forEach(function (value) {
+                self.objectFieldData.push(value);
+              });
+              self.pager.total = self.objectFieldData.length;
+              self.$message.success('获取公共字段信息成功');
+            } else {
+              self.$message.warning('公共字段已经存在');
+            }
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
+      });
     },
     beforeDelete() {
       this.checkIsEdit(() => {
         if (this.multipleSelection.length <= 0) {
-          this.$message.warning('请至少选择一条数据进行操作')
-          return
+          this.$message.warning('请至少选择一条数据进行操作');
+          return;
         }
         this.$confirm('是否删除当前选中的记录?', '删除', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'error',
-        })
-          .then(() => {
-            this.deleteObjectField()
-          })
-          .catch((err) => {
-            console.log(err)
-            this.$message({
-              type: 'info',
-              message: '已取消删除',
-            })
-          })
-      })
+          type: 'error'
+        }).
+        then(() => {
+          this.deleteObjectField();
+        }).
+        catch((err) => {
+          console.log(err);
+          this.$message({
+            type: 'info',
+            message: '已取消删除'
+          });
+        });
+      });
     },
     deleteObjectField() {
       for (let i = 0; i < this.multipleSelection.length; i++) {
         // recno 序号
-        let recno = this.multipleSelection[i].recno
+        let recno = this.multipleSelection[i].recno;
         // 改成这个是唯一的
-        let columnName = this.multipleSelection[i].columnName.toLowerCase()
+        let columnName = this.multipleSelection[i].columnName.toLowerCase();
         //  删除前端全局变量中的值
-        let deleteI = null
+        let deleteI = null;
         for (let j = 0; j < this.objectFieldData.length; j++) {
-          let value = this.objectFieldData[j]
+          let value = this.objectFieldData[j];
           if (
-            value.recno === recno &&
-            value.columnName.toLowerCase() === columnName
-          ) {
-            deleteI = j
-            break
+          value.recno === recno &&
+          value.columnName.toLowerCase() === columnName)
+          {
+            deleteI = j;
+            break;
           }
         }
         if (deleteI === null) {
-          this.$message.error('没有找到要删除的数据，删除失败')
+          this.$message.error('没有找到要删除的数据，删除失败');
         } else {
-          console.log(deleteI)
-          this.objectFieldData.splice(deleteI, 1)
+          console.log(deleteI);
+          this.objectFieldData.splice(deleteI, 1);
         }
       }
       for (let j = 0; j < this.objectFieldData.length; j++) {
-        this.objectFieldData[j].recno = j + 1
+        this.objectFieldData[j].recno = j + 1;
         if (this.objectFieldData[j].updateStatus === 0) {
-          this.objectFieldData[j].updateStatus = 2
+          this.objectFieldData[j].updateStatus = 2;
         }
       }
-      this.pager.pageNo = 1
-      this.pager.total = this.objectFieldData.length
+      this.pager.pageNo = 1;
+      this.pager.total = this.objectFieldData.length;
       //this.$refs.baseTable.clearAllCondition();
       // 组件内清空用户的选择数据的方法
-      this.$refs.baseTable._clearSelection()
+      this.$refs.baseTable._clearSelection();
     },
     rowdbClick(row) {
-      this.multipleSelection = []
-      this.multipleSelection.push(row)
-      this.addOrUpdateObjectField('edit')
+      this.multipleSelection = [];
+      this.multipleSelection.push(row);
+      this.addOrUpdateObjectField('edit');
     },
 
     /** 新增字段 */
     addOrUpdateObjectField(type) {
-      let _this = this
+      let _this = this;
       if (this.buttonDisabled == true) {
-        return
+        return;
       }
-      this.getFieldSecurityLevelList('')
+      this.getFieldSecurityLevelList('');
       this.checkIsEdit(() => {
-        this.showOtherParamer = false
+        this.showOtherParamer = false;
         if (type == 'add') {
-          this.fieldDialogVisible = true
+          this.fieldDialogVisible = true;
           _this.$nextTick(() => {
-            console.log(this.fieldDialogForm)
-            _this.$refs.fieldDialogForm.resetFields()
-            this.fieldDialogForm.fieldClassArr = []
-            this.securityLevelDefault()
-          })
+            console.log(this.fieldDialogForm);
+            _this.$refs.fieldDialogForm.resetFields();
+            this.fieldDialogForm.fieldClassArr = [];
+            this.securityLevelDefault();
+          });
 
-          this.fieldTitle = '新增字段'
-          this.columnNameDisabeld = false
-          this.fieldNameDisabled = false
-          this.fieldIdDisabled = false
-          this.determinerDisabled = false
+          this.fieldTitle = '新增字段';
+          this.columnNameDisabeld = false;
+          this.fieldNameDisabled = false;
+          this.fieldIdDisabled = false;
+          this.determinerDisabled = false;
           // this.fieldChineseNameDisabled = true;
           // this.fieldTypeDisabled = true;
           // this.fieldLenDisabled = true;// 字段长度
-          this.defaultValueDisabled = true // 字段默认值
-          this.fieldDescribeDisabled = true // 字段描述
-          this.addUpdateColumn = 'add'
+          this.defaultValueDisabled = true; // 字段默认值
+          this.fieldDescribeDisabled = true; // 字段描述
+          this.addUpdateColumn = 'add';
           this.partitionRecnoOptions.forEach((element) => {
             if (
-              element.label == '一级分区列' ||
-              element.label == '二级分区列'
-            ) {
-              element.disabled = true
+            element.label == '一级分区列' ||
+            element.label == '二级分区列')
+            {
+              element.disabled = true;
             }
-          })
+          });
         } else if (type == 'edit') {
-          this.fieldTitle = '编辑字段'
+          this.fieldTitle = '编辑字段';
           if (
-            this.multipleSelection.length <= 0 ||
-            this.multipleSelection.length > 1
-          ) {
-            this.$message.warning('请选择一条数据进行编辑!')
-            return
+          this.multipleSelection.length <= 0 ||
+          this.multipleSelection.length > 1)
+          {
+            this.$message.warning('请选择一条数据进行编辑!');
+            return;
           }
-          this.fieldDialogVisible = true
-          console.log('状态===>', this.oldStorageTableStatus)
+          this.fieldDialogVisible = true;
+          console.log('状态===>', this.oldStorageTableStatus);
           if (
-            '停用' === this.oldStorageTableStatus ||
-            '未发布' === this.oldStorageTableStatus
-          ) {
-            this.determinerDisabled = false
+          '停用' === this.oldStorageTableStatus ||
+          '未发布' === this.oldStorageTableStatus)
+          {
+            this.determinerDisabled = false;
           } else if (this.checkIsNull(this.dataInfoForm.tableId)) {
-            this.determinerDisabled = false
+            this.determinerDisabled = false;
           } else if (!this.checkIsNull(this.dataInfoForm.tableId)) {
-            this.searchCountObjectBySourceId(this.dataInfoForm.tableId)
+            this.searchCountObjectBySourceId(this.dataInfoForm.tableId);
           } else {
-            this.determinerDisabled = true
+            this.determinerDisabled = true;
           }
 
           if (!(this.oldStorageTableStatus.indexOf('已发布') != -1)) {
-            this.determinerDisabled = false
-            this.fieldNameDisabled = false
-            this.columnNameDisabeld = false
-            this.fieldIdDisabled = false
+            this.determinerDisabled = false;
+            this.fieldNameDisabled = false;
+            this.columnNameDisabeld = false;
+            this.fieldIdDisabled = false;
           } else {
-            this.fieldNameDisabled = true
-            this.columnNameDisabeld = true
-            this.fieldIdDisabled = true
-            this.determinerDisabled = true
+            this.fieldNameDisabled = true;
+            this.columnNameDisabeld = true;
+            this.fieldIdDisabled = true;
+            this.determinerDisabled = true;
           }
 
-          this.addUpdateColumn = 'edit'
+          this.addUpdateColumn = 'edit';
           this.$nextTick(() => {
-            this.fieldDialogForm = { ...this.multipleSelection[0] }
+            this.fieldDialogForm = { ...this.multipleSelection[0] };
             this.fieldDialogForm.gadsjFieldId =
-              this.multipleSelection[0].gadsjFieldId
+            this.multipleSelection[0].gadsjFieldId;
 
             const isNullItem = this.checkIsNull(
               this.multipleSelection[0].partitionRecno
-            )
+            );
 
-            this.fieldDialogForm.partitionRecno = isNullItem
-              ? '0'
-              : this.multipleSelection[0].partitionRecno + ''
+            this.fieldDialogForm.partitionRecno = isNullItem ?
+            '0' :
+            this.multipleSelection[0].partitionRecno + '';
 
             this.editColumnname = this.$deepcopy(
               this.fieldDialogForm.columnName
-            )
+            );
             if (!this.checkIsNull(this.multipleSelection[0].determinerId)) {
-              this.fieldDialogForm.fieldDeterminer = this.multipleSelection[0].determinerId
+              this.fieldDialogForm.fieldDeterminer = this.multipleSelection[0].determinerId;
             }
             if (
-              !this.checkIsNull(this.multipleSelection[0].fieldId) &&
-              this.multipleSelection[0].fieldId.indexOf('unknown_') !== -1
-            ) {
-              this.fieldDialogForm.fieldId = ''
+            !this.checkIsNull(this.multipleSelection[0].fieldId) &&
+            this.multipleSelection[0].fieldId.indexOf('unknown_') !== -1)
+            {
+              this.fieldDialogForm.fieldId = '';
             } else {
-              this.fieldDialogForm.fieldId = this.multipleSelection[0].fieldId
+              this.fieldDialogForm.fieldId = this.multipleSelection[0].fieldId;
             }
             this.fieldDialogForm.fieldClassId =
-              this.multipleSelection[0].fieldClassId
+            this.multipleSelection[0].fieldClassId;
 
             this.fieldDialogForm.md5IndexStatus =
-              this.multipleSelection[0].md5Index >= 1 ? true : false
+            this.multipleSelection[0].md5Index >= 1 ? true : false;
             this.fieldDialogForm.clustRecnoStatus =
-              this.multipleSelection[0].clustRecno >= 1 ? true : false
+            this.multipleSelection[0].clustRecno >= 1 ? true : false;
             this.fieldDialogForm.pkRecnoStatus =
-              this.multipleSelection[0].pkRecno >= 1 ? true : false
+            this.multipleSelection[0].pkRecno >= 1 ? true : false;
             if (this.fieldDialogForm.pkRecnoStatus) {
               if (this.fieldDialogForm.fieldName.trim().toUpperCase() == 'DT') {
                 this.partitionRecnoOptions.forEach((element) => {
-                  element.disabled = false
+                  element.disabled = false;
                   if (element.label == '一级分区列') {
-                    element.disabled = true
+                    element.disabled = true;
                   }
-                })
+                });
               } else {
                 this.partitionRecnoOptions.forEach((element) => {
-                  element.disabled = false
+                  element.disabled = false;
                   if (element.label == '二级分区列') {
-                    element.disabled = true
+                    element.disabled = true;
                   }
-                })
+                });
               }
             } else {
               this.partitionRecnoOptions.forEach((element) => {
-                element.disabled = false
+                element.disabled = false;
                 if (
-                  element.label == '二级分区列' ||
-                  element.label == '一级分区列'
-                ) {
-                  element.disabled = true
+                element.label == '二级分区列' ||
+                element.label == '一级分区列')
+                {
+                  element.disabled = true;
                 }
-              })
+              });
             }
-          })
+          });
         }
-      })
+      });
     },
     checkIsNumber(temp) {
-      var re = new RegExp('^[0-9]*$')
-      if (re.test(temp)) return true
-      return false
+      var re = new RegExp('^[0-9]*$');
+      if (re.test(temp)) return true;
+      return false;
     },
     inputVal() {
-      let searchVal = this.searchVal.trim().toLowerCase()
+      let searchVal = this.searchVal.trim().toLowerCase();
       if (this.needValue == '' && searchVal !== '') {
-        this.$message.error('请选择具体的字段信息')
-        return
+        this.$message.error('请选择具体的字段信息');
+        return;
       }
       if (this.needValue != '' && searchVal == '') {
-        this.$message.error('请输入要搜索的内容信息')
-        return
+        this.$message.error('请输入要搜索的内容信息');
+        return;
       }
-      this.$refs.baseTable.clearAllCondition()
-      let tableData = this.resultTable
-      let serachColumnList = []
-      let self = this
+      this.$refs.baseTable.clearAllCondition();
+      let tableData = this.resultTable;
+      let serachColumnList = [];
+      let self = this;
       if (searchVal !== '') {
         if (this.needValue.length !== 0) {
           tableData.forEach(function (data) {
             for (let num = 0; num < self.needValue.length; num++) {
-              let column = self.needValue[num]
+              let column = self.needValue[num];
               let rowData =
-                data[column] === null ? '' : data[column].trim().toLowerCase()
+              data[column] === null ? '' : data[column].trim().toLowerCase();
               if (rowData.indexOf(searchVal) !== -1) {
-                serachColumnList.push(data)
-                break
+                serachColumnList.push(data);
+                break;
               }
             }
-          })
-          this.filterChangeFlag = true
-          this.filterTableFieldData = serachColumnList
+          });
+          this.filterChangeFlag = true;
+          this.filterTableFieldData = serachColumnList;
           //self.objectFieldData = serachColumnList;
         }
       } else {
-        this.filterChangeFlag = false
-        this.filterTableFieldData = this.resultTable
+        this.filterChangeFlag = false;
+        this.filterTableFieldData = this.resultTable;
         //this.objectFieldData = this.resultTable;
       }
-      this.pager.pageNo = 1
+      this.pager.pageNo = 1;
       //this.pager.total = this.objectFieldData.length;
-      this.pager.total = this.filterChangeFlag
-        ? this.filterTableFieldData.length
-        : this.objectFieldData.length
+      this.pager.total = this.filterChangeFlag ?
+      this.filterTableFieldData.length :
+      this.objectFieldData.length;
     },
     /** 获取大数据类型 */
     getDataBaseType() {
-      getDataBaseType()
-        .then((response) => {
-          let data = response.data
+      getDataBaseType().
+      then((response) => {
+        let data = response.data;
 
-          this.dataBaseType = data
-          if ('huaweiyun' === data.toLowerCase()) {
-            this.isShowLable = false
-            this.odpsPattitionLable = 'hive的分区列：'
-            this.columnNameStateOptions = [
-              {
-                label: '不可用',
-                value: 0,
-              },
-              {
-                label: '可用',
-                value: 1,
-              },
-              {
-                label: '临时可用',
-                value: 2,
-              },
-            ]
-          } else {
-            this.isShowLable = true
-            this.odpsPattitionLable = 'ODPS的分区列：'
-          }
-        })
-        .catch((error) => {})
+        this.dataBaseType = data;
+        if ('huaweiyun' === data.toLowerCase()) {
+          this.isShowLable = false;
+          this.odpsPattitionLable = 'hive的分区列：';
+          this.columnNameStateOptions = [
+          {
+            label: '不可用',
+            value: 0
+          },
+          {
+            label: '可用',
+            value: 1
+          },
+          {
+            label: '临时可用',
+            value: 2
+          }];
+
+        } else {
+          this.isShowLable = true;
+          this.odpsPattitionLable = 'ODPS的分区列：';
+        }
+      }).
+      catch((error) => {});
     },
     /** 获取字段分类 */
     getAllFieldClassListHandle() {
       return new Promise((resolve, reject) => {
-        getAllFieldClassList()
-          .then((response) => {
-            resolve(response)
-            this.fieldClassChOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getAllFieldClassList().
+        then((response) => {
+          resolve(response);
+          this.fieldClassChOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     /**根据数据分级获取字段定义的数据安全分级 */
     getFieldSecurityLevelList(val) {
-      console.log('获取安全分级的参数====', val)
+      console.log('获取安全分级的参数====', val);
       if (this.checkIsNull(val)) {
-        return
+        return;
       }
-      let param = { codeId: val }
+      let param = { codeId: val };
       return new Promise((resolve, reject) => {
-        getFieldSecurityLevel(param)
-          .then((response) => {
-            resolve(response)
-            this.securityLevelOptions = response.data
-            this.securityLevelListDisabled(this.dataInfoForm.dataLevel)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getFieldSecurityLevel(param).
+        then((response) => {
+          resolve(response);
+          this.securityLevelOptions = response.data;
+          this.securityLevelListDisabled(this.dataInfoForm.dataLevel);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 安全级别禁用选项处理
     securityLevelListDisabled(dataLevel) {
       if (dataLevel === '01') {
         this.securityLevelOptions.forEach((item) => {
-          let flag = item.value == '01' ? false : true
-          item.disabled = flag
-        })
+          let flag = item.value == '01' ? false : true;
+          item.disabled = flag;
+        });
       }
       if (dataLevel === '02') {
         this.securityLevelOptions.forEach((item) => {
           let flag =
-            item.value == '01' || item.value == '02' || item.value == '03'
-              ? false
-              : true
-          item.disabled = flag
-        })
+          item.value == '01' || item.value == '02' || item.value == '03' ?
+          false :
+          true;
+          item.disabled = flag;
+        });
       }
       if (dataLevel === '03') {
         this.securityLevelOptions.forEach((item) => {
-          let flag = item.value == '07' || item.value == '08' ? true : false
-          item.disabled = flag
-        })
+          let flag = item.value == '07' || item.value == '08' ? true : false;
+          item.disabled = flag;
+        });
       }
       if (dataLevel === '04') {
         this.securityLevelOptions.forEach((item) => {
-          item.disabled = false
-        })
+          item.disabled = false;
+        });
       }
-      this.securityLevelDefault()
+      this.securityLevelDefault();
     },
     securityLevelDefault() {
       this.objectFieldData.forEach((item) => {
         if (this.checkIsNull(item.securityLevel))
-          item.securityLevel = '01'
-      })
+        item.securityLevel = '01';
+      });
       if (this.checkIsNull(this.fieldDialogForm.securityLevel))
-        this.fieldDialogForm.securityLevel = '01'
+      this.fieldDialogForm.securityLevel = '01';
     },
 
     //输入限定词返回限定词名称列表
     determinerRemoteMethods(query) {
-      console.log(query)
+      console.log(query);
       let params = {
-        searchName: query,
-      }
-      this.determinerLoading = true
+        searchName: query
+      };
+      this.determinerLoading = true;
       return new Promise((resolve, reject) => {
-        getDeterminerNameList(params)
-          .then((response) => {
-            resolve(response)
-            this.determinerLoading = false
-            this.fieldDeterminerOptions = response.data
-          })
-          .catch((error) => {
-            this.determinerLoading = false
-            reject(error)
-          })
-      })
+        getDeterminerNameList(params).
+        then((response) => {
+          resolve(response);
+          this.determinerLoading = false;
+          this.fieldDeterminerOptions = response.data;
+        }).
+        catch((error) => {
+          this.determinerLoading = false;
+          reject(error);
+        });
+      });
     },
     remoteMethods(query, type) {
       let params = {
         type: type,
-        condition: query,
-      }
-      this.fieldIdLoading = true
+        condition: query
+      };
+      this.fieldIdLoading = true;
       return new Promise((resolve, reject) => {
-        getCreateAddColumnModel(params)
-          .then((response) => {
-            resolve(response)
-            if (type == 'fieldId') {
-              this.fieldIdOptions = response.data
-            } else {
-              this.fieldNameOptions = response.data
-            }
-            this.fieldIdLoading = false
-          })
-          .catch((error) => {
-            this.fieldIdLoading = false
-            reject(error)
-          })
-      })
+        getCreateAddColumnModel(params).
+        then((response) => {
+          resolve(response);
+          if (type == 'fieldId') {
+            this.fieldIdOptions = response.data;
+          } else {
+            this.fieldNameOptions = response.data;
+          }
+          this.fieldIdLoading = false;
+        }).
+        catch((error) => {
+          this.fieldIdLoading = false;
+          reject(error);
+        });
+      });
     },
     closeFieldDialog() {
-      this.fieldDialogVisible = false
-      this.$refs.fieldDialogForm.resetFields()
+      this.fieldDialogVisible = false;
+      this.$refs.fieldDialogForm.resetFields();
     },
     submitFieldForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          let obj = this.$deepcopy(this.fieldDialogForm)
+          let obj = this.$deepcopy(this.fieldDialogForm);
           if (obj.pkRecnoStatus) {
-            obj.pkRecno = 1
+            obj.pkRecno = 1;
           } else {
-            obj.pkRecno = 0
+            obj.pkRecno = 0;
           }
           // obj.sensitivityLevelCh = this.$refs.sensitivityLevelForm.selectedLabel;
-          obj.securityLevelCh = this.$refs.securityLevelForm.selectedLabel
-          obj.objectId = this.dataInfoForm.objectId
+          obj.securityLevelCh = this.$refs.securityLevelForm.selectedLabel;
+          obj.objectId = this.dataInfoForm.objectId;
           if (this.checkIsNull(this.fieldDialogForm.fieldDeterminer)) {
-            obj.determinerId = ''
-            console.log(obj.determinerId)
+            obj.determinerId = '';
+            console.log(obj.determinerId);
           } else {
-            obj.determinerId = this.fieldDialogForm.fieldDeterminer
+            obj.determinerId = this.fieldDialogForm.fieldDeterminer;
           }
           if (
-            obj.odpsPattition === '1' &&
-            obj.partitionRecno === '' &&
-            dataBaseType === 'huaweiyun'
-          ) {
-            obj.partitionRecno = '1'
+          obj.odpsPattition === '1' &&
+          obj.partitionRecno === '' &&
+          dataBaseType === 'huaweiyun')
+          {
+            obj.partitionRecno = '1';
           }
           if (obj.partitionRecno === '1') {
             for (var i = 0; i < this.objectFieldData.length; i++) {
               if (
-                (this.objectFieldData[i].partitionRecno === '1' ||
-                  this.objectFieldData[i].partitionRecno === 1) &&
-                !this.checkIsNull(this.objectFieldData[i].partitionRecno) &&
-                this.objectFieldData[i].columnName.toLowerCase() !==
-                  obj.columnName.toLowerCase()
-              ) {
-                this.$message.error('ADS的一级分区列只能存在一个')
-                return
+              (this.objectFieldData[i].partitionRecno === '1' ||
+              this.objectFieldData[i].partitionRecno === 1) &&
+              !this.checkIsNull(this.objectFieldData[i].partitionRecno) &&
+              this.objectFieldData[i].columnName.toLowerCase() !==
+              obj.columnName.toLowerCase())
+              {
+                this.$message.error('ADS的一级分区列只能存在一个');
+                return;
               }
             }
           }
-          let flag = false
+          let flag = false;
           let data = {
             fieldId: obj.fieldId,
-            fieldName: obj.fieldName,
-          }
+            fieldName: obj.fieldName
+          };
           this.getIsExitsFiledMessageHandle(data).then((result) => {
             if (result.status == 1) {
-              flag = false
+              flag = false;
             } else {
-              flag = true
+              flag = true;
             }
-          })
+          });
           if (flag) {
-            return
+            return;
           }
           if (this.addUpdateColumn == 'add') {
             for (let i = 0; i < this.objectFieldData.length; i++) {
               if (
-                this.objectFieldData[i].columnName.toLowerCase() ===
-                obj.columnName.toLowerCase()
-              ) {
-                this.$message.error('建表字段已经存在，不能保存，请修改')
-                return
+              this.objectFieldData[i].columnName.toLowerCase() ===
+              obj.columnName.toLowerCase())
+              {
+                this.$message.error('建表字段已经存在，不能保存，请修改');
+                return;
               } else if (
-                !this.checkIsNull(this.objectFieldData[i].fieldId) &&
-                this.objectFieldData[i].fieldId.toLowerCase() ===
-                  obj.fieldId.toLowerCase() &&
-                this.checkIsNull(obj.determinerId)
-              ) {
-                this.$message.error('元素编码已经存在，不能保存，请添加限定词')
-                return
+              !this.checkIsNull(this.objectFieldData[i].fieldId) &&
+              this.objectFieldData[i].fieldId.toLowerCase() ===
+              obj.fieldId.toLowerCase() &&
+              this.checkIsNull(obj.determinerId))
+              {
+                this.$message.error('元素编码已经存在，不能保存，请添加限定词');
+                return;
               } else if (
-                this.objectFieldData[i].determinerId === obj.determinerId &&
-                // && this.objectFieldData[i].columnName.toLowerCase() === obj.columnName.toLowerCase()
-                this.objectFieldData[i].gadsjFieldId.toLowerCase() ===
-                  obj.gadsjFieldId.toLowerCase()
-              ) {
+              this.objectFieldData[i].determinerId === obj.determinerId &&
+              // && this.objectFieldData[i].columnName.toLowerCase() === obj.columnName.toLowerCase()
+              this.objectFieldData[i].gadsjFieldId.toLowerCase() ===
+              obj.gadsjFieldId.toLowerCase())
+              {
                 this.$message.error(
                   '元素编码与该限定词已存在，不能保存，请更换限定词'
-                )
-                return
+                );
+                return;
               }
               if (
-                obj.columnName.toUpperCase() !==
-                this.objectFieldData[i].columnName.toUpperCase()
-              ) {
+              obj.columnName.toUpperCase() !==
+              this.objectFieldData[i].columnName.toUpperCase())
+              {
                 if (
-                  !this.checkIsNull(obj.determinerId) &&
-                  obj.fieldId.indexOf('_') === -1
-                ) {
-                  obj.fieldId = obj.determinerId + '_' + obj.fieldId
+                !this.checkIsNull(obj.determinerId) &&
+                obj.fieldId.indexOf('_') === -1)
+                {
+                  obj.fieldId = obj.determinerId + '_' + obj.fieldId;
                   if (obj.fieldId === this.objectFieldData[i].fieldId) {
                     this.$message.error(
                       '该数据元和限定词的组合已存在，不能保存，请更换限定词'
-                    )
-                    return
+                    );
+                    return;
                   }
                 }
               }
             }
-            obj.updateStatus = 1
-            let recno = 0
+            obj.updateStatus = 1;
+            let recno = 0;
             this.objectFieldData.forEach(function (value) {
               if (value.recno >= recno) {
-                recno = value.recno + 1
+                recno = value.recno + 1;
               }
-            })
-            obj.recno = recno
-            this.objectFieldData.push(obj)
+            });
+            obj.recno = recno;
+            this.objectFieldData.push(obj);
           } else {
             for (let i = 0; i < this.objectFieldData.length; i++) {
               if (
-                this.objectFieldData[i].columnName.toUpperCase() ===
-                obj.columnName.toUpperCase()
-              ) {
-                continue
+              this.objectFieldData[i].columnName.toUpperCase() ===
+              obj.columnName.toUpperCase())
+              {
+                continue;
               } else if (
-                obj.determinerId +
-                  '_' +
-                  obj.gadsjFieldId +
-                  '_' +
-                  obj.columnName.toUpperCase() ===
-                  this.objectFieldData[i].determinerId +
-                    '_' +
-                    this.objectFieldData[i].gadsjFieldId +
-                    '_' +
-                    this.objectFieldData[i].columnName.toUpperCase() &&
-                !this.determinerDisabled
-              ) {
-                this.$message.error('存在相同的数据元，请添加或更换限定词')
-                return
+              obj.determinerId +
+              '_' +
+              obj.gadsjFieldId +
+              '_' +
+              obj.columnName.toUpperCase() ===
+              this.objectFieldData[i].determinerId +
+              '_' +
+              this.objectFieldData[i].gadsjFieldId +
+              '_' +
+              this.objectFieldData[i].columnName.toUpperCase() &&
+              !this.determinerDisabled)
+              {
+                this.$message.error('存在相同的数据元，请添加或更换限定词');
+                return;
               }
 
               if (
-                obj.columnName.toUpperCase() !==
-                this.objectFieldData[i].columnName.toUpperCase()
-              ) {
+              obj.columnName.toUpperCase() !==
+              this.objectFieldData[i].columnName.toUpperCase())
+              {
                 if (
-                  !this.checkIsNull(obj.determinerId) &&
-                  obj.fieldId.indexOf('_') !== -1
-                ) {
+                !this.checkIsNull(obj.determinerId) &&
+                obj.fieldId.indexOf('_') !== -1)
+                {
                   if (obj.updateStatus === 1) {
                     let orgfieldId = obj.fieldId.substring(
                       obj.fieldId.indexOf('_') + 1
-                    )
-                    obj.fieldId = obj.determinerId + '_' + orgfieldId
+                    );
+                    obj.fieldId = obj.determinerId + '_' + orgfieldId;
                   }
                   if (
-                    obj.fieldId.toUpperCase() ===
-                      this.objectFieldData[i].fieldId.toUpperCase() &&
-                    !this.determinerDisabled
-                  ) {
+                  obj.fieldId.toUpperCase() ===
+                  this.objectFieldData[i].fieldId.toUpperCase() &&
+                  !this.determinerDisabled)
+                  {
                     this.$message.error(
                       '该数据元[' +
-                        obj.columnName.toUpperCase() +
-                        ']和限定词' +
-                        obj.determinerId +
-                        '的组合已存在，不能保存，请更换限定词'
-                    )
-                    return
+                      obj.columnName.toUpperCase() +
+                      ']和限定词' +
+                      obj.determinerId +
+                      '的组合已存在，不能保存，请更换限定词'
+                    );
+                    return;
                   }
                 }
               }
 
               if (
-                obj.columnName.toUpperCase() !==
-                this.objectFieldData[i].columnName.toUpperCase()
-              ) {
+              obj.columnName.toUpperCase() !==
+              this.objectFieldData[i].columnName.toUpperCase())
+              {
                 if (
-                  !this.checkIsNull(obj.determinerId) &&
-                  obj.fieldId.indexOf('_') === -1
-                ) {
+                !this.checkIsNull(obj.determinerId) &&
+                obj.fieldId.indexOf('_') === -1)
+                {
                   if (obj.updateStatus === 1) {
-                    obj.fieldId = obj.determinerId + '_' + obj.fieldId
+                    obj.fieldId = obj.determinerId + '_' + obj.fieldId;
                   }
                   if (
-                    obj.fieldId.toUpperCase() ===
-                      this.objectFieldData[i].fieldId.toUpperCase() &&
-                    !this.determinerDisabled
-                  ) {
+                  obj.fieldId.toUpperCase() ===
+                  this.objectFieldData[i].fieldId.toUpperCase() &&
+                  !this.determinerDisabled)
+                  {
                     this.$message.error(
                       '该数据元[' +
-                        obj.columnName.toUpperCase() +
-                        ']和限定词' +
-                        obj.determinerId +
-                        '的组合已存在，不能保存，请更换限定词'
-                    )
-                    return
+                      obj.columnName.toUpperCase() +
+                      ']和限定词' +
+                      obj.determinerId +
+                      '的组合已存在，不能保存，请更换限定词'
+                    );
+                    return;
                   }
                 }
               }
             }
 
             if (obj.updateStatus !== 1) {
-              obj.updateStatus = 2
+              obj.updateStatus = 2;
             }
             for (let i = 0; i < this.objectFieldData.length; i++) {
-              let value = this.objectFieldData[i]
+              let value = this.objectFieldData[i];
               if (
-                value.columnName.toLowerCase() ===
-                this.editColumnname.toLowerCase()
-              ) {
-                obj.recno = value.recno
-                obj.fieldType = this.fieldDialogForm.fieldType
-                this.objectFieldData[i] = obj
+              value.columnName.toLowerCase() ===
+              this.editColumnname.toLowerCase())
+              {
+                obj.recno = value.recno;
+                obj.fieldType = this.fieldDialogForm.fieldType;
+                this.objectFieldData[i] = obj;
               }
             }
           }
-          this.pager.total = this.objectFieldData.length
-          this.fieldDialogVisible = false
-          this.$refs.baseTable.clearAllCondition()
+          this.pager.total = this.objectFieldData.length;
+          this.fieldDialogVisible = false;
+          this.$refs.baseTable.clearAllCondition();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
 
     // 拼接fieldId
     createFieldId(determinerId, gadsjFieldId) {
-      return determinerId + '_' + gadsjFieldId
+      return determinerId + '_' + gadsjFieldId;
     },
 
     getIsExitsFiledMessageHandle(params) {
       return new Promise((resolve, reject) => {
-        getIsExitsFiledMessage(params)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getIsExitsFiledMessage(params).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     //判断是否为空
     checkIsNull(value) {
       if (
-        value == 'undefine' ||
-        value == null ||
-        value == 'NaN' ||
-        value == '' ||
-        value == []
-      ) {
-        return true
+      value == 'undefine' ||
+      value == null ||
+      value == 'NaN' ||
+      value == '' ||
+      value == [])
+      {
+        return true;
       }
-      return false
+      return false;
     },
     handleSizeChange() {},
     handleCurrentChange() {},
     filterChange(filter) {
       //let tableData = this.resultTable;
-      let tableData = this.objectFieldData
-      let filters = this.allFilters
+      let tableData = this.objectFieldData;
+      let filters = this.allFilters;
       for (let key in filter) {
-        filters[key] = filter[key]
+        filters[key] = filter[key];
       }
       if (Array.isArray(filters.isIndex)) {
         if (filters.isIndex.length !== 0) {
           tableData = tableData.filter(
             (item) => filters.isIndex.indexOf(item.isIndex) > -1
-          )
+          );
         }
       }
       if (Array.isArray(filters.needValue)) {
         if (filters.needValue.length !== 0) {
           tableData = tableData.filter(
             (item) => filters.needValue.indexOf(item.needValue) > -1
-          )
+          );
         }
       }
       if (Array.isArray(filters.fieldSourceType)) {
         if (filters.fieldSourceType.length !== 0) {
           tableData = tableData.filter(
             (item) => filters.fieldSourceType.indexOf(item.fieldSourceType) > -1
-          )
+          );
         }
       }
       if (Array.isArray(filters.sjlygcfl)) {
         if (filters.sjlygcfl.length !== 0) {
           tableData = tableData.filter(
             (item) => filters.sjlygcfl.indexOf(item.sjlygcfl) > -1
-          )
+          );
         }
       }
       if (Array.isArray(filters.partitionRecno)) {
         if (filters.partitionRecno.length !== 0) {
           tableData = tableData.filter((item) => {
             if (filters.partitionRecno.indexOf(null) > -1) {
-              return item.partitionRecno == 0 || item.partitionRecno == ''
+              return item.partitionRecno == 0 || item.partitionRecno == '';
             } else {
-              return filters.partitionRecno.indexOf(item.partitionRecno) > -1
+              return filters.partitionRecno.indexOf(item.partitionRecno) > -1;
             }
-          })
+          });
         }
       }
 
-      let flag = false
+      let flag = false;
       for (var key in filters) {
-        if (filters[key].length) flag = true
+        if (filters[key].length) flag = true;
       }
-      this.filterChangeFlag = flag
+      this.filterChangeFlag = flag;
 
-      this.pager.pageNo = 1
+      this.pager.pageNo = 1;
       // this.objectFieldData = tableData;
-      this.filterTableFieldData = tableData
-      this.pager.total = tableData.length
+      this.filterTableFieldData = tableData;
+      this.pager.total = tableData.length;
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     getOrtherPageUrlHandle(pageNum) {
       let data = {
-        pageNum: pageNum,
-      }
-      getOrtherPageUrl(data)
-        .then((response) => {
-          /** 数据接入 */
-          let title = response.data.title
-          let dataGovernaceWeb = response.data.dataGovernaceUrl
-          let judmpUrl = ''
-          if (pageNum == 3) {
-            let outTableName = this.dataInfoForm.tableId
-            let outSysChiName = this.dataInfoForm.codeTextCh
-            let outSourceSystem = this.dataInfoForm.codeTextTd
-            this.g_dataGovernaceWeb = dataGovernaceWeb
-            this.g_pageUrl = response.data.pageUrl
-            console.log(this.resourceShipData)
-            let flageNum = 0
-            if (this.resourceShipData.length > 1) {
-              this.relationSelectEtlOptions = []
-              let obj = {}
-              this.resourceShipData.forEach((element) => {
-                if (!this.checkIsNull(element.dataId)) {
-                  flageNum = flageNum + 1
-                  obj = {
-                    label: element.dataSourceName,
-                    value: element.sourceSystem + '|' + element.sourceProtocol,
-                  }
-                  this.relationSelectEtlOptions.push(obj)
-                }
-              })
+        pageNum: pageNum
+      };
+      getOrtherPageUrl(data).
+      then((response) => {
+        /** 数据接入 */
+        let title = response.data.title;
+        let dataGovernaceWeb = response.data.dataGovernaceUrl;
+        let judmpUrl = '';
+        if (pageNum == 3) {
+          let outTableName = this.dataInfoForm.tableId;
+          let outSysChiName = this.dataInfoForm.codeTextCh;
+          let outSourceSystem = this.dataInfoForm.codeTextTd;
+          this.g_dataGovernaceWeb = dataGovernaceWeb;
+          this.g_pageUrl = response.data.pageUrl;
+          console.log(this.resourceShipData);
+          let flageNum = 0;
+          if (this.resourceShipData.length > 1) {
+            this.relationSelectEtlOptions = [];
+            let obj = {};
+            this.resourceShipData.forEach((element) => {
+              if (!this.checkIsNull(element.dataId)) {
+                flageNum = flageNum + 1;
+                obj = {
+                  label: element.dataSourceName,
+                  value: element.sourceSystem + '|' + element.sourceProtocol
+                };
+                this.relationSelectEtlOptions.push(obj);
+              }
+            });
 
-              if (flageNum > 0) {
-                this.$message.error('存在多个来源关系，请选择具体的来源信息')
-                this.jumpRelationEtlVisable = true
-              } else {
-                this.$message.error(
-                  '该表的所有来源关系中没有一种关系来自数据仓库,来源协议为空'
-                )
-                judmpUrl =
-                  response.data.pageUrl +
-                  '?tableId=&dataId=&centerId=&inTableName=&inSourceProtocol=&inSourceFirmCode=&outTableName=' +
-                  outTableName +
-                  '&outSysChiName=' +
-                  outSysChiName +
-                  '&outSourceSystem=' +
-                  outSourceSystem
-                window.open(
-                  dataGovernaceWeb +
-                    '?src=' +
-                    encodeURIComponent(judmpUrl) +
-                    '&title=' +
-                    title,
-                  '_blank'
-                )
-              }
-            } else if (this.resourceShipData.length == 1) {
-              let dataId = this.resourceShipData[0].dataId
-              let tableId = this.resourceShipData[0].tableId
-              let centerId = this.resourceShipData[0].centerId
-              if (!this.checkIsNull(dataId)) {
-                judmpUrl =
-                  response.data.pageUrl +
-                  '?tableId=' +
-                  tableId +
-                  '&dataId=' +
-                  dataId +
-                  '&centerId=' +
-                  centerId +
-                  '&inTableName=' +
-                  this.resourceShipData[0].sourceSystem +
-                  '&inSourceProtocol=' +
-                  this.resourceShipData[0].sourceProtocol +
-                  '&inSourceFirmCode=' +
-                  this.resourceShipData[0].sourceFirm +
-                  '&outTableName=' +
-                  outTableName +
-                  '&outSysChiName=' +
-                  outSysChiName +
-                  '&outSourceSystem=' +
-                  outSourceSystem
-              } else {
-                this.$message.error(
-                  '该表的所有来源关系中没有一种关系来自数据仓库,来源协议为空'
-                )
-                judmpUrl =
-                  response.data.pageUrl +
-                  '?tableId=&dataId=&centerId=&inTableName=&inSourceProtocol=&inSourceFirmCode=&outTableName=' +
-                  outTableName +
-                  '&outSysChiName=' +
-                  outSysChiName +
-                  '&outSourceSystem=' +
-                  outSourceSystem
-              }
-              window.open(
-                dataGovernaceWeb +
-                  '?src=' +
-                  encodeURIComponent(judmpUrl) +
-                  '&title=' +
-                  title,
-                '_blank'
-              )
+            if (flageNum > 0) {
+              this.$message.error('存在多个来源关系，请选择具体的来源信息');
+              this.jumpRelationEtlVisable = true;
             } else {
               this.$message.error(
                 '该表的所有来源关系中没有一种关系来自数据仓库,来源协议为空'
-              )
+              );
               judmpUrl =
-                response.data.pageUrl +
-                '?tableId=&dataId=&inTableName=&centerId=&inSourceProtocol=&inSourceFirmCode=&outTableName=' +
-                outTableName +
-                '&outSysChiName=' +
-                outSysChiName +
-                '&outSourceSystem=' +
-                outSourceSystem
+              response.data.pageUrl +
+              '?tableId=&dataId=&centerId=&inTableName=&inSourceProtocol=&inSourceFirmCode=&outTableName=' +
+              outTableName +
+              '&outSysChiName=' +
+              outSysChiName +
+              '&outSourceSystem=' +
+              outSourceSystem;
               window.open(
                 dataGovernaceWeb +
-                  '?src=' +
-                  encodeURIComponent(judmpUrl) +
-                  '&title=' +
-                  title,
+                '?src=' +
+                encodeURIComponent(judmpUrl) +
+                '&title=' +
+                title,
                 '_blank'
-              )
+              );
             }
-          } else if (pageNum == 2) {
-            let tableId = this.dataInfoForm.tableId
-            // 来源表协议信息
-            let sourceId = ''
-            let sourceRelationList = this.resourceShipData
-            if (sourceRelationList.length > 1) {
-              this.relationSelectOptions = []
-              let soObj = {}
-              sourceRelationList.forEach(function (value) {
-                soObj = {
-                  label: value.dataSourceName,
-                  value: value.sourceSystem,
-                }
-                this.relationSelectOptions.push(soObj)
-              })
-              this.jumpRelationVisable = true
-              this.$message.error('存在多个来源关系，请选择具体的数据来源')
-            } else if (sourceRelationList.length == 1) {
-              sourceId = sourceRelationList[0].sourceSystem
-              this.jumpToProcessingPage(tableId, sourceId)
+          } else if (this.resourceShipData.length == 1) {
+            let dataId = this.resourceShipData[0].dataId;
+            let tableId = this.resourceShipData[0].tableId;
+            let centerId = this.resourceShipData[0].centerId;
+            if (!this.checkIsNull(dataId)) {
+              judmpUrl =
+              response.data.pageUrl +
+              '?tableId=' +
+              tableId +
+              '&dataId=' +
+              dataId +
+              '&centerId=' +
+              centerId +
+              '&inTableName=' +
+              this.resourceShipData[0].sourceSystem +
+              '&inSourceProtocol=' +
+              this.resourceShipData[0].sourceProtocol +
+              '&inSourceFirmCode=' +
+              this.resourceShipData[0].sourceFirm +
+              '&outTableName=' +
+              outTableName +
+              '&outSysChiName=' +
+              outSysChiName +
+              '&outSourceSystem=' +
+              outSourceSystem;
             } else {
-              this.jumpToProcessingPage(tableId, '')
+              this.$message.error(
+                '该表的所有来源关系中没有一种关系来自数据仓库,来源协议为空'
+              );
+              judmpUrl =
+              response.data.pageUrl +
+              '?tableId=&dataId=&centerId=&inTableName=&inSourceProtocol=&inSourceFirmCode=&outTableName=' +
+              outTableName +
+              '&outSysChiName=' +
+              outSysChiName +
+              '&outSourceSystem=' +
+              outSourceSystem;
             }
-          }
-
-          this.isGoToVisible = false
-        })
-        .catch((error) => {})
-    },
-    addRelationJumpEtl() {
-      let sourceRelationList = this.resourceShipData
-      let outTableName = this.dataInfoForm.tableId
-      let outSysChiName = this.dataInfoForm.codeTextCh
-      let outSourceSystem = this.dataInfoForm.codeTextTd
-      var sourceId = this.relationSelectEtlValue
-      let flagNum = 0
-      sourceRelationList.forEach(function (value) {
-        if (value.sourceSystem + '|' + value.sourceProtocol === sourceId) {
-          let dataId = value.dataId
-          let tableId = value.tableId
-          let centerId = value.centerId
-          let judmpUrl =
-            this.g_pageUrl +
-            '?tableId=' +
-            tableId +
-            '&dataId=' +
-            dataId +
-            '&centerId=' +
-            centerId +
-            '&inTableName=' +
-            value.sourceSystem +
-            '&inSourceProtocol=' +
-            value.sourceProtocol +
-            '&inSourceFirmCode=' +
-            value.sourceFirm +
-            '&outTableName=' +
+            window.open(
+              dataGovernaceWeb +
+              '?src=' +
+              encodeURIComponent(judmpUrl) +
+              '&title=' +
+              title,
+              '_blank'
+            );
+          } else {
+            this.$message.error(
+              '该表的所有来源关系中没有一种关系来自数据仓库,来源协议为空'
+            );
+            judmpUrl =
+            response.data.pageUrl +
+            '?tableId=&dataId=&inTableName=&centerId=&inSourceProtocol=&inSourceFirmCode=&outTableName=' +
             outTableName +
             '&outSysChiName=' +
             outSysChiName +
             '&outSourceSystem=' +
-            outSourceSystem
-          window.open(
-            this.g_dataGovernaceWeb +
+            outSourceSystem;
+            window.open(
+              dataGovernaceWeb +
               '?src=' +
               encodeURIComponent(judmpUrl) +
-              '&title=新增任务',
-            '_blank'
-          )
-          flagNum = 1
+              '&title=' +
+              title,
+              '_blank'
+            );
+          }
+        } else if (pageNum == 2) {
+          let tableId = this.dataInfoForm.tableId;
+          // 来源表协议信息
+          let sourceId = '';
+          let sourceRelationList = this.resourceShipData;
+          if (sourceRelationList.length > 1) {
+            this.relationSelectOptions = [];
+            let soObj = {};
+            sourceRelationList.forEach(function (value) {
+              soObj = {
+                label: value.dataSourceName,
+                value: value.sourceSystem
+              };
+              this.relationSelectOptions.push(soObj);
+            });
+            this.jumpRelationVisable = true;
+            this.$message.error('存在多个来源关系，请选择具体的数据来源');
+          } else if (sourceRelationList.length == 1) {
+            sourceId = sourceRelationList[0].sourceSystem;
+            this.jumpToProcessingPage(tableId, sourceId);
+          } else {
+            this.jumpToProcessingPage(tableId, '');
+          }
         }
-      })
+
+        this.isGoToVisible = false;
+      }).
+      catch((error) => {});
+    },
+    addRelationJumpEtl() {
+      let sourceRelationList = this.resourceShipData;
+      let outTableName = this.dataInfoForm.tableId;
+      let outSysChiName = this.dataInfoForm.codeTextCh;
+      let outSourceSystem = this.dataInfoForm.codeTextTd;
+      var sourceId = this.relationSelectEtlValue;
+      let flagNum = 0;
+      sourceRelationList.forEach(function (value) {
+        if (value.sourceSystem + '|' + value.sourceProtocol === sourceId) {
+          let dataId = value.dataId;
+          let tableId = value.tableId;
+          let centerId = value.centerId;
+          let judmpUrl =
+          this.g_pageUrl +
+          '?tableId=' +
+          tableId +
+          '&dataId=' +
+          dataId +
+          '&centerId=' +
+          centerId +
+          '&inTableName=' +
+          value.sourceSystem +
+          '&inSourceProtocol=' +
+          value.sourceProtocol +
+          '&inSourceFirmCode=' +
+          value.sourceFirm +
+          '&outTableName=' +
+          outTableName +
+          '&outSysChiName=' +
+          outSysChiName +
+          '&outSourceSystem=' +
+          outSourceSystem;
+          window.open(
+            this.g_dataGovernaceWeb +
+            '?src=' +
+            encodeURIComponent(judmpUrl) +
+            '&title=新增任务',
+            '_blank'
+          );
+          flagNum = 1;
+        }
+      });
       if (flagNum === 0) {
-        this.$message.error('未能获取到来源关系，请刷新页面')
+        this.$message.error('未能获取到来源关系，请刷新页面');
       }
-      this.jumpRelationEtlVisable = false
+      this.jumpRelationEtlVisable = false;
     },
     addRelationJump() {
-      let tableId = this.dataInfoForm.tableId
-      let sourceId = this.relationSelectValue
-      jumpToProcessingPage(tableId, sourceId)
-      this.jumpRelationVisable = false
+      let tableId = this.dataInfoForm.tableId;
+      let sourceId = this.relationSelectValue;
+      jumpToProcessingPage(tableId, sourceId);
+      this.jumpRelationVisable = false;
     },
     jumpToProcessingPage(tableId, sourceId) {
       let data = {
         tableId: tableId,
-        sourceId: sourceId,
-      }
-      requestDataHandle(data)
-        .then((response) => {
-          let data = response.data
+        sourceId: sourceId
+      };
+      requestDataHandle(data).
+      then((response) => {
+        let data = response.data;
 
-          if (data) {
-            let dataGovernanceUrl = data[0]
-            let url = data[1]
-            window.open(
-              dataGovernanceUrl +
-                '?src=' +
-                encodeURIComponent(url) +
-                '&title=数据处理规则配置',
-              '_blank'
-            )
-          }
-        })
-        .catch((error) => {})
+        if (data) {
+          let dataGovernanceUrl = data[0];
+          let url = data[1];
+          window.open(
+            dataGovernanceUrl +
+            '?src=' +
+            encodeURIComponent(url) +
+            '&title=数据处理规则配置',
+            '_blank'
+          );
+        }
+      }).
+      catch((error) => {});
     },
     jumpOrthePage(pageNum) {
       if (this.isChildEdit) {
-        this.$message.warning('请先保存该数据')
-        return
+        this.$message.warning('请先保存该数据');
+        return;
       }
-      let objectId = this.dataInfoForm.objectId
+      let objectId = this.dataInfoForm.objectId;
       if (this.checkIsNull(objectId)) {
-        this.$message.warning('请选择具体的标准表')
-        return
+        this.$message.warning('请选择具体的标准表');
+        return;
       }
     },
     getJumpOrthePage() {
-      getJumpOrthePage()
-        .then((response) => {
-          if (response.data == false) {
-            // 无跳转到数据处理
-            this.jumpOrthePageTwo = false
-          }
-        })
-        .catch((error) => {
-          reject(error)
-        })
-    },
+      getJumpOrthePage().
+      then((response) => {
+        if (response.data == false) {
+          // 无跳转到数据处理
+          this.jumpOrthePageTwo = false;
+        }
+      }).
+      catch((error) => {
+        reject(error);
+      });
+    }
   },
   mounted() {
-    this.getGroupList()
-    this.getDataBaseType() /** 获取大数据类型 */
-    this.getAllFieldClassListHandle() /** 获取字段分类下拉菜单 */
-    this.determinerRemoteMethods('')
+    this.getGroupList();
+    this.getDataBaseType(); /** 获取大数据类型 */
+    this.getAllFieldClassListHandle(); /** 获取字段分类下拉菜单 */
+    this.determinerRemoteMethods('');
     this.$bus.on('getTableList', (data) => {
       data.forEach((element) => {
-        if (element) this.targetObjectFieldData.push(element)
-      })
+        if (element) this.targetObjectFieldData.push(element);
+      });
       data.forEach((element) => {
         for (let i = 0; i < this.targetObjectFieldData.length; i++) {
           if (element.columnName === this.targetObjectFieldData[i].columnName) {
-            continue
+            continue;
           }
           if (!this.checkIsNull(element.gadsjFieldId)) {
             if (
-              element.gadsjFieldId !==
-              this.targetObjectFieldData[i].gadsjFieldId
-            ) {
+            element.gadsjFieldId !==
+            this.targetObjectFieldData[i].gadsjFieldId)
+            {
               if (
-                !this.checkIsNull(element.determinerId) &&
-                element.fieldId.indexOf('_') === -1
-              ) {
-                element.fieldId = element.determinerId + '_' + element.fieldId
+              !this.checkIsNull(element.determinerId) &&
+              element.fieldId.indexOf('_') === -1)
+              {
+                element.fieldId = element.determinerId + '_' + element.fieldId;
               }
             } else {
               this.$message.error(
                 element.columnName +
-                  '和' +
-                  this.targetObjectFieldData[i].columnName +
-                  '有相同的数据元和限定词，请添加后，去字段定义中修改'
-              )
+                '和' +
+                this.targetObjectFieldData[i].columnName +
+                '有相同的数据元和限定词，请添加后，去字段定义中修改'
+              );
             }
           }
         }
-        element.gadsjFieldId = element.fieldId
-        this.objectFieldData.push(element)
-      })
-      this.pager.total = this.objectFieldData.length
-    })
+        element.gadsjFieldId = element.fieldId;
+        this.objectFieldData.push(element);
+      });
+      this.pager.total = this.objectFieldData.length;
+    });
     this.$bus.on('resourceShipData', (data) => {
-      this.resourceShipData = data
-    })
+      this.resourceShipData = data;
+    });
     // 获取ck建表字段的函数名称
-    this.getSelectObjectByName('CLICKHOUSE_FUNCTION')
+    this.getSelectObjectByName('CLICKHOUSE_FUNCTION');
   },
   watch: {
     isEdit(newVal, oldVal) {
-      this.isChildEdit = newVal
+      this.isChildEdit = newVal;
     },
     objectFieldList(newVal, oldVal) {
-      this.objectFieldData = newVal
-      this.pager.total = this.objectFieldData.length
+      this.objectFieldData = newVal;
+      this.pager.total = this.objectFieldData.length;
     },
     objectFieldData(newVal, oldVal) {
-      this.$bus.emit('objectFieldList', newVal)
-      this.$emit('giveList', newVal)
+      this.$bus.emit('objectFieldList', newVal);
+      this.$emit('giveList', newVal);
     },
     editButtonDisabled(newVal, oldVal) {
       if (newVal == true) {
-        this.buttonDisabled = true
+        this.buttonDisabled = true;
       }
     },
     dataInfoForm(newVal, oldVal) {
-      let level = newVal.dataLevel
-      this.getFieldSecurityLevelList(level)
-      console.log(newVal)
-    },
+      let level = newVal.dataLevel;
+      this.getFieldSecurityLevelList(level);
+      console.log(newVal);
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 250 + 'px'
+      return window.innerHeight - 250 + 'px';
     },
     // 字段定义表格数据
     currentFieldData() {
-      return this.filterChangeFlag
-        ? this.filterTableFieldData
-        : this.objectFieldData
-    },
-  },
-}
-</script>
+      return this.filterChangeFlag ?
+      this.filterTableFieldData :
+      this.objectFieldData;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

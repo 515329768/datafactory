@@ -11,80 +11,79 @@
 </template>
 
 <script>
-import { cancelBill } from '@/api/dataJob/dataReconciliation'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import commonMessage from '@/mixins/common-message'
+import { cancelBill } from '@/api/dataJob/dataReconciliation';
+
+import commonMessage from '@/mixins/common-message';
 
 export default {
   name: 'ConfimSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     selectionData: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
-  components: {
-    DfBaseDialog,
-  },
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {},
   data() {
     return {
-      dialogVisible: false,
-    }
+      dialogVisible: false
+    };
   },
   methods: {
     /**
      * @description 获取ids
      */
     getAccBillNos() {
-      const accBillNos = []
+      const accBillNos = [];
       this.selectionData.forEach((item) => {
-        accBillNos.push(item.acceptorBillNo)
-      })
-      return accBillNos.join(',')
+        accBillNos.push(item.acceptorBillNo);
+      });
+      return accBillNos.join(',');
     },
     /**
      * @description 销账方法
      */
     _cancelBill() {
       const params = {
-        accBillNos: this.getAccBillNos(),
-      }
-      cancelBill(params)
-        .then((res) => {
-          this.$emit('updateValue')
-          this._showMessage('销账成功！')
-        })
-        .catch((err) => {
-          const message = err && err.message ? err.message : '销账失败！'
-          this._showEorrMessage(message)
-        })
+        accBillNos: this.getAccBillNos()
+      };
+      cancelBill(params).
+      then((res) => {
+        this.$emit('updateValue');
+        this._showMessage('销账成功！');
+      }).
+      catch((err) => {
+        const message = err && err.message ? err.message : '销账失败！';
+        this._showEorrMessage(message);
+      });
     },
     /**
      * @description 取消
      */
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     /**
      * @description 提交
      */
     handleSubmit() {
-      this._cancelBill()
-    },
-  },
-}
-</script>
+      this._cancelBill();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dialog-tip {

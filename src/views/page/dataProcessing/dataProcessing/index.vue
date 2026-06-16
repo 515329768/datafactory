@@ -525,15 +525,15 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   Search as ElIconSearch,
-  QuestionFilled as ElIconQuestion,
-} from '@element-plus/icons'
-import enableDialog from './enableDialog.vue'
-import echartIndex from './echartIndex.vue'
-import mixinPage from '../mixins/pagination.vue'
-import { mixin } from '../mixins/pagination.js'
+  QuestionFilled as ElIconQuestion } from
+'@element-plus/icons';
+import enableDialog from './enableDialog.vue';
+import echartIndex from './echartIndex.vue';
+import mixinPage from '../mixins/pagination.vue';
+import { mixin } from '../mixins/pagination.js';
 // restartApi,
 
 import {
@@ -545,19 +545,19 @@ import {
   refurbish,
   queryObjectRelateList,
   exportDictionaryAdapter,
-  importDictionaryAdapter,
-} from '@/api/dataProcessing/dataProcessing'
-import isEqual from 'lodash/isEqual'
-import SimpleButton from '@/components/df-commons/df-button'
+  importDictionaryAdapter } from
+'@/api/dataProcessing/dataProcessing';
+import isEqual from 'lodash/isEqual';
+
 
 export default {
   components: {
     echartIndex,
     mixinPage,
-    'simple-button': SimpleButton,
+
     'enable-dialog': enableDialog,
     ElIconSearch,
-    ElIconQuestion,
+    ElIconQuestion
   },
   name: 'extractRules',
   mixins: [mixin],
@@ -588,7 +588,7 @@ export default {
         hasClassifyInfo: false, //是否配置分发信息
         hasRelateInfo: false, //是否配置关联规则信息
         hasLanguageMarkInfo: false, //是否配置语种标注信息
-        hasTimeFieldRule: false, //受否配置时间字段规则
+        hasTimeFieldRule: false //受否配置时间字段规则
       },
 
       srcSysIds: '',
@@ -601,130 +601,130 @@ export default {
         iobjName: '', // 源协议中文名称
         oobjName: '', // 目标协议中文名称
         sortColName: '', // 排序列名称
-        sortOrder: -1, // 排序类型: -1:不排序，0：升序，1：降序
+        sortOrder: -1 // 排序类型: -1:不排序，0：升序，1：降序
       },
       importVisible: false,
       importLoading: false,
       fileName: '',
       fileValue: null,
 
-      enableVisble: false, // 启用配置 dialog
-    }
+      enableVisble: false // 启用配置 dialog
+    };
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据处理'] || []
+      return this.$store.state.permission.operateAuth['数据处理'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   created() {
-    this.getInitPage()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.getInitPage();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.queryValue = Object.assign({}, this.$route.query)
-      this.getInitPage()
+      this.queryValue = Object.assign({}, this.$route.query);
+      this.getInitPage();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   mounted() {},
   methods: {
     getImageUrl,
     closeEnableDialog() {
-      this.enableVisble = false
+      this.enableVisble = false;
     },
     sureEnableDialog() {
-      this.enableVisble = false
+      this.enableVisble = false;
     },
     handleRefresh() {
       this.$confirm('是否刷新配置?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         closeOnClickModal: false,
-        type: 'warning',
-      })
-        .then(() => {
-          return new Promise((resolve, reject) => {
-            this.loading = true
-            refurbish()
-              .then(() => {
-                this.loading = false
-                this.$message({
-                  type: 'success',
-                  message: '刷新成功!',
-                })
-                this.currentPage = 1
-                this.getMapLists()
-              })
-              .catch((err) => {
-                this.loading = false
-                reject(err)
-              })
-          })
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        return new Promise((resolve, reject) => {
+          this.loading = true;
+          refurbish().
+          then(() => {
+            this.loading = false;
+            this.$message({
+              type: 'success',
+              message: '刷新成功!'
+            });
+            this.currentPage = 1;
+            this.getMapLists();
+          }).
+          catch((err) => {
+            this.loading = false;
+            reject(err);
+          });
+        });
+      }).
+      catch(() => {});
     },
     // 公共字段
     goToPublic() {
       this.$router.push({
-        name: 'publicFieldManage',
-      })
+        name: 'publicFieldManage'
+      });
     },
 
     // 初始化页面
     getInitPage() {
       // 空规则展示页面创建映射跳转首页查询指定映射关系
       if (this.$route.query.sourceId || this.$route.query.resourceId) {
-        this.sourceId = this.$route.query.sourceId || ''
-        this.resourceId = this.$route.query.resourceId || ''
+        this.sourceId = this.$route.query.sourceId || '';
+        this.resourceId = this.$route.query.resourceId || '';
       } else {
         let sourceIdAndResourceId = sessionStorage.getItem(
           'sourceIdAndResourceId'
-        )
+        );
         if (sourceIdAndResourceId) {
-          this.sourceId = JSON.parse(sourceIdAndResourceId).sourceId || ''
-          this.resourceId = JSON.parse(sourceIdAndResourceId).resourceId || ''
+          this.sourceId = JSON.parse(sourceIdAndResourceId).sourceId || '';
+          this.resourceId = JSON.parse(sourceIdAndResourceId).resourceId || '';
         }
-        sessionStorage.removeItem('sourceIdAndResourceId')
+        sessionStorage.removeItem('sourceIdAndResourceId');
       }
       // 2023-12-25 兼容查询接口，把sourceId => IObjName，resourceId => OObjName
       if (this.sourceId || this.resourceId) {
-        this.relateParams.iobjName = this.sourceId || ''
-        this.relateParams.oobjName = this.resourceId || ''
+        this.relateParams.iobjName = this.sourceId || '';
+        this.relateParams.oobjName = this.resourceId || '';
       }
-      this.getSysEnum()
-      this.getMapLists()
+      this.getSysEnum();
+      this.getMapLists();
     },
     // 源协议模糊查
     getSourceLists() {
-      getInputObjectList()
-        .then((res) => {
-          this.sourceNameList = res.data || []
-        })
-        .catch(() => {})
+      getInputObjectList().
+      then((res) => {
+        this.sourceNameList = res.data || [];
+      }).
+      catch(() => {});
     },
     // 目标协议模糊查
     getResourceLists() {
-      getOutputObjectList()
-        .then((res) => {
-          this.resourceNameList = res.data || []
-        })
-        .catch(() => {})
+      getOutputObjectList().
+      then((res) => {
+        this.resourceNameList = res.data || [];
+      }).
+      catch(() => {});
     },
     /**
      * @description 输入框回车查询，搜索按钮点击查询
@@ -732,33 +732,33 @@ export default {
      */
     getQueryData() {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.currentPage = 1
-      this.getMapLists()
+      this.currentPage = 1;
+      this.getMapLists();
     },
     /**
      * @description 表格单选过滤
      * @param {Object} data 过滤对象
      */
     sortChange(data) {
-      const { order, prop } = data
+      const { order, prop } = data;
       const orderObj = {
         ascending: 0,
-        descending: 1,
-      }
+        descending: 1
+      };
       // 排序类型: -1:不排序，0：升序，1：降序
-      this.relateParams.sortOrder = order ? orderObj[order] : -1
-      this.relateParams.sortColName = order ? prop : ''
-      this.currentPage = 1
-      this.getMapLists()
+      this.relateParams.sortOrder = order ? orderObj[order] : -1;
+      this.relateParams.sortColName = order ? prop : '';
+      this.currentPage = 1;
+      this.getMapLists();
     },
     /**
      * @description 获取映射关系列表数据
      */
     getMapLists() {
-      const { currentPage, pageSize, srcSysIds, dstSysIds } = this
-      const { iobjName, oobjName, sortColName, sortOrder } = this.relateParams
+      const { currentPage, pageSize, srcSysIds, dstSysIds } = this;
+      const { iobjName, oobjName, sortColName, sortOrder } = this.relateParams;
       const params = {
         iobjName,
         oobjName,
@@ -767,104 +767,104 @@ export default {
         dstSysIds,
         sortOrder: !sortColName ? -1 : sortOrder,
         pageNo: currentPage || 1,
-        pageSize: pageSize || 10,
-      }
-      this.loading = true
-      queryObjectRelateList(params)
-        .then((res) => {
-          const { relateList, total } = res.data || {}
-          this.tableData = relateList || []
-          this.total = total
-          this.tableData.length && this.setRourceInfo()
-        })
-        .catch(() => {})
-        .finally(() => {
-          this.loading = false
-        })
+        pageSize: pageSize || 10
+      };
+      this.loading = true;
+      queryObjectRelateList(params).
+      then((res) => {
+        const { relateList, total } = res.data || {};
+        this.tableData = relateList || [];
+        this.total = total;
+        this.tableData.length && this.setRourceInfo();
+      }).
+      catch(() => {}).
+      finally(() => {
+        this.loading = false;
+      });
     },
     getSysEnum() {
       return new Promise((resolve, reject) => {
-        getSysEnum()
-          .then((res) => {
-            if (res.data) {
-              this.filterList = []
-              res.data.forEach((item) => {
-                this.filterList.push({
-                  value: item.sysId,
-                  text: item.sysChiName,
-                })
-              })
-            } else {
-              this.filterList = []
-            }
-          })
-          .catch((err) => {
-            this.filterList = []
-            reject(err)
-          })
-      })
+        getSysEnum().
+        then((res) => {
+          if (res.data) {
+            this.filterList = [];
+            res.data.forEach((item) => {
+              this.filterList.push({
+                value: item.sysId,
+                text: item.sysChiName
+              });
+            });
+          } else {
+            this.filterList = [];
+          }
+        }).
+        catch((err) => {
+          this.filterList = [];
+          reject(err);
+        });
+      });
     },
     filterChange(filters) {
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       if (row === 'iobjSysChi') {
-        this.srcSysIds = filters.iobjSysChi.join(',')
+        this.srcSysIds = filters.iobjSysChi.join(',');
       } else if (row === 'oobjSysChi') {
-        this.dstSysIds = filters.oobjSysChi.join(',')
+        this.dstSysIds = filters.oobjSysChi.join(',');
       }
-      this.currentPage = 1
-      this.getMapLists()
+      this.currentPage = 1;
+      this.getMapLists();
     },
     filterMethod() {
-      return true
+      return true;
     },
     // 获取规则相关信息请求
     getRulesInfo() {
       let params = {
-        oObjGuid: this.rowResourceId,
-      }
-      getRulesInfoApi(params)
-        .then((res) => {
-          this.rulesInfoObj = res.data
-        })
-        .catch(() => {})
+        oObjGuid: this.rowResourceId
+      };
+      getRulesInfoApi(params).
+      then((res) => {
+        this.rulesInfoObj = res.data;
+      }).
+      catch(() => {});
     },
     // 选择table当前行后，获取目标协议相关规则信息
     setRourceInfo() {
       // 默认选中表格第一行
-      this.$refs.singleTable.setCurrentRow(this.tableData[0])
+      this.$refs.singleTable.setCurrentRow(this.tableData[0]);
     },
     // 下拉选择源协议和目标协议
     sourceChange() {
-      sessionStorage.removeItem('sourceIdAndResourceId')
-      this.currentPage = 1
-      this.getMapLists()
+      sessionStorage.removeItem('sourceIdAndResourceId');
+      this.currentPage = 1;
+      this.getMapLists();
     },
     // 表格点击当前行事件
     tableCurrentChange(row) {
-      console.log(row)
-      if (!row) return
-      this.tableRowObj = row
-      this.rowSourceId = row.iobjGuid
-      this.rowSourceName = row.iobjName
-      this.rowResourceId = row.oobjGuid
-      this.rowResourceName = row.oobjName
-      this.mapId = row.iobjGuid
-      this.getRulesInfo()
+      console.log(row);
+      if (!row) return;
+      this.tableRowObj = row;
+      this.rowSourceId = row.iobjGuid;
+      this.rowSourceName = row.iobjName;
+      this.rowResourceId = row.oobjGuid;
+      this.rowResourceName = row.oobjName;
+      this.mapId = row.iobjGuid;
+      this.getRulesInfo();
     },
     // 表格查看按钮
     viewDetail(row) {
       /**暂时注释*/
       if (this.disabledQuery) {
-        return
+        return;
       }
       let obj = {
         sourceId: this.sourceId,
-        resourceId: this.resourceId,
-      }
-      sessionStorage.setItem('sourceIdAndResourceId', JSON.stringify(obj))
+        resourceId: this.resourceId
+      };
+      sessionStorage.setItem('sourceIdAndResourceId', JSON.stringify(obj));
       this.$router.push({
         name: 'extractRulesGro',
         query: {
@@ -872,59 +872,59 @@ export default {
           sourceName: row.iobjName,
           resourceName: row.oobjName,
           sourceChiName: row.iobjChiName,
-          resourceChiName: row.oobjChiName,
-        },
-      })
+          resourceChiName: row.oobjChiName
+        }
+      });
       // console.log(data)
     },
     // 表格删除按钮
     deleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否继续删除操作?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         closeOnClickModal: false,
-        type: 'error',
-      })
-        .then(() => {
-          this.mapId = row.iorGuid
-          this.deleteSingleMap()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.mapId = row.iorGuid;
+        this.deleteSingleMap();
+      }).
+      catch(() => {});
     },
     // 删除单条映射接口操作
     deleteSingleMap() {
       let params = {
-        iorGuid: this.mapId,
-      }
-      deleteInputObjectRelate(params)
-        .then(() => {
-          this.$message({
-            type: 'success',
-            message: '删除成功!',
-          })
-          this.sourceChange()
-        })
-        .catch(() => {})
+        iorGuid: this.mapId
+      };
+      deleteInputObjectRelate(params).
+      then(() => {
+        this.$message({
+          type: 'success',
+          message: '删除成功!'
+        });
+        this.sourceChange();
+      }).
+      catch(() => {});
     },
     // 点击创建映射按钮
     creatMapBtn() {
       this.$router.push({
         name: 'emptyRule',
         query: {
-          form: 1,
-        },
-      })
+          form: 1
+        }
+      });
     },
     // 点击进入编辑按钮事件
     goEditView(name) {
       let obj = {
         sourceId: this.sourceId,
-        resourceId: this.resourceId,
-      }
-      sessionStorage.setItem('sourceIdAndResourceId', JSON.stringify(obj))
+        resourceId: this.resourceId
+      };
+      sessionStorage.setItem('sourceIdAndResourceId', JSON.stringify(obj));
       this.$router.push({
         name: name,
         query: {
@@ -934,80 +934,79 @@ export default {
           sourceName: this.rowSourceName,
           sourceChiName: this.tableRowObj.iobjChiName,
           resourceChiName: this.tableRowObj.oobjChiName,
-          oObjGuid: this.rowResourceId,
-        },
-      })
+          oObjGuid: this.rowResourceId
+        }
+      });
     },
     // 启用配置  是否启用最新配置   启用
     restart() {
-      this.enableVisble = true
+      this.enableVisble = true;
     },
 
     httpUpload(file) {
-      this.fileName = file.file.name
-      this.fileValue = file.file
+      this.fileName = file.file.name;
+      this.fileValue = file.file;
     },
     downloadExcelTemplate() {
-      exportDictionaryAdapter()
-        .then((response) => {
-          const blob = new Blob([response], {
-            type: 'application/binary;charset=utf-8',
-          })
-          let fileName
-          fileName = '适配规则引用配置批量导入模板.xlsx'
-          const elink = document.createElement('a')
-          elink.download = fileName
-          elink.style.display = 'none'
-          elink.href = URL.createObjectURL(blob)
-          document.body.appendChild(elink)
-          elink.click()
-          URL.revokeObjectURL(elink.href)
-          document.body.removeChild(elink)
-        })
-        .catch((error) => {})
+      exportDictionaryAdapter().
+      then((response) => {
+        const blob = new Blob([response], {
+          type: 'application/binary;charset=utf-8'
+        });
+        let fileName;
+        fileName = '适配规则引用配置批量导入模板.xlsx';
+        const elink = document.createElement('a');
+        elink.download = fileName;
+        elink.style.display = 'none';
+        elink.href = URL.createObjectURL(blob);
+        document.body.appendChild(elink);
+        elink.click();
+        URL.revokeObjectURL(elink.href);
+        document.body.removeChild(elink);
+      }).
+      catch((error) => {});
     },
     closeDialog() {
-      this.importVisible = false
-      this.fileName = ''
-      this.fileValue = null
+      this.importVisible = false;
+      this.fileName = '';
+      this.fileValue = null;
     },
     importConfirm() {
       if (!this.fileName || !this.fileValue)
-        return this.$message.error('请导入Excel文件')
-      if (this.importLoading) return
-      this.importLoading = true
+      return this.$message.error('请导入Excel文件');
+      if (this.importLoading) return;
+      this.importLoading = true;
 
-      const formData = new FormData()
-      formData.append('filePath', this.fileValue)
-      importDictionaryAdapter(formData)
-        .then((response) => {
-          this.$message.success('引用配置导入成功!')
-          const blob = new Blob([response], {
-            type: 'application/binary;charset=utf-8',
-          })
-          let fileName
-          fileName = `${
-            (this.fileName &&
-              this.fileName.substring(0, this.fileName.lastIndexOf('.'))) ||
-            ''
-          }结果.xlsx`
-          const elink = document.createElement('a')
-          elink.download = fileName
-          elink.style.display = 'none'
-          elink.href = URL.createObjectURL(blob)
-          document.body.appendChild(elink)
-          elink.click()
-          URL.revokeObjectURL(elink.href)
-          document.body.removeChild(elink)
-          this.closeDialog()
-        })
-        .finally(() => {
-          this.importLoading = false
-        })
-    },
-  },
-}
-</script>
+      const formData = new FormData();
+      formData.append('filePath', this.fileValue);
+      importDictionaryAdapter(formData).
+      then((response) => {
+        this.$message.success('引用配置导入成功!');
+        const blob = new Blob([response], {
+          type: 'application/binary;charset=utf-8'
+        });
+        let fileName;
+        fileName = `${
+        this.fileName &&
+        this.fileName.substring(0, this.fileName.lastIndexOf('.')) ||
+        ''}结果.xlsx`;
+
+        const elink = document.createElement('a');
+        elink.download = fileName;
+        elink.style.display = 'none';
+        elink.href = URL.createObjectURL(blob);
+        document.body.appendChild(elink);
+        elink.click();
+        URL.revokeObjectURL(elink.href);
+        document.body.removeChild(elink);
+        this.closeDialog();
+      }).
+      finally(() => {
+        this.importLoading = false;
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .clearfix {

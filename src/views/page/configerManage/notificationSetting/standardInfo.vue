@@ -372,8 +372,8 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { View as ElIconView, More as ElIconMore } from '@element-plus/icons'
+import { getImageUrl } from '@/utils/images';
+import { View as ElIconView, More as ElIconMore } from '@element-plus/icons';
 import {
   getNotifyStandInfo,
   deleteNotifyStandDataInfo,
@@ -385,16 +385,16 @@ import {
   stopNotifyStandDataInfo,
   queryStandDataInfo,
   addNotifyStandDataInfo,
-  getNotifyStandOutTableName,
-} from '@/api/resourceManage/notificationSettings'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+  getNotifyStandOutTableName } from
+'@/api/resourceManage/notificationSettings';
+
+import SimpleButton from '@/components/df-commons/df-button';
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     ElIconView,
-    ElIconMore,
+    ElIconMore
   },
   name: 'standardInfo',
   data() {
@@ -408,7 +408,7 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       addVisible: false,
       addLoading: false,
@@ -420,265 +420,265 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       detailVisible: false,
       detailTitle: '查看标准信息',
       detailLoading: false,
       detailTableData: [],
       dataName: '',
-      outTableName: '',
-    }
+      outTableName: ''
+    };
   },
   created() {
-    this.getNotifyStandInfo()
+    this.getNotifyStandInfo();
   },
   methods: {
     getImageUrl,
     searchHandle(val) {
-      this.currentInputVal = val
-      this.page.currentpage = 1
-      this.getNotifyStandInfo()
+      this.currentInputVal = val;
+      this.page.currentpage = 1;
+      this.getNotifyStandInfo();
     },
     getNotifyStandInfo() {
-      this.loading = true
+      this.loading = true;
       let params = {
         key: this.currentInputVal,
         pageNum: this.page.currentpage,
-        pageSize: this.page.pagesize,
-      }
+        pageSize: this.page.pagesize
+      };
       return new Promise((resolve, reject) => {
-        getNotifyStandInfo(params)
-          .then((response) => {
-            this.loading = false
-            this.standardTableData = response.data.list || []
-            this.page.total = response.data.total
+        getNotifyStandInfo(params).
+        then((response) => {
+          this.loading = false;
+          this.standardTableData = response.data.list || [];
+          this.page.total = response.data.total;
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            this.page.total = 0
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          this.page.total = 0;
+          reject(error);
+        });
+      });
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getNotifyStandInfo()
+      this.page.currentpage = val;
+      this.getNotifyStandInfo();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getNotifyStandInfo()
+      this.page.pagesize = val;
+      this.getNotifyStandInfo();
     },
 
     /** S 启用、禁用 */
     changeStatus(val) {
-      let tips = '本操作将启用所有标准，是否确认全部启用？'
+      let tips = '本操作将启用所有标准，是否确认全部启用？';
       if (!val) {
-        tips = '本操作将禁用所有标准，是否确认全部禁用？'
+        tips = '本操作将禁用所有标准，是否确认全部禁用？';
       }
       this.$confirm(tips, '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          if (val) {
-            this.startAllNotifyStandDataInfo()
-          } else {
-            this.stopAllNotifyStandDataInfo()
-          }
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        if (val) {
+          this.startAllNotifyStandDataInfo();
+        } else {
+          this.stopAllNotifyStandDataInfo();
+        }
+      }).
+      catch(() => {});
     },
     // 全部启用
     startAllNotifyStandDataInfo() {
       return new Promise((resolve, reject) => {
-        startAllNotifyStandDataInfo()
-          .then((response) => {
-            this.$message.success('全部启用成功')
-            this.getNotifyStandInfo()
+        startAllNotifyStandDataInfo().
+        then((response) => {
+          this.$message.success('全部启用成功');
+          this.getNotifyStandInfo();
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     startNotifyStandDataInfo(row) {
       if (!(this.isEdit && !row.select)) {
-        return
+        return;
       }
 
       this.$confirm('是否启用该标准？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          let params = {
-            dataName: row.dataName,
-          }
-          return new Promise((resolve, reject) => {
-            startNotifyStandDataInfo(params)
-              .then((response) => {
-                this.$message.success('启用成功')
-                this.getNotifyStandInfo()
+        type: 'warning'
+      }).
+      then(() => {
+        let params = {
+          dataName: row.dataName
+        };
+        return new Promise((resolve, reject) => {
+          startNotifyStandDataInfo(params).
+          then((response) => {
+            this.$message.success('启用成功');
+            this.getNotifyStandInfo();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+            resolve(response);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
     // 全部禁用
     stopAllNotifyStandDataInfo() {
       return new Promise((resolve, reject) => {
-        stopAllNotifyStandDataInfo()
-          .then((response) => {
-            this.$message.success('全部禁用成功')
-            this.getNotifyStandInfo()
+        stopAllNotifyStandDataInfo().
+        then((response) => {
+          this.$message.success('全部禁用成功');
+          this.getNotifyStandInfo();
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     stopNotifyStandDataInfo(row) {
       if (!(this.isEdit && row.select)) {
-        return
+        return;
       }
       this.$confirm('是否禁用该标准？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          let params = {
-            dataName: row.dataName,
-          }
-          return new Promise((resolve, reject) => {
-            stopNotifyStandDataInfo(params)
-              .then((response) => {
-                this.$message.success('禁用成功')
-                this.getNotifyStandInfo()
+        type: 'warning'
+      }).
+      then(() => {
+        let params = {
+          dataName: row.dataName
+        };
+        return new Promise((resolve, reject) => {
+          stopNotifyStandDataInfo(params).
+          then((response) => {
+            this.$message.success('禁用成功');
+            this.getNotifyStandInfo();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+            resolve(response);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
     /** E 启用、禁用 */
 
     /** S 新增标准 */
     handleAdd() {
-      this.addVisible = true
-      this.addFieldData = []
-      this.addPage.currentpage = 1
-      this.clearSearchHandle()
-      this.queryStandDataInfo()
+      this.addVisible = true;
+      this.addFieldData = [];
+      this.addPage.currentpage = 1;
+      this.clearSearchHandle();
+      this.queryStandDataInfo();
     },
     addSearchHandle(val) {
-      this.addCurrentInputVal = val
-      this.addPage.currentpage = 1
-      this.queryStandDataInfo()
+      this.addCurrentInputVal = val;
+      this.addPage.currentpage = 1;
+      this.queryStandDataInfo();
     },
     clearSearchHandle() {
-      this.addCurrentInputVal = ''
-      this.$refs.addSimpleSearch && this.$refs.addSimpleSearch.clearInputVal()
+      this.addCurrentInputVal = '';
+      this.$refs.addSimpleSearch && this.$refs.addSimpleSearch.clearInputVal();
     },
     queryStandDataInfo() {
-      this.addLoading = true
+      this.addLoading = true;
       let params = {
         key: this.addCurrentInputVal,
         pageNum: this.addPage.currentpage,
-        pageSize: this.addPage.pagesize,
-      }
+        pageSize: this.addPage.pagesize
+      };
       return new Promise((resolve, reject) => {
-        queryStandDataInfo(params)
-          .then((response) => {
-            this.addLoading = false
-            this.addTableData = response.data.list || []
-            this.addPage.total = response.data.total
+        queryStandDataInfo(params).
+        then((response) => {
+          this.addLoading = false;
+          this.addTableData = response.data.list || [];
+          this.addPage.total = response.data.total;
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.addLoading = false
-            this.addPage.total = 0
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.addLoading = false;
+          this.addPage.total = 0;
+          reject(error);
+        });
+      });
     },
     handleRowAdd(row) {
-      this.addFieldData.push(row)
+      this.addFieldData.push(row);
     },
     selectable(row) {
       return (
         !this.addFieldData.some((item) => item.tableName == row.tableName) &&
-        !row.select
-      )
+        !row.select);
+
     },
     handleClose(index) {
-      this.addFieldData.splice(index, 1)
+      this.addFieldData.splice(index, 1);
     },
     addHandleSelectionChange(val) {
-      this.addMultipleSelection = val
+      this.addMultipleSelection = val;
     },
     addHandleCurrentChange(val) {
-      this.addPage.currentpage = val
-      this.queryStandDataInfo()
+      this.addPage.currentpage = val;
+      this.queryStandDataInfo();
     },
     addHandleSizeChange(val) {
-      this.addPage.pagesize = val
-      this.queryStandDataInfo()
+      this.addPage.pagesize = val;
+      this.queryStandDataInfo();
     },
     // 批量添加
     handleAddAll() {
       if (this.addMultipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
-      this.addFieldData = this.addFieldData.concat(this.addMultipleSelection)
-      this.$refs.addMultipleTable.clearSelection()
+      this.addFieldData = this.addFieldData.concat(this.addMultipleSelection);
+      this.$refs.addMultipleTable.clearSelection();
     },
     addConfirm() {
       if (this.addFieldData.length == 0) {
-        this.$message.warning('请先添加标准数据')
-        return
+        this.$message.warning('请先添加标准数据');
+        return;
       }
-      this.addNotifyStandDataInfo()
+      this.addNotifyStandDataInfo();
     },
     addNotifyStandDataInfo() {
       return new Promise((resolve, reject) => {
-        addNotifyStandDataInfo(this.addFieldData)
-          .then((response) => {
-            this.addLoading = false
-            this.addVisible = false
-            this.getNotifyStandInfo()
+        addNotifyStandDataInfo(this.addFieldData).
+        then((response) => {
+          this.addLoading = false;
+          this.addVisible = false;
+          this.getNotifyStandInfo();
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.addLoading = false
-            this.addPage.total = 0
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.addLoading = false;
+          this.addPage.total = 0;
+          reject(error);
+        });
+      });
     },
 
     /** E 新增标准 */
@@ -686,158 +686,157 @@ export default {
     // 删除
     handleDeleteRow(row) {
       if (!this.isEdit) {
-        return
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          return new Promise((resolve, reject) => {
-            deleteNotifyStandDataInfo([row])
-              .then((response) => {
-                this.getNotifyStandInfo()
+        type: 'error'
+      }).
+      then(() => {
+        return new Promise((resolve, reject) => {
+          deleteNotifyStandDataInfo([row]).
+          then((response) => {
+            this.getNotifyStandInfo();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+            resolve(response);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
 
     /** 查看、编辑 */
     handleDetail(row, flag) {
       // flag是true 是编辑
       if (flag && !this.isEdit) {
-        return
+        return;
       }
-      this.detailVisible = true
-      this.detailTitle = flag ? '编辑标准信息' : '查看标准信息'
-      this.dataName = row.dataName || ''
-      this.outTableName = ''
-      this.detailTableData = []
-      this.getNotifyStandFieldInfo()
-      this.getNotifyStandOutTableName()
+      this.detailVisible = true;
+      this.detailTitle = flag ? '编辑标准信息' : '查看标准信息';
+      this.dataName = row.dataName || '';
+      this.outTableName = '';
+      this.detailTableData = [];
+      this.getNotifyStandFieldInfo();
+      this.getNotifyStandOutTableName();
     },
     // 获取输出表名
     getNotifyStandOutTableName() {
       let params = {
-        dataName: this.dataName,
-      }
+        dataName: this.dataName
+      };
       return new Promise((resolve, reject) => {
-        getNotifyStandOutTableName(params)
-          .then((response) => {
-            this.outTableName = response.data
+        getNotifyStandOutTableName(params).
+        then((response) => {
+          this.outTableName = response.data;
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取标准字段信息
     getNotifyStandFieldInfo() {
-      this.detailLoading = true
+      this.detailLoading = true;
       let params = {
         dataName: this.dataName,
         pageNum: 1,
-        pageSize: 500,
-      }
+        pageSize: 500
+      };
       return new Promise((resolve, reject) => {
-        getNotifyStandFieldInfo(params)
-          .then((response) => {
-            this.detailLoading = false
-            this.detailTableData = response.data.list || []
-            this.$nextTick(() => {
-              this.detailTableData.forEach((item) => {
-                this.$refs.multipleFieldInfo.toggleRowSelection(
-                  item,
-                  item.select
-                )
-              })
-            })
+        getNotifyStandFieldInfo(params).
+        then((response) => {
+          this.detailLoading = false;
+          this.detailTableData = response.data.list || [];
+          this.$nextTick(() => {
+            this.detailTableData.forEach((item) => {
+              this.$refs.multipleFieldInfo.toggleRowSelection(
+                item,
+                item.select
+              );
+            });
+          });
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.detailLoading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.detailLoading = false;
+          reject(error);
+        });
+      });
     },
     handleSelect(selection, row) {
       this.detailTableData.forEach((item) => {
         if (item.fieldName == row.fieldName) {
           if (row.select) {
-            item.select = false
+            item.select = false;
           } else {
-            item.select = true
+            item.select = true;
           }
         }
-      })
+      });
     },
     handleSelectAll(selection) {
       this.detailTableData.forEach((item) => {
         if (selection.length == 0) {
-          item.select = false
+          item.select = false;
         } else {
-          item.select = true
+          item.select = true;
         }
-      })
+      });
     },
     // 上移
     upGo(row, index) {
       let fieldIndex = this.detailTableData.findIndex(
         (item) => item.fieldName == row.fieldName
-      )
+      );
       this.detailTableData[fieldIndex] = this.detailTableData.splice(
         fieldIndex - 1,
         1,
         this.detailTableData[fieldIndex]
-      )[0]
+      )[0];
     },
     // 下移
     downGo(row, index) {
       let fieldIndex = this.detailTableData.findIndex(
         (item) => item.fieldName == row.fieldName
-      )
+      );
       this.detailTableData[fieldIndex] = this.detailTableData.splice(
         fieldIndex + 1,
         1,
         this.detailTableData[fieldIndex]
-      )[0]
+      )[0];
     },
     saveDetail() {
       if (!this.outTableName) {
-        this.$message.warning('请输入表名')
-        return
+        this.$message.warning('请输入表名');
+        return;
       }
       let params = {
         dataName: this.dataName,
         notifyStandFieldVOS: this.detailTableData,
-        outTableName: this.outTableName,
-      }
+        outTableName: this.outTableName
+      };
       return new Promise((resolve, reject) => {
-        saveNotifyStandFieldInfo(params)
-          .then((response) => {
-            this.$message.success('编辑成功')
-            this.detailVisible = false
+        saveNotifyStandFieldInfo(params).
+        then((response) => {
+          this.$message.success('编辑成功');
+          this.detailVisible = false;
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
-    },
-  },
-}
-</script>
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .standard-info {

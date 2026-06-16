@@ -479,8 +479,8 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
+import { getImageUrl } from '@/utils/images';
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
 import {
   queryNodeInfoPage,
   nodeStart,
@@ -489,26 +489,26 @@ import {
   setNodeInfo,
   getTaskConfig,
   setTaskConfig,
-  setRunSet,
-} from '@/api/dataAccess/dataAccess'
+  setRunSet } from
+'@/api/dataAccess/dataAccess';
 
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import commonChart from '@/components/df-common-chart/index.vue'
-import echarts from 'echarts'
+
+import SimpleButton from '@/components/df-commons/df-button';
+
+import echarts from 'echarts';
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
-    commonChart,
-    ElIconQuestion,
+
+    ElIconQuestion
   },
   name: 'clusterMonitor',
   data() {
     return {
       runSetVisible: false,
       runSetForm: {
-        runMode: undefined,
+        runMode: undefined
       },
       loading: false,
       configLoading: false,
@@ -520,79 +520,79 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       configTableData: [
-        {
-          paramsName: '启用Jvm控制',
-          paramsDes: 'JVM最小/最大内存是否启用的控制',
-          paramsKey: 'jvmSwitch',
-          paramValue: false,
-        },
-        {
-          paramsName: 'JVM最大内存(GB)',
-          paramsDes:
-            '限制jvm最大内存，可防止个别任务过多占用资源，无启动时不指定JVM参数',
-          paramsKey: 'jvmRamMax',
-          paramValue: '',
-        },
-        {
-          paramsName: '通道数',
-          paramsDes: '默认: 1,对可切片任务，增大可提高性能',
-          paramsKey: 'channelSize',
-          paramValue: '',
-        },
-        {
-          paramsName: '通道缓冲大小(MB)',
-          paramsDes: '默认: 64,控制任务使用内存',
-          paramsKey: 'channelByteSize',
-          paramValue: '',
-        },
-        {
-          paramsName: '通道缓冲记录数',
-          paramsDes: '默认: 500,控制任务使用内存',
-          paramsKey: 'channelRecordSize',
-          paramValue: '',
-        },
-        {
-          paramsName: '节点字节流限速(MB/S)',
-          paramsDes: '默认: 0 表示不限制，对每个任务限制接入性能',
-          paramsKey: 'byteSize',
-          paramValue: '',
-        },
-        {
-          paramsName: '节点记录数限速(条/S)',
-          paramsDes: '默认: 0 表示不限制，对每个任务限制接入性能',
-          paramsKey: 'recordSize',
-          paramValue: '',
-        },
-      ],
+      {
+        paramsName: '启用Jvm控制',
+        paramsDes: 'JVM最小/最大内存是否启用的控制',
+        paramsKey: 'jvmSwitch',
+        paramValue: false
+      },
+      {
+        paramsName: 'JVM最大内存(GB)',
+        paramsDes:
+        '限制jvm最大内存，可防止个别任务过多占用资源，无启动时不指定JVM参数',
+        paramsKey: 'jvmRamMax',
+        paramValue: ''
+      },
+      {
+        paramsName: '通道数',
+        paramsDes: '默认: 1,对可切片任务，增大可提高性能',
+        paramsKey: 'channelSize',
+        paramValue: ''
+      },
+      {
+        paramsName: '通道缓冲大小(MB)',
+        paramsDes: '默认: 64,控制任务使用内存',
+        paramsKey: 'channelByteSize',
+        paramValue: ''
+      },
+      {
+        paramsName: '通道缓冲记录数',
+        paramsDes: '默认: 500,控制任务使用内存',
+        paramsKey: 'channelRecordSize',
+        paramValue: ''
+      },
+      {
+        paramsName: '节点字节流限速(MB/S)',
+        paramsDes: '默认: 0 表示不限制，对每个任务限制接入性能',
+        paramsKey: 'byteSize',
+        paramValue: ''
+      },
+      {
+        paramsName: '节点记录数限速(条/S)',
+        paramsDes: '默认: 0 表示不限制，对每个任务限制接入性能',
+        paramsKey: 'recordSize',
+        paramValue: ''
+      }],
+
       options: [
-        {
-          label: '1G',
-          value: 1,
-        },
-        {
-          label: '2G',
-          value: 2,
-        },
-        {
-          label: '4G',
-          value: 4,
-        },
-        {
-          label: '8G',
-          value: 8,
-        },
-        {
-          label: '16G',
-          value: 16,
-        },
-        {
-          label: '32G',
-          value: 32,
-        },
-      ],
+      {
+        label: '1G',
+        value: 1
+      },
+      {
+        label: '2G',
+        value: 2
+      },
+      {
+        label: '4G',
+        value: 4
+      },
+      {
+        label: '8G',
+        value: 8
+      },
+      {
+        label: '16G',
+        value: 16
+      },
+      {
+        label: '32G',
+        value: 32
+      }],
+
 
       checked1: true,
       checked2: true,
@@ -612,384 +612,384 @@ export default {
         systemRamSize: undefined,
         otherRamSize: undefined,
         cpuVirtualMultiple: undefined,
-        netWorkType: '',
+        netWorkType: ''
       },
 
       memoryData: [
-        {
-          data1: '4GB~8GB',
-          data2: '1GB',
-          data3: '1GB',
-        },
-        {
-          data1: '8GB~16GB',
-          data2: '2GB',
-          data3: '1GB',
-        },
-        {
-          data1: '16GB~24GB',
-          data2: '2GB',
-          data3: '2GB',
-        },
-        {
-          data1: '24GB~48GB',
-          data2: '4GB',
-          data3: '4GB',
-        },
-        {
-          data1: '48GB~64GB',
-          data2: '6GB',
-          data3: '8GB',
-        },
-        {
-          data1: '64GB~72GB',
-          data2: '8GB',
-          data3: '8GB',
-        },
-        {
-          data1: '72GB~96GB',
-          data2: '8GB',
-          data3: '8GB',
-        },
-        {
-          data1: '96GB~128GB',
-          data2: '12GB',
-          data3: '16GB',
-        },
-        {
-          data1: '128GB~255GB',
-          data2: '24GB',
-          data3: '24GB',
-        },
-        {
-          data1: '255GB~512GB',
-          data2: '32GB',
-          data3: '32GB',
-        },
-        {
-          data1: '512GB',
-          data2: '64GB',
-          data3: '64GB',
-        },
-      ],
-    }
+      {
+        data1: '4GB~8GB',
+        data2: '1GB',
+        data3: '1GB'
+      },
+      {
+        data1: '8GB~16GB',
+        data2: '2GB',
+        data3: '1GB'
+      },
+      {
+        data1: '16GB~24GB',
+        data2: '2GB',
+        data3: '2GB'
+      },
+      {
+        data1: '24GB~48GB',
+        data2: '4GB',
+        data3: '4GB'
+      },
+      {
+        data1: '48GB~64GB',
+        data2: '6GB',
+        data3: '8GB'
+      },
+      {
+        data1: '64GB~72GB',
+        data2: '8GB',
+        data3: '8GB'
+      },
+      {
+        data1: '72GB~96GB',
+        data2: '8GB',
+        data3: '8GB'
+      },
+      {
+        data1: '96GB~128GB',
+        data2: '12GB',
+        data3: '16GB'
+      },
+      {
+        data1: '128GB~255GB',
+        data2: '24GB',
+        data3: '24GB'
+      },
+      {
+        data1: '255GB~512GB',
+        data2: '32GB',
+        data3: '32GB'
+      },
+      {
+        data1: '512GB',
+        data2: '64GB',
+        data3: '64GB'
+      }]
+
+    };
   },
   created() {
-    this.getTableData()
-    this.getTaskConfig()
+    this.getTableData();
+    this.getTaskConfig();
   },
   methods: {
     getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {
-          this.$refs.multipleTable.doLayout()
-        })
+          this.$refs.multipleTable.doLayout();
+        });
       }
     },
 
     runModeSet() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
-      this.runSetVisible = true
+      this.runSetVisible = true;
     },
     runSetCancle() {
       this.runSetForm = {
-        runMode: undefined,
-      }
+        runMode: undefined
+      };
       this.$nextTick(() => {
-        this.$refs.runSetForm.clearValidate()
-      })
-      this.runSetVisible = false
+        this.$refs.runSetForm.clearValidate();
+      });
+      this.runSetVisible = false;
     },
     runSetConfirm() {
       if (this.runSetForm.runMode === undefined) {
-        return
+        return;
       }
 
       let params = Object.assign({}, this.runSetForm, {
-        ids: this.multipleSelection.map((item) => item.id),
-      })
+        ids: this.multipleSelection.map((item) => item.id)
+      });
       return new Promise((resolve, reject) => {
-        setRunSet(params)
-          .then((response) => {
-            if (response.status === 1) {
-              this.$message.success('设置成功')
-              this.getTableData()
-              this.runSetCancle()
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        setRunSet(params).
+        then((response) => {
+          if (response.status === 1) {
+            this.$message.success('设置成功');
+            this.getTableData();
+            this.runSetCancle();
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     searchHandle(val) {
-      this.searchVal = val
-      this.getTableData()
+      this.searchVal = val;
+      this.getTableData();
     },
     clearSearchHandle() {
-      this.searchVal = ''
+      this.searchVal = '';
       this.$nextTick(() => {
-        this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal()
-      })
+        this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal();
+      });
     },
     getTableData() {
-      this.loading = true
+      this.loading = true;
       let params = {
         instanceId: this.searchVal,
         pageNum: this.page.currentpage,
-        pageSize: this.page.pagesize,
-      }
+        pageSize: this.page.pagesize
+      };
       return new Promise((resolve, reject) => {
-        queryNodeInfoPage(params)
-          .then((response) => {
-            this.loading = false
-            this.nodeTableData = response.data.list || []
-            this.page.total = response.data.total
+        queryNodeInfoPage(params).
+        then((response) => {
+          this.loading = false;
+          this.nodeTableData = response.data.list || [];
+          this.page.total = response.data.total;
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 过滤
     filterChange(filters) {},
     filterMethod(value, row) {
-      return true
+      return true;
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getTableData()
+      this.page.currentpage = val;
+      this.getTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getTableData()
+      this.page.pagesize = val;
+      this.getTableData();
     },
 
     // 配置tab
     getTaskConfig() {
-      this.configLoading = true
+      this.configLoading = true;
       return new Promise((resolve, reject) => {
-        getTaskConfig()
-          .then((response) => {
-            this.configLoading = false
-            let data = response.data || {}
-            this.configTableData.forEach((item) => {
-              item.paramValue = data[item.paramsKey]
-            })
-            resolve(response)
-          })
-          .catch((error) => {
-            this.configLoading = false
-            reject(error)
-          })
-      })
+        getTaskConfig().
+        then((response) => {
+          this.configLoading = false;
+          let data = response.data || {};
+          this.configTableData.forEach((item) => {
+            item.paramValue = data[item.paramsKey];
+          });
+          resolve(response);
+        }).
+        catch((error) => {
+          this.configLoading = false;
+          reject(error);
+        });
+      });
     },
     setTaskConfig() {
-      this.configLoading = true
-      let params = {}
+      this.configLoading = true;
+      let params = {};
       this.configTableData.forEach((item) => {
-        params[item.paramsKey] = item.paramValue
-      })
+        params[item.paramsKey] = item.paramValue;
+      });
       return new Promise((resolve, reject) => {
-        setTaskConfig(params)
-          .then((response) => {
-            this.configLoading = false
-            this.$message.success('配置保存成功')
+        setTaskConfig(params).
+        then((response) => {
+          this.configLoading = false;
+          this.$message.success('配置保存成功');
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.configLoading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.configLoading = false;
+          reject(error);
+        });
+      });
     },
     jvmChange(val) {
       this.configTableData.forEach((item) => {
         if (item.paramsKey == 'jvmRamMax') {
-          item.paramValue = val ? 2 : ''
+          item.paramValue = val ? 2 : '';
         }
-      })
+      });
     },
 
     handleStart() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否启用当前选中的任务?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          let ids = this.multipleSelection.map((item) => item.id)
-          this.nodeStart(ids)
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        let ids = this.multipleSelection.map((item) => item.id);
+        this.nodeStart(ids);
+      }).
+      catch(() => {});
     },
     nodeStart(ids) {
-      this.loading = true
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        nodeStart(ids)
-          .then(() => {
-            this.loading = false
-            this.$message.success('启用节点成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        nodeStart(ids).
+        then(() => {
+          this.loading = false;
+          this.$message.success('启用节点成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     nodeStop(ids) {
-      this.loading = true
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        nodeStop(ids)
-          .then(() => {
-            this.loading = false
-            this.$message.success('停止启用节点成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        nodeStop(ids).
+        then(() => {
+          this.loading = false;
+          this.$message.success('停止启用节点成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     changeState(row) {
       //if(row.useState == 'UP' && row.useThreadSize > 0) {
       //this.$message.warning("已分配任务数大于0, 不可操作");
       //return;
       //}
-      const h = this.$createElement
+      const h = this.$createElement;
       const html = h('p', null, [
-        h('span', null, '确认 '),
-        h(
-          'span',
-          { style: 'color: #FF5959' },
-          `${row.useState == 'UP' ? '关闭' : '开启'}`
-        ),
-        h('span', null, ' 该节点吗？'),
-      ])
+      h('span', null, '确认 '),
+      h(
+        'span',
+        { style: 'color: #FF5959' },
+        `${row.useState == 'UP' ? '关闭' : '开启'}`
+      ),
+      h('span', null, ' 该节点吗？')]
+      );
       this.$confirm(html, '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          let ids = [row.id]
-          if (row.useState == 'UP') {
-            this.nodeStop(ids)
-          } else {
-            this.nodeStart(ids)
-          }
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        let ids = [row.id];
+        if (row.useState == 'UP') {
+          this.nodeStop(ids);
+        } else {
+          this.nodeStart(ids);
+        }
+      }).
+      catch(() => {});
     },
 
     handleDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的任务?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.nodeDelete()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.nodeDelete();
+      }).
+      catch(() => {});
     },
     nodeDelete() {
       if (this.multipleSelection.some((item) => item.useState == 'UP')) {
-        this.$message.warning('启用中的节点不可删除！')
-        return
+        this.$message.warning('启用中的节点不可删除！');
+        return;
       }
       if (this.multipleSelection.some((item) => item.runState == 'UP')) {
-        this.$message.warning('运行状态良好的节点不可删除！')
-        return
+        this.$message.warning('运行状态良好的节点不可删除！');
+        return;
       }
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.id)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.id);
       return new Promise((resolve, reject) => {
-        nodeDelete(ids)
-          .then(() => {
-            this.loading = false
-            this.$message.success('删除成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        nodeDelete(ids).
+        then(() => {
+          this.loading = false;
+          this.$message.success('删除成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     handleSet() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
-      this.paramsVisible = true
+      this.paramsVisible = true;
     },
     paramsConfirm() {
-      let flag = true
+      let flag = true;
       this.$refs.paramsForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return false
+      });
+      if (!flag) return false;
 
       let params = Object.assign({}, this.paramsForm, {
-        ids: this.multipleSelection.map((item) => item.id),
-      })
+        ids: this.multipleSelection.map((item) => item.id)
+      });
       return new Promise((resolve, reject) => {
-        setNodeInfo(params)
-          .then(() => {
-            this.$message.success('参数设置成功')
-            this.getTableData()
-            this.paramsCancle()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        setNodeInfo(params).
+        then(() => {
+          this.$message.success('参数设置成功');
+          this.getTableData();
+          this.paramsCancle();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     paramsCancle() {
       this.paramsForm = {
         systemRamSize: undefined,
         otherRamSize: undefined,
         cpuVirtualMultiple: undefined,
-        netWorkType: '',
-      }
+        netWorkType: ''
+      };
       this.$nextTick(() => {
-        this.$refs.paramsForm.clearValidate()
-      })
-      this.paramsVisible = false
+        this.$refs.paramsForm.clearValidate();
+      });
+      this.paramsVisible = false;
     },
 
     handleResource() {
-      this.resourceVisible = true
-      this.getLineData()
+      this.resourceVisible = true;
+      this.getLineData();
     },
     // 数据量趋势(折线图)
     getLineData() {
@@ -997,145 +997,144 @@ export default {
         dateDate: ['4/1', '4/2', '4/3', '4/4', '4/5'],
         average: ['5169', 7628, 2984, 9153, 2846],
         maxCount: [5615, 9648, 7683, 5364, 5974],
-        minCount: [4123, 4006, 10511, 6228, 7963],
-      }
+        minCount: [4123, 4006, 10511, 6228, 7963]
+      };
       this.lineOptionData = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         legend: {
           data: ['平均', '最大值', '最小值'],
-          top: '20',
+          top: '20'
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: params.dateDate,
           boundaryGap: false,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
-          },
+              color: '#aaa'
+            }
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
-          },
+              color: '#aaa'
+            }
+          }
         },
         series: [
-          {
-            name: '平均',
-            type: 'line',
-            data: params.average,
-            label: {
-              show: true,
-              position: 'top',
-            },
-            smooth: true,
-            symbolSize: 8,
-            itemStyle: {
-              normal: {
-                color: '#3578fb',
-                lineStyle: {
-                  width: 3,
-                  shadowColor: 'rgba(64, 112, 252, .2)',
-                  shadowBlur: 4,
-                  shadowOffsetY: 10,
-                  color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                    {
-                      // 右/下/左/上
-                      offset: 0,
-                      color: '#3578fb',
-                    },
-                    {
-                      offset: 1,
-                      color: '#3ecee5',
-                    },
-                  ]),
-                },
-              },
-            },
+        {
+          name: '平均',
+          type: 'line',
+          data: params.average,
+          label: {
+            show: true,
+            position: 'top'
           },
-          {
-            name: '最大值',
-            type: 'line',
-            data: params.maxCount,
-            smooth: true,
-            showSymbol: false,
-            itemStyle: {
-              normal: {
-                color: '#ff6001',
-                lineStyle: {
-                  width: 3,
-                  shadowColor: 'rgba(255, 111, 5, .2)',
-                  shadowBlur: 4,
-                  shadowOffsetY: 10,
-                  color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                    {
-                      offset: 0,
-                      color: '#ff6001',
-                    },
-                    {
-                      offset: 1,
-                      color: '#ffd11d',
-                    },
-                  ]),
+          smooth: true,
+          symbolSize: 8,
+          itemStyle: {
+            normal: {
+              color: '#3578fb',
+              lineStyle: {
+                width: 3,
+                shadowColor: 'rgba(64, 112, 252, .2)',
+                shadowBlur: 4,
+                shadowOffsetY: 10,
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                {
+                  // 右/下/左/上
+                  offset: 0,
+                  color: '#3578fb'
                 },
-              },
-            },
-          },
-          {
-            name: '最小值',
-            type: 'line',
-            data: params.minCount,
-            smooth: true,
-            showSymbol: false,
-            itemStyle: {
-              normal: {
-                color: '#525766',
-                lineStyle: {
-                  width: 3,
-                  shadowColor: 'rgba(93, 98, 113, .2)',
-                  shadowBlur: 4,
-                  shadowOffsetY: 10,
-                  color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                    {
-                      offset: 0,
-                      color: '#525766',
-                    },
-                    {
-                      offset: 1,
-                      color: '#c0c2c7',
-                    },
-                  ]),
+                {
+                  offset: 1,
+                  color: '#3ecee5'
+                }]
+                )
+              }
+            }
+          }
+        },
+        {
+          name: '最大值',
+          type: 'line',
+          data: params.maxCount,
+          smooth: true,
+          showSymbol: false,
+          itemStyle: {
+            normal: {
+              color: '#ff6001',
+              lineStyle: {
+                width: 3,
+                shadowColor: 'rgba(255, 111, 5, .2)',
+                shadowBlur: 4,
+                shadowOffsetY: 10,
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                {
+                  offset: 0,
+                  color: '#ff6001'
                 },
-              },
-            },
-          },
-        ],
-      }
-    },
-  },
-}
-</script>
+                {
+                  offset: 1,
+                  color: '#ffd11d'
+                }]
+                )
+              }
+            }
+          }
+        },
+        {
+          name: '最小值',
+          type: 'line',
+          data: params.minCount,
+          smooth: true,
+          showSymbol: false,
+          itemStyle: {
+            normal: {
+              color: '#525766',
+              lineStyle: {
+                width: 3,
+                shadowColor: 'rgba(93, 98, 113, .2)',
+                shadowBlur: 4,
+                shadowOffsetY: 10,
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                {
+                  offset: 0,
+                  color: '#525766'
+                },
+                {
+                  offset: 1,
+                  color: '#c0c2c7'
+                }]
+                )
+              }
+            }
+          }
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index.scss';

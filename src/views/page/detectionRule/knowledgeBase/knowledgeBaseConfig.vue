@@ -626,16 +626,16 @@
 </template>
 
 <script>
-import isEqual from 'lodash/isEqual'
-import { ElMessage as Message } from 'element-plus'
+import isEqual from 'lodash/isEqual';
+import { ElMessage as Message } from 'element-plus';
 import {
   getQualityTableInfo,
   getTableFields,
   getDateFormat,
   saveOrUpdateConfig,
   updateTask,
-  getDataQualityKonwledgeList,
-} from '@/api/dataQualityKnowledge'
+  getDataQualityKonwledgeList } from
+'@/api/dataQualityKnowledge';
 import {
   regularInfoList,
   addOrModifyRegular,
@@ -645,117 +645,117 @@ import {
   getCodeValueList,
   getFieldIDList,
   checkRegularName,
-  updateRelateTask,
-} from '@/api/rule'
+  updateRelateTask } from
+'@/api/rule';
 
-import simpleToolTip from '@/components/df-commons/df-tooltip'
-import { regularNameByFieldInfo, getRegularInfoByName } from '@/api/rule'
-import StandTableRuleAlarm from './StandTableRuleAlarm'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+
+import { regularNameByFieldInfo, getRegularInfoByName } from '@/api/rule';
+import StandTableRuleAlarm from './StandTableRuleAlarm';
+
+import SimpleButton from '@/components/df-commons/df-button';
 export default {
   name: 'knowledgeBaseConfig',
   components: {
-    SimpleSearch,
+
     SimpleButton,
-    StandTableRuleAlarm,
-    'simple-tooltip': simpleToolTip,
+    StandTableRuleAlarm
+
   },
   data() {
     var validateTimeField = (rule, value, callback) => {
       if (this.ruleForm.timed) {
         if (value == '' || value == null) {
-          callback(new Error('请选择时间字段格式'))
+          callback(new Error('请选择时间字段格式'));
         } else {
-          callback()
+          callback();
         }
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     var validateBusinessTime = (rule, value, callback) => {
       if (this.ruleForm.timed) {
         if (value == '' || value == null) {
-          callback(new Error('请选择数据业务时间字段'))
+          callback(new Error('请选择数据业务时间字段'));
         } else {
-          callback()
+          callback();
         }
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     var validateUniqueField = (rule, value, callback) => {
       if (this.ruleForm.unique) {
         if (value == '' || value == null) {
-          callback(new Error('请选择主键唯一性字段'))
+          callback(new Error('请选择主键唯一性字段'));
         } else {
-          callback()
+          callback();
         }
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     var checkCodeValueTableDisable = (rule, value, callback) => {
-      let checkResult
+      let checkResult;
       if (value == '-' || value == '' || value == null || value == undefined) {
-        checkResult = false
+        checkResult = false;
         if (
-          this.form.assessData[0].rule == '-' ||
-          this.form.assessData[0].rule == '' ||
-          this.form.assessData[0].rule == null ||
-          this.form.assessData[0].rule == undefined
-        ) {
+        this.form.assessData[0].rule == '-' ||
+        this.form.assessData[0].rule == '' ||
+        this.form.assessData[0].rule == null ||
+        this.form.assessData[0].rule == undefined)
+        {
           if (
-            this.form.assessData[1].rule == '-' ||
-            this.form.assessData[1].rule == '' ||
-            this.form.assessData[1].rule == null ||
-            this.form.assessData[1].rule == undefined
-          ) {
+          this.form.assessData[1].rule == '-' ||
+          this.form.assessData[1].rule == '' ||
+          this.form.assessData[1].rule == null ||
+          this.form.assessData[1].rule == undefined)
+          {
             if (
-              this.form.assessData[2].rule == '-' ||
-              this.form.assessData[2].rule == '' ||
-              this.form.assessData[2].rule == null ||
-              this.form.assessData[2].rule == undefined
-            ) {
-              checkResult = true
+            this.form.assessData[2].rule == '-' ||
+            this.form.assessData[2].rule == '' ||
+            this.form.assessData[2].rule == null ||
+            this.form.assessData[2].rule == undefined)
+            {
+              checkResult = true;
             }
           }
         }
         if (checkResult) {
-          callback(new Error('关联码表元素ID和有效性设置二选一'))
-          return
+          callback(new Error('关联码表元素ID和有效性设置二选一'));
+          return;
         }
       } else {
-        checkResult = true
+        checkResult = true;
         if (
-          this.form.assessData[0].rule == '-' ||
-          this.form.assessData[0].rule == '' ||
-          this.form.assessData[0].rule == null ||
-          this.form.assessData[0].rule == undefined
-        ) {
+        this.form.assessData[0].rule == '-' ||
+        this.form.assessData[0].rule == '' ||
+        this.form.assessData[0].rule == null ||
+        this.form.assessData[0].rule == undefined)
+        {
           if (
-            this.form.assessData[1].rule == '-' ||
-            this.form.assessData[1].rule == '' ||
-            this.form.assessData[1].rule == null ||
-            this.form.assessData[1].rule == undefined
-          ) {
+          this.form.assessData[1].rule == '-' ||
+          this.form.assessData[1].rule == '' ||
+          this.form.assessData[1].rule == null ||
+          this.form.assessData[1].rule == undefined)
+          {
             if (
-              this.form.assessData[2].rule == '-' ||
-              this.form.assessData[2].rule == '' ||
-              this.form.assessData[2].rule == null ||
-              this.form.assessData[2].rule == undefined
-            ) {
-              checkResult = false
+            this.form.assessData[2].rule == '-' ||
+            this.form.assessData[2].rule == '' ||
+            this.form.assessData[2].rule == null ||
+            this.form.assessData[2].rule == undefined)
+            {
+              checkResult = false;
             }
           }
         }
         if (checkResult) {
-          callback(new Error('关联码表元素ID和有效性设置二选一'))
-          return
+          callback(new Error('关联码表元素ID和有效性设置二选一'));
+          return;
         }
       }
-      callback()
-    }
+      callback();
+    };
     return {
       currentEditRow: {},
       semanticsNameCHList: [],
@@ -766,26 +766,26 @@ export default {
         regularName: '',
         wordName: '',
         sameId: '',
-        assessData: [],
+        assessData: []
       },
       formRules: {
         regularName: [
-          { required: true, message: '请输入规则名', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入规则名', trigger: 'blur' }],
+
         wordName: [
-          { required: true, message: '请选择中文语义名称', trigger: 'change' },
-        ],
+        { required: true, message: '请选择中文语义名称', trigger: 'change' }],
+
         rule: [{ required: false, message: '请输入检测规则', trigger: 'blur' }],
         rulememo: [
-          { required: false, message: '请输入规则描述', trigger: 'blur' },
-        ],
+        { required: false, message: '请输入规则描述', trigger: 'blur' }],
+
         codeValueTable: [
-          {
-            required: false,
-            validator: checkCodeValueTableDisable,
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: false,
+          validator: checkCodeValueTableDisable,
+          trigger: 'blur'
+        }]
+
       },
       ruleForm: {
         tableNameZh: '',
@@ -794,20 +794,20 @@ export default {
         inceptRealTimeFieldFormat: '',
         inceptRealTimeFieldNameEn: '',
         unique: false,
-        primaryKey: '',
+        primaryKey: ''
       },
       dialogFormVisible: false,
       rules: {
         tableNameZh: [
-          { required: true, message: '请选择数据名称', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据名称', trigger: 'change' }],
+
         inceptRealTimeFieldNameEn: [
-          { validator: validateBusinessTime, trigger: 'change' },
-        ],
+        { validator: validateBusinessTime, trigger: 'change' }],
+
         inceptRealTimeFieldFormat: [
-          { validator: validateTimeField, trigger: 'change' },
-        ],
-        primaryKey: [{ validator: validateUniqueField, trigger: 'change' }],
+        { validator: validateTimeField, trigger: 'change' }],
+
+        primaryKey: [{ validator: validateUniqueField, trigger: 'change' }]
       },
       alarmDialogVisible: false,
       dataNameOptions: [],
@@ -847,430 +847,430 @@ export default {
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   methods: {
     stopProp(e) {
-      console.log('e:', e)
-      e.stopPropagation()
+      console.log('e:', e);
+      e.stopPropagation();
     },
     attributeCompletionSortMethod(row, index) {
       if (row.attributeCompletion == true) {
-        return 1
+        return 1;
       } else {
-        return 0
+        return 0;
       }
     },
     semanticsNameCHChange(value) {
-      this.form.sameId = value
+      this.form.sameId = value;
       if (value) {
         if (this.form.regularName == '') {
           this.semanticsNameCHList.forEach((element) => {
             if (element.sameid == value) {
-              this.form.regularName = element.wordname
-              this.form.wordName = element.wordname
+              this.form.regularName = element.wordname;
+              this.form.wordName = element.wordname;
             }
-          })
+          });
           this.$nextTick(() => {
-            this.$refs.ruleLabForm.clearValidate('regularName')
-          })
+            this.$refs.ruleLabForm.clearValidate('regularName');
+          });
         }
       }
     },
     submit(formName) {
-      let _this = this
+      let _this = this;
       _this.$refs[formName].validate((valid) => {
         if (valid) {
-          _this.form.formatValidity = _this.form.assessData[0].rule
-          _this.form.rangeValidity = _this.form.assessData[1].rule
-          _this.form.logicValidity = _this.form.assessData[2].rule
+          _this.form.formatValidity = _this.form.assessData[0].rule;
+          _this.form.rangeValidity = _this.form.assessData[1].rule;
+          _this.form.logicValidity = _this.form.assessData[2].rule;
 
-          _this.form.formatValidityMemo = _this.form.assessData[0].rulememo
-          _this.form.rangeValidityMemo = _this.form.assessData[1].rulememo
-          _this.form.logicValidityMemo = _this.form.assessData[2].rulememo
-          let params = { ..._this.form, fieldNameZH: _this.form.fieldNameZH }
+          _this.form.formatValidityMemo = _this.form.assessData[0].rulememo;
+          _this.form.rangeValidityMemo = _this.form.assessData[1].rulememo;
+          _this.form.logicValidityMemo = _this.form.assessData[2].rulememo;
+          let params = { ..._this.form, fieldNameZH: _this.form.fieldNameZH };
           return new Promise((resolve, reject) => {
-            addOrModifyRegular(params)
-              .then((response) => {
-                _this.$refs[formName].resetFields()
+            addOrModifyRegular(params).
+            then((response) => {
+              _this.$refs[formName].resetFields();
 
-                _this.currentEditRow.formatValidity = params.formatValidity
-                _this.currentEditRow.rangeValidity = params.rangeValidity
-                _this.currentEditRow.logicValidity = params.logicValidity
-                _this.currentEditRow.formatValidityMemo =
-                  params.formatValidityMemo
-                _this.currentEditRow.rangeValidityMemo =
-                  params.rangeValidityMemo
-                _this.currentEditRow.logicValidityMemo =
-                  params.logicValidityMemo
-                _this.dataQualityConfigList[_this.currentEditRow.seq - 1] = _this.currentEditRow
+              _this.currentEditRow.formatValidity = params.formatValidity;
+              _this.currentEditRow.rangeValidity = params.rangeValidity;
+              _this.currentEditRow.logicValidity = params.logicValidity;
+              _this.currentEditRow.formatValidityMemo =
+              params.formatValidityMemo;
+              _this.currentEditRow.rangeValidityMemo =
+              params.rangeValidityMemo;
+              _this.currentEditRow.logicValidityMemo =
+              params.logicValidityMemo;
+              _this.dataQualityConfigList[_this.currentEditRow.seq - 1] = _this.currentEditRow;
 
-                _this.dialogFormVisible = false
-              })
-              .catch((error) => {
-                _this.dialogFormVisible = false
-                reject(error)
-              })
-          })
+              _this.dialogFormVisible = false;
+            }).
+            catch((error) => {
+              _this.dialogFormVisible = false;
+              reject(error);
+            });
+          });
         }
-      })
+      });
     },
     handleOneRowEdit(rowData) {
       if (rowData.ruleConfigId == null || rowData.ruleConfigId == '') {
-        return
+        return;
       }
-      this.dialogFormVisible = true
-      this.currentEditRow = rowData
-      this.form = JSON.parse(JSON.stringify(rowData))
+      this.dialogFormVisible = true;
+      this.currentEditRow = rowData;
+      this.form = JSON.parse(JSON.stringify(rowData));
       getRegularInfoByName({
-        regularName: rowData.regularName,
+        regularName: rowData.regularName
       }).then((response) => {
-        this.form.codeValueTable = response.data.codeValueTable
-        this.form.sameId = response.data.sameId
-        this.form.wordName = response.data.wordName
+        this.form.codeValueTable = response.data.codeValueTable;
+        this.form.sameId = response.data.sameId;
+        this.form.wordName = response.data.wordName;
         let tabledata = [
-          {
-            assessName: '格式有效性',
-            rule: rowData.formatValidity,
-            rulememo: rowData.formatValidityMemo,
-          },
-          {
-            assessName: '值域有效性',
-            rule: rowData.rangeValidity,
-            rulememo: rowData.rangeValidityMemo,
-          },
-          {
-            assessName: '逻辑有效性',
-            rule: rowData.logicValidity,
-            rulememo: rowData.logicValidityMemo,
-          },
-        ]
-        this.form.assessData = tabledata
-        this.form.codeValueTable = response.data.codeValueTable
-        this.form.sameId = response.data.sameId
-        this.form.wordName = response.data.wordName
-      })
+        {
+          assessName: '格式有效性',
+          rule: rowData.formatValidity,
+          rulememo: rowData.formatValidityMemo
+        },
+        {
+          assessName: '值域有效性',
+          rule: rowData.rangeValidity,
+          rulememo: rowData.rangeValidityMemo
+        },
+        {
+          assessName: '逻辑有效性',
+          rule: rowData.logicValidity,
+          rulememo: rowData.logicValidityMemo
+        }];
+
+        this.form.assessData = tabledata;
+        this.form.codeValueTable = response.data.codeValueTable;
+        this.form.sameId = response.data.sameId;
+        this.form.wordName = response.data.wordName;
+      });
     },
     remoteMethodCode(value) {
       //获取元素码值ID
-      let _this = this
-      _this.loading2 = true
-      var sameId = ''
+      let _this = this;
+      _this.loading2 = true;
+      var sameId = '';
       if (_this.form.sameId) {
-        sameId = _this.form.sameId
+        sameId = _this.form.sameId;
       }
       let params = {
         sameId: sameId,
-        searchValue: value,
-      }
-      getCodeValueList(params)
-        .then((response) => {
-          _this.loading2 = false
-          _this.codeValueList = [...response.data]
-        })
-        .catch((error) => {
-          _this.loading2 = false
-        })
+        searchValue: value
+      };
+      getCodeValueList(params).
+      then((response) => {
+        _this.loading2 = false;
+        _this.codeValueList = [...response.data];
+      }).
+      catch((error) => {
+        _this.loading2 = false;
+      });
     },
 
     closeDialog(dd) {},
     remoteMethodCH(query) {
-      let _this = this
-      _this.loading1 = true
+      let _this = this;
+      _this.loading1 = true;
       let params = {
-        searchValue: query,
-      }
-      getSemantemeName(params)
-        .then((response) => {
-          _this.loading1 = false
-          _this.semanticsNameCHList = response.data
-        })
-        .catch((error) => {
-          _this.loading1 = false
-        })
+        searchValue: query
+      };
+      getSemantemeName(params).
+      then((response) => {
+        _this.loading1 = false;
+        _this.semanticsNameCHList = response.data;
+      }).
+      catch((error) => {
+        _this.loading1 = false;
+      });
     },
     filterChange(filters) {
       //重置
       if (Array.isArray(filters.attributeCompletion)) {
-        this.attributeCompletionFilter = filters.attributeCompletion
+        this.attributeCompletionFilter = filters.attributeCompletion;
       }
       if (Array.isArray(filters.wordName)) {
-        this.sameWordFilter = filters.wordName
+        this.sameWordFilter = filters.wordName;
       }
       if (Array.isArray(filters.fieldUniqueness)) {
-        this.fieldUniquenessFilter = filters.fieldUniqueness
+        this.fieldUniquenessFilter = filters.fieldUniqueness;
       }
       if (Array.isArray(filters.ruleConfigId)) {
-        this.regularFilter = filters.ruleConfigId
+        this.regularFilter = filters.ruleConfigId;
       }
-      this.filterAll()
+      this.filterAll();
     },
 
     fieldsSuggestion(queryString, cb) {
-      var resultList = []
+      var resultList = [];
       if (queryString == '' || this.dataQualityFilterList.length == 0) {
-        cb(resultList)
+        cb(resultList);
       }
 
       this.dataQualityFilterList.forEach((item, i) => {
         if (
-          item.fieldNameEn.toUpperCase().indexOf(queryString.toUpperCase()) !=
-            -1 ||
-          item.fieldNameZh.indexOf(queryString) != -1
-        ) {
+        item.fieldNameEn.toUpperCase().indexOf(queryString.toUpperCase()) !=
+        -1 ||
+        item.fieldNameZh.indexOf(queryString) != -1)
+        {
           var temp = {
             key: item.fieldNameEn,
-            value: item.fieldNameZh,
-          }
-          resultList.push(temp)
+            value: item.fieldNameZh
+          };
+          resultList.push(temp);
         }
-      })
-      cb(resultList)
+      });
+      cb(resultList);
     },
     fieldSearch(key) {
-      this.fieldNameZhFilter = key
-      this.filterAll()
+      this.fieldNameZhFilter = key;
+      this.filterAll();
     },
     filterAll() {
-      let _this = this
-      this.dataQualityFilterList = this.dataQualityConfigList
-        .filter((item, i) => {
-          //过滤语义类型
-          if (
-            _this.sameWordFilter.length == 0 ||
-            _this.sameWordFilter.length == 2
-          ) {
-            return true
-          }
-          return _this.sameWordFilter.indexOf('null') != -1
-            ? item.sameId == null
-            : item.sameId != null
-        })
-        .filter((item, i) => {
-          //过滤属性完整性
-          if (
-            _this.attributeCompletionFilter.length == 0 ||
-            _this.attributeCompletionFilter.length == 2
-          ) {
-            return true
-          }
-          return _this.attributeCompletionFilter.indexOf(false) != -1
-            ? item.attributeCompletion == null ||
-                item.attributeCompletion == false
-            : item.attributeCompletion != null &&
-                item.attributeCompletion == true
-        })
-        .filter((item, i) => {
-          //过滤数据唯一性
-          if (
-            _this.fieldUniquenessFilter.length == 0 ||
-            _this.fieldUniquenessFilter.length == 2
-          ) {
-            return true
-          }
-          return _this.fieldUniquenessFilter.indexOf(false) != -1
-            ? item.fieldUniqueness == null || item.fieldUniqueness == false
-            : item.fieldUniqueness != null && item.fieldUniqueness == true
-        })
-        .filter((item, i) => {
-          //过滤检测规则
-          if (
-            _this.regularFilter.length == 0 ||
-            _this.regularFilter.length == 2
-          ) {
-            return true
-          }
-          return _this.regularFilter.indexOf('null') != -1
-            ? item.ruleConfigId == null || item.ruleConfigId == ''
-            : item.ruleConfigId != null && item.ruleConfigId != ''
-        })
-        .filter((item, i) => {
-          if (
-            _this.fieldNameZhFilter != null &&
-            _this.fieldNameZhFilter != ''
-          ) {
-            return (
-              item.fieldNameZh == _this.fieldNameZhFilter ||
-              item.fieldId == _this.fieldNameZhFilter ||
-              item.fieldNameEn == _this.fieldNameZhFilter
-            )
-          }
-          return true
-        })
-      this.currentPage = 1
-      this.rePagination()
+      let _this = this;
+      this.dataQualityFilterList = this.dataQualityConfigList.
+      filter((item, i) => {
+        //过滤语义类型
+        if (
+        _this.sameWordFilter.length == 0 ||
+        _this.sameWordFilter.length == 2)
+        {
+          return true;
+        }
+        return _this.sameWordFilter.indexOf('null') != -1 ?
+        item.sameId == null :
+        item.sameId != null;
+      }).
+      filter((item, i) => {
+        //过滤属性完整性
+        if (
+        _this.attributeCompletionFilter.length == 0 ||
+        _this.attributeCompletionFilter.length == 2)
+        {
+          return true;
+        }
+        return _this.attributeCompletionFilter.indexOf(false) != -1 ?
+        item.attributeCompletion == null ||
+        item.attributeCompletion == false :
+        item.attributeCompletion != null &&
+        item.attributeCompletion == true;
+      }).
+      filter((item, i) => {
+        //过滤数据唯一性
+        if (
+        _this.fieldUniquenessFilter.length == 0 ||
+        _this.fieldUniquenessFilter.length == 2)
+        {
+          return true;
+        }
+        return _this.fieldUniquenessFilter.indexOf(false) != -1 ?
+        item.fieldUniqueness == null || item.fieldUniqueness == false :
+        item.fieldUniqueness != null && item.fieldUniqueness == true;
+      }).
+      filter((item, i) => {
+        //过滤检测规则
+        if (
+        _this.regularFilter.length == 0 ||
+        _this.regularFilter.length == 2)
+        {
+          return true;
+        }
+        return _this.regularFilter.indexOf('null') != -1 ?
+        item.ruleConfigId == null || item.ruleConfigId == '' :
+        item.ruleConfigId != null && item.ruleConfigId != '';
+      }).
+      filter((item, i) => {
+        if (
+        _this.fieldNameZhFilter != null &&
+        _this.fieldNameZhFilter != '')
+        {
+          return (
+            item.fieldNameZh == _this.fieldNameZhFilter ||
+            item.fieldId == _this.fieldNameZhFilter ||
+            item.fieldNameEn == _this.fieldNameZhFilter);
+
+        }
+        return true;
+      });
+      this.currentPage = 1;
+      this.rePagination();
     },
 
     clearTable() {
-      this.uniqueFieldOptions = []
-      this.businessTimeOptions = []
-      this.dataQualityConfigList = []
-      this.dataQualityFilterList = []
-      this.dataQualityTableData = []
-      this.totalCount = 0
+      this.uniqueFieldOptions = [];
+      this.businessTimeOptions = [];
+      this.dataQualityConfigList = [];
+      this.dataQualityFilterList = [];
+      this.dataQualityTableData = [];
+      this.totalCount = 0;
     },
     /** 远程搜索数据名称 */
     remoteMethodDataName(query, type) {
-      let _this = this
-      _this.loading = true
+      let _this = this;
+      _this.loading = true;
       let params = {
-        searchValue: query,
-      }
-      getQualityTableInfo(params)
-        .then((response) => {
-          if (type == 'bill') {
-            _this.dataNameOptions = response.data
-            _this.ruleForm.tableNameZh = response.data[0].objectId
-            _this.dataNameValueChange(_this.ruleForm.tableNameZh)
-          } else {
-            _this.dataNameOptions = response.data
-            if (response.data.length == 0) {
-              this.sendMessage(
-                '无可用数据集，所有数据集已完成规则配置',
-                'warning'
-              )
-            }
+        searchValue: query
+      };
+      getQualityTableInfo(params).
+      then((response) => {
+        if (type == 'bill') {
+          _this.dataNameOptions = response.data;
+          _this.ruleForm.tableNameZh = response.data[0].objectId;
+          _this.dataNameValueChange(_this.ruleForm.tableNameZh);
+        } else {
+          _this.dataNameOptions = response.data;
+          if (response.data.length == 0) {
+            this.sendMessage(
+              '无可用数据集，所有数据集已完成规则配置',
+              'warning'
+            );
           }
-          _this.loading = false
-        })
-        .catch((error) => {
-          _this.loading = false
-        })
+        }
+        _this.loading = false;
+      }).
+      catch((error) => {
+        _this.loading = false;
+      });
     },
     /** 获取字段列表 */
     getTableFields(objectId) {
-      let _this = this
+      let _this = this;
       let params = {
-        objectId: objectId,
-      }
-      getTableFields(params)
-        .then((response) => {
-          _this.uniqueFieldOptions = response.data.filter((item, i) => {
-            return item.pkRecno > 0
-          })
-          _this.businessTimeOptions = response.data
-          _this.dataQualityConfigList = response.data
+        objectId: objectId
+      };
+      getTableFields(params).
+      then((response) => {
+        _this.uniqueFieldOptions = response.data.filter((item, i) => {
+          return item.pkRecno > 0;
+        });
+        _this.businessTimeOptions = response.data;
+        _this.dataQualityConfigList = response.data;
 
-          _this.dataQualityConfigList.forEach((element) => {
-            element.dataCommonConfigId = this.id
-            if (element.needValue == 1 || element.sameId != null) {
-              element.attributeCompletion = true
-            }
-            if (element.md5Index != null && element.md5Index != '') {
-              element.fieldUniqueness = true
-            }
-          })
-          _this.dataQualityTableData = _this.dataQualityConfigList.slice(
-            (_this.currentPage - 1) * _this.pageSize,
-            _this.currentPage * _this.pageSize
-          )
-          _this.totalCount = response.data.length
-          //需要将主键唯一性点上
-          if (_this.uniqueFieldOptions.length > 0) {
-            this.uniqueChange(true)
-          } else {
-            this.uniqueChange(false)
+        _this.dataQualityConfigList.forEach((element) => {
+          element.dataCommonConfigId = this.id;
+          if (element.needValue == 1 || element.sameId != null) {
+            element.attributeCompletion = true;
           }
-          _this.dataQualityFilterList = _this.dataQualityConfigList
-        })
-        .catch((error) => {})
+          if (element.md5Index != null && element.md5Index != '') {
+            element.fieldUniqueness = true;
+          }
+        });
+        _this.dataQualityTableData = _this.dataQualityConfigList.slice(
+          (_this.currentPage - 1) * _this.pageSize,
+          _this.currentPage * _this.pageSize
+        );
+        _this.totalCount = response.data.length;
+        //需要将主键唯一性点上
+        if (_this.uniqueFieldOptions.length > 0) {
+          this.uniqueChange(true);
+        } else {
+          this.uniqueChange(false);
+        }
+        _this.dataQualityFilterList = _this.dataQualityConfigList;
+      }).
+      catch((error) => {});
     },
 
     /** 获取时间字段列表 */
     getDateFormat() {
-      getDateFormat()
-        .then((response) => {
-          var timeFieldOptionsResult = []
-          var timeFieldOptions = response.data
-          if (timeFieldOptions && timeFieldOptions.length > 0) {
-            timeFieldOptions.forEach((element) => {
-              let dataMap = {}
-              dataMap['label'] = element
-              dataMap['value'] = element
-              timeFieldOptionsResult.push(dataMap)
-            })
-          }
-          this.timeFieldOptions = timeFieldOptionsResult
-        })
-        .catch((error) => {})
+      getDateFormat().
+      then((response) => {
+        var timeFieldOptionsResult = [];
+        var timeFieldOptions = response.data;
+        if (timeFieldOptions && timeFieldOptions.length > 0) {
+          timeFieldOptions.forEach((element) => {
+            let dataMap = {};
+            dataMap['label'] = element;
+            dataMap['value'] = element;
+            timeFieldOptionsResult.push(dataMap);
+          });
+        }
+        this.timeFieldOptions = timeFieldOptionsResult;
+      }).
+      catch((error) => {});
     },
     /** 获取检测规则列表*/
     handleRegex(query, row) {
       let params = {
           currentValue: query,
           fieldNameEN: row.fieldName,
-          fieldID: row.fieldId,
+          fieldID: row.fieldId
         },
-        _this = this
+        _this = this;
       return new Promise((resolve, reject) => {
-        regularNameByFieldInfo(params)
-          .then((response) => {
-            _this.effectivenessRuleOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        regularNameByFieldInfo(params).
+        then((response) => {
+          _this.effectivenessRuleOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 获取一系列*/
     getRegularInfoList(row) {
       getRegularInfoByName({
-        regularName: row.regularName,
+        regularName: row.regularName
       }).then((response) => {
-        row.codeValueTable = response.data.codeValueTable
-        row.formatValidity = response.data.formatValidity
-        row.formatValidityMemo = response.data.formatValidityMemo
-        row.logicValidity = response.data.logicValidity
-        row.logicValidityMemo = response.data.logicValidityMemo
-        row.rangeValidity = response.data.rangeValidity
-        row.rangeValidityMemo = response.data.rangeValidityMemo
-        row.ruleConfigId = response.data.ruleConfigId
-      })
+        row.codeValueTable = response.data.codeValueTable;
+        row.formatValidity = response.data.formatValidity;
+        row.formatValidityMemo = response.data.formatValidityMemo;
+        row.logicValidity = response.data.logicValidity;
+        row.logicValidityMemo = response.data.logicValidityMemo;
+        row.rangeValidity = response.data.rangeValidity;
+        row.rangeValidityMemo = response.data.rangeValidityMemo;
+        row.ruleConfigId = response.data.ruleConfigId;
+      });
     },
     /** 点击配置按钮弹出告警设置 */
     openAlarmSettingDialog() {
-      this.alarmDialogVisible = true
+      this.alarmDialogVisible = true;
       this.$nextTick(() => {
-        this.$bus.emit('alarmId', this.alarmId)
-      })
+        this.$bus.emit('alarmId', this.alarmId);
+      });
     },
     childrenVisable(childrenVisable) {
-      this.alarmDialogVisible = childrenVisable
+      this.alarmDialogVisible = childrenVisable;
     },
     alarmID(alarmID) {
-      this.alarmId = alarmID
+      this.alarmId = alarmID;
     },
     selectAttributeCompletion(row, column, cell, event) {
       if (event.target.tagName === 'INPUT') {
-        return
+        return;
       }
-      let element
+      let element;
       this.dataQualityConfigList.forEach((e) => {
         if (e == row) {
-          element = e
+          element = e;
         }
-      })
+      });
       if (column.property == 'fieldUniqueness') {
         //数据唯一性
-        element.fieldUniqueness = element.fieldUniqueness
-          ? !element.fieldUniqueness
-          : true
+        element.fieldUniqueness = element.fieldUniqueness ?
+        !element.fieldUniqueness :
+        true;
       }
       if (column.property == 'attributeCompletion') {
         //属性完整性
-        element.attributeCompletion = element.attributeCompletion
-          ? !element.attributeCompletion
-          : true
+        element.attributeCompletion = element.attributeCompletion ?
+        !element.attributeCompletion :
+        true;
       }
       if (
-        column.property == 'formatValidityMemo' ||
-        column.property == 'logicValidityMemo' ||
-        column.property == 'rangeValidityMemo' ||
-        column.property == 'codeValueTable'
-      ) {
+      column.property == 'formatValidityMemo' ||
+      column.property == 'logicValidityMemo' ||
+      column.property == 'rangeValidityMemo' ||
+      column.property == 'codeValueTable')
+      {
         //弹出规则编辑界面
-        this.handleOneRowEdit(row)
+        this.handleOneRowEdit(row);
       }
     },
     updateTask() {
@@ -1289,16 +1289,16 @@ export default {
         tableNameEn: this.tableNameEn,
         tableNameZh: this.tableNameZh,
         userId: this.userId,
-        detectValiditys: this.dataQualityConfigList,
-      }
-      updateTask(JSON.stringify(params))
-        .then(() => {
-          this.saveFlag = false
-          this.$router.push({ name: `detectionRule` })
-        })
-        .catch(() => {
-          this.saveFlag = false
-        })
+        detectValiditys: this.dataQualityConfigList
+      };
+      updateTask(JSON.stringify(params)).
+      then(() => {
+        this.saveFlag = false;
+        this.$router.push({ name: `detectionRule` });
+      }).
+      catch(() => {
+        this.saveFlag = false;
+      });
     },
     /** 保存配置接口 */
     saveOrUpdateConfig() {
@@ -1318,72 +1318,72 @@ export default {
         tableNameZh: this.tableNameZh,
         userId: this.userId,
         userName: this.userName,
-        detectValiditys: this.dataQualityConfigList,
-      }
-      console.log(this.dataQualityConfigList)
-      this.saveFlag = true
-      saveOrUpdateConfig(JSON.stringify(params))
-        .then((response) => {
-          this.saveFlag = false
-          this.$message.success('保存成功!')
-          if (response.message == 'updateTask') {
-            this.$confirm('是否要应用于已经配置的任务?', '提示', {
-              confirmButtonText: '应用',
-              cancelButtonText: '不了,谢谢',
-              type: 'warning',
-            })
-              .then(() => {
-                this.updateTask()
-              })
-              .catch(() => {
-                this.$message({
-                  type: 'info',
-                  message: '已取消应用',
-                })
-              })
-          }
-          this.$router.push({ name: `detectionRule` })
-        })
-        .catch((error) => {
-          reject(error)
-        })
+        detectValiditys: this.dataQualityConfigList
+      };
+      console.log(this.dataQualityConfigList);
+      this.saveFlag = true;
+      saveOrUpdateConfig(JSON.stringify(params)).
+      then((response) => {
+        this.saveFlag = false;
+        this.$message.success('保存成功!');
+        if (response.message == 'updateTask') {
+          this.$confirm('是否要应用于已经配置的任务?', '提示', {
+            confirmButtonText: '应用',
+            cancelButtonText: '不了,谢谢',
+            type: 'warning'
+          }).
+          then(() => {
+            this.updateTask();
+          }).
+          catch(() => {
+            this.$message({
+              type: 'info',
+              message: '已取消应用'
+            });
+          });
+        }
+        this.$router.push({ name: `detectionRule` });
+      }).
+      catch((error) => {
+        reject(error);
+      });
     },
     /** 数据名称改变 */
     dataNameValueChange(val) {
-      this.objectId = val
+      this.objectId = val;
       if (val == '') {
-        this.tableNameEn = ''
-        this.tableNameZh = ''
-        this.tableId = ''
+        this.tableNameEn = '';
+        this.tableNameZh = '';
+        this.tableId = '';
       } else {
         this.dataNameOptions.forEach((element) => {
           if (element.objectId == val) {
-            this.tableNameEn = element.tableName
-            this.tableId = element.tableId
-            this.tableNameZh = element.objectName
+            this.tableNameEn = element.tableName;
+            this.tableId = element.tableId;
+            this.tableNameZh = element.objectName;
           }
-        })
+        });
       }
-      this.ruleForm.recordCompletion = false
-      this.ruleForm.timed = false
-      this.ruleForm.inceptRealTimeFieldFormat = ''
-      this.ruleForm.inceptRealTimeFieldNameEn = ''
-      this.ruleForm.unique = false
-      this.ruleForm.primaryKey = ''
-      this.focusOn = false
+      this.ruleForm.recordCompletion = false;
+      this.ruleForm.timed = false;
+      this.ruleForm.inceptRealTimeFieldFormat = '';
+      this.ruleForm.inceptRealTimeFieldNameEn = '';
+      this.ruleForm.unique = false;
+      this.ruleForm.primaryKey = '';
+      this.focusOn = false;
       if (val !== '') {
-        this.getTableFields(val)
+        this.getTableFields(val);
       }
     },
     /** 接入及时性改变 */
     timedChange(val) {
       if (!val) {
         this.$refs['ruleForm'].clearValidate([
-          'inceptRealTimeFieldNameEn',
-          'inceptRealTimeFieldFormat',
-        ])
-        this.ruleForm.inceptRealTimeFieldNameEn = ''
-        this.ruleForm.inceptRealTimeFieldFormat = ''
+        'inceptRealTimeFieldNameEn',
+        'inceptRealTimeFieldFormat']
+        );
+        this.ruleForm.inceptRealTimeFieldNameEn = '';
+        this.ruleForm.inceptRealTimeFieldFormat = '';
       } else {
         this.businessTimeOptions.forEach((element) => {
           // if(element.sameId == "LTIME") {
@@ -1391,29 +1391,29 @@ export default {
           //    this.ruleForm.inceptRealTimeFieldFormat = "TimeStamp(10)";
           // }
           if (element.fieldNameEn == 'CAPTURE_TIME') {
-            this.ruleForm.inceptRealTimeFieldNameEn = element.fieldNameEn
-            this.ruleForm.inceptRealTimeFieldFormat = 'TimeStamp(10)'
+            this.ruleForm.inceptRealTimeFieldNameEn = element.fieldNameEn;
+            this.ruleForm.inceptRealTimeFieldFormat = 'TimeStamp(10)';
           }
-        })
+        });
       }
     },
     /** 字段唯一性改变 */
     uniqueChange(val) {
       if (!val) {
-        this.$refs['ruleForm'].clearValidate(['primaryKey'])
-        this.ruleForm.primaryKey = ''
+        this.$refs['ruleForm'].clearValidate(['primaryKey']);
+        this.ruleForm.primaryKey = '';
       } else {
-        this.ruleForm.unique = true
+        this.ruleForm.unique = true;
         for (var i = 0; i < this.uniqueFieldOptions.length; i++) {
           if (
-            this.uniqueFieldOptions[i].fieldNameEn.toUpperCase() == 'MD_ID' ||
-            this.uniqueFieldOptions[i].fieldNameEn.toUpperCase() == 'SID'
-          ) {
-            this.ruleForm.primaryKey = this.uniqueFieldOptions[i].fieldNameEn
-            return
+          this.uniqueFieldOptions[i].fieldNameEn.toUpperCase() == 'MD_ID' ||
+          this.uniqueFieldOptions[i].fieldNameEn.toUpperCase() == 'SID')
+          {
+            this.ruleForm.primaryKey = this.uniqueFieldOptions[i].fieldNameEn;
+            return;
           }
           if (this.uniqueFieldOptions[i].pkRecno == 1) {
-            this.ruleForm.primaryKey = this.uniqueFieldOptions[i].fieldNameEn
+            this.ruleForm.primaryKey = this.uniqueFieldOptions[i].fieldNameEn;
           }
         }
       }
@@ -1421,61 +1421,61 @@ export default {
     selectFocus() {
       if (this.ruleForm.timed) {
         if (this.ruleForm.tableNameZh == '') {
-          this.sendMessage('请先选择数据名称', 'error')
+          this.sendMessage('请先选择数据名称', 'error');
         }
       }
     },
     selectUniqueFocus() {
       if (this.ruleForm.unique) {
         if (this.ruleForm.tableNameZh == '') {
-          this.sendMessage('请先选择数据名称', 'error')
+          this.sendMessage('请先选择数据名称', 'error');
         }
       }
     },
     focusOnHandle() {
-      this.focusOn = !this.focusOn
+      this.focusOn = !this.focusOn;
     },
     handleSizeChange(val) {
-      this.pageSize = val
+      this.pageSize = val;
     },
     handleCurrentChange(val) {
-      this.currentPage = val
-      this.rePagination()
+      this.currentPage = val;
+      this.rePagination();
     },
 
     rePagination() {
-      this.$forceUpdate()
+      this.$forceUpdate();
       this.dataQualityTableData = this.dataQualityFilterList.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
-      this.totalCount = this.dataQualityFilterList.length
+      );
+      this.totalCount = this.dataQualityFilterList.length;
     },
     /** 属性完整性全选 */
     selectAllCompletion() {
       this.dataQualityFilterList.forEach((e) => {
-        e.attributeCompletion = this.attributeCompletionSelectAll
-      })
+        e.attributeCompletion = this.attributeCompletionSelectAll;
+      });
     },
     /** 数据唯一性全选  */
     selectAllFieldUniqueness() {
       this.dataQualityFilterList.forEach((e) => {
-        e.fieldUniqueness = this.fieldUniquenessSelectAll
-      })
+        e.fieldUniqueness = this.fieldUniquenessSelectAll;
+      });
     },
     /** 有效性检测规则 */
     selectEffectivenessTrigger(row) {
       if (row.regularName != '') {
-        this.getRegularInfoList(row)
+        this.getRegularInfoList(row);
       } else {
-        row.formatValidity = ''
-        row.formatValidityMemo = ''
-        row.logicValidity = ''
-        row.logicValidityMemo = ''
-        row.rangeValidity = ''
-        row.rangeValidityMemo = ''
-        row.codeValueTable = ''
-        row.ruleConfigId = ''
+        row.formatValidity = '';
+        row.formatValidityMemo = '';
+        row.logicValidity = '';
+        row.logicValidityMemo = '';
+        row.rangeValidity = '';
+        row.rangeValidityMemo = '';
+        row.codeValueTable = '';
+        row.ruleConfigId = '';
       }
     },
     /** 保存 */
@@ -1483,199 +1483,198 @@ export default {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (!this.saveFlag) {
-            this.saveOrUpdateConfig()
+            this.saveOrUpdateConfig();
           }
         } else {
-          this.$message.error('请填写提示信息!')
-          return false
+          this.$message.error('请填写提示信息!');
+          return false;
         }
-      })
+      });
     },
     // 取消（关闭此tab页）
     closeTab() {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
     },
     // 提示信息
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
+        duration: 2 * 1000
+      });
     },
     uuid() {
-      var s = []
-      var hexDigits = '0123456789abcdef'
+      var s = [];
+      var hexDigits = '0123456789abcdef';
       for (var i = 0; i < 36; i++) {
-        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1)
+        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1);
       }
-      s[14] = '4' // bits 12-15 of the time_hi_and_version field to 0010
-      s[19] = hexDigits.substr((s[19] & 0x3) | 0x8, 1) // bits 6-7 of the clock_seq_hi_and_reserved to 01
-      s[8] = s[13] = s[18] = s[23] = ''
-      var uuid = s.join('')
-      return uuid
+      s[14] = '4'; // bits 12-15 of the time_hi_and_version field to 0010
+      s[19] = hexDigits.substr(s[19] & 0x3 | 0x8, 1); // bits 6-7 of the clock_seq_hi_and_reserved to 01
+      s[8] = s[13] = s[18] = s[23] = '';
+      var uuid = s.join('');
+      return uuid;
     },
     getDataQualityKonwledgeList(tableId) {
-      var _this = this
+      var _this = this;
       let param = {
         currentPage: 1, //当前页
         pageSize: 20, //每页的大小
-        searchValue: tableId, // 搜索
-      }
-      getDataQualityKonwledgeList(param)
-        .then((response) => {
-          if (
-            response.data &&
-            response.data.list &&
-            response.data.list.length > 0
-          ) {
-            let dataQualityTestConfigFromStandard = response.data.list[0]
-            this.backfillConfig(dataQualityTestConfigFromStandard)
-            this.id = dataQualityTestConfigFromStandard.id
-          }
-        })
-        .catch((error) => {})
+        searchValue: tableId // 搜索
+      };
+      getDataQualityKonwledgeList(param).
+      then((response) => {
+        if (
+        response.data &&
+        response.data.list &&
+        response.data.list.length > 0)
+        {
+          let dataQualityTestConfigFromStandard = response.data.list[0];
+          this.backfillConfig(dataQualityTestConfigFromStandard);
+          this.id = dataQualityTestConfigFromStandard.id;
+        }
+      }).
+      catch((error) => {});
     },
     // 回填
     backfillConfig(dataQualityTestConfig) {
-      this.alarmId = dataQualityTestConfig.alarmId
-      this.ruleForm.tableNameZh = dataQualityTestConfig.tableNameZh
-      this.tableNameZh = this.ruleForm.tableNameZh
-      this.tableNameEn = dataQualityTestConfig.tableNameEn
-      this.ruleForm.recordCompletion = dataQualityTestConfig.recordCompletion
-      this.ruleForm.recordCompletion = dataQualityTestConfig.recordCompletion
+      this.alarmId = dataQualityTestConfig.alarmId;
+      this.ruleForm.tableNameZh = dataQualityTestConfig.tableNameZh;
+      this.tableNameZh = this.ruleForm.tableNameZh;
+      this.tableNameEn = dataQualityTestConfig.tableNameEn;
+      this.ruleForm.recordCompletion = dataQualityTestConfig.recordCompletion;
+      this.ruleForm.recordCompletion = dataQualityTestConfig.recordCompletion;
       this.ruleForm.inceptRealTimeFieldFormat =
-        dataQualityTestConfig.inceptRealTimeFieldFormat
+      dataQualityTestConfig.inceptRealTimeFieldFormat;
       this.ruleForm.inceptRealTimeFieldNameEn =
-        dataQualityTestConfig.inceptRealTimeFieldNameEn
+      dataQualityTestConfig.inceptRealTimeFieldNameEn;
       if (
-        this.ruleForm.inceptRealTimeFieldFormat !== null &&
-        this.ruleForm.inceptRealTimeFieldFormat !== '' &&
-        this.ruleForm.inceptRealTimeFieldNameEn !== null &&
-        this.ruleForm.inceptRealTimeFieldNameEn !== ''
-      ) {
-        this.ruleForm.timed = true
+      this.ruleForm.inceptRealTimeFieldFormat !== null &&
+      this.ruleForm.inceptRealTimeFieldFormat !== '' &&
+      this.ruleForm.inceptRealTimeFieldNameEn !== null &&
+      this.ruleForm.inceptRealTimeFieldNameEn !== '')
+      {
+        this.ruleForm.timed = true;
       }
-      this.ruleForm.primaryKey = dataQualityTestConfig.primaryKey
+      this.ruleForm.primaryKey = dataQualityTestConfig.primaryKey;
       if (
-        this.ruleForm.primaryKey !== null &&
-        this.ruleForm.primaryKey !== ''
-      ) {
-        this.ruleForm.unique = true
+      this.ruleForm.primaryKey !== null &&
+      this.ruleForm.primaryKey !== '')
+      {
+        this.ruleForm.unique = true;
       }
-      this.dataQualityConfigList = dataQualityTestConfig.detectValiditys
-      this.dataQualityFilterList = this.dataQualityConfigList
-      this.rePagination()
+      this.dataQualityConfigList = dataQualityTestConfig.detectValiditys;
+      this.dataQualityFilterList = this.dataQualityConfigList;
+      this.rePagination();
 
-      this.attributeCompletionSelectAll = true
-      this.fieldUniquenessSelectAll = true
+      this.attributeCompletionSelectAll = true;
+      this.fieldUniquenessSelectAll = true;
       if (this.dataQualityConfigList.length < 1) {
-        this.fieldUniquenessSelectAll = false
-        this.attributeCompletionSelectAll = false
+        this.fieldUniquenessSelectAll = false;
+        this.attributeCompletionSelectAll = false;
       }
       this.dataQualityConfigList.forEach((element) => {
         if (element.attributeCompletion == false) {
-          this.attributeCompletionSelectAll = false
+          this.attributeCompletionSelectAll = false;
         }
         if (element.fieldUniqueness == false) {
-          this.fieldUniquenessSelectAll = false
+          this.fieldUniquenessSelectAll = false;
         }
-      })
+      });
 
-      this.objectId = dataQualityTestConfig.objectId
-      this.tableId = dataQualityTestConfig.tableId
-      this.totalCount = this.dataQualityConfigList.length
+      this.objectId = dataQualityTestConfig.objectId;
+      this.tableId = dataQualityTestConfig.tableId;
+      this.totalCount = this.dataQualityConfigList.length;
       this.uniqueFieldOptions = dataQualityTestConfig.detectValiditys.filter(
         (item, i) => {
-          return item.pkRecno > 0
+          return item.pkRecno > 0;
         }
-      )
+      );
 
-      this.businessTimeOptions = dataQualityTestConfig.detectValiditys
-      this.focusOn = dataQualityTestConfig.focusOn
+      this.businessTimeOptions = dataQualityTestConfig.detectValiditys;
+      this.focusOn = dataQualityTestConfig.focusOn;
     },
     initConfigInfo() {
       if (
-        sessionStorage.getItem('userName') == undefined ||
-        sessionStorage.getItem('userName') == null
-      ) {
-        this.configUser = ''
+      sessionStorage.getItem('userName') == undefined ||
+      sessionStorage.getItem('userName') == null)
+      {
+        this.configUser = '';
       } else {
-        this.configUser = sessionStorage.getItem('userName')
+        this.configUser = sessionStorage.getItem('userName');
       }
-      console.log('userName:' + this.configUser)
+      console.log('userName:' + this.configUser);
       if (
-        sessionStorage.getItem('userId') == undefined ||
-        sessionStorage.getItem('userId') == null
-      ) {
-        this.userId = ''
+      sessionStorage.getItem('userId') == undefined ||
+      sessionStorage.getItem('userId') == null)
+      {
+        this.userId = '';
       } else {
-        this.userId = sessionStorage.getItem('userId')
+        this.userId = sessionStorage.getItem('userId');
       }
-      console.log('userId:' + this.userId)
+      console.log('userId:' + this.userId);
       if (this.$route.query.id == undefined || this.$route.query.id == null) {
-        this.id = ''
+        this.id = '';
       } else {
-        this.id = this.$route.query.id
+        this.id = this.$route.query.id;
       }
-      this.operateType = this.$route.query.operateType
+      this.operateType = this.$route.query.operateType;
       if (this.operateType == 'update') {
         let dataQualityTestConfigFromList = JSON.parse(
           sessionStorage.getItem('dataQualityTestConfig')
-        )
-        this.backfillConfig(dataQualityTestConfigFromList)
+        );
+        this.backfillConfig(dataQualityTestConfigFromList);
       } else if (this.operateType == 'view') {
-        this.tableId = this.$route.query.tableId
-        this.getDataQualityKonwledgeList(this.tableId)
+        this.tableId = this.$route.query.tableId;
+        this.getDataQualityKonwledgeList(this.tableId);
       } else if (this.operateType == 'new') {
-        this.tableId = this.$route.query.tableId
-        this.remoteMethodDataName(this.tableId, 'bill')
+        this.tableId = this.$route.query.tableId;
+        this.remoteMethodDataName(this.tableId, 'bill');
       }
       if (this.alarmId == '' || this.alarmId == null) {
-        this.alarmId = this.uuid()
+        this.alarmId = this.uuid();
       }
-    },
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 420 + 'px'
+      return window.innerHeight - 420 + 'px';
     },
     dialogHeight: function () {
-      return window.innerHeight - 190 + 'px'
-    },
+      return window.innerHeight - 190 + 'px';
+    }
   },
   mounted() {
-    this.initConfigInfo()
-    this.getDateFormat()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.initConfigInfo();
+    this.getDateFormat();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.queryValue = Object.assign({}, this.$route.query)
+      this.queryValue = Object.assign({}, this.$route.query);
       // 从其他页面跳转进来时，重新加载数据
-      this.initConfigInfo()
-      this.getDateFormat()
+      this.initConfigInfo();
+      this.getDateFormat();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   beforeDestroy() {
-    this.$bus.off('alarmId')
-  },
-}
-</script>
+    this.$bus.off('alarmId');
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

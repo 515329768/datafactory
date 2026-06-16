@@ -142,15 +142,15 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
-import commonChart from '@/components/df-common-chart/index.vue'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
+
+import SimpleSearch from '@/components/df-commons/df-search';
+import SimpleButton from '@/components/df-commons/df-button';
 import {
   getDataJitterMonitor,
-  getChartDataDJM,
-} from '@/api/dataUpdate/dataUpdate'
+  getChartDataDJM } from
+'@/api/dataUpdate/dataUpdate';
 export default {
   data() {
     return {
@@ -160,7 +160,7 @@ export default {
       currentNode: '',
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       loading: false,
       todayDataClassSum: '',
@@ -179,214 +179,213 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20],
-        total: 0,
+        total: 0
       },
       lineOptionData: {},
       barOptionData: {},
       dataCountTrends: [],
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'dataJitterMonitor',
   components: {
-    commonChart,
+
     'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+    'simple-button': SimpleButton
   },
   created() {
-    this.getDataJitterMonitor()
+    this.getDataJitterMonitor();
   },
   methods: {
     getImageUrl,
     // 获取左侧树、页面顶部卡片数据值
     getDataJitterMonitor(val) {
-      this.loadingTree = true
+      this.loadingTree = true;
       let params = {
-        searchName: val || '',
-      }
+        searchName: val || ''
+      };
       return new Promise((resolve, reject) => {
-        getDataJitterMonitor(params)
-          .then((response) => {
-            this.treeData = (response.data && response.data.leftTree) || []
-            // 默认选中tree中第一条数据
-            if (
-              this.treeData.length > 0 &&
-              this.treeData[0].children.length > 0
-            ) {
-              this.handleNodeClick(this.treeData[0].children[0])
-              this.$nextTick(() => {
-                this.$refs.nodeTree.setCurrentKey(
-                  this.treeData[0].children[0].value
-                )
-              })
-            }
-            let {
-              todayDataClassSum,
-              todayAccessSum,
-              todayAccessJitterRate,
-              todayHandleSum,
-              todayHandleJitterRate,
-              todayInsertSum,
-              todayInsertJitterRate,
-            } = (response.data && response.data) || {}
-            this.todayDataClassSum = todayDataClassSum || 0
-            this.todayAccessSum = todayAccessSum || 0
-            this.todayAccessJitterRate = todayAccessJitterRate || 0
-            this.todayHandleSum = todayHandleSum || 0
-            this.todayHandleJitterRate = todayHandleJitterRate || 0
-            this.todayInsertSum = todayInsertSum || 0
-            this.todayInsertJitterRate = todayInsertJitterRate || 0
+        getDataJitterMonitor(params).
+        then((response) => {
+          this.treeData = response.data && response.data.leftTree || [];
+          // 默认选中tree中第一条数据
+          if (
+          this.treeData.length > 0 &&
+          this.treeData[0].children.length > 0)
+          {
+            this.handleNodeClick(this.treeData[0].children[0]);
+            this.$nextTick(() => {
+              this.$refs.nodeTree.setCurrentKey(
+                this.treeData[0].children[0].value
+              );
+            });
+          }
+          let {
+            todayDataClassSum,
+            todayAccessSum,
+            todayAccessJitterRate,
+            todayHandleSum,
+            todayHandleJitterRate,
+            todayInsertSum,
+            todayInsertJitterRate
+          } = response.data && response.data || {};
+          this.todayDataClassSum = todayDataClassSum || 0;
+          this.todayAccessSum = todayAccessSum || 0;
+          this.todayAccessJitterRate = todayAccessJitterRate || 0;
+          this.todayHandleSum = todayHandleSum || 0;
+          this.todayHandleJitterRate = todayHandleJitterRate || 0;
+          this.todayInsertSum = todayInsertSum || 0;
+          this.todayInsertJitterRate = todayInsertJitterRate || 0;
 
-            this.loadingTree = false
-          })
-          .catch(() => {
-            this.loadingTree = false
-          })
-      })
+          this.loadingTree = false;
+        }).
+        catch(() => {
+          this.loadingTree = false;
+        });
+      });
     },
 
     // 获取图表数据
     getChartData() {
-      if (!this.currentNode) return
-      this.loading = true
+      if (!this.currentNode) return;
+      this.loading = true;
       let params = {
         tableId: this.currentNode,
-        dataJitterTime: this.timeState,
-      }
+        dataJitterTime: this.timeState
+      };
       return new Promise((resolve, reject) => {
-        getChartDataDJM(params)
-          .then((response) => {
-            let { dataJitterCharts, dataJitterTables = [] } =
-              response.data || {}
-            this.tableData =
-              dataJitterTables.map((item) => {
-                return item.dataSums || []
-              }) || []
-            this.tableTitle =
-              dataJitterTables.map((item) => {
-                return item.dataType || ''
-              }) || []
-            this.tableHead =
-              dataJitterTables.length > 0 ? dataJitterTables[0].pushHours : []
-            this.getLineData(dataJitterCharts)
-            this.$nextTick(() => {
-              this.$refs.dataTable.doLayout()
-            })
+        getChartDataDJM(params).
+        then((response) => {
+          let { dataJitterCharts, dataJitterTables = [] } =
+          response.data || {};
+          this.tableData =
+          dataJitterTables.map((item) => {
+            return item.dataSums || [];
+          }) || [];
+          this.tableTitle =
+          dataJitterTables.map((item) => {
+            return item.dataType || '';
+          }) || [];
+          this.tableHead =
+          dataJitterTables.length > 0 ? dataJitterTables[0].pushHours : [];
+          this.getLineData(dataJitterCharts);
+          this.$nextTick(() => {
+            this.$refs.dataTable.doLayout();
+          });
 
-            this.loading = false
-          })
-          .catch(() => {
-            this.loading = false
-          })
-      })
+          this.loading = false;
+        }).
+        catch(() => {
+          this.loading = false;
+        });
+      });
     },
     // 左侧树搜索
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     searchVal() {
-      this.getDataJitterMonitor(this.filterText)
+      this.getDataJitterMonitor(this.filterText);
     },
     handleNodeClick(data) {
-      this.currentNode = data.tableId
-      this.getChartData()
+      this.currentNode = data.tableId;
+      this.getChartData();
     },
 
     getLineData(params) {
       let seriesData = [],
-        pushHours = []
-      let legend = params.map((item) => item.dataType)
-      pushHours = params.length > 0 ? params[0].pushHours : []
+        pushHours = [];
+      let legend = params.map((item) => item.dataType);
+      pushHours = params.length > 0 ? params[0].pushHours : [];
       let colorList = [
-        '#ff7070',
-        '#00c2de',
-        '#3478fb',
-        '#e0c3a7',
-        '#52dc39',
-        '#ffe430',
-      ]
+      '#ff7070',
+      '#00c2de',
+      '#3478fb',
+      '#e0c3a7',
+      '#52dc39',
+      '#ffe430'];
+
       params.forEach((item, index) => {
         seriesData.push({
           name: item.dataType,
           type: 'line',
           data: item.jitterRate,
-          itemStyle: { color: colorList[index % 6] },
-        })
-      })
+          itemStyle: { color: colorList[index % 6] }
+        });
+      });
 
       this.lineOptionData = {
         tooltip: {
           trigger: 'axis',
           formatter: function (params) {
-            var html = params[0].name + ':00时---数据抖动率<br/>'
+            var html = params[0].name + ':00时---数据抖动率<br/>';
             for (var i = 0; i < params.length; i++) {
               html +=
-                params[i].marker +
-                params[i].seriesName +
-                '：' +
-                params[i].value +
-                '%' +
-                '<br/>'
+              params[i].marker +
+              params[i].seriesName +
+              '：' +
+              params[i].value +
+              '%' +
+              '<br/>';
             }
-            return html
-          },
+            return html;
+          }
         },
         legend: {
           data: legend,
           top: '0',
           right: '0',
           itemWidth: 24,
-          itemHeight: 4,
+          itemHeight: 4
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: pushHours,
           boundaryGap: false,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           axisLabel: {
-            formatter: '{value}:00',
-          },
+            formatter: '{value}:00'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           axisLabel: {
-            formatter: '{value} %',
-          },
+            formatter: '{value} %'
+          }
         },
-        series: seriesData,
-      }
-    },
-  },
-}
-</script>
+        series: seriesData
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

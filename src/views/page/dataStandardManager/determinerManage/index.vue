@@ -262,11 +262,11 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
-import { parseTime } from '@/utils/index'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+import SimpleButton from '@/components/df-commons/df-button';
+
+
+import { parseTime } from '@/utils/index';
 import {
   getfieldDeterminer,
   getFilterObject,
@@ -275,74 +275,74 @@ import {
   updateDeterminerState,
   getDNameByChinese,
   getDeterminerId,
-  checkIsDeactivate,
-} from '@/api/determinerManage'
-import { searchValtextInfo } from '@/api/dataElementManage'
-import { checkInt, validateUpperCase } from '../../../../utils/validate'
-import { getSelectObjectByName } from '@/api/dataElementManage'
+  checkIsDeactivate } from
+'@/api/determinerManage';
+import { searchValtextInfo } from '@/api/dataElementManage';
+import { checkInt, validateUpperCase } from '../../../../utils/validate';
+import { getSelectObjectByName } from '@/api/dataElementManage';
 
 export default {
   components: {
     'simple-button': SimpleButton,
-    baseTable: baseTable,
-    SimpleSearch,
-    ElIconQuestion,
+
+
+    ElIconQuestion
   },
   name: 'determinerManage',
   data() {
     var checkDeterminerId = (rule, value, callback) => {
       if (value !== '' && value.length === 10) {
-        let str1_2 = value.slice(0, 2)
-        let str3 = value.slice(2, 3)
-        let str4 = value.slice(3, 4)
-        let str5_10 = value.slice(4)
+        let str1_2 = value.slice(0, 2);
+        let str3 = value.slice(2, 3);
+        let str4 = value.slice(3, 4);
+        let str5_10 = value.slice(4);
         if (
-          str1_2 === 'DQ' &&
-          checkInt(str3) &&
-          validateUpperCase(str4) &&
-          str4 != 'O' &&
-          checkInt(str5_10)
-        ) {
+        str1_2 === 'DQ' &&
+        checkInt(str3) &&
+        validateUpperCase(str4) &&
+        str4 != 'O' &&
+        checkInt(str5_10))
+        {
           if (this.handleType == 'add') {
             for (let i = 0; i < this.determinerTableListAll.length; i++) {
               if (this.determinerTableListAll[i].determinerId === value) {
-                callback(new Error('限定词标识符重复请重新输入'))
-                break
+                callback(new Error('限定词标识符重复请重新输入'));
+                break;
               }
             }
           }
-          callback()
+          callback();
         } else {
-          callback(new Error('请按照限定词标识符命名规则进行输入'))
+          callback(new Error('请按照限定词标识符命名规则进行输入'));
         }
       } else {
-        callback(new Error('请按照限定词标识符命名规则进行输入'))
+        callback(new Error('请按照限定词标识符命名规则进行输入'));
       }
-    }
+    };
     return {
       statusOptions: [],
       standardOptions: [
-        {
-          label: '公司标准',
-          value: 0,
-        },
-        {
-          label: '公安部标',
-          value: 1,
-        },
-        {
-          label: '技侦部标',
-          value: 2,
-        },
-        {
-          label: '网安部标',
-          value: 3,
-        },
-        {
-          label: '伪标准',
-          value: 99,
-        },
-      ],
+      {
+        label: '公司标准',
+        value: 0
+      },
+      {
+        label: '公安部标',
+        value: 1
+      },
+      {
+        label: '技侦部标',
+        value: 2
+      },
+      {
+        label: '网安部标',
+        value: 3
+      },
+      {
+        label: '伪标准',
+        value: 99
+      }],
+
       isupdate: false,
       facturerOptions: [],
       regOrgOptions: [],
@@ -351,7 +351,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       searchName: '',
       sortOrder: '',
@@ -363,101 +363,101 @@ export default {
       determinerTableList: [],
       determinerTableListAll: [],
       columns: [
-        {
-          show: true,
-          prop: 'num',
-          label: '序号',
-          width: '50',
-        },
-        {
-          show: true,
-          prop: 'dname',
-          label: '标识符',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'determinerId',
-          label: '内部标识符',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'dchinseName',
-          label: '中文名称',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'determinerType',
-          label: '部标标准',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'determinerType',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'determinerState',
-          label: '状态',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'determinerState',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'versions',
-          label: '版本',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'versions',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'memo',
-          label: '描述信息',
-          minWidth: '140',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'num',
+        label: '序号',
+        width: '50'
+      },
+      {
+        show: true,
+        prop: 'dname',
+        label: '标识符',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'determinerId',
+        label: '内部标识符',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'dchinseName',
+        label: '中文名称',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'determinerType',
+        label: '部标标准',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'determinerType',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'determinerState',
+        label: '状态',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'determinerState',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'versions',
+        label: '版本',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'versions',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'memo',
+        label: '描述信息',
+        minWidth: '140',
+        align: 'left'
+      }],
+
       dialogTitle: '新增限定词',
       handleType: 'add',
       newAddDialogVisible: false,
       rules: {
         dchinseName: [
-          { required: true, message: '请输入中文名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入中文名称', trigger: 'blur' }],
+
         dname: [
-          {
-            required: true,
-            message: '请输入中文名称,回填标识符',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入中文名称,回填标识符',
+          trigger: 'blur'
+        }],
+
         determinerId: [
-          { required: true, validator: checkDeterminerId, trigger: 'blur' },
-        ],
+        { required: true, validator: checkDeterminerId, trigger: 'blur' }],
+
         versions: [
-          { required: true, message: '请输入版本号', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入版本号', trigger: 'blur' }],
+
         regOrg: [
-          { required: true, message: '请输入提交机构', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入提交机构', trigger: 'blur' }],
+
         facturer: [
-          { required: true, message: '请输入制作厂商', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入制作厂商', trigger: 'blur' }],
+
         determinerTypeNum: [
-          { required: true, message: '请选择部标标准', trigger: 'change' },
-        ],
-        author: [{ required: true, message: '请输入修订人', trigger: 'blur' }],
+        { required: true, message: '请选择部标标准', trigger: 'change' }],
+
+        author: [{ required: true, message: '请输入修订人', trigger: 'blur' }]
       },
       dchinseNameDisabled: false,
       determinerIdDisabled: false,
@@ -473,146 +473,146 @@ export default {
         determinerTypeNum: 1,
         memo: '',
         determinerStateNum: null,
-        determinerState: '',
-      },
-    }
+        determinerState: ''
+      }
+    };
   },
   async mounted() {
-    this.getSelectObjectByName()
-    this.getFilterObject()
-    await this.getfieldDeterminer()
-    this.searchValtextInfo()
-    this.determinerTableListAll = this.$deepcopy(this.determinerTableList)
+    this.getSelectObjectByName();
+    this.getFilterObject();
+    await this.getfieldDeterminer();
+    this.searchValtextInfo();
+    this.determinerTableListAll = this.$deepcopy(this.determinerTableList);
   },
   methods: {
     determinerStateChange(value) {
-      const sItem = this.statusOptions.find((item) => item.value === value)
-      this.determinerForm.determinerState = sItem.text
+      const sItem = this.statusOptions.find((item) => item.value === value);
+      this.determinerForm.determinerState = sItem.text;
     },
     // 状态下拉菜单list
     getSelectObjectByName() {
       let params = {
-        name: 'SYNLTEFIELD_STATUS',
-      }
+        name: 'SYNLTEFIELD_STATUS'
+      };
       return new Promise((resolve, reject) => {
-        getSelectObjectByName(params)
-          .then((response) => {
-            resolve(response)
-            this.statusOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getSelectObjectByName(params).
+        then((response) => {
+          resolve(response);
+          this.statusOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     searchValtextInfo() {
       return new Promise((resolve, reject) => {
-        searchValtextInfo()
-          .then((response) => {
-            resolve(response)
-            this.facturerOptions = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        searchValtextInfo().
+        then((response) => {
+          resolve(response);
+          this.facturerOptions = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     saveDeterminerForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
           if (this.handleType == 'add') {
-            this.addOneDataHandle()
+            this.addOneDataHandle();
           } else {
-            this.upOneDataHandle()
+            this.upOneDataHandle();
           }
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     upOneDataHandle() {
-      let params = { ...this.determinerForm }
+      let params = { ...this.determinerForm };
       return new Promise((resolve, reject) => {
-        upOneData(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data == '限定词未做任何改动') {
-              this.$message.info(response.data)
-            } else {
-              this.$message.success(response.data)
-              this.getfieldDeterminer()
-            }
-            this.closeDeterminerForm()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        upOneData(params).
+        then((response) => {
+          resolve(response);
+          if (response.data == '限定词未做任何改动') {
+            this.$message.info(response.data);
+          } else {
+            this.$message.success(response.data);
+            this.getfieldDeterminer();
+          }
+          this.closeDeterminerForm();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     addOneDataHandle() {
-      let params = { ...this.determinerForm }
+      let params = { ...this.determinerForm };
       return new Promise((resolve, reject) => {
-        addOneData(params)
-          .then((response) => {
-            resolve(response)
-            this.$message.success(response.data)
-            this.closeDeterminerForm()
-            this.getfieldDeterminer()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        addOneData(params).
+        then((response) => {
+          resolve(response);
+          this.$message.success(response.data);
+          this.closeDeterminerForm();
+          this.getfieldDeterminer();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     checkIsDeactivate(row, type) {
       let params = {
         determinerId: row.determinerId,
         dName: row.dname,
-        modDate: row.modDate,
-      }
+        modDate: row.modDate
+      };
       return new Promise((resolve, reject) => {
-        checkIsDeactivate(params)
-          .then((response) => {
-            resolve(response)
-            if (response.data == true) {
-              this.$confirm(
-                `限定词【${row.dchinseName}】已被多个数据标准引用，不允许停用操作！`,
-                '限定词停用',
-                {
-                  showConfirmButton: false,
-                  cancelButtonText: '取消',
-                  type: 'warning',
-                }
-              )
-                .then(() => {})
-                .catch(() => {})
-            } else {
-              this.$confirm(
-                `限定词【${row.dchinseName}】被停用后，不可再使用，确定要继续操作吗?`,
-                '限定词停用',
-                {
-                  confirmButtonText: '确定',
-                  cancelButtonText: '取消',
-                  type: 'warning',
-                }
-              )
-                .then(() => {
-                  this.updateDeterminerState(row, type)
-                })
-                .catch(() => {})
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        checkIsDeactivate(params).
+        then((response) => {
+          resolve(response);
+          if (response.data == true) {
+            this.$confirm(
+              `限定词【${row.dchinseName}】已被多个数据标准引用，不允许停用操作！`,
+              '限定词停用',
+              {
+                showConfirmButton: false,
+                cancelButtonText: '取消',
+                type: 'warning'
+              }
+            ).
+            then(() => {}).
+            catch(() => {});
+          } else {
+            this.$confirm(
+              `限定词【${row.dchinseName}】被停用后，不可再使用，确定要继续操作吗?`,
+              '限定词停用',
+              {
+                confirmButtonText: '确定',
+                cancelButtonText: '取消',
+                type: 'warning'
+              }
+            ).
+            then(() => {
+              this.updateDeterminerState(row, type);
+            }).
+            catch(() => {});
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 启用停用 */
     changeState(row, type) {
       if (type === '07') {
-        this.checkIsDeactivate(row, type)
+        this.checkIsDeactivate(row, type);
       } else {
         this.$confirm(
           `限定词发布后，必填信息不允许再修改，确定发布限定词【${row.dchinseName}】吗?`,
@@ -620,89 +620,89 @@ export default {
           {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
-            type: 'warning',
+            type: 'warning'
           }
-        )
-          .then(() => {
-            this.updateDeterminerState(row, type)
-          })
-          .catch(() => {})
+        ).
+        then(() => {
+          this.updateDeterminerState(row, type);
+        }).
+        catch(() => {});
       }
     },
     updateDeterminerState(row, type) {
       let params = {
         determinerId: row.determinerId,
         state: type,
-        modDate: row.modDate,
-      }
+        modDate: row.modDate
+      };
       return new Promise((resolve, reject) => {
-        updateDeterminerState(params)
-          .then((response) => {
-            resolve(response)
-            this.$message.success(response.data)
-            this.getfieldDeterminer()
-            this.getFilterObject()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        updateDeterminerState(params).
+        then((response) => {
+          resolve(response);
+          this.$message.success(response.data);
+          this.getfieldDeterminer();
+          this.getFilterObject();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sort = column
-      this.sortOrder = order
-      this.getfieldDeterminer()
+      let column = data.prop;
+      let order = data.order;
+      this.sort = column;
+      this.sortOrder = order;
+      this.getfieldDeterminer();
     },
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 部标标准
       if (row === 'determinerType') {
-        this.determinerTypeList = filters.determinerType
+        this.determinerTypeList = filters.determinerType;
         // 状态
       } else if (row === 'determinerState') {
-        this.determinerStateList = filters.determinerState
+        this.determinerStateList = filters.determinerState;
         // 版本
       } else if (row === 'versions') {
-        this.versionList = filters.versions
+        this.versionList = filters.versions;
       }
-      this.pager.pageNo = 1
-      this.getfieldDeterminer()
+      this.pager.pageNo = 1;
+      this.getfieldDeterminer();
     },
     regOrgChanged() {
-      this.pager.pageNo = 1
-      this.getfieldDeterminer()
+      this.pager.pageNo = 1;
+      this.getfieldDeterminer();
     },
     getFilterObject() {
       return new Promise((resolve, reject) => {
-        getFilterObject()
-          .then((response) => {
-            resolve(response)
-            this.columns.forEach((element) => {
-              if (element.columnKey) {
-                if (element.columnKey == 'determinerType') {
-                  element.filters =
-                    response.data && response.data.determinerTypeFilter
-                } else if (element.columnKey == 'determinerState') {
-                  element.filters =
-                    response.data && response.data.determinerStateFilter
-                } else if (element.columnKey == 'versions') {
-                  element.filters = response.data && response.data.versionFilter
-                }
+        getFilterObject().
+        then((response) => {
+          resolve(response);
+          this.columns.forEach((element) => {
+            if (element.columnKey) {
+              if (element.columnKey == 'determinerType') {
+                element.filters =
+                response.data && response.data.determinerTypeFilter;
+              } else if (element.columnKey == 'determinerState') {
+                element.filters =
+                response.data && response.data.determinerStateFilter;
+              } else if (element.columnKey == 'versions') {
+                element.filters = response.data && response.data.versionFilter;
               }
-            })
-            this.regOrgOptions = response.data && response.data.regOrgFilter
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+            }
+          });
+          this.regOrgOptions = response.data && response.data.regOrgFilter;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getfieldDeterminer() {
       let params = {
@@ -712,150 +712,149 @@ export default {
         regOrgList: this.regOrgList,
         sortOrder: this.sortOrder,
         sort: this.sort,
-        searchName: this.searchName,
-      }
-      this.loading = true
+        searchName: this.searchName
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getfieldDeterminer(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            let data = (response && response.data) || []
-            data.forEach((item) => {
-              if (item.determinerStateNum == '05') {
-                item.determinerStateSwitch = true
-              } else {
-                item.determinerStateSwitch = false
-              }
-            })
-            this.determinerTableList = data
-            this.pager.total = this.determinerTableList.length
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getfieldDeterminer(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          let data = response && response.data || [];
+          data.forEach((item) => {
+            if (item.determinerStateNum == '05') {
+              item.determinerStateSwitch = true;
+            } else {
+              item.determinerStateSwitch = false;
+            }
+          });
+          this.determinerTableList = data;
+          this.pager.total = this.determinerTableList.length;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getDeterminerId() {
       return new Promise((resolve, reject) => {
-        getDeterminerId()
-          .then((response) => {
-            resolve(response)
-            this.determinerForm.determinerId = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDeterminerId().
+        then((response) => {
+          resolve(response);
+          this.determinerForm.determinerId = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     /** 新增限定词 */
     addDeterminer() {
-      this.newAddDialogVisible = true
-      this.dchinseNameDisabled = false
-      this.determinerIdDisabled = false
-      this.dialogTitle = '新增限定词'
-      this.handleType = 'add'
-      this.determinerForm.author = sessionStorage.getItem('userName')
-      this.determinerForm.onDate = parseTime(new Date(), '{y}{m}{d}')
+      this.newAddDialogVisible = true;
+      this.dchinseNameDisabled = false;
+      this.determinerIdDisabled = false;
+      this.dialogTitle = '新增限定词';
+      this.handleType = 'add';
+      this.determinerForm.author = sessionStorage.getItem('userName');
+      this.determinerForm.onDate = parseTime(new Date(), '{y}{m}{d}');
     },
     clearNameByChinese() {
-      this.determinerForm.dname = ''
+      this.determinerForm.dname = '';
     },
     getDNameByChinese() {
       if (!this.determinerForm.dchinseName) {
-        return
+        return;
       }
       let params = {
-        chineseName: this.determinerForm.dchinseName,
-      }
+        chineseName: this.determinerForm.dchinseName
+      };
       return new Promise((resolve, reject) => {
-        getDNameByChinese(params)
-          .then((response) => {
-            resolve(response)
-            this.determinerForm.dname = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDNameByChinese(params).
+        then((response) => {
+          resolve(response);
+          this.determinerForm.dname = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     editDeterminer(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.newAddDialogVisible = true
-      this.dialogTitle = '编辑限定词'
-      this.handleType = 'update'
-      this.isupdate = true
-      this.dchinseNameDisabled = true
-      this.determinerIdDisabled = true
+      this.newAddDialogVisible = true;
+      this.dialogTitle = '编辑限定词';
+      this.handleType = 'update';
+      this.isupdate = true;
+      this.dchinseNameDisabled = true;
+      this.determinerIdDisabled = true;
       this.$nextTick(() => {
-        this.determinerForm.author = row.author
-        this.determinerForm.dchinseName = row.dchinseName
-        this.determinerForm.determinerId = row.determinerId
-        this.determinerForm.determinerState = row.determinerState
-        this.determinerForm.determinerStateNum = row.determinerStateNum
-        this.determinerForm.determinerType = row.determinerType
-        this.determinerForm.determinerTypeNum = row.determinerTypeNum
-        this.determinerForm.dname = row.dname
-        this.determinerForm.facturer = row.facturer
-        this.determinerForm.memo = row.memo
-        this.determinerForm.modDate = row.modDate
-        this.determinerForm.onDate = row.onDate
-        this.determinerForm.regOrg = row.regOrg
-        this.determinerForm.releaseDate = row.releaseDate
-        this.determinerForm.versions = row.versions
-      })
+        this.determinerForm.author = row.author;
+        this.determinerForm.dchinseName = row.dchinseName;
+        this.determinerForm.determinerId = row.determinerId;
+        this.determinerForm.determinerState = row.determinerState;
+        this.determinerForm.determinerStateNum = row.determinerStateNum;
+        this.determinerForm.determinerType = row.determinerType;
+        this.determinerForm.determinerTypeNum = row.determinerTypeNum;
+        this.determinerForm.dname = row.dname;
+        this.determinerForm.facturer = row.facturer;
+        this.determinerForm.memo = row.memo;
+        this.determinerForm.modDate = row.modDate;
+        this.determinerForm.onDate = row.onDate;
+        this.determinerForm.regOrg = row.regOrg;
+        this.determinerForm.releaseDate = row.releaseDate;
+        this.determinerForm.versions = row.versions;
+      });
     },
     closeDeterminerForm() {
-      this.newAddDialogVisible = false
-      this.$refs.determinerForm.resetFields()
+      this.newAddDialogVisible = false;
+      this.$refs.determinerForm.resetFields();
     },
     search(val) {
-      this.pager.pageNo = 1
-      this.searchName = val
-      this.getfieldDeterminer()
+      this.pager.pageNo = 1;
+      this.searchName = val;
+      this.getfieldDeterminer();
     },
     determinerSuggestions(queryString, cb) {
-      let resultList = []
+      let resultList = [];
       if (queryString == '' || this.determinerTableList.length == 0) {
-        cb(resultList)
+        cb(resultList);
       }
       this.determinerTableList.forEach((item, i) => {
         if (item.dchinseName.indexOf(queryString) != -1) {
           var temp = {
             key: item.dchinseName,
-            value: item.dchinseName,
-          }
-          resultList.push(temp)
+            value: item.dchinseName
+          };
+          resultList.push(temp);
         }
-      })
-      cb(resultList)
-    },
+      });
+      cb(resultList);
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 218
+      return window.innerHeight - 218;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
-  },
-}
-</script>
+      return !this.operateAuth.includes('查询');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

@@ -790,12 +790,12 @@ import {
   DArrowRight as ElIconDArrowRight,
   Search as ElIconSearch,
   Refresh as ElIconRefresh,
-  Setting as ElIconSetting,
-} from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
-import { parseTime } from '@/utils/index'
+  Setting as ElIconSetting } from
+'@element-plus/icons';
+import SimpleButton from '@/components/df-commons/df-button';
+import SimpleSearch from '@/components/df-commons/df-search';
+
+import { parseTime } from '@/utils/index';
 import {
   getLifeCycleTableData,
   getLifeCycleTableDataFilters,
@@ -806,9 +806,9 @@ import {
   saveValDensity,
   updateLifeCycle,
   saveLifeCycleShowField,
-  getLifeCycleShowField,
-} from '@/api/tableOrganization/lifeCycleManagement'
-import { updateApprovalStatus } from '@/api/tableOrganization/tableOrganizationIndex'
+  getLifeCycleShowField } from
+'@/api/tableOrganization/lifeCycleManagement';
+import { updateApprovalStatus } from '@/api/tableOrganization/tableOrganizationIndex';
 export default {
   data() {
     return {
@@ -819,47 +819,47 @@ export default {
       // 日期控件
       pickerOptions: {
         shortcuts: [
-          {
-            text: '一周内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 7)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '一月内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 30)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '仨月内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 90)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '半年内',
-            onClick(picker) {
-              const start = new Date()
-              const end = new Date()
-              start.setTime(end.getTime() - 3600 * 1000 * 24 * 180)
-              end.setTime(end.getTime())
-              picker.$emit('pick', [start, end])
-            },
-          },
-        ],
+        {
+          text: '一周内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 7);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '一月内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 30);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '仨月内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 90);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '半年内',
+          onClick(picker) {
+            const start = new Date();
+            const end = new Date();
+            start.setTime(end.getTime() - 3600 * 1000 * 24 * 180);
+            end.setTime(end.getTime());
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+
       },
       // 数据最后更新时间
       dataLastUpdateTime: '',
@@ -890,166 +890,166 @@ export default {
       /*表格相关*/
       // 表格列信息
       columns: [
-        {
-          show: true,
-          prop: 'name',
-          label: '数据名称',
-          minWidth: '150',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'tableNameEn',
-          label: '数据表名',
-          minWidth: '150',
-          fixed: 'left',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'organizationClassify',
-          label: '组织分类',
-          sortable: 'custom',
-          columnKey: 'organizationClassify',
-          minWidth: '115',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'platformType',
-          label: '平台类型',
-          sortable: 'custom',
-          columnKey: 'platformType',
-          minWidth: '125',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'resName',
-          label: '数据源名称',
-          columnKey: 'resName',
-          minWidth: '130',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'projectName',
-          label: '项目名称',
-          sortable: 'custom',
-          columnKey: 'projectName',
-          minWidth: '115',
-          filters: [],
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'storageSize',
-          label: '占用存储(GB)',
-          sortable: 'custom',
-          minWidth: '135',
-          align: 'right',
-        },
-        // {
-        //     show: true,
-        //     prop: "updateType",
-        //     label: "更新方式",
-        //     sortable: "custom",
-        //     columnKey: "updateType",
-        //     filters: [],
-        //     minWidth: "110"
-        // },
-        {
-          show: true,
-          prop: 'partition',
-          label: '是否分区',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'partition',
-          minWidth: '115',
-          align: 'left',
-        },
-        // {
-        //   show: true,
-        //   prop: "partitionNum",
-        //   label: "已建分区数量",
-        //   sortable: "custom",
-        //   minWidth: "130",
-        //   align: "right",
-        // },
-        {
-          show: true,
-          prop: 'lifeCycle',
-          label: '存储周期',
-          sortable: 'custom',
-          columnKey: 'creator',
-          minWidth: '110',
-          align: 'left',
-        },
-        // {
-        //   show: true,
-        //   prop: "lastDataModifiedTime",
-        //   label: "最后更新时间",
-        //   sortable: "custom",
-        //   minWidth: "130",
-        // },
-        // {
-        //   show: true,
-        //   prop: "lastVisitedTime",
-        //   label: "最后访问时间",
-        //   sortable: "custom",
-        //   columnKey: "updater",
-        //   minWidth: "130",
-        // },
-        // {
-        //   show: true,
-        //   prop: "useCountOfMonth",
-        //   label: "月访问次数",
-        //   sortable: "custom",
-        //   minWidth: "115",
-        //   align: "right",
-        // },
-        {
-          show: true,
-          prop: 'valDensity',
-          label: '数据价值密度',
-          sortable: 'custom',
-          minWidth: '130',
-          align: 'right',
-        },
-      ],
+      {
+        show: true,
+        prop: 'name',
+        label: '数据名称',
+        minWidth: '150',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableNameEn',
+        label: '数据表名',
+        minWidth: '150',
+        fixed: 'left',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'organizationClassify',
+        label: '组织分类',
+        sortable: 'custom',
+        columnKey: 'organizationClassify',
+        minWidth: '115',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'platformType',
+        label: '平台类型',
+        sortable: 'custom',
+        columnKey: 'platformType',
+        minWidth: '125',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'resName',
+        label: '数据源名称',
+        columnKey: 'resName',
+        minWidth: '130',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'projectName',
+        label: '项目名称',
+        sortable: 'custom',
+        columnKey: 'projectName',
+        minWidth: '115',
+        filters: [],
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'storageSize',
+        label: '占用存储(GB)',
+        sortable: 'custom',
+        minWidth: '135',
+        align: 'right'
+      },
+      // {
+      //     show: true,
+      //     prop: "updateType",
+      //     label: "更新方式",
+      //     sortable: "custom",
+      //     columnKey: "updateType",
+      //     filters: [],
+      //     minWidth: "110"
+      // },
+      {
+        show: true,
+        prop: 'partition',
+        label: '是否分区',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'partition',
+        minWidth: '115',
+        align: 'left'
+      },
+      // {
+      //   show: true,
+      //   prop: "partitionNum",
+      //   label: "已建分区数量",
+      //   sortable: "custom",
+      //   minWidth: "130",
+      //   align: "right",
+      // },
+      {
+        show: true,
+        prop: 'lifeCycle',
+        label: '存储周期',
+        sortable: 'custom',
+        columnKey: 'creator',
+        minWidth: '110',
+        align: 'left'
+      },
+      // {
+      //   show: true,
+      //   prop: "lastDataModifiedTime",
+      //   label: "最后更新时间",
+      //   sortable: "custom",
+      //   minWidth: "130",
+      // },
+      // {
+      //   show: true,
+      //   prop: "lastVisitedTime",
+      //   label: "最后访问时间",
+      //   sortable: "custom",
+      //   columnKey: "updater",
+      //   minWidth: "130",
+      // },
+      // {
+      //   show: true,
+      //   prop: "useCountOfMonth",
+      //   label: "月访问次数",
+      //   sortable: "custom",
+      //   minWidth: "115",
+      //   align: "right",
+      // },
+      {
+        show: true,
+        prop: 'valDensity',
+        label: '数据价值密度',
+        sortable: 'custom',
+        minWidth: '130',
+        align: 'right'
+      }],
+
       columnListValue: [
-        'organizationClassify',
-        'platformType',
-        'resName',
-        'projectName',
-        'storageSize',
-        // "updateType",
-        'partition',
-        'partitionNum',
-        'lifeCycle',
-        'lastDataModifiedTime',
-        'lastVisitedTime',
-        'useCountOfMonth',
-        'valDensity',
-      ],
+      'organizationClassify',
+      'platformType',
+      'resName',
+      'projectName',
+      'storageSize',
+      // "updateType",
+      'partition',
+      'partitionNum',
+      'lifeCycle',
+      'lastDataModifiedTime',
+      'lastVisitedTime',
+      'useCountOfMonth',
+      'valDensity'],
+
       columnList: [
-        { value: 'organizationClassify', label: '组织分类' },
-        { value: 'platformType', label: '平台类型' },
-        { value: 'resName', label: '数据源名称' },
-        { value: 'projectName', label: '项目名称' },
-        { value: 'storageSize', label: '占用存储(GB)' },
-        // {value: "updateType", label: "更新方式"},
-        { value: 'partition', label: '是否分区' },
-        { value: 'partitionNum', label: '已建分区数量' },
-        { value: 'lifeCycle', label: '存储周期' },
-        { value: 'lastDataModifiedTime', label: '最后更新时间' },
-        { value: 'lastVisitedTime', label: '最后访问时间' },
-        { value: 'useCountOfMonth', label: '月访问次数' },
-        { value: 'valDensity', label: '数据价值密度' },
-      ],
+      { value: 'organizationClassify', label: '组织分类' },
+      { value: 'platformType', label: '平台类型' },
+      { value: 'resName', label: '数据源名称' },
+      { value: 'projectName', label: '项目名称' },
+      { value: 'storageSize', label: '占用存储(GB)' },
+      // {value: "updateType", label: "更新方式"},
+      { value: 'partition', label: '是否分区' },
+      { value: 'partitionNum', label: '已建分区数量' },
+      { value: 'lifeCycle', label: '存储周期' },
+      { value: 'lastDataModifiedTime', label: '最后更新时间' },
+      { value: 'lastVisitedTime', label: '最后访问时间' },
+      { value: 'useCountOfMonth', label: '月访问次数' },
+      { value: 'valDensity', label: '数据价值密度' }],
+
       isIndeterminate: false,
       colnumCheckAll: true,
       // 表格分页信息
@@ -1057,7 +1057,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [15, 20, 30],
-        total: 0,
+        total: 0
       },
       loading: false,
       // 当前列数据
@@ -1088,31 +1088,31 @@ export default {
       lifeCycleValueEditStat: true,
       lifeCycleValueApprovalStat: false,
       lifeCycleValueList: [
-        {
-          value: '30',
-          label: '30天',
-        },
-        {
-          value: '60',
-          label: '60天',
-        },
-        {
-          value: '90',
-          label: '90天',
-        },
-        {
-          value: '180',
-          label: '180天',
-        },
-        {
-          value: '360',
-          label: '360天',
-        },
-        {
-          value: '3600',
-          label: '3600天',
-        },
-      ],
+      {
+        value: '30',
+        label: '30天'
+      },
+      {
+        value: '60',
+        label: '60天'
+      },
+      {
+        value: '90',
+        label: '90天'
+      },
+      {
+        value: '180',
+        label: '180天'
+      },
+      {
+        value: '360',
+        label: '360天'
+      },
+      {
+        value: '3600',
+        label: '3600天'
+      }],
+
       // 生命周期值
       lifeCycleSet: 360,
       // 打开审批页面标志
@@ -1169,48 +1169,48 @@ export default {
       columnListValueAll: [],
       ElIconSearch,
       ElIconRefresh,
-      ElIconSetting,
-    }
+      ElIconSetting
+    };
   },
   components: {
     'simple-button': SimpleButton,
     'simple-search': SimpleSearch,
-    baseTable: baseTable,
+
     ElIconQuestion,
     ElIconDArrowLeft,
-    ElIconDArrowRight,
+    ElIconDArrowRight
   },
   name: 'lifeCycleManagement',
   created() {},
   mounted() {
-    this.initPage()
-    this.columnListValueAll = this.$deepcopy(this.columnListValue)
-    this.columnChange()
-    this.getLifeCycleShowField()
-    window.addEventListener('message', this.postMessgeListener)
+    this.initPage();
+    this.columnListValueAll = this.$deepcopy(this.columnListValue);
+    this.columnChange();
+    this.getLifeCycleShowField();
+    window.addEventListener('message', this.postMessgeListener);
   },
   methods: {
     initPage() {
-      this.initData()
+      this.initData();
     },
     initData() {
-      this.initParm()
-      this.getUpdateStatus()
-      this.getAllSourceTableDataFilters()
-      this.getAllSourceTableData()
+      this.initParm();
+      this.getUpdateStatus();
+      this.getAllSourceTableDataFilters();
+      this.getAllSourceTableData();
     },
     // 初始化参数值、
     initParm() {
-      this.storgaeSizeBegin = undefined
-      this.storgaeSizeEnd = undefined
-      this.valDensityBegin = undefined
-      this.valDensityEnd = undefined
-      this.useConutOfMonthBegin = undefined
-      this.useConutOfMonthEnd = undefined
+      this.storgaeSizeBegin = undefined;
+      this.storgaeSizeEnd = undefined;
+      this.valDensityBegin = undefined;
+      this.valDensityEnd = undefined;
+      this.useConutOfMonthBegin = undefined;
+      this.useConutOfMonthEnd = undefined;
     },
     // 初始化表格数据
     getAllSourceTableData() {
-      this.loading = true
+      this.loading = true;
       let param = {
         input: this.searchValue,
         lastModifiedTimeBegin: this.dataLastUpdateTimeBegin,
@@ -1236,22 +1236,22 @@ export default {
         pageNum: this.pager.pageNo,
         pageSize: this.pager.limit,
         sortName: this.sortName,
-        sortBy: this.sortBy,
-      }
+        sortBy: this.sortBy
+      };
       return new Promise((resolve, reject) => {
-        getLifeCycleTableData(param)
-          .then((response) => {
-            resolve(response)
-            this.tableDataList = response.data.pageInfoMap.rows
-            this.pager.total = response.data.pageInfoMap.total
-          })
-          .catch((error) => {
-            reject(error)
-          })
-          .finally(() => {
-            this.loading = false
-          })
-      })
+        getLifeCycleTableData(param).
+        then((response) => {
+          resolve(response);
+          this.tableDataList = response.data.pageInfoMap.rows;
+          this.pager.total = response.data.pageInfoMap.total;
+        }).
+        catch((error) => {
+          reject(error);
+        }).
+        finally(() => {
+          this.loading = false;
+        });
+      });
     },
     // 过滤表格数据
     getAllSourceTableDataFilters() {
@@ -1280,138 +1280,138 @@ export default {
         pageNum: this.pager.pageNo,
         pageSize: this.pager.limit,
         sortName: this.sortName,
-        sortBy: this.sortBy,
-      }
+        sortBy: this.sortBy
+      };
       return new Promise((resolve, reject) => {
-        getLifeCycleTableDataFilters(param)
-          .then((response) => {
-            resolve(response)
-            this.columns.forEach((element) => {
-              if (element.columnKey) {
-                if (element.columnKey == 'organizationClassify') {
-                  element.filters = response.data.organizationClassifyShowList
-                  // .sort(function (a,b) {
-                  //     return a.text.localeCompare(b.text, 'zh');
-                  // });
-                } else if (element.columnKey == 'platformType') {
-                  element.filters = response.data.platformTypeShowList
-                  // .sort(function (a,b) {
-                  //     return a.text.localeCompare(b.text, 'zh');
-                  // });
-                } else if (element.columnKey == 'projectName') {
-                  element.filters = response.data.projectNameShowList
-                  // .sort(function (a,b) {
-                  //     return a.text.localeCompare(b.text, 'zh');
-                  // });
-                } else if (element.columnKey == 'updateType') {
-                  element.filters = response.data.updateTypeShowList
-                  // .sort(function (a,b) {
-                  //     return a.text.localeCompare(b.text, 'zh');
-                  // });
-                } else if (element.columnKey == 'partition') {
-                  element.filters = response.data.partitionShowList
-                  // .sort(function (a,b) {
-                  //     return a.text.localeCompare(b.text, 'zh');
-                  // });
-                }
+        getLifeCycleTableDataFilters(param).
+        then((response) => {
+          resolve(response);
+          this.columns.forEach((element) => {
+            if (element.columnKey) {
+              if (element.columnKey == 'organizationClassify') {
+                element.filters = response.data.organizationClassifyShowList;
+                // .sort(function (a,b) {
+                //     return a.text.localeCompare(b.text, 'zh');
+                // });
+              } else if (element.columnKey == 'platformType') {
+                element.filters = response.data.platformTypeShowList;
+                // .sort(function (a,b) {
+                //     return a.text.localeCompare(b.text, 'zh');
+                // });
+              } else if (element.columnKey == 'projectName') {
+                element.filters = response.data.projectNameShowList;
+                // .sort(function (a,b) {
+                //     return a.text.localeCompare(b.text, 'zh');
+                // });
+              } else if (element.columnKey == 'updateType') {
+                element.filters = response.data.updateTypeShowList;
+                // .sort(function (a,b) {
+                //     return a.text.localeCompare(b.text, 'zh');
+                // });
+              } else if (element.columnKey == 'partition') {
+                element.filters = response.data.partitionShowList;
+                // .sort(function (a,b) {
+                //     return a.text.localeCompare(b.text, 'zh');
+                // });
               }
-            })
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+            }
+          });
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 表格中字段全选
     getAllSelect(val) {
-      this.columnListValue = val ? this.columnListValueAll : []
-      this.isIndeterminate = false
-      this.columnChange()
+      this.columnListValue = val ? this.columnListValueAll : [];
+      this.isIndeterminate = false;
+      this.columnChange();
     },
     // 过滤表格中需要显示的字段
     columnShowFilter(value) {
-      let checkedCount = value.length
-      this.colnumCheckAll = checkedCount === this.columnList.length
+      let checkedCount = value.length;
+      this.colnumCheckAll = checkedCount === this.columnList.length;
       this.isIndeterminate =
-        checkedCount > 0 && checkedCount < this.columnList.length
-      console.log(this.columnListValue)
-      this.columnChange()
+      checkedCount > 0 && checkedCount < this.columnList.length;
+      console.log(this.columnListValue);
+      this.columnChange();
     },
     columnChange() {
       for (let item of this.columns) {
         if (
-          this.columnListValue.indexOf('organizationClassify') == -1 &&
-          item.prop == 'organizationClassify'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('organizationClassify') == -1 &&
+        item.prop == 'organizationClassify')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('platformType') == -1 &&
-          item.prop == 'platformType'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('platformType') == -1 &&
+        item.prop == 'platformType')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('resName') == -1 &&
-          item.prop == 'resName'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('resName') == -1 &&
+        item.prop == 'resName')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('projectName') == -1 &&
-          item.prop == 'projectName'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('projectName') == -1 &&
+        item.prop == 'projectName')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('storageSize') == -1 &&
-          item.prop == 'storageSize'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('storageSize') == -1 &&
+        item.prop == 'storageSize')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('updateType') == -1 &&
-          item.prop == 'updateType'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('updateType') == -1 &&
+        item.prop == 'updateType')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('partition') == -1 &&
-          item.prop == 'partition'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('partition') == -1 &&
+        item.prop == 'partition')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('partitionNum') == -1 &&
-          item.prop == 'partitionNum'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('partitionNum') == -1 &&
+        item.prop == 'partitionNum')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('lifeCycle') == -1 &&
-          item.prop == 'lifeCycle'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('lifeCycle') == -1 &&
+        item.prop == 'lifeCycle')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('lastDataModifiedTime') == -1 &&
-          item.prop == 'lastDataModifiedTime'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('lastDataModifiedTime') == -1 &&
+        item.prop == 'lastDataModifiedTime')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('lastVisitedTime') == -1 &&
-          item.prop == 'lastVisitedTime'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('lastVisitedTime') == -1 &&
+        item.prop == 'lastVisitedTime')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('useCountOfMonth') == -1 &&
-          item.prop == 'useCountOfMonth'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('useCountOfMonth') == -1 &&
+        item.prop == 'useCountOfMonth')
+        {
+          item.show = false;
         } else if (
-          this.columnListValue.indexOf('valDensity') == -1 &&
-          item.prop == 'valDensity'
-        ) {
-          item.show = false
+        this.columnListValue.indexOf('valDensity') == -1 &&
+        item.prop == 'valDensity')
+        {
+          item.show = false;
         } else {
-          item.show = true
+          item.show = true;
         }
       }
       this.$nextTick(() => {
         this.$refs.myTable.$refs.baseTable &&
-          this.$refs.myTable.$refs.baseTable.doLayout()
-      })
+        this.$refs.myTable.$refs.baseTable.doLayout();
+      });
     },
     // 限制查询条件
     limitQueryCondition() {
@@ -1425,163 +1425,163 @@ export default {
       // }
       if (this.storgaeSizeBegin < 0) {
         this.$nextTick(() => {
-          this.storgaeSizeBegin = undefined
-        })
+          this.storgaeSizeBegin = undefined;
+        });
       }
       if (this.storgaeSizeEnd < 0) {
         this.$nextTick(() => {
-          this.storgaeSizeEnd = undefined
-        })
+          this.storgaeSizeEnd = undefined;
+        });
       }
       if (this.valDensityBegin < 0) {
         this.$nextTick(() => {
-          this.valDensityBegin = undefined
-        })
+          this.valDensityBegin = undefined;
+        });
       }
       if (this.valDensityEnd < 0) {
         this.$nextTick(() => {
-          this.valDensityEnd = undefined
-        })
+          this.valDensityEnd = undefined;
+        });
       }
       if (this.valDensityBegin > 1) {
         this.$nextTick(() => {
-          this.valDensityBegin = undefined
-        })
+          this.valDensityBegin = undefined;
+        });
       }
       if (this.valDensityEnd > 1) {
         this.$nextTick(() => {
-          this.valDensityEnd = undefined
-        })
+          this.valDensityEnd = undefined;
+        });
       }
       if (this.useConutOfMonthBegin < 0) {
         this.$nextTick(() => {
-          this.useConutOfMonthBegin = undefined
-        })
+          this.useConutOfMonthBegin = undefined;
+        });
       }
       if (this.useConutOfMonthEnd < 0) {
         this.$nextTick(() => {
-          this.useConutOfMonthEnd = undefined
-        })
+          this.useConutOfMonthEnd = undefined;
+        });
       }
     },
     limitQueryConditionEnd() {
-      this.limitQueryCondition()
+      this.limitQueryCondition();
       if (
-        parseFloat(this.storgaeSizeBegin).valueOf() >
-        parseFloat(this.storgaeSizeEnd).valueOf()
-      ) {
+      parseFloat(this.storgaeSizeBegin).valueOf() >
+      parseFloat(this.storgaeSizeEnd).valueOf())
+      {
         this.$nextTick(() => {
-          this.storgaeSizeEnd = undefined
-          this.sendMessage('范围查询、后值要大于前值，请重新输入', 'warning')
-        })
+          this.storgaeSizeEnd = undefined;
+          this.sendMessage('范围查询、后值要大于前值，请重新输入', 'warning');
+        });
       }
       if (
-        parseFloat(this.valDensityBegin).valueOf() >
-        parseFloat(this.valDensityEnd).valueOf()
-      ) {
+      parseFloat(this.valDensityBegin).valueOf() >
+      parseFloat(this.valDensityEnd).valueOf())
+      {
         this.$nextTick(() => {
-          this.valDensityEnd = undefined
-          this.sendMessage('范围查询、后值要大于前值，请重新输入', 'warning')
-        })
+          this.valDensityEnd = undefined;
+          this.sendMessage('范围查询、后值要大于前值，请重新输入', 'warning');
+        });
       }
       if (
-        parseFloat(this.useConutOfMonthBegin).valueOf() >
-        parseFloat(this.useConutOfMonthEnd).valueOf()
-      ) {
+      parseFloat(this.useConutOfMonthBegin).valueOf() >
+      parseFloat(this.useConutOfMonthEnd).valueOf())
+      {
         this.$nextTick(() => {
-          this.useConutOfMonthEnd = undefined
-          this.sendMessage('范围查询、后值要大于前值，请重新输入', 'warning')
-        })
+          this.useConutOfMonthEnd = undefined;
+          this.sendMessage('范围查询、后值要大于前值，请重新输入', 'warning');
+        });
       }
     },
     // 获取一键更新状态
     getUpdateStatus() {
       return new Promise((resolve, reject) => {
-        updateAllValDensityStatus()
-          .then((response) => {
-            resolve(response)
-            if (response.data === true) {
-              this.updateStatus = true
-              console.log('更新状态为：' + this.updateStatus)
-            } else {
-              this.updateStatus = false
-              console.log('更新状态为：' + this.updateStatus)
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        updateAllValDensityStatus().
+        then((response) => {
+          resolve(response);
+          if (response.data === true) {
+            this.updateStatus = true;
+            console.log('更新状态为：' + this.updateStatus);
+          } else {
+            this.updateStatus = false;
+            console.log('更新状态为：' + this.updateStatus);
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 收缩栏
     extendClickShow() {
       if (this.extendShow) {
-        this.extendShow = false
-        this.showOtherParamer
-          ? (this.showOtherParamer = false)
-          : (this.showOtherParamer = true)
+        this.extendShow = false;
+        this.showOtherParamer ?
+        this.showOtherParamer = false :
+        this.showOtherParamer = true;
       } else {
-        this.extendShow = true
-        this.showOtherParamer
-          ? (this.showOtherParamer = false)
-          : (this.showOtherParamer = true)
+        this.extendShow = true;
+        this.showOtherParamer ?
+        this.showOtherParamer = false :
+        this.showOtherParamer = true;
       }
     },
     // 搜索方法
     searchDefinition() {
       if (this.storgaeSizeBegin == 0) {
-        this.storgaeSizeBegin = ''
+        this.storgaeSizeBegin = '';
       }
       if (this.storgaeSizeEnd == 0) {
-        this.storgaeSizeEnd = ''
+        this.storgaeSizeEnd = '';
       }
       if (this.valDensityBegin == 0) {
-        this.valDensityBegin = ''
+        this.valDensityBegin = '';
       }
       if (this.valDensityEnd == 0) {
-        this.valDensityEnd = ''
+        this.valDensityEnd = '';
       }
       if (this.useConutOfMonthBegin == 0) {
-        this.useConutOfMonthBegin = ''
+        this.useConutOfMonthBegin = '';
       }
       if (this.useConutOfMonthEnd == 0) {
-        this.useConutOfMonthEnd = ''
+        this.useConutOfMonthEnd = '';
       }
-      this.getAllSourceTableDataFilters()
-      this.getAllSourceTableData()
+      this.getAllSourceTableDataFilters();
+      this.getAllSourceTableData();
     },
     // 重置方法
     resetDefinition() {
-      this.$refs.myTable.clearAllCondition()
+      this.$refs.myTable.clearAllCondition();
       this.$nextTick(() => {
-        this.searchValue = null
-        this.dataLastUpdateTime = null
-        this.dataLastUpdateTimeBegin = null
-        this.dataLastUpdateTimeEnd = null
-        this.dataLastAccessTime = null
-        this.dataLastAccessTimeBegin = null
-        this.dataLastAccessTimeEnd = null
-        this.storgaeSizeBegin = undefined // 存储大小起始值
-        this.storgaeSizeEnd = undefined // 存储大小结束值
+        this.searchValue = null;
+        this.dataLastUpdateTime = null;
+        this.dataLastUpdateTimeBegin = null;
+        this.dataLastUpdateTimeEnd = null;
+        this.dataLastAccessTime = null;
+        this.dataLastAccessTimeBegin = null;
+        this.dataLastAccessTimeEnd = null;
+        this.storgaeSizeBegin = undefined; // 存储大小起始值
+        this.storgaeSizeEnd = undefined; // 存储大小结束值
         this.valDensityBegin = undefined // 价值密度起始值
-        ;(this.valDensityEnd = undefined), // 价值密度结束值
-          (this.useConutOfMonthBegin = undefined) // 访问次数起始值
-        this.useConutOfMonthEnd = undefined // 访问次数结束值
-        this.searchValue = null // 搜索框输入内容
-        this.organizationClassifyFilter = null
-        this.platformTypeFilter = null
-        this.projectNameFilter = null
-        this.updateTypeFilter = null
-        this.partitionFilter = null
-        this.pager.pageNo = 1
-        this.pager.limit = 15
-        this.sortName = null
-        this.sortBy = null
-      })
+;this.valDensityEnd = undefined, // 价值密度结束值
+        this.useConutOfMonthBegin = undefined; // 访问次数起始值
+        this.useConutOfMonthEnd = undefined; // 访问次数结束值
+        this.searchValue = null; // 搜索框输入内容
+        this.organizationClassifyFilter = null;
+        this.platformTypeFilter = null;
+        this.projectNameFilter = null;
+        this.updateTypeFilter = null;
+        this.partitionFilter = null;
+        this.pager.pageNo = 1;
+        this.pager.limit = 15;
+        this.sortName = null;
+        this.sortBy = null;
+      });
       this.$nextTick(() => {
-        this.getAllSourceTableDataFilters()
-        this.getAllSourceTableData()
-      })
+        this.getAllSourceTableDataFilters();
+        this.getAllSourceTableData();
+      });
     },
     // 一键更新判断（更新全部还是更新选中）
     updateDefinitionDecide() {
@@ -1593,19 +1593,19 @@ export default {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
             type: 'warning',
-            center: true,
+            center: true
           }
-        )
-          .then(() => {
-            console.log('开始一键更新所有表价值密度值')
-            this.updateDefinition()
-          })
-          .catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消更新',
-            })
-          })
+        ).
+        then(() => {
+          console.log('开始一键更新所有表价值密度值');
+          this.updateDefinition();
+        }).
+        catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消更新'
+          });
+        });
       } else {
         this.$confirm(
           '更新《选中表》的价值密度并覆盖其价值密度值，是否继续？',
@@ -1614,200 +1614,200 @@ export default {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
             type: 'warning',
-            center: true,
+            center: true
           }
-        )
-          .then(() => {
-            console.log('开始一键更新选中表的价值密度值')
-            this.updateDefinitionBatch()
-          })
-          .catch(() => {
-            this.$message({
-              type: 'info',
-              message: '已取消更新',
-            })
-          })
+        ).
+        then(() => {
+          console.log('开始一键更新选中表的价值密度值');
+          this.updateDefinitionBatch();
+        }).
+        catch(() => {
+          this.$message({
+            type: 'info',
+            message: '已取消更新'
+          });
+        });
       }
     },
     // 一键更新方法
     updateDefinition() {
-      this.updateStatus = true
-      console.log('更新状态为：' + this.updateStatus)
+      this.updateStatus = true;
+      console.log('更新状态为：' + this.updateStatus);
       return new Promise((resolve, reject) => {
-        updateAllValDensity()
-          .then((response) => {
-            resolve(response)
-            this.messageBox()
-            this.updateStatus = false
-          })
-          .catch((error) => {
-            reject(error)
-            this.updateStatus = false
-          })
-      })
+        updateAllValDensity().
+        then((response) => {
+          resolve(response);
+          this.messageBox();
+          this.updateStatus = false;
+        }).
+        catch((error) => {
+          reject(error);
+          this.updateStatus = false;
+        });
+      });
     },
     // 批量更新方法
     updateDefinitionBatch() {
-      this.updateStatus = true
-      console.log('更新状态为：' + this.updateStatus)
+      this.updateStatus = true;
+      console.log('更新状态为：' + this.updateStatus);
       let param = {
-        lifeCycleInfos: this.selectedRow,
-      }
+        lifeCycleInfos: this.selectedRow
+      };
       return new Promise((resolve, reject) => {
-        updateBatchValDensity(param)
-          .then((response) => {
-            resolve(response)
-            for (let i = 0; i < this.selectedRow.length; i++) {
-              this.selectedRow[i].valDensity = response.data[i]
-            }
-            this.messageBox()
+        updateBatchValDensity(param).
+        then((response) => {
+          resolve(response);
+          for (let i = 0; i < this.selectedRow.length; i++) {
+            this.selectedRow[i].valDensity = response.data[i];
+          }
+          this.messageBox();
 
-            this.updateStatus = false
-          })
-          .catch((error) => {
-            reject(error)
-            this.updateStatus = false
-          })
-      })
+          this.updateStatus = false;
+        }).
+        catch((error) => {
+          reject(error);
+          this.updateStatus = false;
+        });
+      });
     },
     messageBox() {
       this.$alert('一键更新完成', '提示', {
-        confirmButtonText: '确定',
+        confirmButtonText: '确定'
         // callback: action => {
         //     this.$message({
         //         type: 'info',
         //         message: `action: ${ action }`
         //     });
         // }
-      })
+      });
     },
     // 点击下一页或者选择页数 val为点击后的第几页
     handleCurrentChange(val) {
-      this.pager.pageNo = val
-      console.log('点击的页数:' + val)
-      this.getAllSourceTableData()
+      this.pager.pageNo = val;
+      console.log('点击的页数:' + val);
+      this.getAllSourceTableData();
     },
     // 每页几条的change size为点击选择后的pageSize
     handleSizeChange(size) {
-      this.pager.limit = size
-      console.log('每页的条数:' + size)
-      this.getAllSourceTableData()
+      this.pager.limit = size;
+      console.log('每页的条数:' + size);
+      this.getAllSourceTableData();
     },
 
     selectAll(selection) {
-      this.selectedRow = selection
+      this.selectedRow = selection;
     },
     rowClick(rowIndex, rowData, column) {
       // console.log('rowIndex', rowIndex);
       // console.log('rowData', rowData);
       // console.log('column', column);
       if (rowIndex) {
-        this.$refs.myTable.$children[0].toggleRowSelection(rowIndex)
-        return
+        this.$refs.myTable.$children[0].toggleRowSelection(rowIndex);
+        return;
       }
     },
     handleSelectionChange(row) {
-      this.selectedRow = row
-      console.log('select-group-change', row)
-      console.log('row.lentth:' + this.selectedRow.length)
+      this.selectedRow = row;
+      console.log('select-group-change', row);
+      console.log('row.lentth:' + this.selectedRow.length);
     },
 
     // 表格过滤
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 组织分类
       if (row === 'organizationClassify') {
-        this.organizationClassifyFilter = filters.organizationClassify
+        this.organizationClassifyFilter = filters.organizationClassify;
       }
       // 平台类型
       else if (row === 'platformType') {
-        this.platformTypeFilter = filters.platformType
+        this.platformTypeFilter = filters.platformType;
       }
       // 项目名称
       else if (row === 'projectName') {
-        this.projectNameFilter = filters.projectName
+        this.projectNameFilter = filters.projectName;
       }
       // 更新方式
       else if (row === 'updateType') {
-        this.updateTypeFilter = filters.updateType
+        this.updateTypeFilter = filters.updateType;
       }
       // 是否分区
       else if (row === 'partition') {
-        this.partitionFilter = filters.partition
+        this.partitionFilter = filters.partition;
       }
-      this.getAllSourceTableData()
+      this.getAllSourceTableData();
     },
     // 点击的排序的字段
     sortChangeTable(result) {
-      let column = result.prop
-      let order = result.order
-      this.sortName = column
-      this.sortBy = order
-      this.getAllSourceTableData()
+      let column = result.prop;
+      let order = result.order;
+      this.sortName = column;
+      this.sortBy = order;
+      this.getAllSourceTableData();
     },
     // 跳转生命周期编辑
     gotoLifeCycleEditDialog(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.lifeCycleEditDialog = true
-      this.currentRow = row
-      this.tableNameEn = row.tableNameEn
-      this.tableNameCh = row.name
-      this.partitionNum = row.partitionNum
-      this.storageSize = row.storageSize
-      this.averageDailySize = row.averageDailySize
-      this.valDensity = row.valDensity
-      this.platformType = row.platformType
-      this.projectName = row.projectName
-      this.lifeCycleSet = row.lifeCycle
+      this.lifeCycleEditDialog = true;
+      this.currentRow = row;
+      this.tableNameEn = row.tableNameEn;
+      this.tableNameCh = row.name;
+      this.partitionNum = row.partitionNum;
+      this.storageSize = row.storageSize;
+      this.averageDailySize = row.averageDailySize;
+      this.valDensity = row.valDensity;
+      this.platformType = row.platformType;
+      this.projectName = row.projectName;
+      this.lifeCycleSet = row.lifeCycle;
       if (this.platformTypeBase === '阿里') {
-        this.projectType = 'ODPS'
+        this.projectType = 'ODPS';
       }
       if (this.platformTypeBase === '华为') {
-        this.projectType = 'HIVE'
+        this.projectType = 'HIVE';
       }
 
       // 如果项目类型不是ODPS或HIVE则选择框禁用
       if (
-        (this.platformType.toUpperCase() == 'ODPS' ||
-          this.platformType.toUpperCase().includes('HIVE')) &&
-        this.lifeCycleSet != '未分区'
-      ) {
+      (this.platformType.toUpperCase() == 'ODPS' ||
+      this.platformType.toUpperCase().includes('HIVE')) &&
+      this.lifeCycleSet != '未分区')
+      {
         this.$nextTick(() => {
-          this.lifeCycleValueEditStat = false
-          console.log('odps,hive:' + this.lifeCycleValueEditStat)
-        })
+          this.lifeCycleValueEditStat = false;
+          console.log('odps,hive:' + this.lifeCycleValueEditStat);
+        });
       } else if (this.lifeCycleSet.toUpperCase() == '未分区') {
         this.$nextTick(() => {
-          this.lifeCycleValueEditStat = true
-          console.log('未分区:' + this.lifeCycleValueEditStat)
-        })
+          this.lifeCycleValueEditStat = true;
+          console.log('未分区:' + this.lifeCycleValueEditStat);
+        });
       } else {
         this.$nextTick(() => {
-          this.lifeCycleValueEditStat = true
-          console.log('other:' + this.lifeCycleValueEditStat)
-        })
+          this.lifeCycleValueEditStat = true;
+          console.log('other:' + this.lifeCycleValueEditStat);
+        });
       }
       // 生命周期审批状态
       if (row.lifeCycleStatus == 2) {
         this.$nextTick(() => {
-          this.lifeCycleValueEditStat = true
-          this.lifeCycleValueApprovalStat = true
-        })
+          this.lifeCycleValueEditStat = true;
+          this.lifeCycleValueApprovalStat = true;
+        });
       } else {
-        this.lifeCycleValueEditStat = false
-        this.lifeCycleValueApprovalStat = false
+        this.lifeCycleValueEditStat = false;
+        this.lifeCycleValueApprovalStat = false;
       }
     },
     // 生命周期编辑框确定按钮
     updateLifeCycle(num, row) {
-      console.log('num:' + num + ', row:' + row)
-      let tempLifeCycle = this.lifeCycleSet
+      console.log('num:' + num + ', row:' + row);
+      let tempLifeCycle = this.lifeCycleSet;
       this.$confirm(
         '该操作会影响数据存储周期，减小生命周期值可能会导致已有数据丢失。请谨慎操作，确定要继续吗？',
         '提示',
@@ -1815,25 +1815,25 @@ export default {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
           type: 'warning',
-          center: true,
+          center: true
         }
-      )
-        .then(() => {
-          this.lifeCycleApproval(tempLifeCycle, row, num)
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消修改',
-          })
-        })
+      ).
+      then(() => {
+        this.lifeCycleApproval(tempLifeCycle, row, num);
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消修改'
+        });
+      });
     },
     lifeCycleApproval(val, row, num) {
-      let _this = this
-      _this.userName = sessionStorage.getItem('userName')
-      _this.userId = sessionStorage.getItem('userId')
-      _this.organId = sessionStorage.getItem('organId')
-      _this.operatingRow = row
+      let _this = this;
+      _this.userName = sessionStorage.getItem('userName');
+      _this.userId = sessionStorage.getItem('userId');
+      _this.organId = sessionStorage.getItem('organId');
+      _this.operatingRow = row;
       return new Promise((resolve, reject) => {
         updateLifeCycle(
           val,
@@ -1844,243 +1844,243 @@ export default {
           _this.userName,
           _this.userId,
           _this.organId
-        )
-          .then((response) => {
-            resolve(response)
-            this.dataApprovals = response.data.dataApprovals
-            if (this.dataApprovals) {
-              _this.approvalType = 'updateLifeCycle'
-              _this.approveUrl =
-                window.dataQualitySummaryDict.approvalPage +
-                response.data.approvalId
-              _this.approveVisible = true
-            } else {
-              _this.sendMessage('生命周期已修改成功', 'success')
-              this.$nextTick(() => {
-                row.lifeCycle = val
-                console.log('lifeCycle:' + row.lifeCycle)
-              })
-            }
-          })
-          .catch((error) => {
-            const result = error.response.data
-            _this.operatingRow.lifeCycleStatus = result.lifeCycleStatus
-            reject(error)
-          })
-      })
+        ).
+        then((response) => {
+          resolve(response);
+          this.dataApprovals = response.data.dataApprovals;
+          if (this.dataApprovals) {
+            _this.approvalType = 'updateLifeCycle';
+            _this.approveUrl =
+            window.dataQualitySummaryDict.approvalPage +
+            response.data.approvalId;
+            _this.approveVisible = true;
+          } else {
+            _this.sendMessage('生命周期已修改成功', 'success');
+            this.$nextTick(() => {
+              row.lifeCycle = val;
+              console.log('lifeCycle:' + row.lifeCycle);
+            });
+          }
+        }).
+        catch((error) => {
+          const result = error.response.data;
+          _this.operatingRow.lifeCycleStatus = result.lifeCycleStatus;
+          reject(error);
+        });
+      });
     },
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
+        type: type
+      });
     },
     // 跳转价值密度详情
     gotoValueDensityDialogDetails() {
-      this.gotoValueDensityDialog(this.currentRow)
+      this.gotoValueDensityDialog(this.currentRow);
     },
     // 跳转价值密度编辑
     gotoValueDensityDialog(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.valueDensityDialog = true
-      this.currentRow = row
-      this.tableNameEn = row.tableNameEn
-      this.tableNameCh = row.name
-      this.partitionNum = row.partitionNum
-      this.storageSize = row.storageSize
-      this.valDensity = row.valDensity
-      this.platformType = row.platformType
-      this.projectName = row.projectName
+      this.valueDensityDialog = true;
+      this.currentRow = row;
+      this.tableNameEn = row.tableNameEn;
+      this.tableNameCh = row.name;
+      this.partitionNum = row.partitionNum;
+      this.storageSize = row.storageSize;
+      this.valDensity = row.valDensity;
+      this.platformType = row.platformType;
+      this.projectName = row.projectName;
 
       let param = {
         tableNameEn: row.tableNameEn,
         platformType: row.platformType,
-        tableProject: row.projectName,
-      }
+        tableProject: row.projectName
+      };
       return new Promise((resolve, reject) => {
-        getValDensity(param)
-          .then((response) => {
-            resolve(response)
-            let valueDensityStatus = response.data.oldValDensity
-            let valueDensityResult = response.data
-            this.getValueDensity(valueDensityResult, valueDensityStatus)
-          })
-          .catch((error) => {
-            this.dataAppDensityInit()
-            reject(error)
-          })
-      })
+        getValDensity(param).
+        then((response) => {
+          resolve(response);
+          let valueDensityStatus = response.data.oldValDensity;
+          let valueDensityResult = response.data;
+          this.getValueDensity(valueDensityResult, valueDensityStatus);
+        }).
+        catch((error) => {
+          this.dataAppDensityInit();
+          reject(error);
+        });
+      });
     },
     // 获取价值密度
     getValueDensity(result, valueDensityStatus) {
       // 数据信息价值
       if (
-        result.primaryOrganizationCh === '原始库' ||
-        result.secondaryOrganizationCh === '业务生产库'
-      ) {
+      result.primaryOrganizationCh === '原始库' ||
+      result.secondaryOrganizationCh === '业务生产库')
+      {
         // 分母为1，分子取值
-        this.infoValueIsUseFlag = false
-        this.isExistUnstructuredDataNum = this.isExistUnstructuredData ? 1 : 0
-        this.isNeedSecondResolverNum = this.isNeedSecondResolver ? 1 : 0
-        this.isTextExtractProcNum = this.isTextExtractProc ? 1 : 0
-        this.isExistUnstructuredDataDen = 1
-        this.isNeedSecondResolverDen = 1
-        this.isTextExtractProcDen = 1
+        this.infoValueIsUseFlag = false;
+        this.isExistUnstructuredDataNum = this.isExistUnstructuredData ? 1 : 0;
+        this.isNeedSecondResolverNum = this.isNeedSecondResolver ? 1 : 0;
+        this.isTextExtractProcNum = this.isTextExtractProc ? 1 : 0;
+        this.isExistUnstructuredDataDen = 1;
+        this.isNeedSecondResolverDen = 1;
+        this.isTextExtractProcDen = 1;
         if (this.isExistUnstructuredDataNum === 1) {
-          this.isExistUnstructuredData = true
+          this.isExistUnstructuredData = true;
         }
         if (this.isNeedSecondResolverNum === 1) {
-          this.isNeedSecondResolver = true
+          this.isNeedSecondResolver = true;
         }
         if (this.isTextExtractProcNum === 1) {
-          this.isTextExtractProc = true
+          this.isTextExtractProc = true;
         }
       } else {
         // 分母分子皆为0，且选项禁用
-        this.isExistUnstructuredDataNum = 0
-        this.isNeedSecondResolverNum = 0
-        this.isTextExtractProcNum = 0
-        this.isExistUnstructuredDataDen = 0
-        this.isNeedSecondResolverDen = 0
-        this.isTextExtractProcDen = 0
-        this.infoValueIsUseFlag = true
+        this.isExistUnstructuredDataNum = 0;
+        this.isNeedSecondResolverNum = 0;
+        this.isTextExtractProcNum = 0;
+        this.isExistUnstructuredDataDen = 0;
+        this.isNeedSecondResolverDen = 0;
+        this.isTextExtractProcDen = 0;
+        this.infoValueIsUseFlag = true;
       }
       // 调用工作流
       if (valueDensityStatus.workflowUsed === 0) {
-        this.callWorkflow = valueDensityStatus.workflowUsed
-        this.callWorkflowDen = 1
+        this.callWorkflow = valueDensityStatus.workflowUsed;
+        this.callWorkflowDen = 1;
       } else {
-        this.callWorkflow = valueDensityStatus.workflowUsed
-        this.callWorkflowDen = valueDensityStatus.workflowUsed
+        this.callWorkflow = valueDensityStatus.workflowUsed;
+        this.callWorkflowDen = valueDensityStatus.workflowUsed;
       }
       // 应用系统判断
       if (valueDensityStatus.applicationUsed === 0) {
-        this.callAppSys = valueDensityStatus.applicationUsed
-        this.callAppSysDen = 1
+        this.callAppSys = valueDensityStatus.applicationUsed;
+        this.callAppSysDen = 1;
       } else {
-        this.callAppSys = valueDensityStatus.applicationUsed
-        this.callAppSysDen = valueDensityStatus.applicationUsed
+        this.callAppSys = valueDensityStatus.applicationUsed;
+        this.callAppSysDen = valueDensityStatus.applicationUsed;
       }
       // 主题库判断
       if (valueDensityStatus.zhutikuUsed === 0) {
-        this.extTheme = valueDensityStatus.zhutikuUsed
-        this.extThemeDen = 1
+        this.extTheme = valueDensityStatus.zhutikuUsed;
+        this.extThemeDen = 1;
       } else {
-        this.extTheme = valueDensityStatus.zhutikuUsed
-        this.extThemeDen = valueDensityStatus.zhutikuUsed
+        this.extTheme = valueDensityStatus.zhutikuUsed;
+        this.extThemeDen = valueDensityStatus.zhutikuUsed;
       }
       // 资源库判断
       if (valueDensityStatus.ziyuankuUsed === 0) {
-        this.extResource = valueDensityStatus.ziyuankuUsed
-        this.extResourceDen = 1
+        this.extResource = valueDensityStatus.ziyuankuUsed;
+        this.extResourceDen = 1;
       } else {
-        this.extResource = valueDensityStatus.ziyuankuUsed
-        this.extResourceDen = valueDensityStatus.ziyuankuUsed
+        this.extResource = valueDensityStatus.ziyuankuUsed;
+        this.extResourceDen = valueDensityStatus.ziyuankuUsed;
       }
       // 要素库判断
       if (valueDensityStatus.yaosukuUsed === 0) {
-        this.extElement = valueDensityStatus.yaosukuUsed
-        this.extElementDen = 1
+        this.extElement = valueDensityStatus.yaosukuUsed;
+        this.extElementDen = 1;
       } else {
-        this.extElement = valueDensityStatus.yaosukuUsed
-        this.extElementDen = valueDensityStatus.yaosukuUsed
+        this.extElement = valueDensityStatus.yaosukuUsed;
+        this.extElementDen = valueDensityStatus.yaosukuUsed;
       }
       // 标签判断
       if (valueDensityStatus.tagUsed === 0) {
-        this.extLabel = valueDensityStatus.tagUsed
-        this.extLabelDen = 1
+        this.extLabel = valueDensityStatus.tagUsed;
+        this.extLabelDen = 1;
       } else {
-        this.extLabel = valueDensityStatus.tagUsed
-        this.extLabelDen = valueDensityStatus.tagUsed
+        this.extLabel = valueDensityStatus.tagUsed;
+        this.extLabelDen = valueDensityStatus.tagUsed;
       }
     },
     // 数据应用价值初始化
     dataAppDensityInit() {
       // 调用工作流
-      this.callWorkflow = 0
-      this.callWorkflowDen = 1
+      this.callWorkflow = 0;
+      this.callWorkflowDen = 1;
       // 应用系统判断
-      this.callAppSys = 0
-      this.callAppSysDen = 1
+      this.callAppSys = 0;
+      this.callAppSysDen = 1;
       // 主题库判断
-      this.extTheme = 0
-      this.extThemeDen = 1
+      this.extTheme = 0;
+      this.extThemeDen = 1;
       // 资源库判断
-      this.extResource = 0
-      this.extResourceDen = 1
+      this.extResource = 0;
+      this.extResourceDen = 1;
       // 要素库判断
-      this.extElement = 0
-      this.extElementDen = 1
+      this.extElement = 0;
+      this.extElementDen = 1;
       // 标签判断
-      this.extLabel = 0
-      this.extLabelDen = 1
+      this.extLabel = 0;
+      this.extLabelDen = 1;
     },
     // 跳转查看详情（血缘影响分析）
     gotoViewDetails() {
-      let tableNameEn = this.tableNameEn
-      let tableNameCh = this.tableNameCh
-      let tableProject = this.projectName
-      let tableName = this.projectName + '.' + this.tableNameEn
-      let type = this.platformType
+      let tableNameEn = this.tableNameEn;
+      let tableNameCh = this.tableNameCh;
+      let tableProject = this.projectName;
+      let tableName = this.projectName + '.' + this.tableNameEn;
+      let type = this.platformType;
       this.$router.push({
         name: 'impactAnalysis',
         query: {
           impactTableName: tableName,
           dataBaseType: type,
           impactTableNameCh: tableNameCh,
-          goToPageFlag: '1',
-        },
-      })
+          goToPageFlag: '1'
+        }
+      });
     },
     // 跳转数据资产
     goToProcess(row) {
       if (this.disabledQuery) {
-        return
+        return;
       }
       try {
-        let tableName = row.tableNameEn
-        let tableProject = row.projectName
-        let type = row.platformType
-        let resourceId = row.resourceId
+        let tableName = row.tableNameEn;
+        let tableProject = row.projectName;
+        let type = row.platformType;
+        let resourceId = row.resourceId;
         this.$router.push({
           name: 'organizationDetail',
           query: {
             tableNameEn: tableName,
             tableProject: tableProject,
             tableType: type,
-            resourceId: resourceId,
-          },
-        })
+            resourceId: resourceId
+          }
+        });
       } catch (e) {
-        console.log(e)
-        this.sendMessage('解析数据报错，跳转失败' + e, 'error')
+        console.log(e);
+        this.sendMessage('解析数据报错，跳转失败' + e, 'error');
       }
     },
     // 跳转数据血缘
     goToDataBloodLine(row) {
       if (this.disabledQuery) {
-        return
+        return;
       }
 
-      let tempObj = {}
-      tempObj.type = 'query'
-      tempObj.tablename = row.tableNameEn
-      tempObj.bloodtype = 'dataprocess'
-      sessionStorage.setItem('queryBloodParameter', JSON.stringify(tempObj))
+      let tempObj = {};
+      tempObj.type = 'query';
+      tempObj.tablename = row.tableNameEn;
+      tempObj.bloodtype = 'dataprocess';
+      sessionStorage.setItem('queryBloodParameter', JSON.stringify(tempObj));
       this.$router.push({
         name: 'dataBloodline',
         query: {
           tab: 'oprateTab',
-          tableNameEn: row.tableNameEn,
-        },
-      })
+          tableNameEn: row.tableNameEn
+        }
+      });
     },
     // 价值密度编辑框确定按钮
     setValueDensityDialog() {
       // 计算价值密度
-      this.calValueDensity
+      this.calValueDensity;
       let param = {
         tableNameEn: this.tableNameEn,
         platformType: this.platformType,
@@ -2095,320 +2095,319 @@ export default {
           ziyuankuUsed: this.extResource,
           yaosukuUsed: this.extElement,
           tagUsed: this.extLabel,
-          valDensity: this.valDensity,
-        },
-      }
+          valDensity: this.valDensity
+        }
+      };
       return new Promise((resolve, reject) => {
-        saveValDensity(param)
-          .then((response) => {
-            resolve(response)
-            this.valueDensityDialog = false
+        saveValDensity(param).
+        then((response) => {
+          resolve(response);
+          this.valueDensityDialog = false;
 
-            this.$nextTick(() => {
-              this.currentRow.valDensity = this.valDensity
-            })
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          this.$nextTick(() => {
+            this.currentRow.valDensity = this.valDensity;
+          });
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取数据信息价值
     getValueDensityInfoVal() {
-      this.isExistUnstructuredDataNum = this.isExistUnstructuredData ? 1 : 0
-      this.isNeedSecondResolverNum = this.isNeedSecondResolver ? 1 : 0
-      this.isTextExtractProcNum = this.isTextExtractProc ? 1 : 0
+      this.isExistUnstructuredDataNum = this.isExistUnstructuredData ? 1 : 0;
+      this.isNeedSecondResolverNum = this.isNeedSecondResolver ? 1 : 0;
+      this.isTextExtractProcNum = this.isTextExtractProc ? 1 : 0;
       // 计算一下价值密度
-      this.calValueDensity()
+      this.calValueDensity();
       console.log(
         'isExistUnstructuredDataNum:' +
-          this.isExistUnstructuredDataNum +
-          ', isNeedSecondResolverNum:' +
-          this.isNeedSecondResolverNum +
-          ', isTextExtractProcNum:' +
-          this.isTextExtractProcNum
-      )
+        this.isExistUnstructuredDataNum +
+        ', isNeedSecondResolverNum:' +
+        this.isNeedSecondResolverNum +
+        ', isTextExtractProcNum:' +
+        this.isTextExtractProcNum
+      );
     },
     // 获取数据应用价值
     getValDensityAppVal() {
-      let regExp = /^[0-9]*$/
-      let regNum = new RegExp(regExp)
+      let regExp = /^[0-9]*$/;
+      let regNum = new RegExp(regExp);
 
       if (!regNum.test(this.callWorkflow)) {
         this.$nextTick(() => {
-          this.callWorkflow = 0
-          this.callWorkflowDen = 1
-        })
-        this.sendMessage('请输入整数', 'warning')
+          this.callWorkflow = 0;
+          this.callWorkflowDen = 1;
+        });
+        this.sendMessage('请输入整数', 'warning');
       }
       if (!regNum.test(this.callAppSys)) {
         this.$nextTick(() => {
-          this.callAppSys = 0
-          this.callAppSysDen = 1
-        })
-        this.sendMessage('请输入整数', 'warning')
+          this.callAppSys = 0;
+          this.callAppSysDen = 1;
+        });
+        this.sendMessage('请输入整数', 'warning');
       }
       if (!regNum.test(this.extTheme)) {
         this.$nextTick(() => {
-          this.extTheme = 0
-          this.extThemeDen = 1
-        })
-        this.sendMessage('请输入整数', 'warning')
+          this.extTheme = 0;
+          this.extThemeDen = 1;
+        });
+        this.sendMessage('请输入整数', 'warning');
       }
       if (!regNum.test(this.extResource)) {
         this.$nextTick(() => {
-          this.extResource = 0
-          this.extResourceDen = 1
-        })
-        this.sendMessage('请输入整数', 'warning')
+          this.extResource = 0;
+          this.extResourceDen = 1;
+        });
+        this.sendMessage('请输入整数', 'warning');
       }
       if (!regNum.test(this.extElement)) {
         this.$nextTick(() => {
-          this.extElement = 0
-          this.extElementDen = 1
-        })
-        this.sendMessage('请输入整数', 'warning')
+          this.extElement = 0;
+          this.extElementDen = 1;
+        });
+        this.sendMessage('请输入整数', 'warning');
       }
       if (!regNum.test(this.extLabel)) {
         this.$nextTick(() => {
-          this.extLabel = 0
-          this.extLabelDen = 1
-        })
-        this.sendMessage('请输入整数', 'warning')
+          this.extLabel = 0;
+          this.extLabelDen = 1;
+        });
+        this.sendMessage('请输入整数', 'warning');
       }
       // 调用工作流
       if (this.callWorkflow == 0) {
-        this.callWorkflowDen = 1
+        this.callWorkflowDen = 1;
       } else {
-        this.callWorkflowDen = this.callWorkflow
+        this.callWorkflowDen = this.callWorkflow;
       }
       // 应用系统判断
       if (this.callAppSys == 0) {
-        this.callAppSysDen = 1
+        this.callAppSysDen = 1;
       } else {
-        this.callAppSysDen = this.callAppSys
+        this.callAppSysDen = this.callAppSys;
       }
       // 主题库判断
       if (this.extTheme == 0) {
-        this.extThemeDen = 1
+        this.extThemeDen = 1;
       } else {
-        this.extThemeDen = this.extTheme
+        this.extThemeDen = this.extTheme;
       }
       // 资源库判断
       if (this.extResource == 0) {
-        this.extResourceDen = 1
+        this.extResourceDen = 1;
       } else {
-        this.extResourceDen = this.extResource
+        this.extResourceDen = this.extResource;
       }
       // 要素库判断
       if (this.extElement == 0) {
-        this.extElementDen = 1
+        this.extElementDen = 1;
       } else {
-        this.extElementDen = this.extElement
+        this.extElementDen = this.extElement;
       }
       // 标签判断
       if (this.extLabel == 0) {
-        this.extLabelDen = 1
+        this.extLabelDen = 1;
       } else {
-        this.extLabelDen = this.extLabel
+        this.extLabelDen = this.extLabel;
       }
       // 计算一下价值密度
       this.$nextTick(() => {
-        this.calValueDensity()
-      })
+        this.calValueDensity();
+      });
     },
     // 改变后的日期
     dateChanged() {
       // 数据最后更新时间
       if (
-        this.dataLastUpdateTime[0] === '' ||
-        this.dataLastUpdateTime[0] == null
-      ) {
-        this.dataLastUpdateTimeBegin = ''
+      this.dataLastUpdateTime[0] === '' ||
+      this.dataLastUpdateTime[0] == null)
+      {
+        this.dataLastUpdateTimeBegin = '';
       } else {
         this.dataLastUpdateTimeBegin = parseTime(
           this.dataLastUpdateTime[0],
           '{y}-{m}-{d} {h}:{i}:{s}'
-        )
+        );
       }
       if (
-        this.dataLastUpdateTime[1] === '' ||
-        this.dataLastUpdateTime[1] == null
-      ) {
-        this.dataLastUpdateTimeEnd = ''
+      this.dataLastUpdateTime[1] === '' ||
+      this.dataLastUpdateTime[1] == null)
+      {
+        this.dataLastUpdateTimeEnd = '';
       } else {
         this.dataLastUpdateTimeEnd = parseTime(
           this.dataLastUpdateTime[1],
           '{y}-{m}-{d} {h}:{i}:{s}'
-        )
+        );
       }
       // 数据最后访问时间
       if (
-        this.dataLastAccessTime[0] === '' ||
-        this.dataLastAccessTime[0] == null
-      ) {
-        this.dataLastAccessTimeBegin = ''
+      this.dataLastAccessTime[0] === '' ||
+      this.dataLastAccessTime[0] == null)
+      {
+        this.dataLastAccessTimeBegin = '';
       } else {
         this.dataLastAccessTimeBegin = parseTime(
           this.dataLastAccessTime[0],
           '{y}-{m}-{d} {h}:{i}:{s}'
-        )
+        );
       }
       if (
-        this.dataLastAccessTime[1] === '' ||
-        this.dataLastAccessTime[1] == null
-      ) {
-        this.dataLastAccessTimeEnd = ''
+      this.dataLastAccessTime[1] === '' ||
+      this.dataLastAccessTime[1] == null)
+      {
+        this.dataLastAccessTimeEnd = '';
       } else {
         this.dataLastAccessTimeEnd = parseTime(
           this.dataLastAccessTime[1],
           '{y}-{m}-{d} {h}:{i}:{s}'
-        )
+        );
       }
       console.log(
         'dataLastUpdateTimeBegin=======' + this.dataLastUpdateTimeBegin
-      )
-      console.log('dataLastUpdateTimeEnd=========' + this.dataLastUpdateTimeEnd)
+      );
+      console.log('dataLastUpdateTimeEnd=========' + this.dataLastUpdateTimeEnd);
       console.log(
         'dataLastAccessTimeBegin=======' + this.dataLastAccessTimeBegin
-      )
-      console.log('dataLastAccessTimeEnd=========' + this.dataLastAccessTimeEnd)
+      );
+      console.log('dataLastAccessTimeEnd=========' + this.dataLastAccessTimeEnd);
     },
     textClickHandle() {},
     // 计算价值密度
     calValueDensity() {
       let num =
-        this.isExistUnstructuredDataNum -
-        0 +
-        (this.isNeedSecondResolverNum - 0) +
-        (this.isTextExtractProcNum - 0) +
-        (this.callWorkflow - 0) +
-        (this.callAppSys - 0) +
-        (this.extTheme - 0) +
-        (this.extResource - 0) +
-        (this.extElement - 0) +
-        (this.extLabel - 0)
+      this.isExistUnstructuredDataNum -
+      0 + (
+      this.isNeedSecondResolverNum - 0) + (
+      this.isTextExtractProcNum - 0) + (
+      this.callWorkflow - 0) + (
+      this.callAppSys - 0) + (
+      this.extTheme - 0) + (
+      this.extResource - 0) + (
+      this.extElement - 0) + (
+      this.extLabel - 0);
       let den =
-        this.isExistUnstructuredDataDen -
-        0 +
-        (this.isNeedSecondResolverDen - 0) +
-        (this.isTextExtractProcDen - 0) +
-        (this.callWorkflowDen - 0) +
-        (this.callAppSysDen - 0) +
-        (this.extThemeDen - 0) +
-        (this.extResourceDen - 0) +
-        (this.extElementDen - 0) +
-        (this.extLabelDen - 0)
-      console.log('num:' + num + ', den:' + den)
-      this.valDensity = num / den
-      this.valDensity = parseFloat(this.valDensity).toFixed(2)
+      this.isExistUnstructuredDataDen -
+      0 + (
+      this.isNeedSecondResolverDen - 0) + (
+      this.isTextExtractProcDen - 0) + (
+      this.callWorkflowDen - 0) + (
+      this.callAppSysDen - 0) + (
+      this.extThemeDen - 0) + (
+      this.extResourceDen - 0) + (
+      this.extElementDen - 0) + (
+      this.extLabelDen - 0);
+      console.log('num:' + num + ', den:' + den);
+      this.valDensity = num / den;
+      this.valDensity = parseFloat(this.valDensity).toFixed(2);
     },
     postMessgeListener(e) {
-      var data = e.data
-      console.log('shenpiData:')
-      console.log(data)
+      var data = e.data;
+      console.log('shenpiData:');
+      console.log(data);
       if (data.pageTag === 'approval' && data.action === 'cancel') {
-        this.approveVisible = false
-        this.approveUrl = ''
-        this.sendMessage('已取消审批', 'info')
+        this.approveVisible = false;
+        this.approveUrl = '';
+        this.sendMessage('已取消审批', 'info');
       } else if (data.pageTag === 'approval' && data.action === 'submit') {
-        this.approveVisible = false
-        this.approveUrl = ''
-        this.lifeCycleEditDialog = false
+        this.approveVisible = false;
+        this.approveUrl = '';
+        this.lifeCycleEditDialog = false;
         return new Promise((resolve, reject) => {
-          updateApprovalStatus(this.dataApprovals)
-            .then((response) => {
-              resolve(response)
-              if (this.approvalType === 'updateLifeCycle') {
-                this.operatingRow.lifeCycleStatus = '2'
-              }
-              this.$nextTick(() => {
-                this.currentRow.lifeCycle = this.lifeCycleSet
-              })
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+          updateApprovalStatus(this.dataApprovals).
+          then((response) => {
+            resolve(response);
+            if (this.approvalType === 'updateLifeCycle') {
+              this.operatingRow.lifeCycleStatus = '2';
+            }
+            this.$nextTick(() => {
+              this.currentRow.lifeCycle = this.lifeCycleSet;
+            });
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       }
     },
     //更新数据显示列
     saveLifeCycleShowField() {
       let params = {
-        showFieldList: this.columnListValue,
-      }
+        showFieldList: this.columnListValue
+      };
       return new Promise((resolve, reject) => {
-        saveLifeCycleShowField(params)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            this.sendMessage('保存显示字段配置失败', 'error')
-            reject(error)
-          })
-      })
+        saveLifeCycleShowField(params).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          this.sendMessage('保存显示字段配置失败', 'error');
+          reject(error);
+        });
+      });
     },
     //获取数据显示列
     getLifeCycleShowField() {
       return new Promise((resolve, reject) => {
-        getLifeCycleShowField()
-          .then((response) => {
-            this.$nextTick(() => {
-              this.columnListValue = response.data
-              this.isIndeterminate =
-                this.columnListValue.length > 0 &&
-                this.columnListValue.length < this.columnListValueAll.length
-              this.colnumCheckAll =
-                this.columnListValue.length == 0 ? false : true
-            })
-          })
-          .catch((error) => {
-            this.loading = false
-            this.sendMessage('获取显示字段配置失败', 'error')
-            reject(error)
-          })
-      })
-    },
+        getLifeCycleShowField().
+        then((response) => {
+          this.$nextTick(() => {
+            this.columnListValue = response.data;
+            this.isIndeterminate =
+            this.columnListValue.length > 0 &&
+            this.columnListValue.length < this.columnListValueAll.length;
+            this.colnumCheckAll =
+            this.columnListValue.length == 0 ? false : true;
+          });
+        }).
+        catch((error) => {
+          this.loading = false;
+          this.sendMessage('获取显示字段配置失败', 'error');
+          reject(error);
+        });
+      });
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 90 + 'px'
+      return window.innerHeight - 90 + 'px';
     },
     scrollerHeightValueDensity: function () {
-      return window.innerHeight - 280 + 'px'
+      return window.innerHeight - 280 + 'px';
     },
     screenTotalHeight: function () {
-      return window.innerHeight
+      return window.innerHeight;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据资产'] || []
+      return this.$store.state.permission.operateAuth['数据资产'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   watch: {
     columnListValue(newData, oldData) {
-      this.columnChange()
-      this.saveLifeCycleShowField()
+      this.columnChange();
+      this.saveLifeCycleShowField();
       this.$nextTick(() => {
         this.$refs.myTable.$refs.baseTable &&
-          this.$refs.myTable.$refs.baseTable.doLayout()
-      })
-    },
-  },
-}
-</script>
+        this.$refs.myTable.$refs.baseTable.doLayout();
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

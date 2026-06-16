@@ -3,18 +3,18 @@
 </template>
 
 <script>
-import CommonChart from '@/components/df-common-chart/index.vue'
-import { quotaHot } from '@/api/dataQuality/qualityManage'
+
+import { quotaHot } from '@/api/dataQuality/qualityManage';
 export default {
   name: 'QuotaHot',
-  components: {
-    CommonChart,
-  },
+
+
+
   data() {
     return {
       option: {},
-      loading: false,
-    }
+      loading: false
+    };
   },
   mounted() {
     // this.option = this.getOption([
@@ -27,7 +27,7 @@ export default {
     //     useCount: 40, //指标使用次数
     //   },
     // ]);
-    this.getData()
+    this.getData();
   },
   methods: {
     /**
@@ -35,17 +35,17 @@ export default {
      */
 
     getData() {
-      this.loading = true
-      quotaHot()
-        .then((res) => {
-          this.option = this.getOption(res.data)
-        })
-        .catch((err) => {
-          this.$message.error(err.message || '出错了')
-        })
-        .finally(() => {
-          this.loading = false
-        })
+      this.loading = true;
+      quotaHot().
+      then((res) => {
+        this.option = this.getOption(res.data);
+      }).
+      catch((err) => {
+        this.$message.error(err.message || '出错了');
+      }).
+      finally(() => {
+        this.loading = false;
+      });
     },
     /**
      * @description: 设置图表的option
@@ -53,91 +53,90 @@ export default {
      */
 
     getOption(data = []) {
-      const quotaNames = []
-      const useCounts = []
+      const quotaNames = [];
+      const useCounts = [];
       data.forEach((item) => {
-        quotaNames.push(item.quotaName)
-        useCounts.push(item.useCount)
-      })
+        quotaNames.push(item.quotaName);
+        useCounts.push(item.useCount);
+      });
       return {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           x: '20%',
           y: '7%',
           x2: '5%',
-          y2: '10%',
+          y2: '10%'
         },
         legend: {
           x: '75%',
           icon: 'rect',
           itemWidth: 18,
           itemHeight: 7,
-          data: ['数据项检测热度（次）'],
+          data: ['数据项检测热度（次）']
         },
         calculable: true,
         xAxis: [
-          {
-            type: 'value',
-            name: '(次)',
-            nameTextStyle: { color: '#606266' },
-            boundaryGap: [0, 0.1],
-            splitLine: {
-              lineStyle: {
-                color: '#dcdfe6',
-                width: 1,
-                type: 'dashed',
-              },
-            },
-            axisLine: {
-              lineStyle: {
-                color: '#dcdfe6',
-                width: 1,
-                type: 'solid',
-              },
-            },
-            axisLabel: { color: '#606266' },
-            axisTick: { show: false },
+        {
+          type: 'value',
+          name: '(次)',
+          nameTextStyle: { color: '#606266' },
+          boundaryGap: [0, 0.1],
+          splitLine: {
+            lineStyle: {
+              color: '#dcdfe6',
+              width: 1,
+              type: 'dashed'
+            }
           },
-        ],
+          axisLine: {
+            lineStyle: {
+              color: '#dcdfe6',
+              width: 1,
+              type: 'solid'
+            }
+          },
+          axisLabel: { color: '#606266' },
+          axisTick: { show: false }
+        }],
+
         yAxis: [
-          {
-            type: 'category',
-            data: quotaNames,
-            axisLine: {
-              lineStyle: {
-                color: '#dcdfe6',
-                width: 1,
-                type: 'solid',
-              },
-            },
-            axisLabel: { color: '#606266' },
-            axisTick: { show: false },
+        {
+          type: 'category',
+          data: quotaNames,
+          axisLine: {
+            lineStyle: {
+              color: '#dcdfe6',
+              width: 1,
+              type: 'solid'
+            }
           },
-        ],
+          axisLabel: { color: '#606266' },
+          axisTick: { show: false }
+        }],
+
         series: [
-          {
-            name: '数据项检测热度（次）',
-            type: 'bar',
-            data: useCounts,
-            itemStyle: {
-              normal: {
-                color: '#548eef',
-                label: {
-                  show: true,
-                  position: 'right',
-                  textStyle: { color: '#606266' },
-                },
-              },
-            },
-            barMaxWidth: '15',
+        {
+          name: '数据项检测热度（次）',
+          type: 'bar',
+          data: useCounts,
+          itemStyle: {
+            normal: {
+              color: '#548eef',
+              label: {
+                show: true,
+                position: 'right',
+                textStyle: { color: '#606266' }
+              }
+            }
           },
-        ],
-      }
-    },
-  },
-}
-</script>
+          barMaxWidth: '15'
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped></style>

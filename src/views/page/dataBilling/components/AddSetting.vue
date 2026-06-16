@@ -146,116 +146,116 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
-import { saveOrUpdateReconTask, getById } from '@/api/dataBilling'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import commonMessage from '@/mixins/common-message'
-import { getShortcuts, getDisabledDate } from '@/utils/picker-options'
+
+import { saveOrUpdateReconTask, getById } from '@/api/dataBilling';
+
+import commonMessage from '@/mixins/common-message';
+import { getShortcuts, getDisabledDate } from '@/utils/picker-options';
 
 export default {
   name: 'AddSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     taskId: {
       type: String,
-      default: '',
-    },
+      default: ''
+    }
   },
-  components: {
-    DfSubTitle,
-    DfBaseDialog,
-  },
+
+
+
+
   mixins: [commonMessage],
   computed: {
     scheduleTypeConfig() {
-      const [scheduleTypeLabel, cronLabel] = ['盘点方式', '定期']
+      const [scheduleTypeLabel, cronLabel] = ['盘点方式', '定期'];
       return {
         scheduleTypeLabel,
-        cronLabel,
-      }
+        cronLabel
+      };
     },
     isAdd() {
-      return this.dialogConfig.type === 'add'
+      return this.dialogConfig.type === 'add';
     },
     settingConfig() {
       const config = {
-        msg: '新增成功！',
-      }
+        msg: '新增成功！'
+      };
       if (!this.isAdd) {
-        config.msg = '编辑成功！'
+        config.msg = '编辑成功！';
       }
-      return config
+      return config;
     },
     pickerOptions() {
       return {
         // ...getDisabledDate(),
-        shortcuts: getShortcuts(),
-      }
+        shortcuts: getShortcuts()
+      };
     },
     dzcjOptions() {
       return [
-        {
-          label: '入库后盘点',
-          value: 2,
-        },
-        {
-          label: '分发盘点',
-          value: 3,
-        },
-      ]
+      {
+        label: '入库后盘点',
+        value: 2
+      },
+      {
+        label: '分发盘点',
+        value: 3
+      }];
+
     },
     dzffdmOptions() {
       return [
-        {
-          label: '双边盘点',
-          value: 2,
-        },
-        {
-          label: '单边盘点',
-          value: 3,
-        },
-      ]
-    },
+      {
+        label: '双边盘点',
+        value: 2
+      },
+      {
+        label: '单边盘点',
+        value: 3
+      }];
+
+    }
   },
   watch: {
     visible(val) {
-      this.catchParams = {}
-      if (val) this.initData()
-    },
+      this.catchParams = {};
+      if (val) this.initData();
+    }
   },
   data() {
     const validatePdsjd = (rule, value, callback) => {
       if (this.form.scheduleType === 2 && !value) {
-        callback(new Error('请输入盘点时间段'))
+        callback(new Error('请输入盘点时间段'));
       }
-      callback()
-    }
+      callback();
+    };
     return {
       scheduleTypeOptions: [
-        { label: '周期', value: 1 },
-        { label: '时间范围', value: 2 },
-      ],
+      { label: '周期', value: 1 },
+      { label: '时间范围', value: 2 }],
+
       TimeOptions: [
-        {
-          label: '日',
-          value: 'day',
-        },
-        {
-          label: '周',
-          value: 'week',
-        },
-        {
-          label: '月',
-          value: 'month',
-        },
-      ],
+      {
+        label: '日',
+        value: 'day'
+      },
+      {
+        label: '周',
+        value: 'week'
+      },
+      {
+        label: '月',
+        value: 'month'
+      }],
+
 
       dialogVisible: false,
       form: {
@@ -266,36 +266,36 @@ export default {
         pdsjd: null, // 日期范围
         periodType: 'day',
         sjzyzwmc: '',
-        bzsjxjbm: '',
+        bzsjxjbm: ''
       },
       catchParams: {},
       rules: {
         sjzyzwmc: [
-          { required: true, message: '请输入数据名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入数据名称', trigger: 'blur' }],
+
         bzsjxjbm: [
-          { required: true, message: '请输入协议编码', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入协议编码', trigger: 'blur' }],
+
         dzcj: [
-          { required: true, message: '请选择对账场景', trigger: 'change' },
-        ],
+        { required: true, message: '请选择对账场景', trigger: 'change' }],
+
         dzffdm: [
-          { required: true, message: '请选择对账方法', trigger: 'change' },
-        ],
+        { required: true, message: '请选择对账方法', trigger: 'change' }],
+
         scheduleType: [
-          { required: true, message: '请选择定时配置', trigger: 'change' },
-        ],
-        pdsjd: [{ validator: validatePdsjd, trigger: 'blur' }],
-      },
-    }
+        { required: true, message: '请选择定时配置', trigger: 'change' }],
+
+        pdsjd: [{ validator: validatePdsjd, trigger: 'blur' }]
+      }
+    };
   },
   methods: {
     /**
      * @description 初始化方法
      */
     initData() {
-      this.$refs.form && this.$refs.form.clearValidate()
-      this.taskId ? this._getByIdFn() : this.initFormData()
+      this.$refs.form && this.$refs.form.clearValidate();
+      this.taskId ? this._getByIdFn() : this.initFormData();
     },
     initFormData(data) {
       const {
@@ -306,7 +306,7 @@ export default {
         periodType,
         sjzyzwmc,
         startTime,
-        useState,
+        useState
       } = data || {
         dzffdm: '',
         dzcj: '',
@@ -315,8 +315,8 @@ export default {
         pdsjd: null, // 日期范围
         periodType: 'day',
         sjzyzwmc: '',
-        bzsjxjbm: '',
-      }
+        bzsjxjbm: ''
+      };
 
       this.form = {
         scheduleType: periodType ? 1 : 2, //  1是周期 2 是时间范围
@@ -328,20 +328,20 @@ export default {
         sjzyzwmc,
         startTime,
         useState,
-        pdsjd: startTime && endTime ? [startTime, endTime] : null,
-      }
+        pdsjd: startTime && endTime ? [startTime, endTime] : null
+      };
     },
     /**
      * @description 改变对账场景修改,清空对账方法
      */
     changeDzcj(val) {
       if (val === 3) {
-        this.form.dzffdm = 3
+        this.form.dzffdm = 3;
       }
     },
     changeAccMethod(val) {
       if (val === 2) {
-        this.form.dzcj = 2
+        this.form.dzcj = 2;
       }
     },
     /**
@@ -349,75 +349,74 @@ export default {
      */
     _getByIdFn() {
       const params = {
-        id: this.taskId,
-      }
-      getById(params)
-        .then((res) => {
-          if (res.data) {
-            this.catchParams = res.data
-            this.initFormData(res.data)
-          }
-        })
-        .catch((err) => {
-          // const message = err && err.message ? err.message : "获取失败！";
-          // this._showEorrMessage(message);
-        })
-    },
-    /**
+        id: this.taskId
+      };
+      getById(params).
+      then((res) => {
+        if (res.data) {
+          this.catchParams = res.data;
+          this.initFormData(res.data);
+        }
+      }).
+      catch((err) => {
+
+
+        // const message = err && err.message ? err.message : "获取失败！";
+        // this._showEorrMessage(message);
+      });}, /**
      * @description 保存
      */
     saveOrUpdateReconTaskFn() {
-      const { scheduleType, pdsjd, periodType, ...resetParmas } = this.form
+      const { scheduleType, pdsjd, periodType, ...resetParmas } = this.form;
 
-      const { createTime, updateTime, ...reset } = this.catchParams
+      const { createTime, updateTime, ...reset } = this.catchParams;
 
       const parmas = {
         ...reset,
         ...resetParmas,
         startTime:
-          scheduleType === 2
-            ? pdsjd && pdsjd.length === 2
-              ? pdsjd[0]
-              : ''
-            : '',
+        scheduleType === 2 ?
+        pdsjd && pdsjd.length === 2 ?
+        pdsjd[0] :
+        '' :
+        '',
         endTime:
-          scheduleType === 2
-            ? pdsjd && pdsjd.length === 2
-              ? pdsjd[1]
-              : ''
-            : '',
+        scheduleType === 2 ?
+        pdsjd && pdsjd.length === 2 ?
+        pdsjd[1] :
+        '' :
+        '',
         periodType: scheduleType === 1 ? periodType : '',
-        taskId: this.taskId,
-      }
+        taskId: this.taskId
+      };
 
-      saveOrUpdateReconTask(parmas)
-        .then((res) => {
-          this.$message.success(this.taskId ? '修改成功' : '新增成功')
+      saveOrUpdateReconTask(parmas).
+      then((res) => {
+        this.$message.success(this.taskId ? '修改成功' : '新增成功');
 
-          this.$emit('updateValue')
-        })
-        .catch((err) => {
-          // const message = err && err.message ? err.message : "保存失败！";
-          // this._showEorrMessage(message);
-        })
-    },
-    handleClose() {
-      this.$emit('close')
+        this.$emit('updateValue');
+      }).
+      catch((err) => {
+
+
+        // const message = err && err.message ? err.message : "保存失败！";
+        // this._showEorrMessage(message);
+      });}, handleClose() {
+      this.$emit('close');
     },
     handleSubmit() {
       this.$refs['form'].validate((valid) => {
         if (valid) {
-          this.saveOrUpdateReconTaskFn()
+          this.saveOrUpdateReconTaskFn();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
-      this.$emit('submit')
-    },
-  },
-}
-</script>
+      });
+      this.$emit('submit');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .add-setting-wrap {

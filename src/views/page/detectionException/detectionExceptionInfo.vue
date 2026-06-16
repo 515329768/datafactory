@@ -467,29 +467,29 @@
 </template>
 
 <script>
-import { Check as ElIconCheck, View as ElIconView } from '@element-plus/icons'
-import NavSearch from '../components/searchMenuDataquality/treeData'
-import SearchInput from '@/components/df-search-dqc'
-import InceptTree from '../components/searchMenuDataquality/inceptTree'
-import { parseTime } from '@/utils/index'
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
+import { Check as ElIconCheck, View as ElIconView } from '@element-plus/icons';
+import NavSearch from '../components/searchMenuDataquality/treeData';
+import SearchInput from '@/components/df-search-dqc';
+import InceptTree from '../components/searchMenuDataquality/inceptTree';
+import { parseTime } from '@/utils/index';
+import SimpleButton from '@/components/df-commons/df-button';
+
 import {
   detectionExceptionInfoList,
   exportDetectionAlarmContent,
-  detectionExceptionDataNameSuggest,
-} from '../../../api/detectionException'
-import { dataResourceList } from '@/api/task'
+  detectionExceptionDataNameSuggest } from
+'../../../api/detectionException';
+import { dataResourceList } from '@/api/task';
 
 export default {
   components: {
     NavSearch,
     InceptTree,
     SearchInput,
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     ElIconCheck,
-    ElIconView,
+    ElIconView
   },
   name: 'detetionExceptionInfo',
   data() {
@@ -502,7 +502,7 @@ export default {
         total: 0,
         sizes: [10, 20, 30, 50, 100],
         currentPage: 1,
-        pageSize: 20,
+        pageSize: 20
       },
 
       //-----------------------------------------end of 实时任务--------------------------------------------
@@ -514,16 +514,16 @@ export default {
         total: 0,
         sizes: [10, 20, 30, 50, 100],
         currentPage: 1,
-        pageSize: 20,
+        pageSize: 20
       },
 
       //-------------------------------------------end of 离线任务-----------------------------------------------
 
       //-------------------------------commons----------------------------------------
       taskTypeList: [
-        { type: '文件检测', value: 'online' },
-        { type: '表检测', value: 'offline' },
-      ],
+      { type: '文件检测', value: 'online' },
+      { type: '表检测', value: 'offline' }],
+
       currentInputVal: '',
       //--------------------------end of commons--------------------------------------
       exportDialogVisible: false,
@@ -540,36 +540,36 @@ export default {
       multipleSelection: [],
       queryForm: {
         dataTime: [
-          new Date(new Date().getTime() - 24 * 60 * 60 * 1000),
-          new Date(new Date().getTime() - 24 * 60 * 60 * 1000),
-        ], //前一天
+        new Date(new Date().getTime() - 24 * 60 * 60 * 1000),
+        new Date(new Date().getTime() - 24 * 60 * 60 * 1000)],
+        //前一天
         dataName: '',
-        currentInputVal: '',
+        currentInputVal: ''
       },
       form: {
-        fileType: 1,
+        fileType: 1
       },
       exportParams: {},
       pickerOptions: {
         disabledDate: (date) => {
-          return date.getTime() > new Date()
-        },
-      },
-    }
+          return date.getTime() > new Date();
+        }
+      }
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 40 + 'px'
+      return window.innerHeight - 40 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight
+      return window.innerHeight;
     },
     clickNum() {
-      return this.$store.getters.num
-    },
+      return this.$store.getters.num;
+    }
   },
   mounted() {
-    this.getDetectionExceptionInfoList()
+    this.getDetectionExceptionInfoList();
   },
   methods: {
     linkToTaskConfig(row) {
@@ -577,13 +577,13 @@ export default {
         taskID: row.taskID,
         operateType: 'update',
         reportLink: row.reportLink,
-        dataSourceType: row.dataSourceType,
-      }
-      console.log('跳转前的数据:', params)
+        dataSourceType: row.dataSourceType
+      };
+      console.log('跳转前的数据:', params);
       this.$router.push({
         name: 'realTime',
-        query: params,
-      })
+        query: params
+      });
     },
     dataNameSuggestions(queryString, cb) {
       //queryString查询的字符串，cb：回调函数
@@ -597,11 +597,11 @@ export default {
       let _this = this,
         currentPage = 1,
         pageSize = 20,
-        taskType
+        taskType;
       if (this.taskType == '文件检测') {
-        taskType = 'online'
+        taskType = 'online';
       } else {
-        taskType = 'offline'
+        taskType = 'offline';
       }
       let params = {
         currentPage: currentPage,
@@ -609,80 +609,80 @@ export default {
         type: taskType,
         dataName: queryString,
         startDate: this.queryForm.dataTime ? this.queryForm.dataTime[0] : '',
-        endDate: this.queryForm.dataTime ? this.queryForm.dataTime[1] : '',
-      }
+        endDate: this.queryForm.dataTime ? this.queryForm.dataTime[1] : ''
+      };
 
-      detectionExceptionDataNameSuggest(params)
-        .then((response) => {
-          cb(response.data)
-        })
-        .catch(() => {
-          cb([])
-        })
+      detectionExceptionDataNameSuggest(params).
+      then((response) => {
+        cb(response.data);
+      }).
+      catch(() => {
+        cb([]);
+      });
     },
     search(value) {
-      console.log('查找:', value)
-      this.currentInputVal = value
-      this.getDetectionExceptionInfoList()
+      console.log('查找:', value);
+      this.currentInputVal = value;
+      this.getDetectionExceptionInfoList();
     },
     handleOfflineSizeChange(val) {
-      this.offlinePageDetail.pageSize = val
-      this.getDetectionExceptionInfoList()
+      this.offlinePageDetail.pageSize = val;
+      this.getDetectionExceptionInfoList();
     },
     handleOfflineCurrentChange(val) {
-      this.offlinePageDetail.currentPage = val
-      this.getDetectionExceptionInfoList()
+      this.offlinePageDetail.currentPage = val;
+      this.getDetectionExceptionInfoList();
     },
     handleTaskTypeChange(value) {
-      console.log('handleTaskTypeChange:', value)
-      this.taskType = value
+      console.log('handleTaskTypeChange:', value);
+      this.taskType = value;
       //this.getDetectionExceptionInfoList();
     },
     linkReporter(row) {
-      sessionStorage.setItem('reportLink', JSON.stringify(row))
+      sessionStorage.setItem('reportLink', JSON.stringify(row));
       this.$router.push({
-        name: 'reportManage',
-      })
+        name: 'reportManage'
+      });
     },
     // 改变页面大小处理
     handleOnlineSizeChange(val) {
-      this.onlinePageDetail.pageSize = val
-      this.getDetectionExceptionInfoList()
+      this.onlinePageDetail.pageSize = val;
+      this.getDetectionExceptionInfoList();
     },
     // 翻页处理
     handleOnlineCurrentChange(val) {
-      this.onlinePageDetail.currentPage = val
-      this.getDetectionExceptionInfoList()
+      this.onlinePageDetail.currentPage = val;
+      this.getDetectionExceptionInfoList();
     },
     rowClick(row) {
-      let obj = new Object()
-      obj.id = row.id
-      obj.taskType = row.taskType
-      sessionStorage.setItem('editTask', JSON.stringify(obj))
+      let obj = new Object();
+      obj.id = row.id;
+      obj.taskType = row.taskType;
+      sessionStorage.setItem('editTask', JSON.stringify(obj));
       this.$router.push({
-        name: 'reportManage',
-      })
+        name: 'reportManage'
+      });
     },
     onExport() {
-      let _this = this
-      _this.exportDialogVisible = true
-      _this.form.fileType = '1'
+      let _this = this;
+      _this.exportDialogVisible = true;
+      _this.form.fileType = '1';
     },
     getDetectionExceptionInfoList() {
       let _this = this,
         currentPage,
         pageSize,
-        taskType
+        taskType;
       if (this.taskType == '文件检测') {
-        currentPage = this.onlinePageDetail.currentPage
-        pageSize = this.onlinePageDetail.pageSize
-        taskType = 'online'
-        _this.onlineTableLoading = true
+        currentPage = this.onlinePageDetail.currentPage;
+        pageSize = this.onlinePageDetail.pageSize;
+        taskType = 'online';
+        _this.onlineTableLoading = true;
       } else {
-        currentPage = this.offlinePageDetail.currentPage
-        pageSize = this.offlinePageDetail.pageSize
-        taskType = 'offline'
-        _this.offlineTableLoading = true
+        currentPage = this.offlinePageDetail.currentPage;
+        pageSize = this.offlinePageDetail.pageSize;
+        taskType = 'offline';
+        _this.offlineTableLoading = true;
       }
 
       let param = {
@@ -691,121 +691,120 @@ export default {
         type: taskType,
         dataName: this.currentInputVal,
         startDate: this.queryForm.dataTime ? this.queryForm.dataTime[0] : '',
-        endDate: this.queryForm.dataTime ? this.queryForm.dataTime[1] : '',
-      }
+        endDate: this.queryForm.dataTime ? this.queryForm.dataTime[1] : ''
+      };
 
-      detectionExceptionInfoList(param)
-        .then((response) => {
-          if (_this.taskType == '文件检测') {
-            _this.onlineDataList = response.data.list
-            _this.onlinePageDetail.total = response.data.total
-            _this.onlineTableLoading = false
-          } else {
-            _this.offlineDataList = response.data.list
-            _this.offlinePageDetail.total = response.data.total
-            _this.offlineTableLoading = false
-          }
-        })
-        .catch(() => {
-          _this.offlineTableLoading = false
-          _this.onlineTableLoading = false
-        })
+      detectionExceptionInfoList(param).
+      then((response) => {
+        if (_this.taskType == '文件检测') {
+          _this.onlineDataList = response.data.list;
+          _this.onlinePageDetail.total = response.data.total;
+          _this.onlineTableLoading = false;
+        } else {
+          _this.offlineDataList = response.data.list;
+          _this.offlinePageDetail.total = response.data.total;
+          _this.offlineTableLoading = false;
+        }
+      }).
+      catch(() => {
+        _this.offlineTableLoading = false;
+        _this.onlineTableLoading = false;
+      });
     },
     // 改变页面大小处理
     handleSizeChange(val) {
-      this.pageDetail.limit = val
-      this.getDetectionExceptionInfoList()
+      this.pageDetail.limit = val;
+      this.getDetectionExceptionInfoList();
     },
     // 翻页处理
     handleCurrentChange(val) {
-      this.pageDetail.pageNo = val
-      this.getDetectionExceptionInfoList()
+      this.pageDetail.pageNo = val;
+      this.getDetectionExceptionInfoList();
     },
     // 取消导出设置弹框
     cancelDialog() {
-      let _this = this
-      _this.exportDialogVisible = false
+      let _this = this;
+      _this.exportDialogVisible = false;
     },
     // 导出doc/xls/csv
     exportDetectionAlarmList() {
       let _this = this,
-        taskType
-      _this.exportParams.fileType = _this.form.fileType
+        taskType;
+      _this.exportParams.fileType = _this.form.fileType;
 
       if (this.taskType == '文件检测') {
-        taskType = 'online'
+        taskType = 'online';
       } else {
-        taskType = 'offline'
+        taskType = 'offline';
       }
       let params = {
         type: taskType,
         dataName: this.currentInputVal,
         startDate: this.queryForm.dataTime ? this.queryForm.dataTime[0] : '',
         endDate: this.queryForm.dataTime ? this.queryForm.dataTime[1] : '',
-        fileType: this.form.fileType,
-      }
+        fileType: this.form.fileType
+      };
 
       return new Promise((resolve, reject) => {
-        exportDetectionAlarmContent(params)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            console.log(blob)
-            let fileName
-            if (_this.form.fileType === '1') {
-              fileName = '质量检测异常告警信息.xls'
-            }
-            if (_this.form.fileType === '2') {
-              fileName = '质量检测异常告警信息.csv'
-            }
-            if (_this.form.fileType === '3') {
-              fileName = '质量检测异常告警信息.doc'
-            }
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-            _this.cancelDialog()
-          })
-          .catch((error) => {
-            reject(error)
-            _this.cancelDialog()
-          })
-      })
+        exportDetectionAlarmContent(params).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          console.log(blob);
+          let fileName;
+          if (_this.form.fileType === '1') {
+            fileName = '质量检测异常告警信息.xls';
+          }
+          if (_this.form.fileType === '2') {
+            fileName = '质量检测异常告警信息.csv';
+          }
+          if (_this.form.fileType === '3') {
+            fileName = '质量检测异常告警信息.doc';
+          }
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+          _this.cancelDialog();
+        }).
+        catch((error) => {
+          reject(error);
+          _this.cancelDialog();
+        });
+      });
     },
     changeTab() {
-      console.log('changeTab')
+      console.log('changeTab');
       if (this.activeName === 'organization') {
-        this.$refs.organizationTree.handleTab(this.activeName, '', 'clear')
+        this.$refs.organizationTree.handleTab(this.activeName, '', 'clear');
       } else {
-        this.$refs.originTree.handleTab(this.activeName, '', 'clear')
+        this.$refs.originTree.handleTab(this.activeName, '', 'clear');
       }
     },
     updateTreeTable(data, node, tabType) {
-      this.$refs.searchInp.inputVal = ''
+      this.$refs.searchInp.inputVal = '';
     },
     refreshTreeData() {
-      console.log('----refreshTreeData----')
-      this.searchValue = ''
-      let linkTaskId = sessionStorage.getItem('linkTaskId')
+      console.log('----refreshTreeData----');
+      this.searchValue = '';
+      let linkTaskId = sessionStorage.getItem('linkTaskId');
       if (linkTaskId) {
         //如果是规则连接进来的，则需要展示所有有关的任务
-        this.getDetectionExceptionInfoListByReularID(1, 1000, linkTaskId)
-        sessionStorage.removeItem('linkTaskId')
+        this.getDetectionExceptionInfoListByReularID(1, 1000, linkTaskId);
+        sessionStorage.removeItem('linkTaskId');
       } else {
-        this.getDetectionExceptionInfoList(1, 20, '')
+        this.getDetectionExceptionInfoList(1, 20, '');
       }
     },
-    getDetectionExceptionInfoListByReularID() {},
-  },
-}
-</script>
+    getDetectionExceptionInfoListByReularID() {}
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

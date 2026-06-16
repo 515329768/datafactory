@@ -146,184 +146,184 @@
 </template>
 
 <script>
-import baseTable from '@/components/df-base-table/index'
+
 import {
   getDataCenterList,
   saveOrUpdateDataCenter,
   deleteDataCenter,
-  getDataCenterById,
-} from '@/api/dataWarehouse/dataCenter'
+  getDataCenterById } from
+'@/api/dataWarehouse/dataCenter';
 export default {
   data() {
     return {
       tableList: [],
       columns: [
-        {
-          show: true,
-          prop: 'centerName',
-          label: '数据中心名称',
-          minWidth: '140',
-          type: 'click',
-          templet: function (d) {
-            return true
-          },
-        },
-        {
-          show: true,
-          prop: 'centerLevel',
-          label: '数据中心位置',
-          filters: [],
-          columnKey: 'centerLevel',
-          minWidth: '140',
-        },
-        {
-          show: true,
-          prop: 'remark',
-          label: '数据中心说明',
-          minWidth: '140',
-        },
-        {
-          show: true,
-          prop: 'resCount',
-          label: '数据仓库数目',
-          minWidth: '180',
-        },
-        // {
-        //     show: true,
-        //     prop: "userName",
-        //     label: "创建人",
-        //     filters: [],
-        //     columnKey: "userName",
-        //     minWidth: "140"
-        // },
-        {
-          show: true,
-          prop: 'gmtCreate',
-          label: '创建时间',
-          minWidth: '160',
-        },
-      ],
+      {
+        show: true,
+        prop: 'centerName',
+        label: '数据中心名称',
+        minWidth: '140',
+        type: 'click',
+        templet: function (d) {
+          return true;
+        }
+      },
+      {
+        show: true,
+        prop: 'centerLevel',
+        label: '数据中心位置',
+        filters: [],
+        columnKey: 'centerLevel',
+        minWidth: '140'
+      },
+      {
+        show: true,
+        prop: 'remark',
+        label: '数据中心说明',
+        minWidth: '140'
+      },
+      {
+        show: true,
+        prop: 'resCount',
+        label: '数据仓库数目',
+        minWidth: '180'
+      },
+      // {
+      //     show: true,
+      //     prop: "userName",
+      //     label: "创建人",
+      //     filters: [],
+      //     columnKey: "userName",
+      //     minWidth: "140"
+      // },
+      {
+        show: true,
+        prop: 'gmtCreate',
+        label: '创建时间',
+        minWidth: '160'
+      }],
+
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       loading: false,
       addDialogVisible: false,
       dialogTitle: '新增数据中心信息',
       dataCenterRules: {
         centerName: [
-          { required: true, message: '请填写数据中心名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请填写数据中心名称', trigger: 'blur' }],
+
         centerLevel: [
-          { required: true, message: '请选择数据中心位置', trigger: 'blur' },
-        ],
+        { required: true, message: '请选择数据中心位置', trigger: 'blur' }]
+
       },
       dataCenterForm: {
         centerId: '',
         centerName: '',
         centerLevel: '',
         remark: '',
-        gmtModified: '',
+        gmtModified: ''
       },
       searchForm: {
         name: '',
         dataTime: '',
         centerLevel: '',
-        userName: '',
+        userName: ''
       },
       userId: '',
       userName: '',
-      viewFlag: false,
-    }
+      viewFlag: false
+    };
   },
   name: 'dataCenter',
-  components: {
-    baseTable: baseTable,
-  },
+
+
+
   mounted() {
-    this.getUserInfo()
+    this.getUserInfo();
     this.$nextTick(() => {
-      this.getDataCenterList(true)
-    })
+      this.getDataCenterList(true);
+    });
   },
   methods: {
     // 登录用户信息获取
     getUserInfo() {
       if (
-        sessionStorage.getItem('userName') == undefined ||
-        sessionStorage.getItem('userName') == null
-      ) {
-        this.userName = ''
+      sessionStorage.getItem('userName') == undefined ||
+      sessionStorage.getItem('userName') == null)
+      {
+        this.userName = '';
       } else {
-        this.userName = sessionStorage.getItem('userName')
+        this.userName = sessionStorage.getItem('userName');
       }
       if (
-        sessionStorage.getItem('userId') == undefined ||
-        sessionStorage.getItem('userId') == null
-      ) {
-        this.userId = ''
+      sessionStorage.getItem('userId') == undefined ||
+      sessionStorage.getItem('userId') == null)
+      {
+        this.userId = '';
       } else {
-        this.userId = sessionStorage.getItem('userId')
+        this.userId = sessionStorage.getItem('userId');
       }
     },
     // 数据中心信息列表
     getDataCenterList(init) {
       if (!init && this.disabledQuery) {
-        return
+        return;
       }
-      this.loading = true
-      let params = this.searchForm
-      params.startTime = this.searchForm.dataTime
-        ? this.searchForm.dataTime[0]
-        : ''
-      params.endTime = this.searchForm.dataTime
-        ? this.searchForm.dataTime[1]
-        : ''
+      this.loading = true;
+      let params = this.searchForm;
+      params.startTime = this.searchForm.dataTime ?
+      this.searchForm.dataTime[0] :
+      '';
+      params.endTime = this.searchForm.dataTime ?
+      this.searchForm.dataTime[1] :
+      '';
       return new Promise((resolve, reject) => {
-        getDataCenterList(params)
-          .then((response) => {
-            resolve(response)
-            this.loading = false
-            this.tableList = response.data
-            this.pager.total = this.tableList.length
-            // 数据中心位置、创建人 过滤项
-            let centerLevelFilters = [],
-              userNameFilters = []
-            let centerLevelList = [
-              ...new Set(this.tableList.map((item) => item.centerLevel)),
-            ]
-            let userNameList = [
-              ...new Set(this.tableList.map((item) => item.userName)),
-            ]
-            centerLevelList.forEach((v) => {
-              let item = {
-                text: v,
-                value: v,
-              }
-              centerLevelFilters.push(item)
-            })
-            this.columns[1].filters = centerLevelFilters
-            userNameList.forEach((v) => {
-              let item = {
-                text: v,
-                value: v,
-              }
-              userNameFilters.push(item)
-            })
-            this.columns[4].filters = userNameFilters
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getDataCenterList(params).
+        then((response) => {
+          resolve(response);
+          this.loading = false;
+          this.tableList = response.data;
+          this.pager.total = this.tableList.length;
+          // 数据中心位置、创建人 过滤项
+          let centerLevelFilters = [],
+            userNameFilters = [];
+          let centerLevelList = [
+          ...new Set(this.tableList.map((item) => item.centerLevel))];
+
+          let userNameList = [
+          ...new Set(this.tableList.map((item) => item.userName))];
+
+          centerLevelList.forEach((v) => {
+            let item = {
+              text: v,
+              value: v
+            };
+            centerLevelFilters.push(item);
+          });
+          this.columns[1].filters = centerLevelFilters;
+          userNameList.forEach((v) => {
+            let item = {
+              text: v,
+              value: v
+            };
+            userNameFilters.push(item);
+          });
+          this.columns[4].filters = userNameFilters;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 详情跳转
     handleOneRowView(row) {
-      this.dialogTitle = '查看数据中心信息'
-      this.addDialogVisible = true
+      this.dialogTitle = '查看数据中心信息';
+      this.addDialogVisible = true;
     },
     // 查看数据源
     textClickHandle(column, row, prop) {
@@ -331,178 +331,177 @@ export default {
         name: 'dataWareHouses',
         query: {
           centerId: row.centerId,
-          centerName: row.centerName,
-        },
-      })
+          centerName: row.centerName
+        }
+      });
     },
     // 数据中心信息编辑
     handleOneRowEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.dialogTitle = '编辑数据中心信息'
-      this.addDialogVisible = true
+      this.dialogTitle = '编辑数据中心信息';
+      this.addDialogVisible = true;
       return new Promise((resolve, reject) => {
-        getDataCenterById({ centerId: row.centerId })
-          .then((response) => {
-            this.dataCenterForm = response.data
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getDataCenterById({ centerId: row.centerId }).
+        then((response) => {
+          this.dataCenterForm = response.data;
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 数据中心信息删除
     handleOneRowDelete(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否删除当前记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          let params = {
-              centerId: row.centerId,
-            },
-            _this = this
-          _this.loading = true
-          return new Promise((resolve, reject) => {
-            deleteDataCenter(params)
-              .then((response) => {
-                _this.loading = false
-                _this.addDialogVisible = false
-                _this.$message.success('删除成功')
-                _this.getDataCenterList()
-                resolve(response)
-              })
-              .catch((error) => {
-                _this.loading = false
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        let params = {
+            centerId: row.centerId
+          },
+          _this = this;
+        _this.loading = true;
+        return new Promise((resolve, reject) => {
+          deleteDataCenter(params).
+          then((response) => {
+            _this.loading = false;
+            _this.addDialogVisible = false;
+            _this.$message.success('删除成功');
+            _this.getDataCenterList();
+            resolve(response);
+          }).
+          catch((error) => {
+            _this.loading = false;
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
     // 数据中心信息新增弹框
     openAddDialog() {
       if (this.disabledAdd) {
-        return
+        return;
       }
 
-      this.addDialogVisible = true
-      this.dialogTitle = '新增数据中心信息'
+      this.addDialogVisible = true;
+      this.dialogTitle = '新增数据中心信息';
     },
     // 数据中心信息新增
     addDataCenter(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.saveOrUpdateDataCenter()
+          this.saveOrUpdateDataCenter();
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     // 数据中心信息保存/更新
     saveOrUpdateDataCenter() {
-      let params = { ...this.dataCenterForm }
-      params.userId = this.userId
-      params.userName = this.userName
+      let params = { ...this.dataCenterForm };
+      params.userId = this.userId;
+      params.userName = this.userName;
       return new Promise((resolve, reject) => {
-        saveOrUpdateDataCenter(params)
-          .then((response) => {
-            resolve(response)
-            this.$message.success('保存成功')
-            this.addDialogVisible = false
-            this.$refs['dataCenterForm'].resetFields()
-            this.getDataCenterList()
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        saveOrUpdateDataCenter(params).
+        then((response) => {
+          resolve(response);
+          this.$message.success('保存成功');
+          this.addDialogVisible = false;
+          this.$refs['dataCenterForm'].resetFields();
+          this.getDataCenterList();
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 数据中心信息保存取消
     cancelAddDataCenter() {
-      this.addDialogVisible = false
-      this.viewFlag = false
-      this.$refs.dataCenterForm.resetFields()
+      this.addDialogVisible = false;
+      this.viewFlag = false;
+      this.$refs.dataCenterForm.resetFields();
     },
     // 提示语
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
+        showClose: true
+      });
     },
     // 过滤
     filterChange(filters) {
-      console.log(filters)
+      console.log(filters);
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       //  选择的值  如果值为 undefined 表示查询所有
-      let val = null
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
       // 项目空间
       if (row === 'centerLevel') {
-        this.searchForm.centerLevel = val
+        this.searchForm.centerLevel = val;
       } else if (row === 'userName') {
         // 数据类型
-        this.searchForm.userName = val
+        this.searchForm.userName = val;
       }
-      this.getDataCenterList()
+      this.getDataCenterList();
     },
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
-    },
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 218
+      return window.innerHeight - 218;
     },
     dialogTableHeight: function () {
-      return window.innerHeight - 268
+      return window.innerHeight - 268;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据仓库'] || []
+      return this.$store.state.permission.operateAuth['数据仓库'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   watch: {
     tableList() {
-      this.pager.pageNo = 1
-    },
-  },
-}
-</script>
+      this.pager.pageNo = 1;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .content-container {

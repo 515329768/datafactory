@@ -162,18 +162,18 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import { DfSubTitle } from '@/components/df-sub-title'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+
 import {
   saveOrUpdatePolicy,
   saveOrUpdatePolicyList,
   getRes,
   getPolicyById,
-  getSenderTagArea,
-} from '@/api/dataJob/dataReconciliation'
-import { TYPE_CONFIG } from '../config'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import commonMessage from '@/mixins/common-message'
+  getSenderTagArea } from
+'@/api/dataJob/dataReconciliation';
+import { TYPE_CONFIG } from '../config';
+
+import commonMessage from '@/mixins/common-message';
 
 const DefaultFormValue = {
   pushable: TYPE_CONFIG.DISABLE, // 状态
@@ -181,51 +181,51 @@ const DefaultFormValue = {
   pushDsType: TYPE_CONFIG.KAFKA, // 推送位置类型(kafka/ftp)
   resId: '', // 推送数据库ID
   pushLacName: '', // 推送数据库Name
-  pushType: TYPE_CONFIG.JZ, // 推送去向
-}
+  pushType: TYPE_CONFIG.JZ // 推送去向
+};
 
 export default {
   components: {
-    DfSubTitle,
-    DfBaseDialog,
-    ElIconQuestion,
+
+
+    ElIconQuestion
   },
   name: 'PushSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     selectionData: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
   mixins: [commonMessage],
   computed: {
     typeConfig() {
-      return TYPE_CONFIG
+      return TYPE_CONFIG;
     },
     isMultiple() {
-      return this.selectionData && this.selectionData.length > 1
-    },
+      return this.selectionData && this.selectionData.length > 1;
+    }
   },
   watch: {
     visible(val) {
-      if (val) this.initData()
-    },
+      if (val) this.initData();
+    }
   },
   data() {
     const validatepushLacName = (rule, value, callback) => {
       if (this.form.pushType === TYPE_CONFIG.OTHER && !value) {
-        callback(new Error('请选择'))
+        callback(new Error('请选择'));
       }
-      callback()
-    }
+      callback();
+    };
     return {
       dialogVisible: false,
       form: {
@@ -235,7 +235,7 @@ export default {
         resId: '', //推送数据库ID
         pushLacName: '', //推送数据库Name
         pushType: TYPE_CONFIG.JZ, // 推送去向
-        pushLacName: '',
+        pushLacName: ''
       },
       catchParams: {}, // 接口返回的数据
       taskTrigger: {
@@ -249,182 +249,181 @@ export default {
         intervalInput: '', // 周期的值：多久执行一次
         intervalType: '', // 周期的单位：hour(小时)/minute(分钟)/second(秒)
         scheduleType: '', // 定时配置
-        unit: 'day',
+        unit: 'day'
       },
       resIdLoading: false,
       resOptions: [], // 推送数据库options
       rules: {
         pushable: [
-          { required: true, message: '请选择推送状态', trigger: 'change' },
-        ],
+        { required: true, message: '请选择推送状态', trigger: 'change' }],
+
         billDelay: [
-          { required: true, message: '请输入推送条件', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入推送条件', trigger: 'blur' }],
+
         pushDsType: [
-          { required: true, message: '请选择推送位置类型', trigger: 'change' },
-        ],
+        { required: true, message: '请选择推送位置类型', trigger: 'change' }],
+
         resId: [
-          { required: true, message: '请选择推送数据库', trigger: 'change' },
-        ],
+        { required: true, message: '请选择推送数据库', trigger: 'change' }],
+
         pushType: [
-          { required: true, message: '请选择推送去向', trigger: 'change' },
-        ],
-        pushLacName: [{ validator: validatepushLacName, trigger: 'change' }],
+        { required: true, message: '请选择推送去向', trigger: 'change' }],
+
+        pushLacName: [{ validator: validatepushLacName, trigger: 'change' }]
       },
-      tagArr: [],
-    }
+      tagArr: []
+    };
   },
   methods: {
     pushTypeChange() {
-      this.form.pushLacName = ''
+      this.form.pushLacName = '';
     },
     getSenderTagAreaFn() {
       getSenderTagArea({ searchVal: '' }).then((res) => {
-        this.tagArr = res.data || []
-      })
+        this.tagArr = res.data || [];
+      });
     },
     initData() {
-      this.getSenderTagAreaFn()
+      this.getSenderTagAreaFn();
 
-      this.initFormData()
-      this._getRes()
-      const { selectionData } = this
+      this.initFormData();
+      this._getRes();
+      const { selectionData } = this;
       if (selectionData && selectionData.length === 1) {
-        this._getPolicyById(selectionData[0].policyId)
+        this._getPolicyById(selectionData[0].policyId);
       }
     },
     initFormData(obj) {
-      const data = obj || DefaultFormValue
+      const data = obj || DefaultFormValue;
       Object.keys(this.form).forEach((key) => {
-        this.form[key] = data[key]
-      })
+        this.form[key] = data[key];
+      });
     },
     /**
      * 推送位置类型
      */
     changeRes(val) {
-      const data = this.resOptions.find((item) => val === item.resId)
-      this.form.pushLacName = data.pushLacName
+      const data = this.resOptions.find((item) => val === item.resId);
+      this.form.pushLacName = data.pushLacName;
     },
     /**
      * 当数据来源为JZ，清空dataOrgVal的值
      */
     changeDataOrgType(val) {
-      if (val === this.typeConfig.JZ) this.form.dataOrgVal = ''
+      if (val === this.typeConfig.JZ) this.form.dataOrgVal = '';
     },
     /**
      * 当数据来源为JZ，清空dataOrgVal的值
      */
     changeData(val) {
-      console.log(val)
+      console.log(val);
     },
     resIdRemoteMethod(query) {
-      this._getRes(query)
+      this._getRes(query);
     },
     /**
      * 获取参数，校验参数
      */
     getParams() {
-      if (this.checkedParams(this.form)) return false
+      if (this.checkedParams(this.form)) return false;
       const params = {
         ...this.catchParams,
-        ...this.form,
-      }
-      return params
+        ...this.form
+      };
+      return params;
     },
     getMultipleParams() {
-      if (this.checkedParams(this.form)) return false
-      const list = []
+      if (this.checkedParams(this.form)) return false;
+      const list = [];
       this.selectionData.forEach((item) => {
         list.push({
           ...item,
-          ...this.form,
-        })
-      })
-      return list
+          ...this.form
+        });
+      });
+      return list;
     },
     /**
      * 校验参数
      */
     checkedParams(params) {
-      return false
+      return false;
     },
     /**
      * 获取配置数据
      */
     _getPolicyById(policyId) {
       const params = {
-        policyId,
-      }
-      getPolicyById(params)
-        .then((res) => {
-          if (res.data) {
-            this.catchParams = res.data
-            this.initFormData(res.data)
-          }
-        })
-        .catch((err) => {
-          console.log(err, 'getPolicyById')
-        })
+        policyId
+      };
+      getPolicyById(params).
+      then((res) => {
+        if (res.data) {
+          this.catchParams = res.data;
+          this.initFormData(res.data);
+        }
+      }).
+      catch((err) => {
+        console.log(err, 'getPolicyById');
+      });
     },
     /**
      * @de 获取推送数据库
      */
     _getRes(searchVal = '') {
       const params = {
-        searchVal,
-      }
-      getRes(params)
-        .then((res) => {
-          if (res && res.data) {
-            this.resOptions = res.data
-          } else {
-            this.resOptions = []
-          }
-        })
-        .catch((err) => {
-          const message = err && err.message ? err.message : '获取失败！'
-          this._showEorrMessage(message)
-        })
+        searchVal
+      };
+      getRes(params).
+      then((res) => {
+        if (res && res.data) {
+          this.resOptions = res.data;
+        } else {
+          this.resOptions = [];
+        }
+      }).
+      catch((err) => {
+        const message = err && err.message ? err.message : '获取失败！';
+        this._showEorrMessage(message);
+      });
     },
     /**
      * 保存
      */
     _saveOrUpdatePolicy(params) {
-      saveOrUpdatePolicy(params)
-        .then((res) => {
-          this.handleClose()
-          this._showMessage('配置成功！')
-        })
-        .catch((err) => {
-          this._showEorrMessage('配置失败！')
-          console.log(err, 'saveOrUpdatePolicy')
-        })
+      saveOrUpdatePolicy(params).
+      then((res) => {
+        this.handleClose();
+        this._showMessage('配置成功！');
+      }).
+      catch((err) => {
+        this._showEorrMessage('配置失败！');
+        console.log(err, 'saveOrUpdatePolicy');
+      });
     },
     resetForm(formName) {
-      this.$refs[formName].resetFields()
+      this.$refs[formName].resetFields();
     },
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     handleSubmit() {
-      const params = this.getParams()
+      const params = this.getParams();
       this.$refs.form.validate((valid) => {
         if (valid) {
           if (this.isMultiple) {
-            const params = this.getMultipleParams()
-            this._saveOrUpdatePolicyList(params)
+            const params = this.getMultipleParams();
+            this._saveOrUpdatePolicyList(params);
           } else {
-            const params = this.getParams()
-            this._saveOrUpdatePolicy(params)
+            const params = this.getParams();
+            this._saveOrUpdatePolicy(params);
           }
         }
-      })
+      });
       //this.$emit('submit');
-    },
-  },
-}
-</script>
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .push-setting-wrap {

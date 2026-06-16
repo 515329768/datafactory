@@ -58,16 +58,16 @@
   </div>
 </template>
 <script>
-import { markRaw } from 'vue'
+import { markRaw } from 'vue';
 import {
   DataForm,
   TableColumnsDialog,
   AddSetting,
   PushSetting,
   WarnSetting,
-  ConfimSetting,
-} from "./components/index";
-import { DfTableMain } from "@/components/df-table-main";
+  ConfimSetting } from
+"./components/index";
+
 import { TableColumns } from "./config";
 import { getDataOrgFromConfig, getConfigList } from "@/api/dataJob/dataReconciliation";
 import { objClearEmptyData, objectFreeze } from "@/utils/index";
@@ -79,59 +79,59 @@ const DailogSetting = {
   add: {
     title: "新增数据资源对账配置",
     width: "950px",
-    component: markRaw(AddSetting),
+    component: markRaw(AddSetting)
   },
   edit: {
     title: "编辑数据资源对账配置",
     width: "950px",
-    component: markRaw(AddSetting),
+    component: markRaw(AddSetting)
   },
   push: {
     title: "数据对账结果推送配置",
     width: "950px",
-    component: markRaw(PushSetting),
+    component: markRaw(PushSetting)
   },
   multiplePush: {
     title: "数据对账结果推送配置",
     width: "950px",
-    component: markRaw(PushSetting),
+    component: markRaw(PushSetting)
   },
   warn: {
     title: "告警",
     component: markRaw(WarnSetting),
-    width: "950px",
+    width: "950px"
   },
   enable: {
     title: "启用",
     width: "450px",
     tip: "是否继续本次操作？",
-    component: markRaw(ConfimSetting),
+    component: markRaw(ConfimSetting)
   },
   disable: {
     title: "禁用",
     width: "450px",
     tip: "是否继续本次操作？",
-    component: markRaw(ConfimSetting),
+    component: markRaw(ConfimSetting)
   },
   del: {
     title: "删除",
     width: "450px",
     tip: "是否继续本次操作？",
-    component: markRaw(ConfimSetting),
-  },
+    component: markRaw(ConfimSetting)
+  }
 };
 
 export default {
   name: "ReconcliliationConfiguration",
   components: {
-    DfTableMain,
+
     DfBaseDialog,
     TableColumnsDialog,
     DataForm,
     AddSetting,
     PushSetting,
     WarnSetting,
-    ConfimSetting,
+    ConfimSetting
   },
   mixins: [commonMessage],
   data() {
@@ -141,14 +141,14 @@ export default {
       filter: {}, // 接收表格筛选条件
       dialogVisible: false,
       params: {
+
+
         // sortFiled: "checkTime",
         // sortType: "desc"
       }, // 接收表格筛选条件，为0是要传
-      pageConfig: {
-        pageNo: 1,
-        limit: 20,
+      pageConfig: { pageNo: 1, limit: 20,
         sizes: [10, 20, 40],
-        total: 0,
+        total: 0
       }, // 页脚数据
       tableData: [], // 表格数据
       tableColumns: [], // 表格配置数据
@@ -230,7 +230,7 @@ export default {
       this.dialogConfig = {
         type,
         ...this.dialogConfig,
-        ...item,
+        ...item
       };
     },
     /**
@@ -240,7 +240,7 @@ export default {
     handleClickByForm(data) {
       this.dialogVisible = false;
       if (data.type !== "add" && !this.multipleSelection.length)
-        return this._showEorrMessage("请先选择需要操作的数据", "warning");
+      return this._showEorrMessage("请先选择需要操作的数据", "warning");
       this.setDialogConfig(data.type);
       this.setDiaologVisible();
     },
@@ -301,7 +301,7 @@ export default {
       if (filters) {
         const key = Object.keys(filters)[0];
         const value =
-          filters[key] && filters[key].length ? filters[key].join(",") : "";
+        filters[key] && filters[key].length ? filters[key].join(",") : "";
         let data = { [key]: value };
         this.filter = {
           ...this.filter,
@@ -350,7 +350,7 @@ export default {
       const format = "YYYY-MM-DD";
       return {
         updateTimeBegin: formatDateDayjs(updateTimeBegin, format),
-        updateTimeEnd: formatDateDayjs(updateTimeEnd, format),
+        updateTimeEnd: formatDateDayjs(updateTimeEnd, format)
       };
     },
     /**
@@ -366,7 +366,7 @@ export default {
         ...filter,
         ...form,
         pageSize,
-        currentPage,
+        currentPage
       };
       return mergeData;
     },
@@ -375,15 +375,15 @@ export default {
      */
     async _getDataOrg() {
       this.loading = true;
-      const res = await getDataOrgFromConfig({})
+      const res = await getDataOrgFromConfig({});
       const result = res.data || [];
-      const filters = result.map(item => {
+      const filters = result.map((item) => {
         return {
           text: item,
           value: item
         };
       });
-      this.tableColumns.find(item => {
+      this.tableColumns.find((item) => {
         if (item.prop === "dataOrgType") {
           item.filters = filters;
         }
@@ -408,7 +408,7 @@ export default {
         updateTimeEnd: "", // 更新结束时间
         currentPage: 1, // 当前页
         pageSize: 10, // 页大小
-        ...params,
+        ...params
       };
       try {
         const res = await getConfigList(mergeParams);
@@ -422,10 +422,9 @@ export default {
         this.loading = false;
         this.clearAll = false;
       }, 100);
-    },
-  },
-};
-</script>
+    }
+  }
+};</script>
 <style lang="scss" scoped>
 @import "src/styles/main-content.scss";
 .reconciliation-monitoring {

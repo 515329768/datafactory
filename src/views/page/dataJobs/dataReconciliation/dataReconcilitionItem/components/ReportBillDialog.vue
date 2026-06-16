@@ -248,13 +248,13 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import { DfSubTitle } from '@/components/df-sub-title'
-import ConfirmDialog from './ConfirmDialog.vue'
+import { getImageUrl } from '@/utils/images';
+
+
+import ConfirmDialog from './ConfirmDialog.vue';
 //import ReportBillDialog from './ReportBillDialog.vue';
-import DetailDialog from './DetailDialog.vue'
-import CustomText from './CustomText.vue'
+import DetailDialog from './DetailDialog.vue';
+import CustomText from './CustomText.vue';
 import {
   TableColumns,
   AccMethodOptions,
@@ -262,73 +262,73 @@ import {
   BillStateOptions,
   ReportBillOptions,
   DataOrgOptions,
-  setOptionsText,
-} from '../config'
-import { getBillList, cancelBill } from '@/api/dataJob/dataReconciliation'
-import { objClearEmptyData, objectFreeze } from '@/utils/index'
-import { formatDateDayjs } from '@/utils/dayjs'
-import commonMessage from '@/mixins/common-message'
+  setOptionsText } from
+'../config';
+import { getBillList, cancelBill } from '@/api/dataJob/dataReconciliation';
+import { objClearEmptyData, objectFreeze } from '@/utils/index';
+import { formatDateDayjs } from '@/utils/dayjs';
+import commonMessage from '@/mixins/common-message';
 
 const MAP = {
   AccMethodMap: {
     dsdz: '定时对账',
     pddzdb: '盘点对账（单边）',
-    pddzsb: '盘点对账（双边）',
+    pddzsb: '盘点对账（双边）'
   },
   AlarmStatusMap: {
     serious: {
       label: '严重',
-      className: 'row-item-warn',
+      className: 'row-item-warn'
     },
     warn: {
       label: '警告',
-      className: 'row-item-error',
+      className: 'row-item-error'
     },
     common: {
       label: '一般',
-      className: 'row-item-info',
-    },
-  },
-}
+      className: 'row-item-info'
+    }
+  }
+};
 
 const OPTIONS = {
   AccMethodOptions: setOptionsText(AccMethodOptions),
   AlarmLevelOptions: setOptionsText(AlarmLevelOptions),
   BillStateOptions: setOptionsText(BillStateOptions),
   ReportBillOptions: setOptionsText(ReportBillOptions),
-  DataOrgOptions: setOptionsText(DataOrgOptions),
-}
+  DataOrgOptions: setOptionsText(DataOrgOptions)
+};
 
 export default {
   name: 'ReportBillDialog',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     currentRow: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
   components: {
-    DfSubTitle,
-    DfBaseDialog,
+
+
     CustomText,
     DetailDialog,
-    ConfirmDialog,
+    ConfirmDialog
     //ReportBillDialog,
   },
   mixins: [commonMessage],
   computed: {},
   watch: {
     visible(val) {
-      if (val) this._getData()
-    },
+      if (val) this._getData();
+    }
   },
   created() {},
   data() {
@@ -341,7 +341,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 40],
-        total: 0,
+        total: 0
       }, // 页脚数据
       tableData: [], // 表格数据
       tableColumns: [], // 表格配置数据
@@ -363,33 +363,33 @@ export default {
       filterOptions: objectFreeze(OPTIONS),
       filterMap: objectFreeze(MAP),
       reportBillDialogvisible: false,
-      emptyImage: getImageUrl('@/assets/image/nodata.png'),
-    }
+      emptyImage: getImageUrl('@/assets/image/nodata.png')
+    };
   },
   methods: {
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     handleSubmit() {
       this.$confirm('是否手动销账?', '温馨提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this._cancelBill()
-        })
-        .catch(() => {
-          // this._showMessage('已手动销账', 'info');
-        })
-    },
+        type: 'warning'
+      }).
+      then(() => {
+        this._cancelBill();
+      }).
+      catch(() => {
+
+        // this._showMessage('已手动销账', 'info');
+      });},
     /**
      * @description 设置表格columns
      * @param {Object} data 表单值
      */
     getTableColumns(data) {
-      this.cTableColumns = objectFreeze(TableColumns)
-      return this.cTableColumns
+      this.cTableColumns = objectFreeze(TableColumns);
+      return this.cTableColumns;
     },
     /**
      * @description 获取表单的数据
@@ -397,80 +397,80 @@ export default {
      */
     updateValueByForm(data, type) {
       if (type === 'reset') {
-        this.sort = {}
-        this.filter = {}
-        this.$refs.multipleTable.clearSort()
-        this.$refs.multipleTable.clearFilter()
-        if (this.$refs.multiplePush) this.$refs.multiplePush.clearSelection()
+        this.sort = {};
+        this.filter = {};
+        this.$refs.multipleTable.clearSort();
+        this.$refs.multipleTable.clearFilter();
+        if (this.$refs.multiplePush) this.$refs.multiplePush.clearSelection();
         //this.clearAll = true;
       }
-      this.form = data
-      this.pageConfig.pageNo = 1
-      this.form = data
-      this._getData()
+      this.form = data;
+      this.pageConfig.pageNo = 1;
+      this.form = data;
+      this._getData();
     },
     /**
      * @description 显示表格过滤字段弹窗
      */
     filterTableByForm() {
-      this.tableColumnsDialogVisible = true
+      this.tableColumnsDialogVisible = true;
     },
     /**
      * @description 销账
      */
     handleClickByForm() {
       if (!this.selectionData.length)
-        return this._showEorrMessage('请先选择需要操作的数据', 'warning')
-      this.confirmDialogVisible = !this.confirmDialogVisible
+      return this._showEorrMessage('请先选择需要操作的数据', 'warning');
+      this.confirmDialogVisible = !this.confirmDialogVisible;
     },
     /**
      * @description 是在选中的数据
      */
     handleSelectionChange(val) {
-      console.log(val)
-      this.selectionData = val
+      console.log(val);
+      this.selectionData = val;
     },
     /**
      * @description 初始化table表格字段
      */
     initTableColumns(data) {
-      if (!data) data = this.form
+      if (!data) data = this.form;
       //const localColumns = window.localStorage.getItem("BillingManagementTableColumns1");
-      const localColumns = ''
-      let filterColumns = this.getTableColumns(data)
+      const localColumns = '';
+      let filterColumns = this.getTableColumns(data);
       if (localColumns) {
-        const columns = JSON.parse(localColumns)
-        const arr = []
+        const columns = JSON.parse(localColumns);
+        const arr = [];
         columns.forEach((item) => {
           if (item.checked || item.disabled) {
-            const obj = this.cTableColumns.find((t) => t.prop === item.prop)
-            arr.push(obj)
+            const obj = this.cTableColumns.find((t) => t.prop === item.prop);
+            arr.push(obj);
           }
-        })
-        filterColumns = arr
+        });
+        filterColumns = arr;
       }
-      this.tableColumns = filterColumns
-      this.isTableRender = true
-      this.filterTableFlag = filterColumns.length === this.cTableColumns.length
+      this.tableColumns = filterColumns;
+      this.isTableRender = true;
+      this.filterTableFlag = filterColumns.length === this.cTableColumns.length;
     },
     renderTableItem(val, list) {
-      const item = list[val] || {}
-      if (!item.label) return '-'
-      return `<span class="${item.className}">${item.label}</span>`
+      const item = list[val] || {};
+      if (!item.label) return '-';
+      return `<span class="${item.className}">${item.label}</span>`;
     },
     /**
      * @description 判断2个值是否相同，不相同返回class row-item-error
      */
     getClassName(val, val2) {
-      return val === val2 ? '' : 'row-item-error'
+      return val === val2 ? '' : 'row-item-error';
     },
     /**
      * @description 关闭弹窗
      */
     handleCloseDialog() {
-      this.reportBillDialogVisible = false
-      this.confirmDialogVisible = false
-      this.detailDialogVisible = false
+      this.reportBillDialogVisible = false;
+      this.confirmDialogVisible = false;
+      this.detailDialogVisible = false;
     },
     /**
      * @description 打开弹窗，并赋值
@@ -478,43 +478,43 @@ export default {
      * @param {String} key 弹窗判断值的key
      */
     openDialog(row, key) {
-      this[key] = true
-      this.dialogCurrentRow = row
+      this[key] = true;
+      this.dialogCurrentRow = row;
     },
     /**
      * @description 销账方法
      */
     _cancelBill() {
-      const { acceptorBillNo } = this.currentRow
+      const { acceptorBillNo } = this.currentRow;
       const params = {
-        accBillNos: acceptorBillNo,
-      }
-      cancelBill(params)
-        .then((res) => {
-          this.handleClose()
-          this._showMessage('销账成功！')
-        })
-        .catch((err) => {})
+        accBillNos: acceptorBillNo
+      };
+      cancelBill(params).
+      then((res) => {
+        this.handleClose();
+        this._showMessage('销账成功！');
+      }).
+      catch((err) => {});
     },
     /**
      * @description 获取数据
      * @param {Array} columns 表格配置数据
      */
     setTableColumns(columns) {
-      this.isTableRender = false
-      const filterColumns = []
+      this.isTableRender = false;
+      const filterColumns = [];
       columns.forEach((item) => {
         if (item.checked || item.disabled) {
-          const obj = this.cTableColumns.find((t) => t.prop === item.prop)
-          filterColumns.push(obj)
+          const obj = this.cTableColumns.find((t) => t.prop === item.prop);
+          filterColumns.push(obj);
         }
-      })
-      this.tableColumns = objectFreeze(filterColumns)
-      this.filterTableFlag = this.cTableColumns.length === filterColumns.length
-      this.tableTimer && clearTimeout(this.tableTimer)
+      });
+      this.tableColumns = objectFreeze(filterColumns);
+      this.filterTableFlag = this.cTableColumns.length === filterColumns.length;
+      this.tableTimer && clearTimeout(this.tableTimer);
       this.tableTimer = setTimeout(() => {
-        this.isTableRender = true
-      }, 200)
+        this.isTableRender = true;
+      }, 200);
     },
     /**
      * @description 表格筛选 过滤字段
@@ -522,13 +522,13 @@ export default {
      */
     filterChange(filters) {
       if (filters) {
-        const key = Object.keys(filters)[0]
+        const key = Object.keys(filters)[0];
         const value =
-          filters[key] && filters[key].length ? filters[key].join(',') : ''
-        let data = { [key]: value }
-        this.filter = data
-        this.pageConfig.pageNo = 1
-        this._getData()
+        filters[key] && filters[key].length ? filters[key].join(',') : '';
+        let data = { [key]: value };
+        this.filter = data;
+        this.pageConfig.pageNo = 1;
+        this._getData();
       }
     },
     /**
@@ -537,12 +537,12 @@ export default {
      */
     sortChange(sort) {
       if (sort) {
-        const sortOrder = sort.order === 'ascending' ? 'asc' : 'desc'
-        const sortName = !sort.order ? 'sendTime' : sort.prop
-        const data = { sortName, sortOrder }
-        this.sort = data
-        this.pageConfig.pageNo = 1
-        this._getData()
+        const sortOrder = sort.order === 'ascending' ? 'asc' : 'desc';
+        const sortName = !sort.order ? 'sendTime' : sort.prop;
+        const data = { sortName, sortOrder };
+        this.sort = data;
+        this.pageConfig.pageNo = 1;
+        this._getData();
       }
     },
     /**
@@ -550,39 +550,39 @@ export default {
      * @param {Object} size
      */
     handleSizeChange(size) {
-      this.pageConfig.limit = size
-      this._getData()
+      this.pageConfig.limit = size;
+      this._getData();
     },
     /**
      * @description 分页改变
      * @param {Number} page
      */
     handleCurrentChange(page) {
-      this.pageConfig.pageNo = page
-      this._getData()
+      this.pageConfig.pageNo = page;
+      this._getData();
     },
     /**
      * @description 合并请求参数
      */
     getParams() {
-      const { limit: pageSize, pageNo: currentPage } = this.pageConfig
-      const form = objClearEmptyData(this.form)
-      const filter = objClearEmptyData(this.filter, true)
+      const { limit: pageSize, pageNo: currentPage } = this.pageConfig;
+      const form = objClearEmptyData(this.form);
+      const filter = objClearEmptyData(this.filter, true);
       const mergeData = {
         ...this.sort,
         ...filter,
         ...form,
         pageSize,
-        currentPage,
-      }
-      return mergeData
+        currentPage
+      };
+      return mergeData;
     },
     //searchType=acceptorBillNo&searchVal=[reportBillNo字段]
     async _getData() {
-      this.loading = true
-      const params = this.getParams()
-      const { reportBillNo } = this.currentRow
-      console.log(reportBillNo, 'reportBillNo')
+      this.loading = true;
+      const params = this.getParams();
+      const { reportBillNo } = this.currentRow;
+      console.log(reportBillNo, 'reportBillNo');
       const mergeParams = {
         timeType: 'accCreateTime', //时间类型:accCreateTime(对账时间)/providerBillTime(数据提供方账单生成时间)/acceptorBillTime(数据接收方账单生成时间)
         searchType: 'acceptorBillNo',
@@ -591,28 +591,27 @@ export default {
         currentPage: 1, // 当前页
         pageSize: 10, // 页大小
         ...params,
-        searchVal: reportBillNo,
-      }
+        searchVal: reportBillNo
+      };
       if (Array.isArray(mergeParams.timeType) && mergeParams.timeType.length) {
-        mergeParams.timeType = mergeParams.timeType.join(',')
+        mergeParams.timeType = mergeParams.timeType.join(',');
       }
-      delete mergeParams.sortName
+      delete mergeParams.sortName;
       try {
-        const res = await getBillList(mergeParams)
+        const res = await getBillList(mergeParams);
         if (res && res.data) {
-          const { list, total } = res.data
-          this.tableData = list || []
+          const { list, total } = res.data;
+          this.tableData = list || [];
           //this.tableData = [{providerBillNo: 1}]
-          this.pageConfig.total = total
+          this.pageConfig.total = total;
         }
       } catch (error) {}
       setTimeout(() => {
-        this.loading = false
-      }, 100)
-    },
-  },
-}
-</script>
+        this.loading = false;
+      }, 100);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .report-bill-content {

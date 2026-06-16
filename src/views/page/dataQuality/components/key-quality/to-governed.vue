@@ -77,19 +77,19 @@
 </template>
 
 <script>
-import trackDialog from './track-dialog.vue'
-import baseTable from '@/components/df-base-table/index'
-import { getDQCList } from '@/api/qualityHome'
+import trackDialog from './track-dialog.vue';
+
+import { getDQCList } from '@/api/qualityHome';
 import {
   getResultSrcFilter,
   addImportantDQCResult,
-  getGovernStatus,
-} from '@/api/qualityHome'
-import SimpleSearch from '@/components/df-commons/df-search'
+  getGovernStatus } from
+'@/api/qualityHome';
+
 
 export default {
   name: 'toGoverned',
-  components: { baseTable, trackDialog, SimpleSearch },
+  components: { trackDialog },
   data() {
     return {
       addLoad: false,
@@ -97,7 +97,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       tableHeight: '50vh',
       visible: false,
@@ -107,193 +107,192 @@ export default {
       searchVal: '',
       resultSrcStatus: '',
       resultSrcStatusOptions: [],
-      governStatusOptions: [],
-    }
+      governStatusOptions: []
+    };
   },
   created() {
-    this.getResultSrcFilterFn()
-    this.getGovernStatusFn()
+    this.getResultSrcFilterFn();
+    this.getGovernStatusFn();
   },
   computed: {
     columns() {
       return [
-        {
-          show: true,
-          prop: 'dataName',
-          label: '数据名称',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'tableName',
-          label: '数据表名',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'link',
-          label: '核验模块',
-          minWidth: '120',
-          align: 'left',
-          filters: this.resultSrcStatusOptions,
-          columnKey: 'resultKey',
+      {
+        show: true,
+        prop: 'dataName',
+        label: '数据名称',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableName',
+        label: '数据表名',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'link',
+        label: '核验模块',
+        minWidth: '120',
+        align: 'left',
+        filters: this.resultSrcStatusOptions,
+        columnKey: 'resultKey',
 
-          filterMultiple: true,
-        },
-      ]
-    },
+        filterMultiple: true
+      }];
+
+    }
   },
   methods: {
     getGovernStatusFn() {
-      getGovernStatus({})
-        .then((res) => {
-          const arr = res.data || []
+      getGovernStatus({}).
+      then((res) => {
+        const arr = res.data || [];
 
-          this.governStatusOptions = arr.map((item) => {
-            return {
-              text: item.value,
-              value: item.key,
-            }
-          })
-        })
-        .catch(() => {
-          this.governStatusOptions = []
-        })
+        this.governStatusOptions = arr.map((item) => {
+          return {
+            text: item.value,
+            value: item.key
+          };
+        });
+      }).
+      catch(() => {
+        this.governStatusOptions = [];
+      });
     },
     getResultSrcFilterFn() {
-      getResultSrcFilter({})
-        .then((res) => {
-          const arr = res.data || []
-          this.resultSrcStatusOptions = arr.map((item) => {
-            return {
-              text: item.value,
-              value: item.key,
-            }
-          })
-        })
-        .catch(() => {
-          this.resultSrcStatusOptions = []
-        })
+      getResultSrcFilter({}).
+      then((res) => {
+        const arr = res.data || [];
+        this.resultSrcStatusOptions = arr.map((item) => {
+          return {
+            text: item.value,
+            value: item.key
+          };
+        });
+      }).
+      catch(() => {
+        this.resultSrcStatusOptions = [];
+      });
     },
 
     openDialog() {
-      this.visible = true
-      this.getDQCListFn()
+      this.visible = true;
+      this.getDQCListFn();
     },
     closeDialog() {
-      this.$emit('confirm')
-      this.visible = false
+      this.$emit('confirm');
+      this.visible = false;
     },
     confirmTrack() {
+
       // 后续给个提示还是啥  看看
-    },
-    saveConfirm() {},
+    }, saveConfirm() {},
 
     handleSelectionChange(checkedRows) {
-      this.checkedRows = checkedRows
+      this.checkedRows = checkedRows;
     },
     handleSizeChange(val) {
-      this.pager.pageNo = val
-      this.searchVal = ''
-      this.resultSrcStatus = ''
-      this.getDQCListFn()
+      this.pager.pageNo = val;
+      this.searchVal = '';
+      this.resultSrcStatus = '';
+      this.getDQCListFn();
     },
     handleCurrentChange(val) {
-      this.pager.pageNo = val
-      this.searchVal = ''
-      this.resultSrcStatus = ''
-      this.getDQCListFn()
+      this.pager.pageNo = val;
+      this.searchVal = '';
+      this.resultSrcStatus = '';
+      this.getDQCListFn();
     },
     textClickHandle() {},
 
     getDQCListFn() {
-      this.loading = true
-      const { pageNo, limit } = this.pager
-      const self = this
+      this.loading = true;
+      const { pageNo, limit } = this.pager;
+      const self = this;
       getDQCList({
         currentPage: pageNo,
         pageSize: limit,
         types: this.resultSrcStatus,
-        searchVal: this.searchVal,
-      })
-        .then((res) => {
-          const { list, pageNum, total } = res.data || {
-            list: [],
-            pageNum: 1,
-            total: 0,
-          }
+        searchVal: this.searchVal
+      }).
+      then((res) => {
+        const { list, pageNum, total } = res.data || {
+          list: [],
+          pageNum: 1,
+          total: 0
+        };
 
-          const drr = list.map((item) => {
-            const governStatusItem = self.governStatusOptions.find((child) => {
-              return child.value === item.governStatus
-            })
-            const resultSrcItem = self.resultSrcStatusOptions.find((child) => {
-              return child.value === item.resultSrc
-            })
+        const drr = list.map((item) => {
+          const governStatusItem = self.governStatusOptions.find((child) => {
+            return child.value === item.governStatus;
+          });
+          const resultSrcItem = self.resultSrcStatusOptions.find((child) => {
+            return child.value === item.resultSrc;
+          });
 
-            return {
-              ...item,
-              status: governStatusItem.text || '',
-              link: resultSrcItem.text || '',
-            }
-          })
+          return {
+            ...item,
+            status: governStatusItem.text || '',
+            link: resultSrcItem.text || ''
+          };
+        });
 
-          this.tableData = drr
-          this.pager.pageNo = pageNum
-          this.pager.total = total
-        })
-        .catch(() => {
-          this.tableData = []
-        })
-        .finally(() => {
-          this.loading = false
-        })
+        this.tableData = drr;
+        this.pager.pageNo = pageNum;
+        this.pager.total = total;
+      }).
+      catch(() => {
+        this.tableData = [];
+      }).
+      finally(() => {
+        this.loading = false;
+      });
     },
     handleEdit(row) {
-      this.$refs.trackRef.handleView(row)
+      this.$refs.trackRef.handleView(row);
     },
     openAdd() {
-      this.$refs.trackRef.handleAdd()
+      this.$refs.trackRef.handleAdd();
     },
     // 关注
     saveFn() {
       if (this.checkedRows.length === 0) {
-        this.$message.info('请先选择数据')
-        return
+        this.$message.info('请先选择数据');
+        return;
       }
 
-      const formData = new FormData()
-      const ids = this.checkedRows.map((item) => item.id)
+      const formData = new FormData();
+      const ids = this.checkedRows.map((item) => item.id);
 
-      formData.append('ids', ids.join(','))
-      this.addLoad = true
-      addImportantDQCResult(formData)
-        .then(() => {
-          this.$message.success('关注成功')
-          this.checkedRows = []
-          this.searchHandle()
-        })
-        .catch(() => {})
-        .finally(() => {
-          this.addLoad = false
-        })
+      formData.append('ids', ids.join(','));
+      this.addLoad = true;
+      addImportantDQCResult(formData).
+      then(() => {
+        this.$message.success('关注成功');
+        this.checkedRows = [];
+        this.searchHandle();
+      }).
+      catch(() => {}).
+      finally(() => {
+        this.addLoad = false;
+      });
     },
     searchHandle() {
-      this.pager.pageNo = 1
-      this.resultSrcStatus = ''
-      this.getDQCListFn()
+      this.pager.pageNo = 1;
+      this.resultSrcStatus = '';
+      this.getDQCListFn();
     },
     initTable() {
-      this.pager.pageNo = 1
-      this.searchVal = ''
-      this.resultSrcStatus = ''
-      this.getDQCListFn()
-    },
-  },
-}
-</script>
+      this.pager.pageNo = 1;
+      this.searchVal = '';
+      this.resultSrcStatus = '';
+      this.getDQCListFn();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .mb-10px {

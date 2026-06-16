@@ -255,14 +255,14 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
-import echarts from 'echarts'
-import commonChart from '@/components/df-common-chart/index.vue'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import { timeStampToTime, formatDate } from '@/utils/index'
-import { getDataSumMonitor, getChartData } from '@/api/dataUpdate/dataUpdate'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
+import echarts from 'echarts';
+
+import SimpleSearch from '@/components/df-commons/df-search';
+import SimpleButton from '@/components/df-commons/df-button';
+import { timeStampToTime, formatDate } from '@/utils/index';
+import { getDataSumMonitor, getChartData } from '@/api/dataUpdate/dataUpdate';
 export default {
   data() {
     return {
@@ -272,7 +272,7 @@ export default {
       currentNode: '',
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       loading: false,
       todayDataClassSum: '',
@@ -291,349 +291,348 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20],
-        total: 0,
+        total: 0
       },
       searchForm: {
         areaName: '全部',
         operatorName: '全部',
         networkTypeName: '全部',
-        dt: '1',
+        dt: '1'
       },
       areaMenu: [],
       operatorMenu: [],
       networkTypeMenu: [],
       lineOptionData: {},
       lineOptionDataAbnormalSum: {},
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'dataVolumeMonitor',
   components: {
-    commonChart,
+
     'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+    'simple-button': SimpleButton
   },
   created() {
-    this.getDataSumMonitor()
+    this.getDataSumMonitor();
   },
   computed: {
     hasChart() {
       return (
         this.lineOptionData &&
         Object.keys(this.lineOptionData) &&
-        Object.keys(this.lineOptionData).length
-      )
+        Object.keys(this.lineOptionData).length);
+
     },
     hasDataSumTable() {
-      return this.dataSumTable && this.dataSumTable.length
+      return this.dataSumTable && this.dataSumTable.length;
     },
     hasAbnormal() {
       return (
         this.lineOptionDataAbnormalSum &&
         Object.keys(this.lineOptionDataAbnormalSum) &&
-        Object.keys(this.lineOptionDataAbnormalSum).length
-      )
+        Object.keys(this.lineOptionDataAbnormalSum).length);
+
     },
     hasTableAbnormal() {
-      return this.dataSumTableAbnormal && this.dataSumTableAbnormal.length
-    },
+      return this.dataSumTableAbnormal && this.dataSumTableAbnormal.length;
+    }
   },
   methods: {
     getImageUrl,
     // 获取左侧树、页面顶部卡片数据值
     getDataSumMonitor(val) {
-      this.loadingTree = true
+      this.loadingTree = true;
       let params = {
-        searchName: val || '',
-      }
+        searchName: val || ''
+      };
       return new Promise((resolve, reject) => {
-        getDataSumMonitor(params)
-          .then((response) => {
-            this.treeData = (response.data && response.data.leftTree) || []
-            // 默认选中tree中第一条数据
-            if (
-              this.treeData.length > 0 &&
-              this.treeData[0].children &&
-              this.treeData[0].children.length > 0
-            ) {
-              this.handleNodeClick(this.treeData[0].children[0])
-              this.$nextTick(() => {
-                this.$refs.nodeTree.setCurrentKey(
-                  this.treeData[0].children[0].value
-                )
-              })
-            }
-            let {
-              todayDataClassSum,
-              todayAccessSum,
-              todayAccessAbnormalSum,
-              todayHandleSum,
-              todayHandleAbnormalSum,
-              todayInsertSum,
-              todayInsertAbnormalSum,
-            } = (response.data && response.data) || {}
-            this.todayDataClassSum = todayDataClassSum || 0
-            this.todayAccessSum = todayAccessSum || 0
-            this.todayAccessAbnormalSum = todayAccessAbnormalSum || 0
-            this.todayHandleSum = todayHandleSum || 0
-            this.todayHandleAbnormalSum = todayHandleAbnormalSum || 0
-            this.todayInsertSum = todayInsertSum || 0
-            this.todayInsertAbnormalSum = todayInsertAbnormalSum || 0
+        getDataSumMonitor(params).
+        then((response) => {
+          this.treeData = response.data && response.data.leftTree || [];
+          // 默认选中tree中第一条数据
+          if (
+          this.treeData.length > 0 &&
+          this.treeData[0].children &&
+          this.treeData[0].children.length > 0)
+          {
+            this.handleNodeClick(this.treeData[0].children[0]);
+            this.$nextTick(() => {
+              this.$refs.nodeTree.setCurrentKey(
+                this.treeData[0].children[0].value
+              );
+            });
+          }
+          let {
+            todayDataClassSum,
+            todayAccessSum,
+            todayAccessAbnormalSum,
+            todayHandleSum,
+            todayHandleAbnormalSum,
+            todayInsertSum,
+            todayInsertAbnormalSum
+          } = response.data && response.data || {};
+          this.todayDataClassSum = todayDataClassSum || 0;
+          this.todayAccessSum = todayAccessSum || 0;
+          this.todayAccessAbnormalSum = todayAccessAbnormalSum || 0;
+          this.todayHandleSum = todayHandleSum || 0;
+          this.todayHandleAbnormalSum = todayHandleAbnormalSum || 0;
+          this.todayInsertSum = todayInsertSum || 0;
+          this.todayInsertAbnormalSum = todayInsertAbnormalSum || 0;
 
-            this.loadingTree = false
-          })
-          .catch(() => {
-            this.loadingTree = false
-          })
-      })
+          this.loadingTree = false;
+        }).
+        catch(() => {
+          this.loadingTree = false;
+        });
+      });
     },
     // 获取图表数据
     getChartData(val) {
-      if (!this.currentNode) return
-      this.loading = true
+      if (!this.currentNode) return;
+      this.loading = true;
       let params = {
         tableId: this.currentNode,
         dataSumTime: this.dataTime,
-        dataSumTimeAbnormal: this.dataTimeAbnormal,
-      }
-      getChartData(params)
-        .then((response) => {
-          let {
-            dataSumTable,
-            dataSumTableAbnormal,
-            dataSumCharts,
-            dataSumChartsAbnormal,
-          } = response.data || {}
-          if (!val || val == 1) {
-            let arr1 = []
-            dataSumTable &&
-              dataSumTable.insertSumList &&
-              dataSumTable.insertSumList.forEach((item) => {
-                arr1.push(Object.assign({}, dataSumTable, item))
-              })
-            this.dataSumTable = arr1
-            this.getLineData(dataSumCharts)
-          }
+        dataSumTimeAbnormal: this.dataTimeAbnormal
+      };
+      getChartData(params).
+      then((response) => {
+        let {
+          dataSumTable,
+          dataSumTableAbnormal,
+          dataSumCharts,
+          dataSumChartsAbnormal
+        } = response.data || {};
+        if (!val || val == 1) {
+          let arr1 = [];
+          dataSumTable &&
+          dataSumTable.insertSumList &&
+          dataSumTable.insertSumList.forEach((item) => {
+            arr1.push(Object.assign({}, dataSumTable, item));
+          });
+          this.dataSumTable = arr1;
+          this.getLineData(dataSumCharts);
+        }
 
-          if (!val || val == 2) {
-            let arr2 = []
-            dataSumTableAbnormal &&
-              dataSumTableAbnormal.insertSumList &&
-              dataSumTableAbnormal.insertSumList.forEach((item) => {
-                arr2.push(Object.assign({}, dataSumTableAbnormal, item))
-              })
-            this.dataSumTableAbnormal = arr2
-            this.getLineDataAbnormal(dataSumChartsAbnormal)
-          }
+        if (!val || val == 2) {
+          let arr2 = [];
+          dataSumTableAbnormal &&
+          dataSumTableAbnormal.insertSumList &&
+          dataSumTableAbnormal.insertSumList.forEach((item) => {
+            arr2.push(Object.assign({}, dataSumTableAbnormal, item));
+          });
+          this.dataSumTableAbnormal = arr2;
+          this.getLineDataAbnormal(dataSumChartsAbnormal);
+        }
 
-          this.loading = false
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        this.loading = false;
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     handleTimeChange(val) {
-      this.getChartData(val)
+      this.getChartData(val);
     },
     // 左侧树搜索
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     searchVal() {
-      this.getDataSumMonitor(this.filterText)
+      this.getDataSumMonitor(this.filterText);
     },
     handleNodeClick(data) {
-      this.currentNode = data.tableId
-      this.getChartData()
+      this.currentNode = data.tableId;
+      this.getChartData();
     },
 
     objectSpanMethod({ row, column, rowIndex, columnIndex }) {
       if (columnIndex != 5 && columnIndex != 6) {
-        let _row = (row.insertSumList && row.insertSumList.length) || 0
-        let _col = _row > 0 ? 1 : 0
+        let _row = row.insertSumList && row.insertSumList.length || 0;
+        let _col = _row > 0 ? 1 : 0;
         return {
           rowspan: rowIndex == 0 ? _row : 0,
-          colspan: _col,
-        }
+          colspan: _col
+        };
       }
     },
 
     // 折线图
     getLineData(params) {
       let seriesData = [],
-        pushHours = []
-      let legend = params.map((item) => item.dataType)
-      pushHours = params.length > 0 ? params[0].pushHours : []
+        pushHours = [];
+      let legend = params.map((item) => item.dataType);
+      pushHours = params.length > 0 ? params[0].pushHours : [];
       let colorList = [
-        '#ff7070',
-        '#00c2de',
-        '#3478fb',
-        '#e0c3a7',
-        '#52dc39',
-        '#ffe430',
-      ]
+      '#ff7070',
+      '#00c2de',
+      '#3478fb',
+      '#e0c3a7',
+      '#52dc39',
+      '#ffe430'];
+
       params.forEach((item, index) => {
         seriesData.push({
           name: item.dataType,
           type: 'line',
           data: item.dataSums,
-          itemStyle: { color: colorList[index % 6] },
-        })
-      })
+          itemStyle: { color: colorList[index % 6] }
+        });
+      });
 
       this.lineOptionData = {
         tooltip: {
           trigger: 'axis',
           formatter: function (params) {
-            var html = params[0].name + ':00时---数据量<br/>'
+            var html = params[0].name + ':00时---数据量<br/>';
             for (var i = 0; i < params.length; i++) {
               html +=
-                params[i].marker +
-                params[i].seriesName +
-                '：' +
-                params[i].value +
-                '<br/>'
+              params[i].marker +
+              params[i].seriesName +
+              '：' +
+              params[i].value +
+              '<br/>';
             }
-            return html
-          },
+            return html;
+          }
         },
         legend: {
           data: legend,
           top: '0',
           right: '0',
           itemWidth: 24,
-          itemHeight: 4,
+          itemHeight: 4
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: pushHours,
           boundaryGap: false,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           axisLabel: {
-            formatter: '{value}:00',
-          },
+            formatter: '{value}:00'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
-          },
+              color: '#aaa'
+            }
+          }
         },
-        series: seriesData,
-      }
+        series: seriesData
+      };
     },
     getLineDataAbnormal(params) {
       let seriesData = [],
-        pushHours = []
-      let legend = params.map((item) => item.dataType)
-      pushHours = params.length > 0 ? params[0].pushHours : []
+        pushHours = [];
+      let legend = params.map((item) => item.dataType);
+      pushHours = params.length > 0 ? params[0].pushHours : [];
       let colorList = [
-        '#ff7070',
-        '#00c2de',
-        '#3478fb',
-        '#e0c3a7',
-        '#52dc39',
-        '#ffe430',
-      ]
+      '#ff7070',
+      '#00c2de',
+      '#3478fb',
+      '#e0c3a7',
+      '#52dc39',
+      '#ffe430'];
+
       params.forEach((item, index) => {
         seriesData.push({
           name: item.dataType,
           type: 'line',
           data: item.dataSums,
-          itemStyle: { color: colorList[index % 6] },
-        })
-      })
+          itemStyle: { color: colorList[index % 6] }
+        });
+      });
 
       this.lineOptionDataAbnormalSum = {
         tooltip: {
           trigger: 'axis',
           formatter: function (params) {
-            var html = params[0].name + ':00时---数据异常量<br/>'
+            var html = params[0].name + ':00时---数据异常量<br/>';
             for (var i = 0; i < params.length; i++) {
               html +=
-                params[i].marker +
-                params[i].seriesName +
-                '：' +
-                params[i].value +
-                '<br/>'
+              params[i].marker +
+              params[i].seriesName +
+              '：' +
+              params[i].value +
+              '<br/>';
             }
-            return html
-          },
+            return html;
+          }
         },
         legend: {
           data: legend,
           top: '0',
           right: '0',
           itemWidth: 24,
-          itemHeight: 4,
+          itemHeight: 4
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: pushHours,
           boundaryGap: false,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           axisLabel: {
-            formatter: '{value}:00',
-          },
+            formatter: '{value}:00'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
-          },
+              color: '#aaa'
+            }
+          }
         },
-        series: seriesData,
-      }
-    },
-  },
-}
-</script>
+        series: seriesData
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

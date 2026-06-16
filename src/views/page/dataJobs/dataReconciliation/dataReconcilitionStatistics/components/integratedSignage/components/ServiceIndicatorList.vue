@@ -36,83 +36,82 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
-import CardItem from './CardItem.vue'
-import { getTotalInfo } from '@/api/dataJob/dataReconciliation'
-import { countObj, rankObj } from '../config'
+
+import CardItem from './CardItem.vue';
+import { getTotalInfo } from '@/api/dataJob/dataReconciliation';
+import { countObj, rankObj } from '../config';
 
 export default {
   name: 'ConfimSetting',
   props: {
     dataProps: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
   components: {
-    DfSubTitle,
-    CardItem,
+
+    CardItem
   },
   computed: {
     rankArr() {
-      let arr = []
+      let arr = [];
       Object.keys(rankObj).forEach((key) => {
-        let str = this.keyObj[key] || 0
+        let str = this.keyObj[key] || 0;
         let obj = {
           type: key,
           title: rankObj[key],
           num: str + '%',
-          ratio: str ? (str / 100).toFixed(2) : str,
-        }
-        arr.push(obj)
-      })
-      return arr
+          ratio: str ? (str / 100).toFixed(2) : str
+        };
+        arr.push(obj);
+      });
+      return arr;
     },
     countArr() {
-      let arr = []
+      let arr = [];
       Object.keys(countObj).forEach((key) => {
         let obj = {
           type: key,
           title: countObj[key],
-          num: this.keyObj[key] || 0,
-        }
-        arr.push(obj)
-      })
-      return arr
-    },
+          num: this.keyObj[key] || 0
+        };
+        arr.push(obj);
+      });
+      return arr;
+    }
   },
   watch: {
     dataProps: {
       handler(val) {
-        this.getTotalInfoFn(val)
+        this.getTotalInfoFn(val);
       },
       deep: true,
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   data() {
     return {
       customObj: {
         num: 0,
         title: '数据资源(表)',
-        type: 'dataResourceCount',
+        type: 'dataResourceCount'
       },
-      keyObj: {},
-    }
+      keyObj: {}
+    };
   },
   methods: {
     getTotalInfoFn(val) {
       getTotalInfo(val).then((res) => {
-        const { dataResourceCount } = (res && res.data) || {
-          dataResourceCount: 0,
-        }
-        this.customObj.num = dataResourceCount
-        this.keyObj = (res && res.data) || {}
-      })
-    },
-  },
-}
-</script>
+        const { dataResourceCount } = res && res.data || {
+          dataResourceCount: 0
+        };
+        this.customObj.num = dataResourceCount;
+        this.keyObj = res && res.data || {};
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .service-wrap {

@@ -273,13 +273,13 @@ import {
   Delete as ElIconDelete,
   DocumentAdd as ElIconDocumentAdd,
   View as ElIconView,
-  More as ElIconMore,
-} from '@element-plus/icons'
-import { export_json_to_excel } from '@/plugins/Export2Excel'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
-import { ElMessage as Message } from 'element-plus'
+  More as ElIconMore } from
+'@element-plus/icons';
+import { export_json_to_excel } from '@/plugins/Export2Excel';
+
+
+import BaseUrl from '@/utils/baseUrl';
+import { ElMessage as Message } from 'element-plus';
 import {
   getDataQualityKonwledgeList,
   deleteDataQualityKonwledge,
@@ -288,19 +288,19 @@ import {
   getOriginFilters,
   getConfigUserFilters,
   checkTableId,
-  createTask,
-} from '@/api/dataQualityKnowledge'
-import StandTableRuleAlarm from './StandTableRuleAlarm'
+  createTask } from
+'@/api/dataQualityKnowledge';
+import StandTableRuleAlarm from './StandTableRuleAlarm';
 export default {
   components: {
-    SimpleSearch,
-    SimpleButton,
+
+
     StandTableRuleAlarm,
     ElIconEdit,
     ElIconDelete,
     ElIconDocumentAdd,
     ElIconView,
-    ElIconMore,
+    ElIconMore
   },
   name: 'knowledgeBaseManagePage',
   data() {
@@ -322,10 +322,10 @@ export default {
       promiseList: [],
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       exportForm: {
-        fileType: 'xls',
+        fileType: 'xls'
       },
       formLabelWidth: '100px',
       multipleSelection: [], //选中的数据
@@ -338,186 +338,186 @@ export default {
       isHandleFlag: false,
       timer: null,
       userName: '',
-      userId: '',
-    }
+      userId: ''
+    };
   },
   methods: {
     initPageBaseInfo() {
       if (
-        sessionStorage.getItem('userName') == undefined ||
-        sessionStorage.getItem('userName') == null
-      ) {
-        this.userName = ''
+      sessionStorage.getItem('userName') == undefined ||
+      sessionStorage.getItem('userName') == null)
+      {
+        this.userName = '';
       } else {
-        this.userName = sessionStorage.getItem('userName')
+        this.userName = sessionStorage.getItem('userName');
       }
-      console.log('userName:' + this.userName)
+      console.log('userName:' + this.userName);
       if (
-        sessionStorage.getItem('userId') == undefined ||
-        sessionStorage.getItem('userId') == null
-      ) {
-        this.userId = ''
+      sessionStorage.getItem('userId') == undefined ||
+      sessionStorage.getItem('userId') == null)
+      {
+        this.userId = '';
       } else {
-        this.userId = sessionStorage.getItem('userId')
+        this.userId = sessionStorage.getItem('userId');
       }
-      console.log('userId:' + this.userId)
+      console.log('userId:' + this.userId);
     },
     leaveVisible() {
-      this.isHandleFlag = false
-      let self = this
+      this.isHandleFlag = false;
+      let self = this;
       this.timer = setTimeout(() => {
-        self.closeListDialogVisible()
-      }, 15000)
+        self.closeListDialogVisible();
+      }, 15000);
     },
     enterVisible() {
-      clearTimeout(this.timer)
-      this.isHandleFlag = true
+      clearTimeout(this.timer);
+      this.isHandleFlag = true;
     },
     closeListDialogVisible() {
-      this.listDialogVisible = false
-      this.listData = []
+      this.listDialogVisible = false;
+      this.listData = [];
     },
     //点击"批量检测"
     async batchCreateTask() {
-      this.listData = []
+      this.listData = [];
       if (this.multipleSelection.length == 0) {
-        this.sendMessage('至少选择一个数据', 'error')
-        return
+        this.sendMessage('至少选择一个数据', 'error');
+        return;
       }
-      this.listDialogVisible = true
-      let self = this
-      var item, response, typeList, typeLogContent
+      this.listDialogVisible = true;
+      let self = this;
+      var item, response, typeList, typeLogContent;
       for (var i = 0; i < this.multipleSelection.length; i++) {
-        item = this.multipleSelection[i]
-        console.log('正在处理数据[' + item.tableNameZh + ']')
-        console.log('正在检查数据[' + item.tableNameZh + ']是否满足创建条件')
+        item = this.multipleSelection[i];
+        console.log('正在处理数据[' + item.tableNameZh + ']');
+        console.log('正在检查数据[' + item.tableNameZh + ']是否满足创建条件');
         self.listData.push({
-          txt: '正在处理数据[' + item.tableNameZh + ']',
-        })
+          txt: '正在处理数据[' + item.tableNameZh + ']'
+        });
         self.listData.push({
-          txt: '正在检查数据[' + item.tableNameZh + ']是否满足创建条件',
-        })
-        response = await this.checkTableIds(item)
+          txt: '正在检查数据[' + item.tableNameZh + ']是否满足创建条件'
+        });
+        response = await this.checkTableIds(item);
 
         self.listData.push({
           txt:
-            '检测到数据[' +
-            item.tableNameZh +
-            ']可以创建[' +
-            response.data +
-            ']任务',
-        })
+          '检测到数据[' +
+          item.tableNameZh +
+          ']可以创建[' +
+          response.data +
+          ']任务'
+        });
 
         if (response.data) {
           if (
-            response.data.indexOf('ODPS') != -1 ||
-            response.data.indexOf('HIVE') != -1
-          ) {
-            var offlineType
+          response.data.indexOf('ODPS') != -1 ||
+          response.data.indexOf('HIVE') != -1)
+          {
+            var offlineType;
             if (response.data.indexOf('ODPS') != -1) {
-              console.log('正在为[' + item.tableNameZh + ']创建离线(ODPS)任务')
+              console.log('正在为[' + item.tableNameZh + ']创建离线(ODPS)任务');
               self.listData.push({
-                txt: '正在为[' + item.tableNameZh + ']创建离线(ODPS)任务',
-              })
-              offlineType = 'ODPS'
+                txt: '正在为[' + item.tableNameZh + ']创建离线(ODPS)任务'
+              });
+              offlineType = 'ODPS';
             } else {
-              console.log('正在为[' + item.tableNameZh + ']创建离线(HIVE)任务')
+              console.log('正在为[' + item.tableNameZh + ']创建离线(HIVE)任务');
               self.listData.push({
-                txt: '正在为[' + item.tableNameZh + ']创建离线(HIVE)任务',
-              })
-              offlineType = 'HIVE'
+                txt: '正在为[' + item.tableNameZh + ']创建离线(HIVE)任务'
+              });
+              offlineType = 'HIVE';
             }
-            response = await this.createOffline(item, offlineType)
-            console.log(response.message)
+            response = await this.createOffline(item, offlineType);
+            console.log(response.message);
             self.listData.push({
-              txt: response.message,
-            })
-            continue
+              txt: response.message
+            });
+            continue;
           }
           if (response.data.indexOf('FTP') != -1) {
-            console.log('正在为[' + item.tableNameZh + ']创建实时任务')
+            console.log('正在为[' + item.tableNameZh + ']创建实时任务');
             self.listData.push({
-              txt: '正在为[' + item.tableNameZh + ']创建实时任务',
-            })
-            response = await this.createOnline(item, 'FTP')
-            console.log(response.message)
+              txt: '正在为[' + item.tableNameZh + ']创建实时任务'
+            });
+            response = await this.createOnline(item, 'FTP');
+            console.log(response.message);
             self.listData.push({
-              txt: response.message,
-            })
+              txt: response.message
+            });
           }
         }
         this.$nextTick(() => {
-          let container = this.$el.querySelector('.list-wrap')
-          console.log(container)
+          let container = this.$el.querySelector('.list-wrap');
+          console.log(container);
           container.scrollTop +=
-            container.scrollTop +
-            (container.scrollHeight / this.multipleSelection.length - 1)
-        })
+          container.scrollTop + (
+          container.scrollHeight / this.multipleSelection.length - 1);
+        });
         if (!this.isHandleFlag) {
           if (i == this.multipleSelection.length - 1) {
             this.timer = setTimeout(() => {
-              self.closeListDialogVisible()
-            }, 15000)
+              self.closeListDialogVisible();
+            }, 15000);
           }
         }
       }
       //从新刷新表
-      this.getDataQualityKonwledgeList()
+      this.getDataQualityKonwledgeList();
     },
     checkTableIds(item) {
       return new Promise((resolve, reject) => {
         checkTableId({
           tableId: item.tableId,
-          dataName: item.tableNameZh,
-        })
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          dataName: item.tableNameZh
+        }).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     createOffline(item, type) {
-      console.log('item:', item)
-      console.log('type:', type)
+      console.log('item:', item);
+      console.log('type:', type);
       let param = {
         tableId: item.tableId,
-        type: type,
-      }
+        type: type
+      };
       return new Promise((resolve, reject) => {
-        createTask(param)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        createTask(param).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     createOnline(item, type) {
-      console.log('item:', item)
-      console.log('type:', type)
+      console.log('item:', item);
+      console.log('type:', type);
       let param = {
         tableId: item.tableId,
-        type: type,
-      }
+        type: type
+      };
       return new Promise((resolve, reject) => {
-        createTask(param)
-          .then((response) => {
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        createTask(param).
+        then((response) => {
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     toReportManage(row) {
       //先检测是否有任务了，如果没有，就没有
       if (row.linkTaskNumber == 0) {
-        this.sendMessage('此数据还没有任务，请先配置任务', 'error')
-        return
+        this.sendMessage('此数据还没有任务，请先配置任务', 'error');
+        return;
       }
       //先检测是否有任务了，先跳离线任务的报告
       this.$router.push({
@@ -525,38 +525,38 @@ export default {
         query: {
           sourceID: row.tableId,
           taskType: 'offline',
-          jumpType: 'knowledgeBaseConfig',
-        },
-      })
+          jumpType: 'knowledgeBaseConfig'
+        }
+      });
     },
     toTaskConfigPage(row) {
       let param = {
         tableId: row.tableId,
-        dataName: row.tableNameZh,
-      }
+        dataName: row.tableNameZh
+      };
       //先检测是否有创建的条件
-      checkTableId(param)
-        .then((response) => {
-          _this.onlineTableLoading = false
+      checkTableId(param).
+      then((response) => {
+        _this.onlineTableLoading = false;
 
-          this.$router.push({
-            name: 'realTime',
-            query: {
-              tableId: row.tableId,
-              types: response.data,
-              jumpType: 'knowledgeBaseConfig',
-            },
-          })
-        })
-        .catch(() => {
-          _this.onlineTableLoading = false
-        })
+        this.$router.push({
+          name: 'realTime',
+          query: {
+            tableId: row.tableId,
+            types: response.data,
+            jumpType: 'knowledgeBaseConfig'
+          }
+        });
+      }).
+      catch(() => {
+        _this.onlineTableLoading = false;
+      });
     },
     /**获取质量知识库列表 */
     getDataQualityKonwledgeList() {
-      var _this = this
-      console.log('userId:', this.userId)
-      console.log('userName', this.userName)
+      var _this = this;
+      console.log('userId:', this.userId);
+      console.log('userName', this.userName);
       let param = {
         currentPage: _this.currentPage, //当前页
         pageSize: _this.pageSize, //每页的大小
@@ -564,376 +564,375 @@ export default {
         organizeFilters: _this.organizeFilters, //组织分类过滤
         resourceFilters: _this.resourceFilters, //来源分类过滤
         configUser: _this.configUser, // 配置人员
-        sortName: _this.sortTableDict.column
-          ? _this.sortTableDict.column
-          : 'configTime', //排序字段
-        sortOrder: _this.sortTableDict.order
-          ? _this.sortTableDict.order
-          : 'desc', //正倒序
+        sortName: _this.sortTableDict.column ?
+        _this.sortTableDict.column :
+        'configTime', //排序字段
+        sortOrder: _this.sortTableDict.order ?
+        _this.sortTableDict.order :
+        'desc', //正倒序
         userId: this.userId,
-        userName: this.userName,
-      }
-      _this.onlineTableLoading = true
-      getDataQualityKonwledgeList(param)
-        .then((response) => {
-          _this.standardDataList = response.data.list
-          _this.totalCount = response.data.total
+        userName: this.userName
+      };
+      _this.onlineTableLoading = true;
+      getDataQualityKonwledgeList(param).
+      then((response) => {
+        _this.standardDataList = response.data.list;
+        _this.totalCount = response.data.total;
 
-          _this.onlineTableLoading = false
-        })
-        .catch((error) => {
-          _this.onlineTableLoading = false
-        })
+        _this.onlineTableLoading = false;
+      }).
+      catch((error) => {
+        _this.onlineTableLoading = false;
+      });
     },
     deleteDataQualityKonwledge(ids) {
-      let _this = this
-      _this.onlineTableLoading = true
+      let _this = this;
+      _this.onlineTableLoading = true;
       let param = {
-        ids: ids,
-      }
-      deleteDataQualityKonwledge(param)
-        .then(() => {
-          _this.onlineTableLoading = false
-          _this.$message.success('删除成功')
-          this.getDataQualityKonwledgeList()
-        })
-        .catch((error) => {
-          _this.onlineTableLoading = false
-        })
+        ids: ids
+      };
+      deleteDataQualityKonwledge(param).
+      then(() => {
+        _this.onlineTableLoading = false;
+        _this.$message.success('删除成功');
+        this.getDataQualityKonwledgeList();
+      }).
+      catch((error) => {
+        _this.onlineTableLoading = false;
+      });
     },
     // 获取组织分类
     getOrganizeFilters() {
       return new Promise((resolve, reject) => {
-        getOrganizeFilters()
-          .then((response) => {
-            resolve(response)
-            let organizeFilterdata = []
-            let organizeNames = response.data
-            if (organizeNames && organizeNames.length > 0) {
-              organizeNames.forEach((element) => {
-                let dataMap = {}
-                dataMap['text'] = element
-                dataMap['value'] = element
-                organizeFilterdata.push(dataMap)
-              })
-            }
-            this.filterOrganizeMethods = organizeFilterdata
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getOrganizeFilters().
+        then((response) => {
+          resolve(response);
+          let organizeFilterdata = [];
+          let organizeNames = response.data;
+          if (organizeNames && organizeNames.length > 0) {
+            organizeNames.forEach((element) => {
+              let dataMap = {};
+              dataMap['text'] = element;
+              dataMap['value'] = element;
+              organizeFilterdata.push(dataMap);
+            });
+          }
+          this.filterOrganizeMethods = organizeFilterdata;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取来源分类
     getOriginFilters() {
       return new Promise((resolve, reject) => {
-        getOriginFilters()
-          .then((response) => {
-            resolve(response)
-            let originFilterdata = []
-            let originNames = response.data
-            if (originNames && originNames.length > 0) {
-              originNames.forEach((element) => {
-                let dataMap = {}
-                dataMap['text'] = element
-                dataMap['value'] = element
-                originFilterdata.push(dataMap)
-              })
-            }
-            this.filterOriginMethods = originFilterdata
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getOriginFilters().
+        then((response) => {
+          resolve(response);
+          let originFilterdata = [];
+          let originNames = response.data;
+          if (originNames && originNames.length > 0) {
+            originNames.forEach((element) => {
+              let dataMap = {};
+              dataMap['text'] = element;
+              dataMap['value'] = element;
+              originFilterdata.push(dataMap);
+            });
+          }
+          this.filterOriginMethods = originFilterdata;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取配置人员
     getConfigUserFilters() {
       return new Promise((resolve, reject) => {
-        getConfigUserFilters()
-          .then((response) => {
-            resolve(response)
-            let configUserFilterdata = []
-            let configUserNames = response.data
-            if (configUserNames && configUserNames.length > 0) {
-              configUserNames.forEach((element) => {
-                let dataMap = {}
-                if (element !== null) {
-                  dataMap['text'] = element
-                  dataMap['value'] = element
-                  configUserFilterdata.push(dataMap)
-                }
-              })
-            }
-            this.configUserMethods = configUserFilterdata
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getConfigUserFilters().
+        then((response) => {
+          resolve(response);
+          let configUserFilterdata = [];
+          let configUserNames = response.data;
+          if (configUserNames && configUserNames.length > 0) {
+            configUserNames.forEach((element) => {
+              let dataMap = {};
+              if (element !== null) {
+                dataMap['text'] = element;
+                dataMap['value'] = element;
+                configUserFilterdata.push(dataMap);
+              }
+            });
+          }
+          this.configUserMethods = configUserFilterdata;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     /** 点击导出按钮 */
     onExport() {
-      var ids = this.multipleSelection.map((item) => item.id).join(',')
+      var ids = this.multipleSelection.map((item) => item.id).join(',');
       window.location.href =
-        BaseUrl.exportDataInfoListUrl +
-        '?fileType=xls&searchValue=' +
-        this.searchVal +
-        '&organizeFilters=' +
-        this.organizeFilters +
-        '&resourceFilters=' +
-        this.resourceFilters +
-        '&configUser=' +
-        this.configUser +
-        '&ids=' +
-        ids
+      BaseUrl.exportDataInfoListUrl +
+      '?fileType=xls&searchValue=' +
+      this.searchVal +
+      '&organizeFilters=' +
+      this.organizeFilters +
+      '&resourceFilters=' +
+      this.resourceFilters +
+      '&configUser=' +
+      this.configUser +
+      '&ids=' +
+      ids;
     },
 
     uuid() {
-      var s = []
-      var hexDigits = '0123456789abcdef'
+      var s = [];
+      var hexDigits = '0123456789abcdef';
       for (var i = 0; i < 36; i++) {
-        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1)
+        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1);
       }
-      s[14] = '4' // bits 12-15 of the time_hi_and_version field to 0010
-      s[19] = hexDigits.substr((s[19] & 0x3) | 0x8, 1) // bits 6-7 of the clock_seq_hi_and_reserved to 01
-      s[8] = s[13] = s[18] = s[23] = ''
-      var uuid = s.join('')
-      return uuid
+      s[14] = '4'; // bits 12-15 of the time_hi_and_version field to 0010
+      s[19] = hexDigits.substr(s[19] & 0x3 | 0x8, 1); // bits 6-7 of the clock_seq_hi_and_reserved to 01
+      s[8] = s[13] = s[18] = s[23] = '';
+      var uuid = s.join('');
+      return uuid;
     },
     /** 点击新增按钮 */
     addManagement() {
-      let uuid = this.uuid()
+      let uuid = this.uuid();
       let params = {
         id: uuid,
-        operateType: 'add',
-      }
+        operateType: 'add'
+      };
       this.$router.push({
         name: 'knowledgeBaseConfig',
-        query: params,
-      })
+        query: params
+      });
     },
     /**/
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       for (var i = 0; i < this.multipleSelection.length; i++) {
-        var item = this.multipleSelection[i]
+        var item = this.multipleSelection[i];
         if (item.linkTaskNumber > 0) {
           this.$message.warning(
             '您选择的数据[' + item.tableNameZh + ']不能删除，因为关联了一个任务'
-          )
-          return
+          );
+          return;
         }
       }
       this.$confirm('是否删除当前选中的记录?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.deleteManagement()
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消删除',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.deleteManagement();
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
     },
     /** 点击删除按钮 */
     deleteManagement() {
       //如果有选中不能删除的row，需要进行提醒
-      var ids = this.multipleSelection.map((item) => item.id).join(',')
-      this.deleteDataQualityKonwledge(ids)
+      var ids = this.multipleSelection.map((item) => item.id).join(',');
+      this.deleteDataQualityKonwledge(ids);
     },
     /** 某一行编辑按钮点击 */
     editOneRowManagement(row) {
       var params = {
         id: row.id,
-        operateType: 'update',
-      }
-      sessionStorage.setItem('dataQualityTestConfig', JSON.stringify(row))
+        operateType: 'update'
+      };
+      sessionStorage.setItem('dataQualityTestConfig', JSON.stringify(row));
       this.$router.push({
         name: 'knowledgeBaseConfig',
-        query: params,
-      })
+        query: params
+      });
     },
     /** 某一行删除按钮点击*/
     deleteOneRowManagement(row) {
       if (row.linkTaskNumber > 0) {
-        this.$message.warning('此记录不能删除，因为关联了一个任务')
-        return
+        this.$message.warning('此记录不能删除，因为关联了一个任务');
+        return;
       }
       this.$confirm('是否删除当前记录?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.deleteDataQualityKonwledge(row.id)
-        })
-        .catch(() => {
-          // this.$message({
-          //   type: "info",
-          //   message: "已取消删除"
-          // });
-        })
-    },
-    /** 导入后刷新操作 */
-    fileUploadSuccess(response) {
-      let _this = this
-      let list = response.data
+        type: 'warning'
+      }).
+      then(() => {
+        this.deleteDataQualityKonwledge(row.id);
+      }).
+      catch(() => {
+
+
+
+
+        // this.$message({
+        //   type: "info",
+        //   message: "已取消删除"
+        // });
+      });}, /** 导入后刷新操作 */fileUploadSuccess(response) {let _this = this;
+      let list = response.data;
       if (list.length == 0) {
       } else {
-        const tHeader = ['键', '内容']
-        const filterVal = ['key', 'valueStr']
-        const data = _this.formatJson(filterVal, list)
+        const tHeader = ['键', '内容'];
+        const filterVal = ['key', 'valueStr'];
+        const data = _this.formatJson(filterVal, list);
         //export_json_to_excel(tHeader, data, "导入失败的数据");
       }
 
-      this.getDataQualityKonwledgeList()
+      this.getDataQualityKonwledgeList();
     },
     formatJson(filterVal, jsonData) {
-      return jsonData.map((v) => filterVal.map((j) => v[j]))
+      return jsonData.map((v) => filterVal.map((j) => v[j]));
     },
 
     /** 搜索框联想词汇 */
     dataNameSuggestions(queryString, cb) {
       let params = {
-        searchValue: queryString,
-      }
-      dataNameQualitySuggestions(params)
-        .then((response) => {
-          cb(response.data)
-        })
-        .catch(() => {
-          cb([])
-        })
+        searchValue: queryString
+      };
+      dataNameQualitySuggestions(params).
+      then((response) => {
+        cb(response.data);
+      }).
+      catch(() => {
+        cb([]);
+      });
     },
     /** 搜索方法 */
     search(val) {
-      this.searchVal = val
-      this.getDataQualityKonwledgeList()
+      this.searchVal = val;
+      this.getDataQualityKonwledgeList();
     },
     /** 点击关联任务跳转任务页 */
     goToTaskPage(row) {
-      sessionStorage.setItem('dataCommonConfigId', row.id)
+      sessionStorage.setItem('dataCommonConfigId', row.id);
       this.$router.push({
-        name: 'reportTaskManage',
-      })
+        name: 'reportTaskManage'
+      });
     },
     /** 点击配置按钮弹出告警设置 */
     openAlarmSettingDialog(row) {
-      this.alarmDialogVisible = true
+      this.alarmDialogVisible = true;
       this.$nextTick(() => {
-        this.$bus.emit('alarmId', row.alarmId)
-      })
+        this.$bus.emit('alarmId', row.alarmId);
+      });
     },
     /** 过滤 */
     filterAssociatedTask(value, row) {
-      return true
+      return true;
     },
     /** 复选框改变后触发 */
     selectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     /** 改变每页显示个数 */
     handleTableSizeChange(val) {
-      this.pageSize = val
-      this.getDataQualityKonwledgeList()
+      this.pageSize = val;
+      this.getDataQualityKonwledgeList();
     },
     /** 翻页操作 */
     handleTableCurrentChange(val) {
-      this.currentPage = val
-      this.getDataQualityKonwledgeList()
+      this.currentPage = val;
+      this.getDataQualityKonwledgeList();
     },
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     sortChangeTable(data) {
-      let column = data.prop
+      let column = data.prop;
       if (column == 'configTimeStr') {
-        column = 'configTime'
+        column = 'configTime';
       }
-      let order = data.order
-      this.sortTableDict.column = column
+      let order = data.order;
+      this.sortTableDict.column = column;
       if (order === 'ascending') {
-        this.sortTableDict.order = 'asc'
+        this.sortTableDict.order = 'asc';
       } else if (order === 'descending') {
-        this.sortTableDict.order = 'desc'
+        this.sortTableDict.order = 'desc';
       } else {
-        this.sortTableDict.column = ''
-        this.sortTableDict.order = ''
+        this.sortTableDict.column = '';
+        this.sortTableDict.order = '';
       }
-      this.getDataQualityKonwledgeList()
+      this.getDataQualityKonwledgeList();
     },
     standardFilterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
-      let val = null
+      let row = null;
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
       if (row === 'organization') {
-        this.organizeFilters = val
+        this.organizeFilters = val;
       } else if (row === 'origin') {
-        this.resourceFilters = val
+        this.resourceFilters = val;
       } else if (row === 'configUser') {
-        this.configUser = val
+        this.configUser = val;
       }
-      this.getDataQualityKonwledgeList()
+      this.getDataQualityKonwledgeList();
     },
     // 提示信息
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
+        duration: 2 * 1000
+      });
     },
     childrenVisable(childrenVisable) {
-      this.alarmDialogVisible = childrenVisable
-    },
+      this.alarmDialogVisible = childrenVisable;
+    }
   },
   mounted() {
-    this.initPageBaseInfo()
-    this.getDataQualityKonwledgeList()
-    this.getOrganizeFilters()
-    this.getOriginFilters()
-    this.getConfigUserFilters()
+    this.initPageBaseInfo();
+    this.getDataQualityKonwledgeList();
+    this.getOrganizeFilters();
+    this.getOriginFilters();
+    this.getConfigUserFilters();
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 80 + 'px'
+      return window.innerHeight - 80 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 260 + 'px'
+      return window.innerHeight - 260 + 'px';
     },
     dialogHeight: function () {
-      return window.innerHeight - 190 + 'px'
-    },
+      return window.innerHeight - 190 + 'px';
+    }
   },
   beforeDestroy() {
-    this.$bus.off('alarmId')
-  },
-}
-</script>
+    this.$bus.off('alarmId');
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

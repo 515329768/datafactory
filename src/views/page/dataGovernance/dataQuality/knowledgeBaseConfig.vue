@@ -567,44 +567,44 @@ import {
   QuestionFilled as ElIconQuestion,
   View as ElIconView,
   Plus as ElIconPlus,
-  Delete as ElIconDelete,
-} from '@element-plus/icons'
-import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import updateSec from '@/components/df-commons/df-update-time'
+  Delete as ElIconDelete } from
+'@element-plus/icons';
+import uuidv1 from 'uuid/v1';
+
+import SimpleButton from '@/components/df-commons/df-button';
+import updateSec from '@/components/df-commons/df-update-time';
 import {
   quotaGetList,
   getListForConfiging,
   knowledgeGetConfig,
   quotaGetWeight,
   getCodeTable,
-  knowledgeSaveOrUpdate,
-} from '@/api/dataQuality/qualityManage'
-import isEqual from 'lodash/isEqual'
-import cloneDeep from 'lodash/cloneDeep'
+  knowledgeSaveOrUpdate } from
+'@/api/dataQuality/qualityManage';
+import isEqual from 'lodash/isEqual';
+import cloneDeep from 'lodash/cloneDeep';
 
 const DEFAULT_UPDATE = [
-  {
-    updateFieldNameEn: '',
-    updateFieldNameCh: '',
-    updateFieldFormat: '',
-    inceptFieldNameEn: '',
-    inceptFieldNameCh: '',
-    inceptFieldFormat: '',
-    weight: null,
-  },
-]
+{
+  updateFieldNameEn: '',
+  updateFieldNameCh: '',
+  updateFieldFormat: '',
+  inceptFieldNameEn: '',
+  inceptFieldNameCh: '',
+  inceptFieldFormat: '',
+  weight: null
+}];
+
 
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     'update-sec': updateSec,
     ElIconQuestion,
     ElIconView,
     ElIconPlus,
-    ElIconDelete,
+    ElIconDelete
   },
   name: 'knowledgeBaseConfig',
   data() {
@@ -632,25 +632,25 @@ export default {
         // updateRealInsertFieldFormat: "",
         // updateRealWeight: "",
 
-        updateRealTimes: DEFAULT_UPDATE, // 默认空数组
+        updateRealTimes: DEFAULT_UPDATE // 默认空数组
       },
       fieldConfigList: [], // 从接口取到的原始数据
       fieldConfigListFilter: [], // 搜索之后的数据
       fieldTableData: [], // 前端分页后的数据
       timeFieldList: [
-        'yyyy/MM/dd HH:mm:ss.SSS',
-        'yyyy-MM-dd HH:mm:ss.SSS',
-        'yyyy/MM/dd HH:mm:ss',
-        'yyyy-MM-dd HH:mm:ss',
-        'yyyyMMddHHmmss',
-        'yyyyMMddHHmmssSSS',
-        'yyyy-MM-dd',
-        'yyyyMMdd',
-        'HH:mm:ss',
-        'HHmmss',
-        'TimeStamp(10)',
-        'yyyy/MM/dd',
-      ],
+      'yyyy/MM/dd HH:mm:ss.SSS',
+      'yyyy-MM-dd HH:mm:ss.SSS',
+      'yyyy/MM/dd HH:mm:ss',
+      'yyyy-MM-dd HH:mm:ss',
+      'yyyyMMddHHmmss',
+      'yyyyMMddHHmmssSSS',
+      'yyyy-MM-dd',
+      'yyyyMMdd',
+      'HH:mm:ss',
+      'HHmmss',
+      'TimeStamp(10)',
+      'yyyy/MM/dd'],
+
       quotaList: [],
       weightList: [],
       ruleList: [],
@@ -658,42 +658,42 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       dialogVisible: false,
       ruleData: {
         ruleName: '',
         memo: '',
-        ruleItems: [],
+        ruleItems: []
       },
       logicalList: { OR: '或', AND: '且' },
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   created() {
-    this.quotaGetWeight()
-    this.knowledgeGetConfig()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.quotaGetWeight();
+    this.knowledgeGetConfig();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
       // 先清空之前的数据 避免影响新增功能
       Object.assign(this.$data, this.$options.data.call(this), {
         loadFlag: this.loadFlag,
-        queryValue: this.queryValue,
-      })
-      this.queryValue = Object.assign({}, this.$route.query)
+        queryValue: this.queryValue
+      });
+      this.queryValue = Object.assign({}, this.$route.query);
       // 从其他页面跳转进来时，重新加载数据
-      this.quotaGetWeight()
-      this.knowledgeGetConfig()
+      this.quotaGetWeight();
+      this.knowledgeGetConfig();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     // // 数据变更时间字段change
@@ -720,127 +720,127 @@ export default {
     //   }
     // },
     knowledgeGetConfig() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        knowledgeId: this.$route.query.knowledgeId,
-      }
+        knowledgeId: this.$route.query.knowledgeId
+      };
       return new Promise((resolve, reject) => {
-        knowledgeGetConfig(params)
-          .then((response) => {
-            this.loading = false
-            if (response.data) {
-              let {
-                dataSetNameCh,
-                dataSetNameEn,
-                dataSetCode,
-                businessField,
-                businessFieldFormat,
-                businessFieldWeight,
-                primaryKeyUnique,
-                primaryKeyUniqueWeight,
-                dataUniqueWeight,
-                createTime,
-                updateTime,
-                // updateRealField,
-                // updateRealFieldFormat,
-                // updateRealInsertField,
-                // updateRealInsertFieldFormat,
-                // updateRealWeight,
-                updateRealTimes,
-              } = response.data || {}
-              let dataUniqueFields =
-                (response.data.dataUniqueFields &&
-                  response.data.dataUniqueFields.split(',')) ||
-                []
+        knowledgeGetConfig(params).
+        then((response) => {
+          this.loading = false;
+          if (response.data) {
+            let {
+              dataSetNameCh,
+              dataSetNameEn,
+              dataSetCode,
+              businessField,
+              businessFieldFormat,
+              businessFieldWeight,
+              primaryKeyUnique,
+              primaryKeyUniqueWeight,
+              dataUniqueWeight,
+              createTime,
+              updateTime,
+              // updateRealField,
+              // updateRealFieldFormat,
+              // updateRealInsertField,
+              // updateRealInsertFieldFormat,
+              // updateRealWeight,
+              updateRealTimes
+            } = response.data || {};
+            let dataUniqueFields =
+            response.data.dataUniqueFields &&
+            response.data.dataUniqueFields.split(',') ||
+            [];
 
-              const updateRealTimesArr =
-                updateRealTimes && JSON.parse(updateRealTimes).length > 0
-                  ? JSON.parse(updateRealTimes)
-                  : cloneDeep(DEFAULT_UPDATE)
-              const arr = updateRealTimesArr.map((item) => {
-                return { ...item, id: uuidv1() }
-              })
+            const updateRealTimesArr =
+            updateRealTimes && JSON.parse(updateRealTimes).length > 0 ?
+            JSON.parse(updateRealTimes) :
+            cloneDeep(DEFAULT_UPDATE);
+            const arr = updateRealTimesArr.map((item) => {
+              return { ...item, id: uuidv1() };
+            });
 
-              this.configData = {
-                dataSetNameCh,
-                dataSetNameEn,
-                dataSetCode,
-                businessField,
-                businessFieldFormat,
-                businessFieldWeight,
-                primaryKeyUnique,
-                primaryKeyUniqueWeight,
-                dataUniqueWeight,
-                dataUniqueFields,
-                createTime,
-                updateTime,
-                // updateRealField,
-                // updateRealFieldFormat,
-                // updateRealInsertField,
-                // updateRealInsertFieldFormat,
-                // updateRealWeight,
-                updateRealTimes: arr,
-              }
+            this.configData = {
+              dataSetNameCh,
+              dataSetNameEn,
+              dataSetCode,
+              businessField,
+              businessFieldFormat,
+              businessFieldWeight,
+              primaryKeyUnique,
+              primaryKeyUniqueWeight,
+              dataUniqueWeight,
+              dataUniqueFields,
+              createTime,
+              updateTime,
+              // updateRealField,
+              // updateRealFieldFormat,
+              // updateRealInsertField,
+              // updateRealInsertFieldFormat,
+              // updateRealWeight,
+              updateRealTimes: arr
+            };
 
-              // 字段级指标信息表格数据
-              this.fieldConfigList = response.data.fieldConfigList || []
-              this.fieldConfigListFilter = this.fieldConfigList
-              this.fieldTableData = this.fieldConfigListFilter.slice(
-                (this.page.currentpage - 1) * this.page.pagesize,
-                this.page.currentpage * this.page.pagesize
-              )
-              this.page.total = this.fieldConfigListFilter.length
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+            // 字段级指标信息表格数据
+            this.fieldConfigList = response.data.fieldConfigList || [];
+            this.fieldConfigListFilter = this.fieldConfigList;
+            this.fieldTableData = this.fieldConfigListFilter.slice(
+              (this.page.currentpage - 1) * this.page.pagesize,
+              this.page.currentpage * this.page.pagesize
+            );
+            this.page.total = this.fieldConfigListFilter.length;
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 前端分页
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
       this.fieldTableData = this.fieldConfigListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
       this.fieldTableData = this.fieldConfigListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     // 搜索
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.fieldConfigListFilter = this.fieldConfigList
-        this.resetTable(this.fieldConfigListFilter)
+        this.fieldConfigListFilter = this.fieldConfigList;
+        this.resetTable(this.fieldConfigListFilter);
       } else {
         this.fieldConfigListFilter = this.fieldConfigList.filter((item) => {
           if (
-            (item.fieldNameCh && item.fieldNameCh.indexOf(val) > -1) ||
-            (item.fieldNameEn && item.fieldNameEn.indexOf(val) > -1) ||
-            (item.sameName && item.sameName.indexOf(val) > -1)
-          ) {
-            return item
+          item.fieldNameCh && item.fieldNameCh.indexOf(val) > -1 ||
+          item.fieldNameEn && item.fieldNameEn.indexOf(val) > -1 ||
+          item.sameName && item.sameName.indexOf(val) > -1)
+          {
+            return item;
           }
-        })
-        this.resetTable(this.fieldConfigListFilter)
+        });
+        this.resetTable(this.fieldConfigListFilter);
       }
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.page.currentpage = 1
+      this.page.currentpage = 1;
       this.fieldTableData = array.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
-      this.page.total = array.length
+      );
+      this.page.total = array.length;
     },
     // // 行合并
     // objectSpanMethod({ row, column, rowIndex, columnIndex }) {
@@ -873,10 +873,10 @@ export default {
     // },
     // 指标选择后，回填规则、权重
     quotaChange(val, row, quotaItem, quotaIndex) {
-      let quotaObj = {}
+      let quotaObj = {};
       if (!!val) {
-        quotaObj = this.quotaList.filter((item) => item.name === val)[0] || {}
-        Object.assign(row.quotas[quotaIndex], quotaObj)
+        quotaObj = this.quotaList.filter((item) => item.name === val)[0] || {};
+        Object.assign(row.quotas[quotaIndex], quotaObj);
       } else {
         Object.assign(row.quotas[quotaIndex], {
           firstClassification: null,
@@ -893,91 +893,91 @@ export default {
           sameId: null,
           sameName: null,
           secondClassification: null,
-          secondClassificationCh: null,
-        })
+          secondClassificationCh: null
+        });
       }
     },
 
     // 规则描述选择后，回填codeId 、codetext
     codeTableChange(val, row, quotaItem, quotaIndex) {
-      let ruleObj = {}
+      let ruleObj = {};
       if (!!val) {
         ruleObj =
-          this.ruleList.filter((item) =>
-            item.codetext
-              ? `${item.codeId}(${item.codetext})`
-              : item.codeId === val
-          )[0] || {}
+        this.ruleList.filter((item) =>
+        item.codetext ?
+        `${item.codeId}(${item.codetext})` :
+        item.codeId === val
+        )[0] || {};
       }
-      row.quotas[quotaIndex].codeId = ruleObj.codeId || null
-      row.quotas[quotaIndex].codetext = ruleObj.codetext || null
+      row.quotas[quotaIndex].codeId = ruleObj.codeId || null;
+      row.quotas[quotaIndex].codetext = ruleObj.codetext || null;
     },
 
     handleView(row) {
-      this.dialogVisible = true
-      let { ruleName, memo } = row
-      let { logicalOperator, ruleItems } = row.rule || {}
-      this.ruleData = { ruleName, memo, logicalOperator, ruleItems }
+      this.dialogVisible = true;
+      let { ruleName, memo } = row;
+      let { logicalOperator, ruleItems } = row.rule || {};
+      this.ruleData = { ruleName, memo, logicalOperator, ruleItems };
     },
     handleAdd(row) {
       row.quotas.push({
         name: '',
         quotaId: '',
         ruleContent: '',
-        weight: '',
-      })
+        weight: ''
+      });
     },
     handleDeleteRow(row, index) {
-      row.quotas.splice(index, 1)
+      row.quotas.splice(index, 1);
     },
     // 接入及时性指标 业务时间字段change
     businessFieldChange(val) {
       if (!val) {
-        this.configData.businessFieldFormat = ''
-        this.configData.businessFieldWeight = ''
-        return
+        this.configData.businessFieldFormat = '';
+        this.configData.businessFieldWeight = '';
+        return;
       }
       if (!this.configData.businessFieldFormat) {
-        this.configData.businessFieldFormat = 'yyyy-MM-dd HH:mm:ss'
+        this.configData.businessFieldFormat = 'yyyy-MM-dd HH:mm:ss';
       }
       if (!this.configData.businessFieldWeight) {
         this.getDefaultWeightByField('INCEPT_REALTIME').then((res) => {
-          this.configData.businessFieldWeight = res
-        })
+          this.configData.businessFieldWeight = res;
+        });
       }
     },
     // 主键唯一性指标 数据集字段change
     primaryKeyUniqueChange(val) {
       if (!val) {
-        this.configData.primaryKeyUniqueWeight = ''
-        return
+        this.configData.primaryKeyUniqueWeight = '';
+        return;
       }
       if (!this.configData.primaryKeyUniqueWeight) {
         this.getDefaultWeightByField('PRIMARY_KEY_UNIQUENESS').then((res) => {
-          this.configData.primaryKeyUniqueWeight = res
-        })
+          this.configData.primaryKeyUniqueWeight = res;
+        });
       }
     },
     // 数据唯一性指标 数据集字段change
     dataUniqueFieldsChange(val) {
       if (!val || val.length == 0) {
-        this.configData.dataUniqueWeight = ''
-        return
+        this.configData.dataUniqueWeight = '';
+        return;
       }
       if (!this.configData.dataUniqueWeight) {
         this.getDefaultWeightByField('DATA_UNIQUENESS').then((res) => {
-          this.configData.dataUniqueWeight = res
-        })
+          this.configData.dataUniqueWeight = res;
+        });
       }
     },
     dataUniqueFieldsClear() {
-      this.configData.dataUniqueFields = []
-      this.configData.dataUniqueWeight = ''
+      this.configData.dataUniqueFields = [];
+      this.configData.dataUniqueWeight = '';
     },
 
     // 获取指标下拉数据
     getListForConfiging(query) {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
         currentPage: 1,
         pageSize: 500,
@@ -985,60 +985,60 @@ export default {
         sortName: 'update_time',
         sortOrder: 'desc',
         secondClassificationFilter:
-          'ATTRIBUTE_COMPLETENESS,FORMAT_VALIDITY,RANGE_VALIDITY,LOGICAL_VALIDITY,BUSINESS2',
+        'ATTRIBUTE_COMPLETENESS,FORMAT_VALIDITY,RANGE_VALIDITY,LOGICAL_VALIDITY,BUSINESS2',
         weightFilter: '',
         status: '',
-        ids: '',
-      }
+        ids: ''
+      };
       return new Promise((resolve, reject) => {
-        getListForConfiging(params)
-          .then((response) => {
-            this.quotaList = [...response.data.list]
+        getListForConfiging(params).
+        then((response) => {
+          this.quotaList = [...response.data.list];
 
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
 
     // 规则描述下拉
     getCodeTableList(query) {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
-        searchVal: query || '',
-      }
+        searchVal: query || ''
+      };
       return new Promise((resolve, reject) => {
-        getCodeTable(params)
-          .then((response) => {
-            this.ruleList = response.data || []
+        getCodeTable(params).
+        then((response) => {
+          this.ruleList = response.data || [];
 
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
 
     // 获取权重
     quotaGetWeight() {
       return new Promise((resolve, reject) => {
-        quotaGetWeight()
-          .then((response) => {
-            this.weightList = response.data || []
+        quotaGetWeight().
+        then((response) => {
+          this.weightList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 表级指标信息中，通过选择的指标字段获取权重
@@ -1052,69 +1052,69 @@ export default {
         secondClassificationFilter: secondClassificationFilter,
         weightFilter: '',
         status: '',
-        ids: '',
-      }
+        ids: ''
+      };
       return new Promise((resolve, reject) => {
-        quotaGetList(params)
-          .then((response) => {
-            resolve(
-              (response.data &&
-                response.data.list &&
-                response.data.list[0].weight) ||
-                5
-            )
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        quotaGetList(params).
+        then((response) => {
+          resolve(
+            response.data &&
+            response.data.list &&
+            response.data.list[0].weight ||
+            5
+          );
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 保存
     handleSave() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        knowledgeId: this.$route.query.knowledgeId,
-      }
+        knowledgeId: this.$route.query.knowledgeId
+      };
 
-      const { updateRealTimes } = this.configData
+      const { updateRealTimes } = this.configData;
       const updateArr = updateRealTimes.map((item) => {
-        const { id, ...resetParmas } = item
-        return resetParmas
-      })
+        const { id, ...resetParmas } = item;
+        return resetParmas;
+      });
 
       Object.assign(params, this.configData, {
         fieldConfigList: this.fieldConfigList,
         dataUniqueFields:
-          this.configData.dataUniqueFields.length > 0
-            ? this.configData.dataUniqueFields.join(',')
-            : '',
-        updateRealTimes: JSON.stringify(updateArr),
-      })
+        this.configData.dataUniqueFields.length > 0 ?
+        this.configData.dataUniqueFields.join(',') :
+        '',
+        updateRealTimes: JSON.stringify(updateArr)
+      });
 
       return new Promise((resolve, reject) => {
-        knowledgeSaveOrUpdate(params)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('保存成功')
-            // 关闭页面，返回任务列表
-            setTimeout(() => {
-              this.$bus.emit('closeSelectedTag', this.$route)
-              this.$router.push({
-                name: 'knowledgeBase',
-                query: {
-                  addTask: uuidv1(),
-                },
-              })
-            }, 100)
+        knowledgeSaveOrUpdate(params).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('保存成功');
+          // 关闭页面，返回任务列表
+          setTimeout(() => {
+            this.$bus.emit('closeSelectedTag', this.$route);
+            this.$router.push({
+              name: 'knowledgeBase',
+              query: {
+                addTask: uuidv1()
+              }
+            });
+          }, 100);
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     // 取消（关闭此tab页）
@@ -1122,18 +1122,17 @@ export default {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
-    },
-  },
-}
-</script>
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

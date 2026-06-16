@@ -148,17 +148,17 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/df-commons/df-button'
-import SimpleSearch from '@/components/df-commons/df-search'
-import BaseTable from '@/components/df-base-table/index'
-import { del, add, edit, fetchTable } from './fekerTableData'
+import SimpleButton from '@/components/df-commons/df-button';
+
+
+import { del, add, edit, fetchTable } from './fekerTableData';
 
 export default {
   name: 'dataAccumulationMonitoring',
   components: {
-    SimpleButton,
-    BaseTable,
-    SimpleSearch,
+    SimpleButton
+
+
   },
   data() {
     return {
@@ -166,63 +166,63 @@ export default {
       dialogTitle: '',
       dataAccumulationVisible: false,
       columns: [
-        {
-          show: true,
-          prop: 'dataName',
-          label: '数据名称',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'dataCenter',
-          label: '数据中心',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'dataCenter2',
-          label: '数据仓库',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'status',
-          label: '启用状态',
-          minWidth: '100',
-          align: 'center',
-        },
-        {
-          show: true,
-          prop: 'offset1',
-          label: '偏移量阈值(一般)',
-          minWidth: '160',
-          align: 'center',
-        },
-        {
-          show: true,
-          prop: 'offset2',
-          label: '偏移量阈值(警告)',
-          minWidth: '160',
-          align: 'center',
-        },
-        {
-          show: true,
-          prop: 'offset3',
-          label: '偏移量阈值(严重)',
-          minWidth: '160',
-          align: 'center',
-        },
-        {
-          show: true,
-          prop: 'message',
-          label: '备注',
-          minWidth: '200',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'dataName',
+        label: '数据名称',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'dataCenter',
+        label: '数据中心',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'dataCenter2',
+        label: '数据仓库',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'status',
+        label: '启用状态',
+        minWidth: '100',
+        align: 'center'
+      },
+      {
+        show: true,
+        prop: 'offset1',
+        label: '偏移量阈值(一般)',
+        minWidth: '160',
+        align: 'center'
+      },
+      {
+        show: true,
+        prop: 'offset2',
+        label: '偏移量阈值(警告)',
+        minWidth: '160',
+        align: 'center'
+      },
+      {
+        show: true,
+        prop: 'offset3',
+        label: '偏移量阈值(严重)',
+        minWidth: '160',
+        align: 'center'
+      },
+      {
+        show: true,
+        prop: 'message',
+        label: '备注',
+        minWidth: '200',
+        align: 'left'
+      }],
+
       tableData: [],
       loading: false,
       checkedRows: [],
@@ -230,7 +230,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       formLabelWidth: '120px',
       form: {
@@ -241,95 +241,94 @@ export default {
         offset1: '',
         offset2: '',
         offset3: '',
-        message: '',
-      },
-    }
+        message: ''
+      }
+    };
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 218
-    },
+      return window.innerHeight - 218;
+    }
   },
   created() {
-    this.searchTable()
+    this.searchTable();
   },
   methods: {
     search(val) {
-      this.pager.pageNo = 1
-      this.searchStr = val
-      this.searchTable()
+      this.pager.pageNo = 1;
+      this.searchStr = val;
+      this.searchTable();
     },
     searchTable() {
-      console.log('searchTable 模拟数据')
-      this.loading = true
+      console.log('searchTable 模拟数据');
+      this.loading = true;
       fetchTable().then((res) => {
-        console.log(res)
-        this.tableData = res
-        this.loading = false
-      })
+        console.log(res);
+        this.tableData = res;
+        this.loading = false;
+      });
     },
     add() {
-      this.dataAccumulationVisible = true
-      this.dialogTitle = '添加'
+      this.dataAccumulationVisible = true;
+      this.dialogTitle = '添加';
     },
     edit() {
-      this.form = this.checkedRows[0]
-      this.dataAccumulationVisible = true
-      this.dialogTitle = '编辑'
+      this.form = this.checkedRows[0];
+      this.dataAccumulationVisible = true;
+      this.dialogTitle = '编辑';
     },
     del() {
-      this.delTableData()
+      this.delTableData();
     },
     delTableData() {
-      this.loading = true
+      this.loading = true;
       del(this.checkedRows).then((res) => {
-        this.searchTable()
-        this.loading = false
-        this.checkedRows = []
-      })
+        this.searchTable();
+        this.loading = false;
+        this.checkedRows = [];
+      });
     },
     closeDialog() {
-      this.dataAccumulationVisible = false
-      this.dialogTitle = ''
-      this.$refs.form.resetFields()
+      this.dataAccumulationVisible = false;
+      this.dialogTitle = '';
+      this.$refs.form.resetFields();
     },
     addForm() {
-      console.log('addForm')
+      console.log('addForm');
       this.$refs.form.validate((valid) => {
         if (valid) {
-          add(this.form)
-            .then((res) => {
-              this.searchTable()
-            })
-            .finally(() => {
-              this.closeDialog()
-            })
+          add(this.form).
+          then((res) => {
+            this.searchTable();
+          }).
+          finally(() => {
+            this.closeDialog();
+          });
         }
-      })
+      });
     },
     editForm() {
-      console.log('editForm')
+      console.log('editForm');
       this.$refs.form.validate((valid) => {
         if (valid) {
-          edit(this.form)
-            .then((res) => {
-              this.searchTable()
-            })
-            .finally(() => {
-              this.closeDialog()
-            })
+          edit(this.form).
+          then((res) => {
+            this.searchTable();
+          }).
+          finally(() => {
+            this.closeDialog();
+          });
         }
-      })
+      });
     },
     handleSelectionChange(checkedRows) {
-      this.checkedRows = checkedRows
+      this.checkedRows = checkedRows;
     },
     textClickHandle() {},
     handleSizeChange() {},
-    handleCurrentChange() {},
-  },
-}
-</script>
+    handleCurrentChange() {}
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

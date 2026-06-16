@@ -175,33 +175,33 @@
 import {
   Plus as ElIconPlus,
   Delete as ElIconDelete,
-  Warning as ElIconWarning,
-} from '@element-plus/icons'
-import { QuillEditor } from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
-import { ElMessage as Message } from 'element-plus'
-import { parseTime } from '@/utils/index'
+  Warning as ElIconWarning } from
+'@element-plus/icons';
+import { QuillEditor } from '@vueup/vue-quill';
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
+
+import BaseUrl from '@/utils/baseUrl';
+import { ElMessage as Message } from 'element-plus';
+import { parseTime } from '@/utils/index';
 import {
   deleteReportSummaryByID,
   getReportNodeTree,
   getReportSummaryByID,
   exportReportSummaryContent,
   getReportTimeByTaskID,
-  saveOrUpdateSummary,
-} from '@/api/reporter'
+  saveOrUpdateSummary } from
+'@/api/reporter';
 
 // updateInstructionsName,
-import { updateInstructionsName } from '@/api/introduction'
+import { updateInstructionsName } from '@/api/introduction';
 
 export default {
   components: {
     QuillEditor,
-    'simple-button': SimpleButton,
+
     ElIconPlus,
     ElIconDelete,
-    ElIconWarning,
+    ElIconWarning
   },
   name: 'Setting',
   data() {
@@ -214,43 +214,43 @@ export default {
       editorOption: {
         modules: {
           toolbar: [
-            [
-              'bold', //粗体
-              { color: [] }, //颜色
-              { background: [] }, //背景色
-              { font: [] }, //字体
-              'code', //内联代码
-              'italic', //斜体
-              'link',
-              { size: ['small', false, 'large', 'huge'] }, //字体大小
-              { header: [1, 2, 3, 4, 5, false] }, //标题
-              { header: 1 }, //标题
-              { header: 2 }, //标题
-              'strike', //删除线
-              { script: 'sub' },
-              { script: 'super' },
-              'underline', //下划线
-              'blockquote', //引用
-              { indent: '-1' }, //缩进
-              { indent: '+1' }, //缩进
-              { list: 'ordered' }, //列表
-              { list: 'bullet' }, //列表
-              { align: [] },
-              { direction: 'rt1' }, //文本方向
-              'code-block', //代码
-              'formula', //公式
-              //'image',
-              //'vedio',
-              'clean', //清除样式
-            ],
-          ],
-        },
+          [
+          'bold', //粗体
+          { color: [] }, //颜色
+          { background: [] }, //背景色
+          { font: [] }, //字体
+          'code', //内联代码
+          'italic', //斜体
+          'link',
+          { size: ['small', false, 'large', 'huge'] }, //字体大小
+          { header: [1, 2, 3, 4, 5, false] }, //标题
+          { header: 1 }, //标题
+          { header: 2 }, //标题
+          'strike', //删除线
+          { script: 'sub' },
+          { script: 'super' },
+          'underline', //下划线
+          'blockquote', //引用
+          { indent: '-1' }, //缩进
+          { indent: '+1' }, //缩进
+          { list: 'ordered' }, //列表
+          { list: 'bullet' }, //列表
+          { align: [] },
+          { direction: 'rt1' }, //文本方向
+          'code-block', //代码
+          'formula', //公式
+          //'image',
+          //'vedio',
+          'clean' //清除样式
+          ]]
+
+        }
         // some quill options
       },
       treeList: [],
       defaultProps: {
         children: 'nodes',
-        label: 'text',
+        label: 'text'
       },
       currentTaskID: '', //任务ID
       currentDataName: '', //任务中文名
@@ -263,10 +263,10 @@ export default {
       addForm: {
         reportVersion: '',
         type: 'single',
-        name: '',
+        name: ''
       },
       addRules: {
-        name: [{ required: true, message: '请输入栏目名称', trigger: 'blur' }],
+        name: [{ required: true, message: '请输入栏目名称', trigger: 'blur' }]
       },
       parentId: '',
       addFlag: false,
@@ -276,7 +276,7 @@ export default {
       // 修改节点相关
       updateDialogVisible: false,
       updateForm: {
-        name: '',
+        name: ''
       },
       updateFlag: false,
       updateOldId: '',
@@ -284,353 +284,353 @@ export default {
       currentKey: '',
       currentAddId: '',
       isUpload: false,
-      isDisabled: false,
-    }
+      isDisabled: false
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 40 + 'px'
+      return window.innerHeight - 40 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 80 + 'px'
+      return window.innerHeight - 80 + 'px';
     },
     editor() {
-      const editor = this.$refs.myQuillEditor
-      return editor ? editor.getQuill() : null
-    },
+      const editor = this.$refs.myQuillEditor;
+      return editor ? editor.getQuill() : null;
+    }
   },
   // 如果需要手动控制数据同步，父组件需要显式地处理changed事件
   methods: {
     onEditorBlur(quill) {
+
       // console.log("editor blur!", quill);
-    },
-    initButton() {
+    }, initButton() {
       if (this.currentKey == '') {
-        this.isUpload = true
-        this.isDisabled = true
+        this.isUpload = true;
+        this.isDisabled = true;
       } else {
-        console.log(this.currentKey)
-        this.isUpload = false
-        this.isDisabled = false
+        console.log(this.currentKey);
+        this.isUpload = false;
+        this.isDisabled = false;
       }
     },
     fileDocUploadSuccess(val) {
-      this.content = val.data
-      this.saveEditerContent()
+      this.content = val.data;
+      this.saveEditerContent();
       //this.expandedNodes = [this.treeId];
     },
     onEditorFocus(quill) {
-      console.log('currentNode1:', this.currentNode)
+      console.log('currentNode1:', this.currentNode);
 
       if (this.treeList[0].children == null) {
-        this.addDialogVisible = true
-        this.addDialogTitle = '请先添加一个汇总'
-        return
+        this.addDialogVisible = true;
+        this.addDialogTitle = '请先添加一个汇总';
+        return;
       }
 
       if (
-        this.currentNode.level === undefined ||
-        this.currentNode.level === 'undefined'
-      ) {
-        this.isDisabled = true
-        quill.enable(false)
+      this.currentNode.level === undefined ||
+      this.currentNode.level === 'undefined')
+      {
+        this.isDisabled = true;
+        quill.enable(false);
 
         this.$message({
           type: 'warning',
-          message: '请点击左侧报告名，并选择日期.',
-        })
+          message: '请点击左侧报告名，并选择日期.'
+        });
       } else if (this.currentNode.level == 0) {
-        this.isDisabled = true
-        quill.enable(false)
+        this.isDisabled = true;
+        quill.enable(false);
         this.$message({
           type: 'warning',
-          message: '请点击左侧报告名，并选择日期.',
-        })
+          message: '请点击左侧报告名，并选择日期.'
+        });
       } else {
-        quill.enable(true)
-        this.isDisabled = false
+        quill.enable(true);
+        this.isDisabled = false;
       }
     },
     onEditorChange(content) {
-      this.content = content
+      this.content = content;
     },
     // 修改节点
     updateNode(node, data) {
-      this.expandedNodes = [data.id]
-      this.currentAddId = data.id
-      this.updateDialogVisible = true
-      this.updateForm.name = data.text
-      this.updateOldId = data.id
+      this.expandedNodes = [data.id];
+      this.currentAddId = data.id;
+      this.updateDialogVisible = true;
+      this.updateForm.name = data.text;
+      this.updateOldId = data.id;
     },
     cancelUpdateDialog(formName) {
-      this.updateDialogVisible = false
-      this.$refs[formName].resetFields()
+      this.updateDialogVisible = false;
+      this.$refs[formName].resetFields();
     },
     submitUpdateDialog(formName) {
       if (this.updateFlag == false) {
-        this.updateFlag = true
+        this.updateFlag = true;
         this.$refs[formName].validate((valid) => {
           if (valid) {
             let param = {
               newNodeName: this.$refs[formName].model.name,
-              id: this.updateOldId,
-            }
+              id: this.updateOldId
+            };
             return new Promise((resolve, reject) => {
-              updateInstructionsName(param)
-                .then(() => {
-                  this.$message({
-                    type: 'success',
-                    message: '修改成功!',
-                  })
-                  this.updateDialogVisible = false
-                  this.updateFlag = false
-                  this.$refs['updateRuleForm'].resetFields()
-                  this.createInstructionsTreeNodes()
-                })
-                .catch((error) => {
-                  this.updateFlag = false
-                  reject(error)
-                })
-            })
+              updateInstructionsName(param).
+              then(() => {
+                this.$message({
+                  type: 'success',
+                  message: '修改成功!'
+                });
+                this.updateDialogVisible = false;
+                this.updateFlag = false;
+                this.$refs['updateRuleForm'].resetFields();
+                this.createInstructionsTreeNodes();
+              }).
+              catch((error) => {
+                this.updateFlag = false;
+                reject(error);
+              });
+            });
           } else {
-            return false
+            return false;
           }
-        })
+        });
       }
     },
     // 删除节点
     deleteNode(node, data) {
-      console.log(node)
+      console.log(node);
       if (node.previousSibling == null) {
         if (node.parent !== null) {
-          this.expandedNodes = [node.parent.data.id]
+          this.expandedNodes = [node.parent.data.id];
         }
       } else {
-        this.expandedNodes = [node.previousSibling.data.id]
+        this.expandedNodes = [node.previousSibling.data.id];
       }
-      this.deleteTreeId = data.id
+      this.deleteTreeId = data.id;
       this.$confirm('此操作将永久删除栏目及栏目下所有文件, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.submitDeleteDialog()
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消删除',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.submitDeleteDialog();
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
       //this.deleteDialogVisible = true;
     },
     submitDeleteDialog() {
-      console.log('currentNode:', this.currentNode)
+      console.log('currentNode:', this.currentNode);
       let param = {
-        id: this.currentNode.id,
-      }
+        id: this.currentNode.id
+      };
       return new Promise((resolve, reject) => {
-        deleteReportSummaryByID(param)
-          .then((response) => {
-            this.$message({
-              type: 'success',
-              message: '删除成功!',
-            })
-            this.createInstructionsTreeNodes()
-            this.isDisabled = true
-            this.content = ''
-            this.isUpload = true
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        deleteReportSummaryByID(param).
+        then((response) => {
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+          this.createInstructionsTreeNodes();
+          this.isDisabled = true;
+          this.content = '';
+          this.isUpload = true;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 增加节点
     append(node, data) {
-      this.expandedNodes = [data.id]
-      this.parentId = data.id
-      this.addDialogVisible = true
-      this.addDialogTitle = '新增汇总'
+      this.expandedNodes = [data.id];
+      this.parentId = data.id;
+      this.addDialogVisible = true;
+      this.addDialogTitle = '新增汇总';
     },
     cancelAddDialog(formName) {
-      this.addDialogVisible = false
-      this.$refs[formName].resetFields()
+      this.addDialogVisible = false;
+      this.$refs[formName].resetFields();
     },
     submitAddDialog(formName) {
-      console.log('currentNode', this.currentNode)
-      let dateStr
+      console.log('currentNode', this.currentNode);
+      let dateStr;
       if (this.addForm.type === 'single') {
-        dateStr = this.addForm.reportVersion
+        dateStr = this.addForm.reportVersion;
       } else {
         dateStr =
-          parseTime(this.addForm.reportDateRange[0], '{y}-{m}-{d}') +
-          '~' +
-          parseTime(this.addForm.reportDateRange[1], '{y}-{m}-{d}')
+        parseTime(this.addForm.reportDateRange[0], '{y}-{m}-{d}') +
+        '~' +
+        parseTime(this.addForm.reportDateRange[1], '{y}-{m}-{d}');
       }
 
       if (this.addFlag == false) {
-        this.addFlag = true
+        this.addFlag = true;
         let param = {
           taskId: this.currentTaskID,
           dateStr: dateStr,
           content: '', //内容，新增肯定为空
           type: 'add', //操作类型
-          summaryType: this.addForm.type, //
-        }
-        console.log('新增时提交的参数：', param)
+          summaryType: this.addForm.type //
+        };
+        console.log('新增时提交的参数：', param);
 
-        saveOrUpdateSummary(param)
-          .then((response) => {
-            this.$message({
-              type: 'success',
-              message: '新增成功!',
-            })
-            this.currentAddId = response.data
-            this.addDialogVisible = false
-            this.addFlag = false
-            this.currentNode.level = 1
-            this.currentNode.id = this.currentAddId
-            this.createInstructionsTreeNodes() //重新获取右边树形图
-          })
-          .catch((error) => {
-            this.addFlag = false
-          })
+        saveOrUpdateSummary(param).
+        then((response) => {
+          this.$message({
+            type: 'success',
+            message: '新增成功!'
+          });
+          this.currentAddId = response.data;
+          this.addDialogVisible = false;
+          this.addFlag = false;
+          this.currentNode.level = 1;
+          this.currentNode.id = this.currentAddId;
+          this.createInstructionsTreeNodes(); //重新获取右边树形图
+        }).
+        catch((error) => {
+          this.addFlag = false;
+        });
       }
     },
     handleNodeClick(data, node) {
-      this.currentNode = data
-      this.isDisabled = false
-      this.isUpload = false
-      this.treeId = data.id
-      this.treeName = data.text
+      this.currentNode = data;
+      this.isDisabled = false;
+      this.isUpload = false;
+      this.treeId = data.id;
+      this.treeName = data.text;
       if (this.currentNode.level == 0) {
-        this.content = ''
+        this.content = '';
       }
-      this.getReportSummaryByID()
+      this.getReportSummaryByID();
     },
     // 保存
     saveEditerContent() {
-      console.log(this.content)
-      console.log('currentNode:', this.currentNode)
+      console.log(this.content);
+      console.log('currentNode:', this.currentNode);
       if (this.currentNode.id === undefined || this.currentNode.id === '') {
-        this.isDisabled = true
+        this.isDisabled = true;
       } else {
-        this.saveOrUpdateSummary()
-        this.isDisabled = false
+        this.saveOrUpdateSummary();
+        this.isDisabled = false;
       }
     },
     // 导出
     exportReportSummaryContent() {
       if (this.currentNode.id === undefined || this.currentNode.id === '') {
-        this.isDisabled = true
+        this.isDisabled = true;
       } else {
-        let _this = this
+        let _this = this;
         if (
-          _this.content == '' ||
-          _this.content == null ||
-          _this.content == undefined
-        ) {
+        _this.content == '' ||
+        _this.content == null ||
+        _this.content == undefined)
+        {
           this.$message({
             type: 'error',
-            message: '导出内容不能为空！',
-          })
-          return false
+            message: '导出内容不能为空！'
+          });
+          return false;
         }
-        console.log('_this.currentNode:', _this.currentNode)
-        this.isDisabled = false
+        console.log('_this.currentNode:', _this.currentNode);
+        this.isDisabled = false;
 
         let exportParams = {
-          content: _this.content, //内容
-        }
-        console.log('exportParams:', exportParams)
+          content: _this.content //内容
+        };
+        console.log('exportParams:', exportParams);
         return new Promise((resolve, reject) => {
-          exportReportSummaryContent(exportParams)
-            .then((response) => {
-              resolve(response)
-              const blob = new Blob([response], {
-                type: 'application/binary;charset=utf-8',
-              })
-              let fileName
-              fileName =
-                _this.currentDataName +
-                '(' +
-                _this.currentNode.label +
-                ')' +
-                '.html'
-              const elink = document.createElement('a')
-              elink.download = fileName
-              elink.style.display = 'none'
-              elink.href = URL.createObjectURL(blob)
-              document.body.appendChild(elink)
-              elink.click()
-              URL.revokeObjectURL(elink.href)
-              document.body.removeChild(elink)
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+          exportReportSummaryContent(exportParams).
+          then((response) => {
+            resolve(response);
+            const blob = new Blob([response], {
+              type: 'application/binary;charset=utf-8'
+            });
+            let fileName;
+            fileName =
+            _this.currentDataName +
+            '(' +
+            _this.currentNode.label +
+            ')' +
+            '.html';
+            const elink = document.createElement('a');
+            elink.download = fileName;
+            elink.style.display = 'none';
+            elink.href = URL.createObjectURL(blob);
+            document.body.appendChild(elink);
+            elink.click();
+            URL.revokeObjectURL(elink.href);
+            document.body.removeChild(elink);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       }
     },
 
     // 获取左侧目录
     createInstructionsTreeNodes() {
       return new Promise((resolve, reject) => {
-        getReportNodeTree({ taskID: this.currentTaskID })
-          .then((response) => {
-            this.treeList = response.data
-            if (this.currentAddId !== '') {
-              this.$nextTick(function () {
-                this.$refs.tree.setCurrentKey(this.currentAddId)
-                this.treeId = this.currentAddId
-                this.getReportSummaryByID()
-              })
-            }
-          })
-          .catch((error) => {
-            reject(error)
-            this.treeList = []
-          })
-      })
+        getReportNodeTree({ taskID: this.currentTaskID }).
+        then((response) => {
+          this.treeList = response.data;
+          if (this.currentAddId !== '') {
+            this.$nextTick(function () {
+              this.$refs.tree.setCurrentKey(this.currentAddId);
+              this.treeId = this.currentAddId;
+              this.getReportSummaryByID();
+            });
+          }
+        }).
+        catch((error) => {
+          reject(error);
+          this.treeList = [];
+        });
+      });
     },
     // 点击获取editer内容
     getReportSummaryByID() {
-      console.log('getReportSummaryByID,this.currentNode', this.currentNode)
+      console.log('getReportSummaryByID,this.currentNode', this.currentNode);
       let param = {
-        id: this.currentNode.id,
-      }
+        id: this.currentNode.id
+      };
       return new Promise((resolve, reject) => {
-        getReportSummaryByID(param)
-          .then((response) => {
-            if (response.data) {
-              this.content = response.data.content
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getReportSummaryByID(param).
+        then((response) => {
+          if (response.data) {
+            this.content = response.data.content;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 保存接口
     saveOrUpdateSummary() {
       let param = {
         id: this.currentNode.id,
         content: this.content,
-        type: 'update',
-      }
+        type: 'update'
+      };
       return new Promise((resolve, reject) => {
-        saveOrUpdateSummary(param)
-          .then((response) => {
-            if (response) {
-              this.sendMessage('内容保存成功', 'success')
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        saveOrUpdateSummary(param).
+        then((response) => {
+          if (response) {
+            this.sendMessage('内容保存成功', 'success');
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 提示信息
@@ -638,35 +638,34 @@ export default {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
+        duration: 2 * 1000
+      });
     },
     initTimeList() {
       return new Promise((resolve, reject) => {
-        getReportTimeByTaskID({ taskID: this.currentTaskID })
-          .then((response) => {
-            if (response) {
-              this.timeList = response.data
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
-    },
+        getReportTimeByTaskID({ taskID: this.currentTaskID }).
+        then((response) => {
+          if (response) {
+            this.timeList = response.data;
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
+    }
   },
   mounted() {
     if (this.$route.query.taskID && this.$route.query.dataName) {
-      this.currentTaskID = this.$route.query.taskID
-      this.currentDataName = this.$route.query.dataName //用于文件名
-      this.reportId = this.$route.query.reportId
+      this.currentTaskID = this.$route.query.taskID;
+      this.currentDataName = this.$route.query.dataName; //用于文件名
+      this.reportId = this.$route.query.reportId;
     }
-    this.initTimeList()
-    this.createInstructionsTreeNodes()
-    this.initButton()
-  },
-}
-</script>
+    this.initTimeList();
+    this.createInstructionsTreeNodes();
+    this.initButton();
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

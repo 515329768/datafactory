@@ -269,31 +269,31 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   ArrowDown as ElIconArrowDown,
-  Tickets as ElIconTickets,
-} from '@element-plus/icons'
-import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
+  Tickets as ElIconTickets } from
+'@element-plus/icons';
+import uuidv1 from 'uuid/v1';
+
+import SimpleButton from '@/components/df-commons/df-button';
+import BaseUrl from '@/utils/baseUrl';
 import {
   taskGetList,
   taskDelete,
   taskStopTask,
   taskStartTask,
   taskStartTaskImmediate,
-  taskFocusOn,
-} from '@/api/dataQuality/qualityManage'
-import isEqual from 'lodash/isEqual'
+  taskFocusOn } from
+'@/api/dataQuality/qualityManage';
+import isEqual from 'lodash/isEqual';
 
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     ElIconArrowDown,
-    ElIconTickets,
+    ElIconTickets
   },
   name: 'knowledgeBase',
   data() {
@@ -306,30 +306,30 @@ export default {
       multipleSelection: [], // 选中的数据
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       statusList: [
-        {
-          text: '停止',
-          value: 'STOP',
-        },
-        {
-          text: '启动',
-          value: 'START',
-        },
-        {
-          text: '执行失败',
-          value: 'FAIL',
-        },
-        {
-          text: '执行中',
-          value: 'EXECUTING',
-        },
-        {
-          text: '执行成功',
-          value: 'SUCCESS',
-        },
-      ],
+      {
+        text: '停止',
+        value: 'STOP'
+      },
+      {
+        text: '启动',
+        value: 'START'
+      },
+      {
+        text: '执行失败',
+        value: 'FAIL'
+      },
+      {
+        text: '执行中',
+        value: 'EXECUTING'
+      },
+      {
+        text: '执行成功',
+        value: 'SUCCESS'
+      }],
+
       statusFilters: '',
       dataTypeFilters: '',
       focusOnFilters: '',
@@ -338,7 +338,7 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
 
       // 首次打开页面
@@ -349,72 +349,72 @@ export default {
         miss: '不合格',
         pass: '合格',
         normal: '一般',
-        excellent: '良好',
-      },
-    }
+        excellent: '良好'
+      }
+    };
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据质量核检任务'] || []
+      return this.$store.state.permission.operateAuth['数据质量核检任务'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   mounted() {
-    const val = this.$route.query.tableNameEn || ''
-    this.currentInputVal = val
-    this.$refs.simpleSearch.setInputVal(val)
+    const val = this.$route.query.tableNameEn || '';
+    this.currentInputVal = val;
+    this.$refs.simpleSearch.setInputVal(val);
 
-    this.getTableData()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.getTableData();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.$route.query && this.$route.query.tableNameEn) {
-      console.log(this.$route.query, 'this.$route.query===this.$route.query')
-      const val = this.$route.query.tableNameEn
+      console.log(this.$route.query, 'this.$route.query===this.$route.query');
+      const val = this.$route.query.tableNameEn;
       // this.$route.query.tableNameEn = null;  // 后续看要不要加
-      this.currentInputVal = val
-      this.$refs.simpleSearch.setInputVal(val)
+      this.currentInputVal = val;
+      this.$refs.simpleSearch.setInputVal(val);
     } else {
-      this.currentInputVal = ''
-      this.$refs.simpleSearch.clearInputVal()
+      this.currentInputVal = '';
+      this.$refs.simpleSearch.clearInputVal();
     }
 
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.clearSearchHandle()
-      this.page.currentpage = 1
-      this.page.pagesize = 20
-      this.getTableData()
+      this.clearSearchHandle();
+      this.page.currentpage = 1;
+      this.page.pagesize = 20;
+      this.getTableData();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     getImageUrl,
     searchHandle(val) {
-      this.currentInputVal = val
-      this.page.currentpage = 1
-      this.getTableData()
+      this.currentInputVal = val;
+      this.page.currentpage = 1;
+      this.getTableData();
     },
     clearSearchHandle() {
-      this.currentInputVal = ''
-      this.$refs.simpleSearch.clearInputVal()
+      this.currentInputVal = '';
+      this.$refs.simpleSearch.clearInputVal();
     },
     // 获取质量核检表格数据
     getTableData() {
-      this.loading = true
+      this.loading = true;
       let params = {
         currentPage: this.page.currentpage,
         pageSize: this.page.pagesize,
@@ -425,328 +425,328 @@ export default {
         dataTypeFilters: this.dataTypeFilters,
         focusOnFilters: this.focusOnFilters,
         reportResultFilters: this.reportResultFilters,
-        ids: '',
-      }
+        ids: ''
+      };
       if (
-        this.$route.query.jumpType &&
-        this.$route.query.jumpType == 'tableResource'
-      ) {
-        params.tableNameEn = this.$route.query.tableNameEn
+      this.$route.query.jumpType &&
+      this.$route.query.jumpType == 'tableResource')
+      {
+        params.tableNameEn = this.$route.query.tableNameEn;
       }
       return new Promise((resolve, reject) => {
-        taskGetList(params)
-          .then((response) => {
-            this.tableData = [...response.data.list]
-            this.page.total = response.data.total
+        taskGetList(params).
+        then((response) => {
+          this.tableData = [...response.data.list];
+          this.page.total = response.data.total;
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     statusFormatter(row) {
-      let name = ''
+      let name = '';
       this.statusList.forEach((item) => {
         if (row.status == item.value) {
-          name = item.text
+          name = item.text;
         }
-      })
-      return name
+      });
+      return name;
     },
     // 排序
     sortChange(data) {
       // last_Report_Time
       this.sortTableDict.column =
-        data.prop === 'lastReportTimeFormat' ? 'lastReportTime' : 'update_time'
+      data.prop === 'lastReportTimeFormat' ? 'lastReportTime' : 'update_time';
 
-      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc'
+      this.sortTableDict.order = data.order === 'ascending' ? 'asc' : 'desc';
       // 重新获取列表
-      this.getTableData()
+      this.getTableData();
     },
     // 过滤
     filterChange(filters) {
       if (Array.isArray(filters.status)) {
-        this.statusFilters = filters.status.join(',')
+        this.statusFilters = filters.status.join(',');
       }
       if (Array.isArray(filters.taskType)) {
-        this.dataTypeFilters = filters.taskType.join(',')
+        this.dataTypeFilters = filters.taskType.join(',');
       }
       if (Array.isArray(filters.focusOn)) {
-        this.focusOnFilters = filters.focusOn.join(',')
+        this.focusOnFilters = filters.focusOn.join(',');
       }
       if (Array.isArray(filters.reportResult)) {
-        this.reportResultFilters = filters.reportResult.join(',')
+        this.reportResultFilters = filters.reportResult.join(',');
       }
-      this.getTableData()
+      this.getTableData();
     },
     filterMethod(value, row) {
-      return true
+      return true;
     },
     // 多选
     handleSelectionChange(val) {
-      this.multipleSelection = val
-      console.log('select-group-change', val)
+      this.multipleSelection = val;
+      console.log('select-group-change', val);
     },
     // 分页
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getTableData()
+      this.page.currentpage = val;
+      this.getTableData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getTableData()
+      this.page.pagesize = val;
+      this.getTableData();
     },
     // 刷新
     handleRefresh() {
-      this.getTableData()
+      this.getTableData();
     },
     // 导出
     openExportDialog() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       //弹出一个框，选择是错误数据导出还是报告导出
-      this.dialogVisible = true
-      this.exportCon = ['report']
+      this.dialogVisible = true;
+      this.exportCon = ['report'];
     },
     closeDialog() {
-      this.dialogVisible = false
+      this.dialogVisible = false;
     },
     exportReport() {
       if (this.exportCon.indexOf('report') != -1) {
         this.multipleSelection.forEach((item) => {
           try {
-            var elemIF = document.createElement('iframe')
-            elemIF.src = BaseUrl.taskExportReport + '?taskId=' + item.taskId
-            elemIF.style.display = 'none'
-            document.body.appendChild(elemIF)
+            var elemIF = document.createElement('iframe');
+            elemIF.src = BaseUrl.taskExportReport + '?taskId=' + item.taskId;
+            elemIF.style.display = 'none';
+            document.body.appendChild(elemIF);
           } catch (e) {}
-        })
+        });
       }
       if (this.exportCon.indexOf('dirtyData') != -1) {
         this.multipleSelection.forEach((item) => {
           try {
-            var elemIF = document.createElement('iframe')
-            elemIF.src = BaseUrl.taskExportDirtyData + '?taskId=' + item.taskId
-            elemIF.style.display = 'none'
-            document.body.appendChild(elemIF)
+            var elemIF = document.createElement('iframe');
+            elemIF.src = BaseUrl.taskExportDirtyData + '?taskId=' + item.taskId;
+            elemIF.style.display = 'none';
+            document.body.appendChild(elemIF);
           } catch (e) {}
-        })
+        });
       }
     },
     // 删除
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.taskId).join(',')
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.taskId).join(',');
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        taskDelete(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('删除成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        taskDelete(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('删除成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     beforeStart(row) {
       if (this.disabledAdd && this.disabledEdit) {
-        return
+        return;
       }
       let index = this.multipleSelection.findIndex(
         (item) => item.taskId === row.taskId
-      )
+      );
       if (row && !('button' in row) && index === -1) {
-        this.$refs.multipleTable.toggleRowSelection(row)
+        this.$refs.multipleTable.toggleRowSelection(row);
       }
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否启动当前选中的任务?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.startTask()
-        })
-        .catch(() => {
-          if (row && !('button' in row)) {
-            this.$refs.multipleTable.toggleRowSelection(row)
-          }
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.startTask();
+      }).
+      catch(() => {
+        if (row && !('button' in row)) {
+          this.$refs.multipleTable.toggleRowSelection(row);
+        }
+      });
     },
     // 启动
     startTask() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.taskId).join(',')
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.taskId).join(',');
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        taskStartTask(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('启动成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        taskStartTask(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('启动成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     beforeCheck(row) {
       if (this.disabledAdd && this.disabledEdit) {
-        return
+        return;
       }
       let index = this.multipleSelection.findIndex(
         (item) => item.taskId === row.taskId
-      )
+      );
       if (row && !('button' in row) && index === -1) {
-        this.$refs.multipleTable.toggleRowSelection(row)
+        this.$refs.multipleTable.toggleRowSelection(row);
       }
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否立即检测当前选中的任务?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.checkTask()
-        })
-        .catch(() => {
-          if (row && !('button' in row)) {
-            this.$refs.multipleTable.toggleRowSelection(row)
-          }
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.checkTask();
+      }).
+      catch(() => {
+        if (row && !('button' in row)) {
+          this.$refs.multipleTable.toggleRowSelection(row);
+        }
+      });
     },
     checkTask() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.taskId).join(',')
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.taskId).join(',');
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        taskStartTaskImmediate(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('检测成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        taskStartTaskImmediate(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('检测成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     beforeStop(row) {
       if (this.disabledAdd && this.disabledEdit) {
-        return
+        return;
       }
       let index = this.multipleSelection.findIndex(
         (item) => item.taskId === row.taskId
-      )
+      );
       if (row && !('button' in row) && index === -1) {
-        this.$refs.multipleTable.toggleRowSelection(row)
+        this.$refs.multipleTable.toggleRowSelection(row);
       }
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否停止当前选中的任务?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.stopTask()
-        })
-        .catch(() => {
-          if (row && !('button' in row)) {
-            this.$refs.multipleTable.toggleRowSelection(row)
-          }
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.stopTask();
+      }).
+      catch(() => {
+        if (row && !('button' in row)) {
+          this.$refs.multipleTable.toggleRowSelection(row);
+        }
+      });
     },
     // 停止
     stopTask() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.taskId).join(',')
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.taskId).join(',');
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        taskStopTask(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('停止成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        taskStopTask(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('停止成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     beforeFocus() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否重点关注当前选中的任务?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.focusTask()
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        this.focusTask();
+      }).
+      catch(() => {});
     },
     // 重点关注
     focusTask() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.taskId).join(',')
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.taskId).join(',');
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        taskFocusOn(formData)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('重点关注成功')
-            this.getTableData()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        taskFocusOn(formData).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('重点关注成功');
+          this.getTableData();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 新增
     handleAdd(val) {
@@ -754,88 +754,87 @@ export default {
         name: 'taskConfig',
         query: {
           taskId: '',
-          taskType: val,
-        },
-      })
+          taskType: val
+        }
+      });
     },
     // 编辑
     handleEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
       this.$router.push({
         name: 'taskConfig',
         query: {
           taskId: row.taskId,
-          taskType: row.taskType,
-        },
-      })
+          taskType: row.taskType
+        }
+      });
     },
     // 记录
     handleViewRow(row) {
       if (this.disabledQuery) {
-        return
+        return;
       }
       this.$router.push({
         name: 'executeRecord',
         query: {
           taskId: row.taskId,
           taskType: row.taskType,
-          id: uuidv1(),
-        },
-      })
+          id: uuidv1()
+        }
+      });
     },
     // 报告链接
     handleView(row) {
       if (this.disabledQuery) {
-        return
+        return;
       }
       this.$router.push({
         name: 'report',
         query: {
           jumpUrl: 'task',
           taskId: row.taskId,
-          taskType: row.taskType,
-        },
-      })
+          taskType: row.taskType
+        }
+      });
     },
     // 单行删除
     handleDeleteRow(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否确定删除这条内容?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.loading = true
-          let formData = new FormData()
-          formData.append('ids', row.taskId)
-          return new Promise((resolve, reject) => {
-            taskDelete(formData)
-              .then((response) => {
-                this.loading = false
-                this.$message({
-                  message: '删除成功',
-                  type: 'success',
-                })
-                this.getTableData()
+        type: 'error'
+      }).
+      then(() => {
+        this.loading = true;
+        let formData = new FormData();
+        formData.append('ids', row.taskId);
+        return new Promise((resolve, reject) => {
+          taskDelete(formData).
+          then((response) => {
+            this.loading = false;
+            this.$message({
+              message: '删除成功',
+              type: 'success'
+            });
+            this.getTableData();
 
-                resolve(response)
-              })
-              .catch((error) => {
-                this.loading = false
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
-    },
-  },
-}
-</script>
+            resolve(response);
+          }).
+          catch((error) => {
+            this.loading = false;
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

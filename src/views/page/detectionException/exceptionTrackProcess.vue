@@ -360,10 +360,10 @@
 </template>
 
 <script>
-import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
-import { ElMessage as Message } from 'element-plus'
+import isEqual from 'lodash/isEqual';
+
+import { parseTime } from '@/utils/index';
+import { ElMessage as Message } from 'element-plus';
 import {
   exceptionTrackProcessDataNameSuggest,
   selectTriggerProcess,
@@ -373,14 +373,14 @@ import {
   getprocessAdvice,
   getprocessMethods,
   clearSelected,
-  clearAllAlarmException,
-} from '../../../api/exceptionTrackProcess'
+  clearAllAlarmException } from
+'../../../api/exceptionTrackProcess';
 
 export default {
   name: 'exceptionTrackProcess',
-  components: {
-    'simple-search': SimpleSearch,
-  },
+
+
+
   data() {
     return {
       trackID: '',
@@ -397,35 +397,35 @@ export default {
       currentInputVal: '',
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       trackProcessDataList: [],
       adviceOptions: [
-        {
-          label: '需要治理',
-          value: 'NECESSARYGOVERN',
-        },
-        {
-          label: '无需治理',
-          value: 'UNNECESSARYGOVERN',
-        },
-        {
-          label: '未确认',
-          value: 'UNCONFIRMED',
-        },
-      ],
+      {
+        label: '需要治理',
+        value: 'NECESSARYGOVERN'
+      },
+      {
+        label: '无需治理',
+        value: 'UNNECESSARYGOVERN'
+      },
+      {
+        label: '未确认',
+        value: 'UNCONFIRMED'
+      }],
+
       filterAdvice: [],
       filterProcessMethods: [],
       waitOptions: [
-        {
-          value: '0',
-          label: '异常',
-        },
-        {
-          value: '1',
-          label: '全部',
-        },
-      ],
+      {
+        value: '0',
+        label: '异常'
+      },
+      {
+        value: '1',
+        label: '全部'
+      }],
+
       waitDefaultvalue: '0',
       formLabelWidth: '100px',
       waitDialogVisible: false,
@@ -437,7 +437,7 @@ export default {
       isNecessary: false,
       waitList: [],
       exportForm: {
-        fileType: '.xls',
+        fileType: '.xls'
       },
       exportParams: {},
       isWaitChecked: [false],
@@ -447,114 +447,114 @@ export default {
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   mounted() {
     if (this.$route.query.id) {
-      console.log('TrackID:', this.$route.query.id)
-      this.trackID = this.$route.query.id
+      console.log('TrackID:', this.$route.query.id);
+      this.trackID = this.$route.query.id;
     }
-    this.getprocessAdvice() // 获取处理建议
-    this.getDetectionExceptionInfoList()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.getprocessAdvice(); // 获取处理建议
+    this.getDetectionExceptionInfoList();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.queryValue = Object.assign({}, this.$route.query)
+      this.queryValue = Object.assign({}, this.$route.query);
       // 从其他页面跳转进来时，重新加载数据
       if (this.$route.query.id) {
-        console.log('TrackID:', this.$route.query.id)
-        this.trackID = this.$route.query.id
+        console.log('TrackID:', this.$route.query.id);
+        this.trackID = this.$route.query.id;
       }
-      this.getprocessAdvice() // 获取处理建议
-      this.getDetectionExceptionInfoList()
+      this.getprocessAdvice(); // 获取处理建议
+      this.getDetectionExceptionInfoList();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     fixedHandle() {
-      this.fixed = !this.fixed
+      this.fixed = !this.fixed;
       if (this.fixed) {
-        this.isFixedDialog = false
-        this.isControlStyle = true
+        this.isFixedDialog = false;
+        this.isControlStyle = true;
       } else {
-        this.isFixedDialog = true
-        this.isControlStyle = false
+        this.isFixedDialog = true;
+        this.isControlStyle = false;
       }
     },
     changeWait(val, index, item) {
       if (val) {
-        this.allselectId.push(item.id)
-        this.allselectIndex.push(index)
+        this.allselectId.push(item.id);
+        this.allselectIndex.push(index);
       } else {
         if (this.allselectId.indexOf(item.id) !== -1) {
-          let spliceIdIndex = this.allselectId.indexOf(item.id)
-          this.allselectId.splice(spliceIdIndex, 1)
+          let spliceIdIndex = this.allselectId.indexOf(item.id);
+          this.allselectId.splice(spliceIdIndex, 1);
         }
         if (this.allselectIndex.indexOf(index) !== -1) {
-          let spliceIndex = this.allselectIndex.indexOf(index)
-          this.allselectIndex.splice(spliceIndex, 1)
+          let spliceIndex = this.allselectIndex.indexOf(index);
+          this.allselectIndex.splice(spliceIndex, 1);
         }
       }
     },
     // 清除选中的list
     clearSelected() {
       if (this.allselectId.length > 0) {
-        let ids = this.allselectId.join(',')
+        let ids = this.allselectId.join(',');
         var params = {
           id: this.statusId,
           ids: ids,
-          clear: true, //清除
-        }
-        clearSelected(params)
-          .then((response) => {
-            this.waitList.forEach((element) => {
-              if (this.allselectId.indexOf(element.id) !== -1) {
-                element.clearAlarm = true
-                this.allselectIndex.forEach((e) => {
-                  this.isWaitChecked[e] = false
-                })
-              }
-            })
-            this.getDetectionExceptionInfoList()
-            this.allselectId = []
-          })
-          .catch((error) => {})
+          clear: true //清除
+        };
+        clearSelected(params).
+        then((response) => {
+          this.waitList.forEach((element) => {
+            if (this.allselectId.indexOf(element.id) !== -1) {
+              element.clearAlarm = true;
+              this.allselectIndex.forEach((e) => {
+                this.isWaitChecked[e] = false;
+              });
+            }
+          });
+          this.getDetectionExceptionInfoList();
+          this.allselectId = [];
+        }).
+        catch((error) => {});
       } else {
         this.$message({
           message: '请选择至少一条数据进行操作',
-          type: 'error',
-        })
-        return
+          type: 'error'
+        });
+        return;
       }
     },
     // 获取处理建议
     getprocessAdvice() {
-      getprocessAdvice()
-        .then((response) => {
-          this.adviceOptions = response.data
-          let clusterNameFilterdata = []
-          let clusterNames = response.data
-          if (clusterNames && clusterNames.length > 0) {
-            for (let val of clusterNames.values()) {
-              console.log('val:', val)
-              if (val) {
-                let dataMap = {}
-                dataMap['text'] = val.label
-                dataMap['value'] = val.value
-                clusterNameFilterdata.push(dataMap)
-              }
+      getprocessAdvice().
+      then((response) => {
+        this.adviceOptions = response.data;
+        let clusterNameFilterdata = [];
+        let clusterNames = response.data;
+        if (clusterNames && clusterNames.length > 0) {
+          for (let val of clusterNames.values()) {
+            console.log('val:', val);
+            if (val) {
+              let dataMap = {};
+              dataMap['text'] = val.label;
+              dataMap['value'] = val.value;
+              clusterNameFilterdata.push(dataMap);
             }
           }
-          this.filterAdvice = clusterNameFilterdata
-        })
-        .catch((error) => {
-          this.adviceOptions = []
-        })
+        }
+        this.filterAdvice = clusterNameFilterdata;
+      }).
+      catch((error) => {
+        this.adviceOptions = [];
+      });
     },
 
     // 提示信息
@@ -562,119 +562,119 @@ export default {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
+        duration: 2 * 1000
+      });
     },
     // 获取治理方式
     getprocessMethods() {
-      getprocessMethods()
-        .then((response) => {
-          resolve(response)
-          let processFilterdata = []
-          let processNames = response.data
-          if (processNames && processNames.length > 0) {
-            for (let val of processNames.values()) {
-              if (val) {
-                let dataMap = {}
-                dataMap['text'] = val.label
-                dataMap['value'] = val.value
-                processFilterdata.push(dataMap)
-              }
+      getprocessMethods().
+      then((response) => {
+        resolve(response);
+        let processFilterdata = [];
+        let processNames = response.data;
+        if (processNames && processNames.length > 0) {
+          for (let val of processNames.values()) {
+            if (val) {
+              let dataMap = {};
+              dataMap['text'] = val.label;
+              dataMap['value'] = val.value;
+              processFilterdata.push(dataMap);
             }
           }
-          this.filterProcessMethods = processFilterdata
-        })
-        .catch((error) => {
-          reject(error)
-        })
+        }
+        this.filterProcessMethods = processFilterdata;
+      }).
+      catch((error) => {
+        reject(error);
+      });
     },
     sortChangeTable(data) {
-      console.log(data)
+      console.log(data);
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sortTableDict.column = column
+      let column = data.prop;
+      let order = data.order;
+      this.sortTableDict.column = column;
       if (order === 'ascending') {
-        this.sortTableDict.order = 'asc'
+        this.sortTableDict.order = 'asc';
       } else if (order === 'descending') {
-        this.sortTableDict.order = 'desc'
+        this.sortTableDict.order = 'desc';
       } else {
-        this.sortTableDict.column = ''
-        this.sortTableDict.order = ''
+        this.sortTableDict.column = '';
+        this.sortTableDict.order = '';
       }
       // 重新获取表格中的数据
-      this.getDetectionExceptionInfoList()
+      this.getDetectionExceptionInfoList();
     },
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     trackFilterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       //  选择的值  如果值为 undefined 表示查询所有
-      let val = null
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
-      console.log('row:', row)
+      console.log('row:', row);
       // 处理建议
       if (row === 'handleSuggestZH') {
-        this.handleAdvice = val
+        this.handleAdvice = val;
       } else if (row === 'method') {
         // 治理方式
-        console.log('val:', val)
-        this.handleMethods = val
+        console.log('val:', val);
+        this.handleMethods = val;
       } else if (row === 'handleStatus') {
         // 治理状态
-        this.handleStatus = val
+        this.handleStatus = val;
       } else if (row === 'result') {
         // 治理结果
-        this.handleResult = val
+        this.handleResult = val;
       }
-      this.getDetectionExceptionInfoList()
+      this.getDetectionExceptionInfoList();
     },
     filterStatus(value, row) {
-      return true
+      return true;
     },
     dataNameSuggestions(queryString, cb) {
-      console.log('dataNameSuggestions:', queryString)
+      console.log('dataNameSuggestions:', queryString);
       let params = {
         dataName: queryString,
-        limit: '100',
-      }
-      exceptionTrackProcessDataNameSuggest(params)
-        .then((response) => {
-          cb(response.data)
-        })
-        .catch(() => {
-          cb([])
-        })
+        limit: '100'
+      };
+      exceptionTrackProcessDataNameSuggest(params).
+      then((response) => {
+        cb(response.data);
+      }).
+      catch(() => {
+        cb([]);
+      });
     },
     search(value) {
-      this.currentInputVal = value
-      this.getDetectionExceptionInfoList()
+      this.currentInputVal = value;
+      this.getDetectionExceptionInfoList();
     },
     // 改变页面数量处理
     handleOnlineSizeChange(val) {
-      this.pageSize = val
-      this.getDetectionExceptionInfoList()
+      this.pageSize = val;
+      this.getDetectionExceptionInfoList();
     },
     // 翻页处理
     handleOnlineCurrentChange(val) {
-      this.currentPage = val
-      this.getDetectionExceptionInfoList()
+      this.currentPage = val;
+      this.getDetectionExceptionInfoList();
     },
     // 查看操作
     viewForm(row) {
@@ -685,9 +685,9 @@ export default {
           trackName: row.dataName,
           trackPropCh: row.fieldNameZH,
           trackRules: row.regularTypeZH,
-          trackPropEh: row.fieldNameEN,
-        },
-      })
+          trackPropEh: row.fieldNameEN
+        }
+      });
     },
     selectTrigger(row) {
       //处理建议的选择
@@ -696,48 +696,48 @@ export default {
         this.$confirm('确定此条数据无需治理吗?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(() => {
-            //确定就是无需治理
-            let params = {
-              id: row.id,
-              handleAdvice: 'UNNECESSARY',
-            }
-            selectTriggerProcess(params).then((response) => {
-              this.clearAllAlarmException(row)
-            })
-          })
-          .catch(() => {
-            //取消，就是未确认
-            let params = {
-              id: row.id,
-              handleAdvice: 'UNCONFIRMED',
-            }
-            selectTriggerProcess(params).then((response) => {
-              this.getDetectionExceptionInfoList()
-            })
-          })
+          type: 'warning'
+        }).
+        then(() => {
+          //确定就是无需治理
+          let params = {
+            id: row.id,
+            handleAdvice: 'UNNECESSARY'
+          };
+          selectTriggerProcess(params).then((response) => {
+            this.clearAllAlarmException(row);
+          });
+        }).
+        catch(() => {
+          //取消，就是未确认
+          let params = {
+            id: row.id,
+            handleAdvice: 'UNCONFIRMED'
+          };
+          selectTriggerProcess(params).then((response) => {
+            this.getDetectionExceptionInfoList();
+          });
+        });
       } else {
         let params = {
           id: row.id,
-          handleAdvice: row.handleSuggestZH,
-        }
+          handleAdvice: row.handleSuggestZH
+        };
         selectTriggerProcess(params).then((response) => {
-          this.getDetectionExceptionInfoList()
-        })
+          this.getDetectionExceptionInfoList();
+        });
       }
     },
 
     clearAllAlarmException(row) {
       //清除某个字段下所有的告警信息
       clearAllAlarmException({ id: row.id }).then((response) => {
-        this.getDetectionExceptionInfoList() //重新获取列表
-      })
+        this.getDetectionExceptionInfoList(); //重新获取列表
+      });
     },
 
     getDetectionExceptionInfoList() {
-      var _this = this
+      var _this = this;
       let param = {
         id: _this.trackID, //汇总页面的记录ID
         currentPage: _this.currentPage, //当前页
@@ -748,42 +748,42 @@ export default {
         handleResult: _this.handleResult, // 治理结果
         searchValue: _this.currentInputVal ? _this.currentInputVal : '', //数据名称
         sortName: _this.sortTableDict.column, //排序字段
-        sortOrder: _this.sortTableDict.order, //正倒序
-      }
-      console.log('param:', param)
-      _this.onlineTableLoading = true
-      exceptionTrackProcessInfoList(param)
-        .then((response) => {
-          let resultList = response.data.list
-          resultList.forEach((element) => {
-            if (element.handleSuggest === 'UNNECESSARY') {
-              //NECESSARY
-              element.method = '-'
-              element.governStatus = '-'
-              element.governTime = '-'
-              element.result = '-'
-            }
-          })
-          _this.trackProcessDataList = resultList
-          if (_this.statusId !== '') {
-            _this.trackProcessDataList.forEach((element) => {
-              if (_this.statusId === element.id) {
-                _this.$refs.exceptionTableProcess.setCurrentRow(element, true)
-              }
-            })
+        sortOrder: _this.sortTableDict.order //正倒序
+      };
+      console.log('param:', param);
+      _this.onlineTableLoading = true;
+      exceptionTrackProcessInfoList(param).
+      then((response) => {
+        let resultList = response.data.list;
+        resultList.forEach((element) => {
+          if (element.handleSuggest === 'UNNECESSARY') {
+            //NECESSARY
+            element.method = '-';
+            element.governStatus = '-';
+            element.governTime = '-';
+            element.result = '-';
           }
-          _this.totalCount = response.data.total
-          this.getprocessMethods() // 获取治理方式
+        });
+        _this.trackProcessDataList = resultList;
+        if (_this.statusId !== '') {
+          _this.trackProcessDataList.forEach((element) => {
+            if (_this.statusId === element.id) {
+              _this.$refs.exceptionTableProcess.setCurrentRow(element, true);
+            }
+          });
+        }
+        _this.totalCount = response.data.total;
+        this.getprocessMethods(); // 获取治理方式
 
-          _this.onlineTableLoading = false
-        })
-        .catch((error) => {
-          _this.onlineTableLoading = false
-        })
+        _this.onlineTableLoading = false;
+      }).
+      catch((error) => {
+        _this.onlineTableLoading = false;
+      });
     },
     // 导出/csv
     exportDetectionAlarmList() {
-      let _this = this
+      let _this = this;
       _this.exportParams = {
         id: _this.trackID, //汇总表ID
         handleAdvice: _this.handleAdvice, // 处理建议
@@ -791,91 +791,90 @@ export default {
         handleStatus: _this.handleStatus, // 治理状态
         dataName: _this.currentInputVal ? _this.currentInputVal : '', //数据名称
         sortName: _this.sortTableDict.column, //排序字段
-        sortOrder: _this.sortTableDict.order, //正倒序
-      }
-      _this.exportParams.fileType = '.csv'
+        sortOrder: _this.sortTableDict.order //正倒序
+      };
+      _this.exportParams.fileType = '.csv';
       return new Promise((resolve, reject) => {
-        exportTableTrackProcessInfo(_this.exportParams)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '治理流程管理信息.csv'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-            _this.cancelDialog()
-          })
-          .catch((error) => {
-            reject(error)
-            _this.cancelDialog()
-          })
-      })
+        exportTableTrackProcessInfo(_this.exportParams).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '治理流程管理信息.csv';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+          _this.cancelDialog();
+        }).
+        catch((error) => {
+          reject(error);
+          _this.cancelDialog();
+        });
+      });
     },
     //单机每一行
     rowClickviewStatus(row) {
       if (this.isFixedDialog == false && this.waitDialogVisible == true) {
-        this.statusId = row.id
-        this.getWaitList()
+        this.statusId = row.id;
+        this.getWaitList();
       }
     },
     // 打开告警数弹窗
     openWaitDailog(id) {
-      this.waitDialogVisible = true
-      this.statusId = id
-      this.isHightLight = true
-      this.waitDefaultvalue = '0'
-      this.getWaitList()
+      this.waitDialogVisible = true;
+      this.statusId = id;
+      this.isHightLight = true;
+      this.waitDefaultvalue = '0';
+      this.getWaitList();
     },
     // 获取告警列表的接口
     getWaitList() {
       let params = {
           id: this.statusId,
-          exception: this.waitDefaultvalue, //是全部还是异常
+          exception: this.waitDefaultvalue //是全部还是异常
         },
-        _this = this
-      console.log('params:', params)
-      this.waitListLoading = true
-      getWaitList(params)
-        .then((response) => {
-          _this.waitList = response.data
+        _this = this;
+      console.log('params:', params);
+      this.waitListLoading = true;
+      getWaitList(params).
+      then((response) => {
+        _this.waitList = response.data;
 
-          _this.waitListLoading = false
-        })
-        .catch((error) => {
-          this.waitListLoading = false
-        })
+        _this.waitListLoading = false;
+      }).
+      catch((error) => {
+        this.waitListLoading = false;
+      });
     },
     closeStatusDialog() {
-      this.isHightLight = false
-      this.statusId = ''
-      this.waitDialogVisible = false
-      this.isWaitChecked = []
-      this.waitList = []
+      this.isHightLight = false;
+      this.statusId = '';
+      this.waitDialogVisible = false;
+      this.isWaitChecked = [];
+      this.waitList = [];
     },
     //  固定弹窗n
     setDialogIsFixed(status) {
       if (status == '是') {
-        this.isFixedDialog = false
-        this.isControlStyle = true
+        this.isFixedDialog = false;
+        this.isControlStyle = true;
       } else {
-        this.isFixedDialog = true
-        this.isControlStyle = false
+        this.isFixedDialog = true;
+        this.isControlStyle = false;
       }
     },
     waitSelectTrigger(val) {
-      this.waitDefaultvalue = val
-      this.getWaitList()
-    },
-  },
-}
-</script>
+      this.waitDefaultvalue = val;
+      this.getWaitList();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

@@ -188,10 +188,10 @@
 </template>
 
 <script>
-import { Check as ElIconCheck, Close as ElIconClose } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
+import { Check as ElIconCheck, Close as ElIconClose } from '@element-plus/icons';
+
+
+import BaseUrl from '@/utils/baseUrl';
 import {
   getCreateDMZDZWMTree,
   getDmzdzwmQuery,
@@ -200,8 +200,8 @@ import {
   getDmmcQuery,
   codeValTableDelete,
   updateDMAndDMMC,
-  importRegionalCodeData,
-} from '@/api/dataStandardManager/regionalCodeTableMonitor'
+  importRegionalCodeData } from
+'@/api/dataStandardManager/regionalCodeTableMonitor';
 export default {
   data() {
     return {
@@ -209,13 +209,13 @@ export default {
       treeList: [],
       dmzd: '',
       dmzdTableList: [
-        {
-          dm: null,
-          dmmc: null,
-          dmzd: '',
-          dmzdzwm: '',
-        },
-      ],
+      {
+        dm: null,
+        dmmc: null,
+        dmzd: '',
+        dmzdzwm: ''
+      }],
+
       multipleSelection: [],
       codeValueTableList: [],
       currentPage: 1,
@@ -226,257 +226,256 @@ export default {
       rowDm: '',
       rowDmmc: '',
       ElIconCheck,
-      ElIconClose,
-    }
+      ElIconClose
+    };
   },
   name: 'regionalCodeTableMonitor',
-  components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
-  },
+
+
+
+
   created() {
-    this.getCreateDMZDZWMTree()
+    this.getCreateDMZDZWMTree();
   },
   methods: {
     closePopover(row, index, type) {
       if (type == 'dm') {
-        row.dm = this.rowDm
+        row.dm = this.rowDm;
       } else {
-        row.dmmc = this.rowDmmc
+        row.dmmc = this.rowDmmc;
       }
-      this.$refs[index].doClose()
-      this.$message.info('取消修改')
+      this.$refs[index].doClose();
+      this.$message.info('取消修改');
     },
     openPopover(dm, index) {
-      this.rowDm = dm
+      this.rowDm = dm;
     },
     openDmmcPopover(dmmc, index) {
-      this.rowDmmc = dmmc
+      this.rowDmmc = dmmc;
     },
     updateDMAndDMMC(params, index, type) {
-      let data = {}
+      let data = {};
       if (type == 'dm') {
-        data.dm = this.rowDm
-        data.dmmc = params.dmmc
+        data.dm = this.rowDm;
+        data.dmmc = params.dmmc;
       } else {
-        data.dm = params.dm
-        data.dmmc = this.rowDmmc
+        data.dm = params.dm;
+        data.dmmc = this.rowDmmc;
       }
-      data.dmzd = params.dmzd
-      data.dmmcNew = params.dmmc
-      data.dmNew = params.dm
+      data.dmzd = params.dmzd;
+      data.dmmcNew = params.dmmc;
+      data.dmNew = params.dm;
 
-      updateDMAndDMMC(data)
-        .then(() => {
-          this.$message.success('修改成功')
+      updateDMAndDMMC(data).
+      then(() => {
+        this.$message.success('修改成功');
 
-          this.$refs[index].doClose()
-        })
-        .catch((error) => {})
+        this.$refs[index].doClose();
+      }).
+      catch((error) => {});
     },
 
     codeValTableBtnExport() {
       this.$confirm('确定要导出数据？', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          window.location.href =
-            BaseUrl.codeValTableBtnExportUrl +
-            `?dmzd=` +
-            this.dmzd +
-            `&dmmc=` +
-            this.dmmc
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消导出',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        window.location.href =
+        BaseUrl.codeValTableBtnExportUrl +
+        `?dmzd=` +
+        this.dmzd +
+        `&dmmc=` +
+        this.dmmc;
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消导出'
+        });
+      });
     },
     handleSizeChange(val) {
-      this.pageSize = val
-      this.getCodeValTableList()
+      this.pageSize = val;
+      this.getCodeValTableList();
     },
     handleCurrentChange(val) {
-      this.currentPage = val
-      this.getCodeValTableList()
+      this.currentPage = val;
+      this.getCodeValTableList();
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     beforeDelete(callBack) {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        callBack(false)
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        callBack(false);
+        return;
       }
-      callBack(true)
+      callBack(true);
     },
     codeValTableDelete(params) {
-      this.loading = true
-      codeValTableDelete(params)
-        .then(() => {
-          this.$message.success('删除成功')
-          this.getCodeValTableList()
-          this.loading = false
-        })
-        .catch((error) => {
-          this.loading = false
-        })
+      this.loading = true;
+      codeValTableDelete(params).
+      then(() => {
+        this.$message.success('删除成功');
+        this.getCodeValTableList();
+        this.loading = false;
+      }).
+      catch((error) => {
+        this.loading = false;
+      });
     },
 
     manageDelete() {
       this.multipleSelection.forEach((element) => {
-        this.codeValTableDelete(element)
-      })
+        this.codeValTableDelete(element);
+      });
     },
     getRight(item) {
-      this.dmzdzwm = item.text
-      this.dmzd = item.tabs[0]
-      this.currentPage = 1
-      this.pageSize = 20
-      this.dmmc = ''
-      this.$refs.simpleSearch.clearInputVal()
-      this.getCodeTableQuery()
-      this.getCodeValTableList()
+      this.dmzdzwm = item.text;
+      this.dmzd = item.tabs[0];
+      this.currentPage = 1;
+      this.pageSize = 20;
+      this.dmmc = '';
+      this.$refs.simpleSearch.clearInputVal();
+      this.getCodeTableQuery();
+      this.getCodeValTableList();
     },
     getCreateDMZDZWMTree() {
       let params = {
-        dmzdzwm: this.dmzdzwm,
-      }
-      getCreateDMZDZWMTree(params)
-        .then((response) => {
-          this.treeList = response.data || []
-        })
-        .catch((error) => {})
+        dmzdzwm: this.dmzdzwm
+      };
+      getCreateDMZDZWMTree(params).
+      then((response) => {
+        this.treeList = response.data || [];
+      }).
+      catch((error) => {});
     },
     getCodeTableQuery() {
       let params = {
-        dmzd: this.dmzd,
-      }
+        dmzd: this.dmzd
+      };
       return new Promise((resolve, reject) => {
-        getCodeTableQuery(params)
-          .then((response) => {
-            resolve(response)
-            this.dmzdTableList = response
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getCodeTableQuery(params).
+        then((response) => {
+          resolve(response);
+          this.dmzdTableList = response;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getCodeValTableList() {
       let params = {
         pageSize: this.pageSize,
         pageNum: this.currentPage,
         dmzd: this.dmzd,
-        dmmc: this.dmmc,
-      }
-      this.loading = true
+        dmmc: this.dmmc
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getCodeValTableList(params)
-          .then((response) => {
-            resolve(response)
-            this.codeValueTableList = response.data.rows
-            this.totalCount = response.data.total
-            this.loading = false
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getCodeValTableList(params).
+        then((response) => {
+          resolve(response);
+          this.codeValueTableList = response.data.rows;
+          this.totalCount = response.data.total;
+          this.loading = false;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     dmzdzwmSuggestions(queryString, cb) {
       let params = {
-        dmzdzwm: queryString,
-      }
+        dmzdzwm: queryString
+      };
       getDmzdzwmQuery(params).then((response) => {
-        let resultArray = []
-        const arr = response.data || []
+        let resultArray = [];
+        const arr = response.data || [];
         arr.forEach((element) => {
-          var resultObj = {}
-          resultObj.value = element
-          resultArray.push(resultObj)
-        })
-        cb(resultArray)
-      })
+          var resultObj = {};
+          resultObj.value = element;
+          resultArray.push(resultObj);
+        });
+        cb(resultArray);
+      });
     },
     dmmcSuggestions(queryString, cb) {
       let params = {
         dmzd: this.dmzd,
-        dmmc: queryString,
-      }
-      getDmmcQuery(params)
-        .then((response) => {
-          let resultArray = []
-          const arr = response.data || []
-          arr.forEach((element) => {
-            var resultObj = {}
-            resultObj.value = element
-            resultArray.push(resultObj)
-          })
-          cb(resultArray)
-        })
-        .catch(() => {})
+        dmmc: queryString
+      };
+      getDmmcQuery(params).
+      then((response) => {
+        let resultArray = [];
+        const arr = response.data || [];
+        arr.forEach((element) => {
+          var resultObj = {};
+          resultObj.value = element;
+          resultArray.push(resultObj);
+        });
+        cb(resultArray);
+      }).
+      catch(() => {});
     },
     search(val) {
-      this.dmzdzwm = val
-      this.getCreateDMZDZWMTree()
+      this.dmzdzwm = val;
+      this.getCreateDMZDZWMTree();
     },
     dmmcSearch(val) {
-      this.dmmc = val
-      this.currentPage = 1
-      this.pageSize = 20
-      this.getCodeValTableList()
+      this.dmmc = val;
+      this.currentPage = 1;
+      this.pageSize = 20;
+      this.getCodeValTableList();
     },
     httpUpload(file) {
-      this.file = file
-      let formData = new FormData()
-      formData.append('ruleFile', this.file.file)
-      importRegionalCodeData(formData)
-        .then(() => {
-          this.$message.success('文件上传成功!')
-          this.getCodeValTableList()
-        })
-        .catch(() => {})
+      this.file = file;
+      let formData = new FormData();
+      formData.append('ruleFile', this.file.file);
+      importRegionalCodeData(formData).
+      then(() => {
+        this.$message.success('文件上传成功!');
+        this.getCodeValTableList();
+      }).
+      catch(() => {});
     },
     exportTemp() {
-      window.location.href = BaseUrl.exportFormworkUrl + `?dmzd=&dmmc=`
+      window.location.href = BaseUrl.exportFormworkUrl + `?dmzd=&dmmc=`;
     },
     // 提示信息
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
-    },
+        duration: 2 * 1000
+      });
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 430 + 'px'
+      return window.innerHeight - 430 + 'px';
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据定义'] || []
+      return this.$store.state.permission.operateAuth['数据定义'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
-  },
-}
-</script>
+      return !this.operateAuth.includes('查询');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

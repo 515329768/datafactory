@@ -82,107 +82,106 @@
 </template>
 
 <script>
-import simpleToolTip from '@/components/df-commons/df-tooltip'
+
 
 export default {
   name: 'df-dateformat-rule',
-  components: {
-    'simple-tooltip': simpleToolTip,
-  },
+
+
+
   props: {
     ruleData: {
       type: Object,
-      defalut: () => ({}),
-    },
+      defalut: () => ({})
+    }
   },
   data() {
     return {
       dateOptions: [
-        { value: 'yyyy/MM/dd', label: 'yyyy/MM/dd' },
-        { value: 'yyyy/MM/dd HH:mm:ss', label: 'yyyy/MM/dd HH:mm:ss' },
-        { value: 'yyyy/MM/dd HH:mm:ss XXX', label: 'yyyy/MM/dd HH:mm:ss XXX' },
-        { value: 'yyyy/MM/dd HH:mm:ss.SSS', label: 'yyyy/MM/dd HH:mm:ss.SSS' },
-        {
-          value: 'yyyy/MM/dd HH:mm:ss.SSS XXX',
-          label: 'yyyy/MM/dd HH:mm:ss.SSS XXX',
-        },
-        { value: 'yyyy-MM-dd', label: 'yyyy-MM-dd' },
-        { value: 'yyyy-MM-dd HH:mm:ss', label: 'yyyy-MM-dd HH:mm:ss' },
-        { value: 'yyyy-MM-dd HH:mm:ss XXX', label: 'yyyy-MM-dd HH:mm:ss XXX' },
-        { value: 'yyyy-MM-dd HH:mm:ss.SSS', label: 'yyyy-MM-dd HH:mm:ss.SSS' },
-        {
-          value: 'yyyy-MM-dd HH:mm:ss.SSS XXX',
-          label: 'yyyy-MM-dd HH:mm:ss.SSS XXX',
-        },
-        {
-          value: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-          label: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-        },
-        {
-          value: 'yyyy年MM月dd日 HH时mm分ss秒',
-          label: 'yyyy年MM月dd日 HH时mm分ss秒',
-        },
-        { value: 'MM/dd/yy', label: 'MM/dd/yy' },
-        { value: 'MM/dd/yyyy', label: 'MM/dd/yyyy' },
-        { value: 'MM/dd/yyyy HH:mm:ss', label: 'MM/dd/yyyy HH:mm:ss' },
-        { value: 'MM-dd-yy', label: 'MM-dd-yy' },
-        { value: 'MM-dd-yyyy', label: 'MM-dd-yyyy' },
-        { value: 'MM-dd-yyyy HH:mm:ss', label: 'MM-dd-yyyy HH:mm:ss' },
-        { value: 'dd/MM/yyyy', label: 'dd/MM/yyyy' },
-        { value: 'dd-MM-yyyy', label: 'dd-MM-yyyy' },
-        { value: 'yyyyMMdd', label: 'yyyyMMdd' },
-        { value: 'yyyyMMddHHmmss', label: 'yyyyMMddHHmmss' },
-        { value: 'second', label: '秒时间戳' },
-        { value: 'millisecond', label: '毫秒时间戳' },
-      ],
+      { value: 'yyyy/MM/dd', label: 'yyyy/MM/dd' },
+      { value: 'yyyy/MM/dd HH:mm:ss', label: 'yyyy/MM/dd HH:mm:ss' },
+      { value: 'yyyy/MM/dd HH:mm:ss XXX', label: 'yyyy/MM/dd HH:mm:ss XXX' },
+      { value: 'yyyy/MM/dd HH:mm:ss.SSS', label: 'yyyy/MM/dd HH:mm:ss.SSS' },
+      {
+        value: 'yyyy/MM/dd HH:mm:ss.SSS XXX',
+        label: 'yyyy/MM/dd HH:mm:ss.SSS XXX'
+      },
+      { value: 'yyyy-MM-dd', label: 'yyyy-MM-dd' },
+      { value: 'yyyy-MM-dd HH:mm:ss', label: 'yyyy-MM-dd HH:mm:ss' },
+      { value: 'yyyy-MM-dd HH:mm:ss XXX', label: 'yyyy-MM-dd HH:mm:ss XXX' },
+      { value: 'yyyy-MM-dd HH:mm:ss.SSS', label: 'yyyy-MM-dd HH:mm:ss.SSS' },
+      {
+        value: 'yyyy-MM-dd HH:mm:ss.SSS XXX',
+        label: 'yyyy-MM-dd HH:mm:ss.SSS XXX'
+      },
+      {
+        value: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        label: "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"
+      },
+      {
+        value: 'yyyy年MM月dd日 HH时mm分ss秒',
+        label: 'yyyy年MM月dd日 HH时mm分ss秒'
+      },
+      { value: 'MM/dd/yy', label: 'MM/dd/yy' },
+      { value: 'MM/dd/yyyy', label: 'MM/dd/yyyy' },
+      { value: 'MM/dd/yyyy HH:mm:ss', label: 'MM/dd/yyyy HH:mm:ss' },
+      { value: 'MM-dd-yy', label: 'MM-dd-yy' },
+      { value: 'MM-dd-yyyy', label: 'MM-dd-yyyy' },
+      { value: 'MM-dd-yyyy HH:mm:ss', label: 'MM-dd-yyyy HH:mm:ss' },
+      { value: 'dd/MM/yyyy', label: 'dd/MM/yyyy' },
+      { value: 'dd-MM-yyyy', label: 'dd-MM-yyyy' },
+      { value: 'yyyyMMdd', label: 'yyyyMMdd' },
+      { value: 'yyyyMMddHHmmss', label: 'yyyyMMddHHmmss' },
+      { value: 'second', label: '秒时间戳' },
+      { value: 'millisecond', label: '毫秒时间戳' }],
+
       zoneSetOptions: [
-        { value: 'none', label: '忽略' },
-        { value: 'GMT+8', label: '北京标准时间(GMT+8)' },
-      ],
+      { value: 'none', label: '忽略' },
+      { value: 'GMT+8', label: '北京标准时间(GMT+8)' }],
+
       validRule: {
         inputFormats: [
-          { required: true, message: '请选择输入格式', trigger: 'change' },
-        ],
+        { required: true, message: '请选择输入格式', trigger: 'change' }],
+
         outputFormat: [
-          { required: true, message: '请选择输出格式', trigger: 'change' },
-        ],
-      },
-    }
+        { required: true, message: '请选择输出格式', trigger: 'change' }]
+
+      }
+    };
   },
   mounted() {
-    this.ensureProperties()
+    this.ensureProperties();
   },
   methods: {
     ensureProperties() {
       const properties = {
         inputFormats: [],
         outputFormat: '',
-        zoneSet: 'UTC',
-      }
+        zoneSet: 'UTC'
+      };
       Object.entries(properties).forEach(([key, defaultValue]) => {
         if (!(key in this.ruleData)) {
-          this.ruleData[key] = defaultValue
+          this.ruleData[key] = defaultValue;
         }
-      })
-      let inputs = []
+      });
+      let inputs = [];
       this.ruleData.inputFormats.forEach((e) => {
-        const findItem = this.dateOptions.find((item) => item.value === e)
+        const findItem = this.dateOptions.find((item) => item.value === e);
         if (findItem != undefined) {
-          inputs.push(e)
+          inputs.push(e);
         }
-      })
-      this.ruleData.inputFormats = inputs
+      });
+      this.ruleData.inputFormats = inputs;
     },
     validate() {
       return new Promise((resolve, reject) => {
         this.$refs.fromRef.validate((valid) => {
-          valid ? resolve() : reject(new Error('表单校验失败'))
-        })
-      })
-    },
-  },
-}
-</script>
+          valid ? resolve() : reject(new Error('表单校验失败'));
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import '../../styles/index.scss';

@@ -293,19 +293,19 @@
 </template>
 
 <script>
-import { Loading as ElIconLoading } from '@element-plus/icons'
-import isEqual from 'lodash/isEqual'
-import '@/assets/iconfont/iconfont.css'
-import BaseUrl from '@/utils/baseUrl'
-import WarehouseInfo from './warehouseInfo'
-import WarehouseDetail from './warehouseDetail'
-import WarehouseType from './warehouseType'
-import baseTable from '@/components/df-base-table/index'
-import SimpleSearch from '@/components/df-commons/df-search'
+import { Loading as ElIconLoading } from '@element-plus/icons';
+import isEqual from 'lodash/isEqual';
+import '@/assets/iconfont/iconfont.css';
+import BaseUrl from '@/utils/baseUrl';
+import WarehouseInfo from './warehouseInfo';
+import WarehouseDetail from './warehouseDetail';
+import WarehouseType from './warehouseType';
+
+
 import {
   getResourceTree,
-  deleteDataResource,
-} from '@/api/dataWarehouse/dataWarehouse'
+  deleteDataResource } from
+'@/api/dataWarehouse/dataWarehouse';
 
 export default {
   data() {
@@ -316,7 +316,7 @@ export default {
       treeData: [],
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       expandedList: [],
       currentNode: null,
@@ -326,101 +326,101 @@ export default {
       showContent: '切换图表展示',
       tableList: [],
       columns: [
-        {
-          show: true,
-          prop: 'label',
-          label: '数据仓库名称',
-          minWidth: '110px',
-          type: 'click',
-          templet: function (d) {
-            return true
-          },
+      {
+        show: true,
+        prop: 'label',
+        label: '数据仓库名称',
+        minWidth: '110px',
+        type: 'click',
+        templet: function (d) {
+          return true;
+        }
+      },
+      {
+        show: true,
+        prop: 'resType',
+        label: '类型',
+        sortable: 'custom',
+        minWidth: '110px'
+      },
+      {
+        show: true,
+        prop: 'isLocal',
+        columnKey: 'isLocal',
+        label: '标识',
+        sortable: 'custom',
+        minWidth: '110px',
+        filters: [
+        { text: '未托管', value: 1 },
+        { text: '托管', value: 2 }],
+
+        formatter: function (row) {
+          if (row.isLocal == 1) {
+            return '未托管';
+          } else if (row.isLocal == 2) {
+            return '托管';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'status',
+        label: '连通性',
+        type: 'icon',
+        columnKey: 'status',
+        filters: [
+        { text: '连通', value: 1 },
+        { text: '不通', value: 2 }],
+
+        iconClass: function (row) {
+          if (row.status == 0) {
+            return '';
+          } else if (row.status == 1) {
+            return 'warehouse-success';
+          } else {
+            return 'warehouse-error';
+          }
         },
-        {
-          show: true,
-          prop: 'resType',
-          label: '类型',
-          sortable: 'custom',
-          minWidth: '110px',
-        },
-        {
-          show: true,
-          prop: 'isLocal',
-          columnKey: 'isLocal',
-          label: '标识',
-          sortable: 'custom',
-          minWidth: '110px',
-          filters: [
-            { text: '未托管', value: 1 },
-            { text: '托管', value: 2 },
-          ],
-          formatter: function (row) {
-            if (row.isLocal == 1) {
-              return '未托管'
-            } else if (row.isLocal == 2) {
-              return '托管'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'status',
-          label: '连通性',
-          type: 'icon',
-          columnKey: 'status',
-          filters: [
-            { text: '连通', value: 1 },
-            { text: '不通', value: 2 },
-          ],
-          iconClass: function (row) {
-            if (row.status == 0) {
-              return ''
-            } else if (row.status == 1) {
-              return 'warehouse-success'
-            } else {
-              return 'warehouse-error'
-            }
-          },
-          minWidth: '90px',
-        },
-        {
-          show: true,
-          prop: 'tableCount',
-          label: '数据数目',
-          minWidth: '110px',
-        },
-        {
-          show: false,
-          prop: 'tableCount',
-          label: '探查表数目',
-          minWidth: '110px',
-        },
-        {
-          show: false,
-          prop: 'tableCount',
-          label: '主题数',
-          minWidth: '110px',
-        },
-        {
-          show: true,
-          prop: 'centerName',
-          label: '所属数据中心',
-          sortable: 'custom',
-          minWidth: '130px',
-        },
-        {
-          show: true,
-          prop: 'createTime',
-          label: '创建时间',
-          sortable: 'custom',
-          minWidth: '160px',
-        },
-      ],
+        minWidth: '90px'
+      },
+      {
+        show: true,
+        prop: 'tableCount',
+        label: '数据数目',
+        minWidth: '110px'
+      },
+      {
+        show: false,
+        prop: 'tableCount',
+        label: '探查表数目',
+        minWidth: '110px'
+      },
+      {
+        show: false,
+        prop: 'tableCount',
+        label: '主题数',
+        minWidth: '110px'
+      },
+      {
+        show: true,
+        prop: 'centerName',
+        label: '所属数据中心',
+        sortable: 'custom',
+        minWidth: '130px'
+      },
+      {
+        show: true,
+        prop: 'createTime',
+        label: '创建时间',
+        sortable: 'custom',
+        minWidth: '160px'
+      }],
+
       pager: {
         pageNo: 1,
         limit: 16,
         sizes: [16, 32, 48, 80, 96],
-        total: 0,
+        total: 0
       },
       infoVisible: false,
       resourceId: '',
@@ -450,452 +450,452 @@ export default {
       // 排序
       currentSort: {
         prop: 'createTime',
-        order: 'desc',
-      },
-    }
+        order: 'desc'
+      }
+    };
   },
   name: 'dataWarehouse',
   components: {
     WarehouseType,
     WarehouseDetail,
-    WarehouseInfo,
-    baseTable: baseTable,
-    'simple-search': SimpleSearch,
+    WarehouseInfo
+
+
   },
   mounted() {
     if (this.$route.query.centerId && this.$route.query.centerName) {
-      this.expandedList.push(this.$route.query.centerId)
+      this.expandedList.push(this.$route.query.centerId);
       this.currentNode = {
         id: this.$route.query.centerId,
         label: this.$route.query.centerName,
-        type: 1,
-      }
+        type: 1
+      };
     }
-    this.getResourceTree()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.getResourceTree();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     // 从数据中心跳转过来时 要重新加载数据
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.queryValue = Object.assign({}, this.$route.query)
-      this.expandedList = []
+      this.queryValue = Object.assign({}, this.$route.query);
+      this.expandedList = [];
       if (this.$route.query.centerId && this.$route.query.centerName) {
-        this.expandedList.push(this.$route.query.centerId)
+        this.expandedList.push(this.$route.query.centerId);
         this.currentNode = {
           id: this.$route.query.centerId,
           label: this.$route.query.centerName,
-          type: 1,
-        }
+          type: 1
+        };
       }
-      this.getResourceTree()
+      this.getResourceTree();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     // 图标获取
     getIcon(icon) {
-      let style = 'url(data:image/png;base64,' + icon + ') no-repeat'
-      return { background: style }
+      let style = 'url(data:image/png;base64,' + icon + ') no-repeat';
+      return { background: style };
     },
     // 数据仓库树形图
     getResourceTree() {
-      const startDate = this.dataTime ? this.dataTime[0] : ''
-      const endDate = this.dataTime ? this.dataTime[1] : ''
+      const startDate = this.dataTime ? this.dataTime[0] : '';
+      const endDate = this.dataTime ? this.dataTime[1] : '';
 
       const params = {
         queryKey: this.resNameInput,
         startDate,
-        endDate,
-      }
-      this.loadingTree = true
+        endDate
+      };
+      this.loadingTree = true;
       return new Promise((resolve, reject) => {
-        getResourceTree(params)
-          .then((response) => {
-            resolve(response)
-            this.loadingTree = false
-            // 树形图
-            this.treeData = response.data
-            // 卡片列表
-            this.tableList = []
-            this.listData = []
-            this.listDataAll = []
-            for (let i = 0; i < this.treeData.length; i++) {
-              if (this.treeData[i].children.length == 0) {
-                continue
-                1
+        getResourceTree(params).
+        then((response) => {
+          resolve(response);
+          this.loadingTree = false;
+          // 树形图
+          this.treeData = response.data;
+          // 卡片列表
+          this.tableList = [];
+          this.listData = [];
+          this.listDataAll = [];
+          for (let i = 0; i < this.treeData.length; i++) {
+            if (this.treeData[i].children.length == 0) {
+              continue;
+              1;
+            }
+            for (let j = 0; j < this.treeData[i].children.length; j++) {
+              // 类型节点ID处理
+              this.treeData[i].children[j].id =
+              this.treeData[i].children[j].pid +
+              this.treeData[i].children[j].id;
+              if (this.treeData[i].children[j].children.length == 0) {
+                continue;
               }
-              for (let j = 0; j < this.treeData[i].children.length; j++) {
-                // 类型节点ID处理
-                this.treeData[i].children[j].id =
-                  this.treeData[i].children[j].pid +
-                  this.treeData[i].children[j].id
-                if (this.treeData[i].children[j].children.length == 0) {
-                  continue
-                }
-                for (
-                  let k = 0;
-                  k < this.treeData[i].children[j].children.length;
-                  k++
-                ) {
-                  this.listDataAll.push(
-                    this.treeData[i].children[j].children[k]
-                  )
-                }
+              for (
+              let k = 0;
+              k < this.treeData[i].children[j].children.length;
+              k++)
+              {
+                this.listDataAll.push(
+                  this.treeData[i].children[j].children[k]
+                );
               }
             }
-            if (this.currentNode) {
-              this.$nextTick(() => {
-                this.$refs.dataSourceTree.setCurrentKey(this.currentNode.id)
-                this.handleNodeClick(this.currentNode)
-              })
-            }
-            // 卡片
-            this.pager.pageNo = 1
-            this.listData = this.listDataAll.slice(
-              (this.pager.pageNo - 1) * this.pager.limit,
-              this.pager.pageNo * this.pager.limit
-            )
-            this.pager.total = this.listDataAll.length
-            // 列表
-            this.tableList = this.listDataAll
-            this.listDataTemp = this.tableList
-            this.sortChangeTable(this.currentSort)
-          })
-          .catch((error) => {
-            this.treeData = []
-            this.initPagination()
-            this.loadingTree = false
-            reject(error)
-          })
-      })
+          }
+          if (this.currentNode) {
+            this.$nextTick(() => {
+              this.$refs.dataSourceTree.setCurrentKey(this.currentNode.id);
+              this.handleNodeClick(this.currentNode);
+            });
+          }
+          // 卡片
+          this.pager.pageNo = 1;
+          this.listData = this.listDataAll.slice(
+            (this.pager.pageNo - 1) * this.pager.limit,
+            this.pager.pageNo * this.pager.limit
+          );
+          this.pager.total = this.listDataAll.length;
+          // 列表
+          this.tableList = this.listDataAll;
+          this.listDataTemp = this.tableList;
+          this.sortChangeTable(this.currentSort);
+        }).
+        catch((error) => {
+          this.treeData = [];
+          this.initPagination();
+          this.loadingTree = false;
+          reject(error);
+        });
+      });
     },
     // 点击的排序的字段
     sortChangeTable(result) {
-      let column = result.prop
-      let order = result.order
-      this.tableList = this.listDataTemp.sort(this.compare(column, order))
+      let column = result.prop;
+      let order = result.order;
+      this.tableList = this.listDataTemp.sort(this.compare(column, order));
       this.currentSort = {
         prop: column,
-        order: order,
-      }
+        order: order
+      };
     },
     compare(prop, sort) {
       return function (obj1, obj2) {
-        var value1 = obj1[prop]
-        var value2 = obj2[prop]
+        var value1 = obj1[prop];
+        var value2 = obj2[prop];
         if (typeof value1 === 'string' && typeof value2 === 'string') {
-          const res = value1.localeCompare(value2, 'zh')
-          return sort === 'asc' || sort === 'ascending' ? res : -res
+          const res = value1.localeCompare(value2, 'zh');
+          return sort === 'asc' || sort === 'ascending' ? res : -res;
         } else {
           if (value1 <= value2) {
-            return sort === 'asc' || sort === 'ascending' ? -1 : 1
+            return sort === 'asc' || sort === 'ascending' ? -1 : 1;
           } else if (value1 > value2) {
-            return sort === 'asc' || sort === 'ascending' ? 1 : -1
+            return sort === 'asc' || sort === 'ascending' ? 1 : -1;
           }
         }
-      }
+      };
     },
     // 表格过滤
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 连通性状态
       if (row === 'status') {
-        this.statusFilter = filters.status
+        this.statusFilter = filters.status;
       }
       // 标识
       if (row === 'isLocal') {
-        this.isLocalFilter = filters.isLocal
+        this.isLocalFilter = filters.isLocal;
       }
       if (this.statusFilter.length > 0) {
         this.tableList = this.listDataTemp.filter(
           (item) => this.statusFilter.indexOf(item.status) > -1
-        )
-        this.pager.total = this.tableList.length
+        );
+        this.pager.total = this.tableList.length;
       } else if (this.isLocalFilter.length > 0) {
         this.tableList = this.listDataTemp.filter(
           (item) => this.isLocalFilter.indexOf(item.isLocal) > -1
-        )
-        this.pager.total = this.tableList.length
+        );
+        this.pager.total = this.tableList.length;
       } else {
-        this.tableList = this.listDataTemp
-        this.pager.total = this.tableList.length
+        this.tableList = this.listDataTemp;
+        this.pager.total = this.tableList.length;
       }
     },
     // 树形图搜索 — 实时键入
     handleTreeInput(val) {
-      this.$refs.dataSourceTree.filter(val)
+      this.$refs.dataSourceTree.filter(val);
     },
     // 树形图搜索 — 回车提交
     handleTreeSearch(val) {
-      this.$refs.dataSourceTree.filter(val)
+      this.$refs.dataSourceTree.filter(val);
     },
     // 树节点过滤
     filterNode(value, data) {
-      if (!value) return true
-      return data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1
+      if (!value) return true;
+      return data.label.toUpperCase().indexOf(value.toUpperCase()) !== -1;
     },
     // 树节点展开
     nodeExpand(node) {
-      let nodeId = node.id
-      this.expandedList.push(nodeId)
+      let nodeId = node.id;
+      this.expandedList.push(nodeId);
     },
     // 树节点收缩
     nodeCollapse(node) {
-      let nodeId = node.id
-      this.expandedList.splice(this.expandedList.indexOf(nodeId), 1)
+      let nodeId = node.id;
+      this.expandedList.splice(this.expandedList.indexOf(nodeId), 1);
     },
     // 展开节点记录清除
     beforeUnmount() {
-      this.expandedList = []
+      this.expandedList = [];
     },
     // 树节点选择
     handleNodeClick(data) {
-      this.currentNode = data
-      this.pager.pageNo = 1
+      this.currentNode = data;
+      this.pager.pageNo = 1;
       if (data.type == 1 || data.type == 2) {
         if (data.type == 1) {
           this.listDataTemp = this.listDataAll.filter(
             (item) => data.label == item.centerName
-          )
+          );
         } else {
           this.listDataTemp = this.listDataAll.filter(
             (item) => data.label == item.resType && data.pid == item.centerId
-          )
+          );
         }
         this.listData = this.listDataTemp.slice(
           (this.pager.pageNo - 1) * this.pager.limit,
           this.pager.pageNo * this.pager.limit
-        )
-        this.pager.total = this.listDataTemp.length
-        this.tableList = this.listDataTemp
-        this.sortChangeTable(this.currentSort)
-        this.infoVisible = false
+        );
+        this.pager.total = this.listDataTemp.length;
+        this.tableList = this.listDataTemp;
+        this.sortChangeTable(this.currentSort);
+        this.infoVisible = false;
       } else if (data.type == 3) {
-        this.infoVisible = true
-        this.resourceId = data.id
-        this.resourceType = data.resType
-        this.version = data.version
-        this.isLocal = data.isLocal
-        this.classify = data.classify
+        this.infoVisible = true;
+        this.resourceId = data.id;
+        this.resourceType = data.resType;
+        this.version = data.version;
+        this.isLocal = data.isLocal;
+        this.classify = data.classify;
       }
     },
     // 每页展示记录数选择
     handleSizeChange(val) {
-      this.pager.limit = val
+      this.pager.limit = val;
       this.listData = this.tableList.slice(
         (this.pager.pageNo - 1) * this.pager.limit,
         this.pager.pageNo * this.pager.limit
-      )
+      );
     },
     // 分页
     handleCurrentChange(val) {
-      this.pager.pageNo = val
+      this.pager.pageNo = val;
       this.listData = this.tableList.slice(
         (this.pager.pageNo - 1) * this.pager.limit,
         this.pager.pageNo * this.pager.limit
-      )
+      );
     },
     // 表格初始化
     initPagination() {
-      this.pager.pageNo = 1
-      this.pager.limit = 16
-      this.pager.total = 0
-      this.listData = []
-      this.listDataAll = []
+      this.pager.pageNo = 1;
+      this.pager.limit = 16;
+      this.pager.total = 0;
+      this.listData = [];
+      this.listDataAll = [];
     },
     // 详情跳转
     textClickHandle(column, row, prop) {
-      this.infoVisible = true
-      this.resourceId = row.id
-      this.resourceType = row.resType
-      this.expandedList.push(row.id)
-      this.currentNode = row
-      this.getResourceTree()
+      this.infoVisible = true;
+      this.resourceId = row.id;
+      this.resourceType = row.resType;
+      this.expandedList.push(row.id);
+      this.currentNode = row;
+      this.getResourceTree();
     },
     // 数据仓库编辑
     handleOneRowEdit(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.resourceId = row.id
-      this.resourceType = row.resType
-      this.title = '编辑数据仓库信息'
-      this.dialogVisible = true
-      this.stepOne = false
+      this.resourceId = row.id;
+      this.resourceType = row.resType;
+      this.title = '编辑数据仓库信息';
+      this.dialogVisible = true;
+      this.stepOne = false;
     },
     // 数据仓库删除
     handleOneRowDelete(row) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否删除当前记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          let params = {
-              resourceId: row.id,
-            },
-            _this = this
-          return new Promise((resolve, reject) => {
-            deleteDataResource(params)
-              .then((response) => {
-                resolve(response)
-                _this.addDialogVisible = false
-                _this.sendMessage('删除成功', 'success')
-                _this.getResourceTree()
-              })
-              .catch((error) => {
-                reject(error)
-              })
-          })
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        let params = {
+            resourceId: row.id
+          },
+          _this = this;
+        return new Promise((resolve, reject) => {
+          deleteDataResource(params).
+          then((response) => {
+            resolve(response);
+            _this.addDialogVisible = false;
+            _this.sendMessage('删除成功', 'success');
+            _this.getResourceTree();
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
+      }).
+      catch(() => {});
     },
     // 数据仓库列表查询
     searchWarehouse() {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.getResourceTree()
+      this.getResourceTree();
     },
     // 编辑数据仓库信息
     editDataResource(data) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      this.stepOne = false
-      this.title = '编辑数据仓库信息'
-      this.dialogVisible = true
+      this.stepOne = false;
+      this.title = '编辑数据仓库信息';
+      this.dialogVisible = true;
       if (this.$refs.formCreated) {
-        this.$refs.formCreated.form = {}
+        this.$refs.formCreated.form = {};
       }
-      this.resInfo = JSON.parse(JSON.stringify(data))
+      this.resInfo = JSON.parse(JSON.stringify(data));
     },
     // 是否托管处理
     setIsLocalDetail(isLocalDetail) {
-      this.isLocalDetail = isLocalDetail
+      this.isLocalDetail = isLocalDetail;
     },
     // 下一步
     nextStep(resourceType, isLocalDetail) {
       if (!resourceType) {
-        this.sendMessage('请选择数据仓库类型', 'warning')
-        return
+        this.sendMessage('请选择数据仓库类型', 'warning');
+        return;
       }
-      this.stepOne = false
-      this.title = '新增仓库'
-      this.resourceType = resourceType
-      this.isLocalDetail = isLocalDetail
-      this.resourceId = ''
+      this.stepOne = false;
+      this.title = '新增仓库';
+      this.resourceType = resourceType;
+      this.isLocalDetail = isLocalDetail;
+      this.resourceId = '';
     },
     // 上一步
     lastStep() {
-      this.stepOne = true
-      this.title = '选择数据仓库类型'
+      this.stepOne = true;
+      this.title = '选择数据仓库类型';
     },
     // 测试连通
     testConnect() {
-      this.testIcon = ElIconLoading
-      this.$refs.formCreated.testConnect()
+      this.testIcon = ElIconLoading;
+      this.$refs.formCreated.testConnect();
     },
     // 测试loading结束
     testConnectFinish() {
-      this.testIcon = null
-      this.testConnected = true
+      this.testIcon = null;
+      this.testConnected = true;
     },
     // 提交表单
     submitForm() {
-      this.$refs.formCreated.submitForm()
+      this.$refs.formCreated.submitForm();
     },
     // 新增数据源
     addWarehouse() {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.dialogVisible = true
+      this.dialogVisible = true;
     },
     // 切换展示
     toggleShow() {
-      this.showType = this.showType == 'card' ? 'list' : 'card'
+      this.showType = this.showType == 'card' ? 'list' : 'card';
       this.showContent =
-        this.showType == 'card' ? '切换图表展示' : '切换图形展示'
+      this.showType == 'card' ? '切换图表展示' : '切换图形展示';
     },
     // 关闭弹框
     closeDialog(type) {
-      this.dialogVisible = false
-      this.stepOne = true
-      this.resInfo = null
-      this.isLocalDetail = 0
+      this.dialogVisible = false;
+      this.stepOne = true;
+      this.resInfo = null;
+      this.isLocalDetail = 0;
       if (this.$refs.formCreated) {
-        const f = this.$refs.formCreated
-        f.$refs.warehouseForm?.resetFields()
-        f.$refs.additionalForm?.resetFields()
-        f.$refs.createdForm?.$f?.clearValidateState?.()
-        f.$refs.createdForm?.$f?.destroy?.()
+        const f = this.$refs.formCreated;
+        f.$refs.warehouseForm?.resetFields();
+        f.$refs.additionalForm?.resetFields();
+        f.$refs.createdForm?.$f?.clearValidateState?.();
+        f.$refs.createdForm?.$f?.destroy?.();
       }
       if (this.testConnected) {
         // 仓库概况刷新
         if (this.infoVisible) {
-          this.$refs.warehouseInfo.refreshDataResource()
+          this.$refs.warehouseInfo.refreshDataResource();
         }
         // 仓库列表刷新
         if (!this.infoVisible) {
-          this.searchWarehouse()
+          this.searchWarehouse();
         }
       }
-      this.testConnected = false
-      this.testIcon = null
+      this.testConnected = false;
+      this.testIcon = null;
       if (type == 'submit') {
         // 仓库概况刷新
         if (!this.dialogVisible && this.infoVisible) {
-          this.$refs.warehouseInfo.refreshDataResource()
-          this.getResourceTree()
+          this.$refs.warehouseInfo.refreshDataResource();
+          this.getResourceTree();
         }
         // 仓库列表刷新
         if (!this.dialogVisible && !this.infoVisible) {
-          this.searchWarehouse()
+          this.searchWarehouse();
         }
       }
     },
     // 刷新树形图
     refreshResourceTree(node) {
-      this.currentNode = node
+      this.currentNode = node;
       if (undefined != this.currentNode && this.currentNode != null) {
-        this.refreshResourceTreeNode()
+        this.refreshResourceTreeNode();
       } else {
-        this.getResourceTree()
+        this.getResourceTree();
       }
     },
     refreshResourceTreeNode() {
       // console.info(this.currentNode)
       for (let i = 0; i < this.treeData.length; i++) {
         if (this.treeData[i].children.length == 0) {
-          continue
+          continue;
         }
         for (let j = 0; j < this.treeData[i].children.length; j++) {
           // 类型节点ID处理
           this.treeData[i].children[j].id =
-            this.treeData[i].children[j].pid + this.treeData[i].children[j].id
+          this.treeData[i].children[j].pid + this.treeData[i].children[j].id;
           if (this.treeData[i].children[j].children.length == 0) {
-            continue
+            continue;
           }
           for (
-            let k = 0;
-            k < this.treeData[i].children[j].children.length;
-            k++
-          ) {
-            let resNode = this.treeData[i].children[j].children[k]
+          let k = 0;
+          k < this.treeData[i].children[j].children.length;
+          k++)
+          {
+            let resNode = this.treeData[i].children[j].children[k];
             if (resNode.id === this.currentNode.id) {
-              resNode.status = this.currentNode.status
-              return
+              resNode.status = this.currentNode.status;
+              return;
             }
           }
         }
@@ -906,40 +906,39 @@ export default {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
-    },
+        showClose: true
+      });
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 280
+      return window.innerHeight - 280;
     },
     tableHeight: function () {
-      return window.innerHeight - 242
+      return window.innerHeight - 242;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据仓库'] || []
+      return this.$store.state.permission.operateAuth['数据仓库'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   watch: {
     tableList() {
-      this.pager.pageNo = 1
-    },
-  },
-}
-</script>
+      this.pager.pageNo = 1;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import '@/assets/iconfont/iconfont.css';

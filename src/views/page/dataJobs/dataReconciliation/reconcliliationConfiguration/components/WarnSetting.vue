@@ -126,26 +126,26 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
+
 import {
   saveOrUpdatePolicy,
   saveOrUpdatePolicyList,
-  getPolicyById,
-} from '@/api/dataJob/dataReconciliation'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import { TYPE_CONFIG, AlarmLevelOptions } from '../config.js'
+  getPolicyById } from
+'@/api/dataJob/dataReconciliation';
+
+import { TYPE_CONFIG, AlarmLevelOptions } from '../config.js';
 
 const OPTIONS = {
-  AlarmLevelOptions,
-}
+  AlarmLevelOptions
+};
 
 const DefaultFormValue = {
   alarmLevel: 'serious',
   accDefeat: false,
   recordCount: 0,
   totalSize: 0,
-  fingerMark: false,
-}
+  fingerMark: false
+};
 
 //<!--对账内容(recordCount(数据条数)、totalSize(数据大小)、fingerMark(数据指纹))-->
 
@@ -154,37 +154,37 @@ export default {
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     selectionData: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
-  components: {
-    DfSubTitle,
-    DfBaseDialog,
-  },
+
+
+
+
   mixins: [],
   computed: {
     typeConfig() {
-      return TYPE_CONFIG
+      return TYPE_CONFIG;
     },
     options() {
-      return OPTIONS
+      return OPTIONS;
     },
     isMultiple() {
-      return this.selectionData && this.selectionData.length > 1
-    },
+      return this.selectionData && this.selectionData.length > 1;
+    }
   },
   watch: {
     visible(val) {
-      if (val) this.initData()
-    },
+      if (val) this.initData();
+    }
   },
   data() {
     return {
@@ -197,7 +197,7 @@ export default {
         //fingerMarkChecked: false,
         recordCount: 0,
         totalSize: 0,
-        fingerMark: false,
+        fingerMark: false
       },
       catchParams: {}, // 接口返回的数据
       taskTrigger: {
@@ -211,32 +211,32 @@ export default {
         intervalInput: '', // 周期的值：多久执行一次
         intervalType: '', // 周期的单位：hour(小时)/minute(分钟)/second(秒)
         scheduleType: '', // 定时配置
-        unit: 'day',
+        unit: 'day'
       },
       resOptions: [], // 推送数据库options
       rules: {
         alarmLevel: [
-          { required: true, message: '告警级别', trigger: 'change' },
-        ],
+        { required: true, message: '告警级别', trigger: 'change' }],
+
         pushDetailLac: [
-          { required: true, message: '请选择推送位置', trigger: 'change' },
-        ],
+        { required: true, message: '请选择推送位置', trigger: 'change' }],
+
         accFrom: [
-          { required: true, message: '请选择推送位置', trigger: 'change' },
-        ],
-      },
-    }
+        { required: true, message: '请选择推送位置', trigger: 'change' }]
+
+      }
+    };
   },
   methods: {
     /**
      * @description 初始化方法
      */
     initData() {
-      const { selectionData } = this
+      const { selectionData } = this;
       if (selectionData && selectionData.length === 1) {
-        this._getPolicyById(selectionData[0].policyId)
+        this._getPolicyById(selectionData[0].policyId);
       } else {
-        this.initFormData()
+        this.initFormData();
       }
     },
     /**
@@ -244,111 +244,111 @@ export default {
      * @param {Object} obj 传入的数据
      */
     initFormData(obj) {
-      const data = obj || DefaultFormValue
-      if (data.recordCount) data.recordCountChecked = true
-      if (data.totalSize) data.totalSizeChecked = true
+      const data = obj || DefaultFormValue;
+      if (data.recordCount) data.recordCountChecked = true;
+      if (data.totalSize) data.totalSizeChecked = true;
       Object.keys(this.form).forEach((key) => {
-        this.form[key] = data[key]
-      })
+        this.form[key] = data[key];
+      });
     },
     /**
      * @description 处理数据条数
      * @param {Boolean} val 传入的数据
      */
     handleChangeRecordCountChecked(val) {
-      const recordCount = this.catchParams.recordCount || 1
-      this.form.recordCount = val ? recordCount : 0
+      const recordCount = this.catchParams.recordCount || 1;
+      this.form.recordCount = val ? recordCount : 0;
     },
     /**
      * @description 处理数据大小
      * @param {Boolean} val 传入的数据
      */
     handleChangeRecordTotalSizeChecked(val) {
-      const totalSize = this.catchParams.totalSize || 1
-      this.form.totalSize = val ? totalSize : 0
+      const totalSize = this.catchParams.totalSize || 1;
+      this.form.totalSize = val ? totalSize : 0;
     },
     /**
      * @description 获取参数，校验参数
      */
     getParams() {
-      if (this.checkedParams(this.form)) return false
+      if (this.checkedParams(this.form)) return false;
       const params = {
         ...this.catchParams,
-        ...this.form,
-      }
-      if (!params.totalSizeChecked) params.totalSize = 0
-      if (!params.recordCountChecked) params.recordCount = 0
-      delete params.recordCountChecked
-      delete params.totalSizeChecked
-      return params
+        ...this.form
+      };
+      if (!params.totalSizeChecked) params.totalSize = 0;
+      if (!params.recordCountChecked) params.recordCount = 0;
+      delete params.recordCountChecked;
+      delete params.totalSizeChecked;
+      return params;
     },
     /**
      * @description 设置多选数据
      */
     getMultipleParams() {
       //if (this.checkedParams(this.form)) return false;
-      const list = []
+      const list = [];
       this.selectionData.forEach((item) => {
         list.push({
           ...item,
-          ...this.form,
-        })
-      })
-      return list
+          ...this.form
+        });
+      });
+      return list;
     },
     /**
      * @description 校验参数
      */
     checkedParams(params) {
-      return false
+      return false;
     },
     /**
      * @description 获取配置数据
      */
     _getPolicyById(policyId) {
       const params = {
-        policyId,
-      }
-      getPolicyById(params)
-        .then((res) => {
-          if (res.data) {
-            this.catchParams = res.data
-            this.initFormData(res.data)
-          }
-        })
-        .catch((err) => {
-          console.log(err, 'getPolicyById')
-        })
+        policyId
+      };
+      getPolicyById(params).
+      then((res) => {
+        if (res.data) {
+          this.catchParams = res.data;
+          this.initFormData(res.data);
+        }
+      }).
+      catch((err) => {
+        console.log(err, 'getPolicyById');
+      });
     },
     /**
      * @description 单个保存
      */
     _saveOrUpdatePolicy(params) {
-      saveOrUpdatePolicy(params)
-        .then((res) => {
-          this.handleClose()
-        })
-        .catch((err) => {
-          console.log(err, 'saveOrUpdatePolicy')
-        })
+      saveOrUpdatePolicy(params).
+      then((res) => {
+        this.handleClose();
+      }).
+      catch((err) => {
+        console.log(err, 'saveOrUpdatePolicy');
+      });
     },
     /**
      * @description 批量保存
      */
     _saveOrUpdatePolicyList(params) {
-      saveOrUpdatePolicyList(params)
-        .then((res) => {
-          this.handleClose()
-        })
-        .catch((err) => {
-          console.log(err, 'saveOrUpdatePolicy')
-        })
+      saveOrUpdatePolicyList(params).
+      then((res) => {
+        this.handleClose();
+      }).
+      catch((err) => {
+        console.log(err, 'saveOrUpdatePolicy');
+      });
     },
     /**
      * @description 关闭弹窗
      */
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     /**
      * @description 提交
@@ -357,18 +357,17 @@ export default {
       this.$refs.form.validate((valid) => {
         if (valid) {
           if (this.isMultiple) {
-            const params = this.getMultipleParams()
-            this._saveOrUpdatePolicyList(params)
+            const params = this.getMultipleParams();
+            this._saveOrUpdatePolicyList(params);
           } else {
-            const params = this.getParams()
-            this._saveOrUpdatePolicy(params)
+            const params = this.getParams();
+            this._saveOrUpdatePolicy(params);
           }
         }
-      })
-    },
-  },
-}
-</script>
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .push-setting-wrap {

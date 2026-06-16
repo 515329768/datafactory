@@ -183,20 +183,20 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import headerTools from '@/components/df-common-header/header'
-import SimpleButton from '@/components/df-commons/df-button'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+import headerTools from '@/components/df-common-header/header';
+
 
 import {
   loadFieldTerms,
-  loadFilteredData,
-} from '@/api/tableOrganization/tableAdvancedTermSetting'
+  loadFilteredData } from
+'@/api/tableOrganization/tableAdvancedTermSetting';
 
 export default {
   components: {
-    'simple-button': SimpleButton,
+
     headerTools: headerTools,
-    ElIconQuestion,
+    ElIconQuestion
   },
   name: 'TableAdvancedTermSetting',
   props: {},
@@ -219,47 +219,47 @@ export default {
       selectedRow: [],
       tableLoading: false,
       filters: {
-        termFilter: [],
+        termFilter: []
       },
-      allFilters: {},
-    }
+      allFilters: {}
+    };
   },
   mounted() {
-    this.init()
+    this.init();
   },
   watch: {
     fieldTermConfirmed(newVal, oldVal) {
       if (newVal.length !== 0) {
-        this.loadTableDataByTerm()
-        this.$refs.fieldTermConfirmedSelect.blur()
+        this.loadTableDataByTerm();
+        this.$refs.fieldTermConfirmedSelect.blur();
       }
     },
     composeTerm(newVal, oldVal) {
       if (this.fieldTermConfirmed.length !== 0) {
-        this.loadTableDataByTerm()
+        this.loadTableDataByTerm();
       }
-    },
+    }
   },
   methods: {
     init() {
-      this.initFieldTerms()
+      this.initFieldTerms();
     },
     initFieldTerms(query) {
       if (this.fieldTermSelect === 'semantic' || query) {
-        this.loading = true
+        this.loading = true;
         return new Promise((resolve, reject) => {
-          loadFieldTerms(this.fieldTermSelect, query)
-            .then((response) => {
-              resolve(response)
-              this.fieldTerms = response.data
-              this.loading = false
-            })
-            .catch((error) => {
-              reject(error)
-              this.sendMessage('未请求成功', 'error')
-              this.loading = false
-            })
-        })
+          loadFieldTerms(this.fieldTermSelect, query).
+          then((response) => {
+            resolve(response);
+            this.fieldTerms = response.data;
+            this.loading = false;
+          }).
+          catch((error) => {
+            reject(error);
+            this.sendMessage('未请求成功', 'error');
+            this.loading = false;
+          });
+        });
       }
     },
     changeFieldTerms(val) {
@@ -268,273 +268,272 @@ export default {
           this.$confirm('切换条件类型会自动清空下方列表?', '提示', {
             confirmButtonText: '确定',
             cancelButtonText: '取消',
-            type: 'warning',
-          })
-            .then(() => {
-              this.resetTerms()
-              this.initFieldTerms()
-            })
-            .catch(() => {
-              if (val === 'elementSet') {
-                this.fieldTermSelect = 'semantic'
-              } else if (val === 'semantic') {
-                this.fieldTermSelect = 'elementSet'
-              }
-            })
+            type: 'warning'
+          }).
+          then(() => {
+            this.resetTerms();
+            this.initFieldTerms();
+          }).
+          catch(() => {
+            if (val === 'elementSet') {
+              this.fieldTermSelect = 'semantic';
+            } else if (val === 'semantic') {
+              this.fieldTermSelect = 'elementSet';
+            }
+          });
         } else {
-          this.resetTerms()
-          this.initFieldTerms()
+          this.resetTerms();
+          this.initFieldTerms();
         }
       }
     },
     loadTableDataByTerm() {
       if (this.fieldTermConfirmed === []) {
-        this.sendMessage('请添加条件后查询', 'warning')
-        return
+        this.sendMessage('请添加条件后查询', 'warning');
+        return;
       }
-      this.tableLoading = true
+      this.tableLoading = true;
       return new Promise((resolve, reject) => {
         loadFilteredData(
           this.fieldTermSelect,
           this.fieldTermConfirmed,
           this.composeTerm
-        )
-          .then((response) => {
-            resolve(response)
-            this.total = response.data.length
-            this.pageIndex = 1
-            this.resultTable = response.data
-            this.allShowTable = response.data
-            this.showTable = response.data.slice(
-              (this.pageIndex - 1) * this.pageSize,
-              this.pageIndex * this.pageSize
-            )
-            this.$refs.dataTable.clearFilter()
-            this.$refs.dataTable.clearSort()
-            this.filters.termFilter = []
-            this.allFilters = []
-            this.fieldTermConfirmed.forEach((item) => {
-              let obj = {}
-              obj.text = item
-              obj.value = item
-              this.filters.termFilter.push(obj)
-            })
-            this.sendMessage('查询成功', 'success')
+        ).
+        then((response) => {
+          resolve(response);
+          this.total = response.data.length;
+          this.pageIndex = 1;
+          this.resultTable = response.data;
+          this.allShowTable = response.data;
+          this.showTable = response.data.slice(
+            (this.pageIndex - 1) * this.pageSize,
+            this.pageIndex * this.pageSize
+          );
+          this.$refs.dataTable.clearFilter();
+          this.$refs.dataTable.clearSort();
+          this.filters.termFilter = [];
+          this.allFilters = [];
+          this.fieldTermConfirmed.forEach((item) => {
+            let obj = {};
+            obj.text = item;
+            obj.value = item;
+            this.filters.termFilter.push(obj);
+          });
+          this.sendMessage('查询成功', 'success');
 
-            this.tableLoading = false
-          })
-          .catch((error) => {
-            reject(error)
-            this.sendMessage('未请求成功', 'error')
-            this.tableLoading = false
-          })
-      })
+          this.tableLoading = false;
+        }).
+        catch((error) => {
+          reject(error);
+          this.sendMessage('未请求成功', 'error');
+          this.tableLoading = false;
+        });
+      });
     },
     sortChange(column) {
       if (column.prop === 'semanticType') {
         this.allShowTable.sort(function (a, b) {
           if (column.order === 'ascending') {
-            return a.semanticType - b.semanticType
+            return a.semanticType - b.semanticType;
           } else if (column.order === 'descending') {
-            return b.semanticType - a.semanticType
+            return b.semanticType - a.semanticType;
           } else {
-            return 0
+            return 0;
           }
-        })
+        });
         this.showTable = this.allShowTable.slice(
           (this.pageIndex - 1) * this.pageSize,
           this.pageIndex * this.pageSize
-        )
+        );
       }
       if (column.prop === 'elementSetCh') {
         this.allShowTable.sort(function (a, b) {
           if (column.order === 'ascending') {
-            return a.elementSetCh - b.elementSetCh
+            return a.elementSetCh - b.elementSetCh;
           } else if (column.order === 'descending') {
-            return b.elementSetCh - a.elementSetCh
+            return b.elementSetCh - a.elementSetCh;
           } else {
-            return 0
+            return 0;
           }
-        })
+        });
         this.showTable = this.allShowTable.slice(
           (this.pageIndex - 1) * this.pageSize,
           this.pageIndex * this.pageSize
-        )
+        );
       }
       if (column.prop === 'tableNameCh') {
         this.allShowTable.sort(function (a, b) {
           if (column.order === 'ascending') {
-            return a['tableNameCh'].localeCompare(b['tableNameCh'], 'zh')
+            return a['tableNameCh'].localeCompare(b['tableNameCh'], 'zh');
           } else if (column.order === 'descending') {
-            return b['tableNameCh'].localeCompare(a['tableNameCh'], 'zh')
+            return b['tableNameCh'].localeCompare(a['tableNameCh'], 'zh');
           } else {
-            return 0
+            return 0;
           }
-        })
+        });
 
         this.showTable = this.allShowTable.slice(
           (this.pageIndex - 1) * this.pageSize,
           this.pageIndex * this.pageSize
-        )
+        );
       }
     },
     filterMethod(filter) {
-      let tableData = this.resultTable
-      let filters = this.allFilters
+      let tableData = this.resultTable;
+      let filters = this.allFilters;
       for (let key in filter) {
-        filters[key] = filter[key]
+        filters[key] = filter[key];
       }
       if (Array.isArray(filters.semanticType)) {
         if (filters.semanticType.length !== 0) {
           tableData = tableData.filter(
             (item) => filters.semanticType.indexOf(item.semanticType) > -1
-          )
+          );
         }
       }
       if (Array.isArray(filters.elementSetCh)) {
         if (filters.elementSetCh.length !== 0) {
           tableData = tableData.filter(
             (item) => filters.elementSetCh.indexOf(item.elementSetCh) > -1
-          )
+          );
         }
       }
-      this.allShowTable = tableData
+      this.allShowTable = tableData;
       this.showTable = tableData.slice(
         (this.pageIndex - 1) * this.pageSize,
         this.pageIndex * this.pageSize
-      )
-      this.total = tableData.length
-      this.pageIndex = 1
+      );
+      this.total = tableData.length;
+      this.pageIndex = 1;
     },
     beforeDelete() {
       if (this.selectedRow.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return false
+        this.$message.warning('请至少选择一条数据进行操作');
+        return false;
       }
-      return true
+      return true;
     },
     deleteRows() {
-      if (!this.beforeDelete()) return
+      if (!this.beforeDelete()) return;
       this.selectedRow.forEach((item) => {
-        this.resultTable.splice(this.resultTable.indexOf(item), 1)
-        this.allShowTable.splice(this.allShowTable.indexOf(item), 1)
-      })
-      let flag = true
+        this.resultTable.splice(this.resultTable.indexOf(item), 1);
+        this.allShowTable.splice(this.allShowTable.indexOf(item), 1);
+      });
+      let flag = true;
       if (
-        this.$refs.semanticType &&
-        this.$refs.semanticType.columnConfig &&
-        this.$refs.semanticType.columnConfig.filteredValue !== []
-      ) {
-        let obj = {}
-        obj.semanticType = this.$refs.semanticType.columnConfig.filteredValue
-        this.filterMethod(obj)
-        flag = false
+      this.$refs.semanticType &&
+      this.$refs.semanticType.columnConfig &&
+      this.$refs.semanticType.columnConfig.filteredValue !== [])
+      {
+        let obj = {};
+        obj.semanticType = this.$refs.semanticType.columnConfig.filteredValue;
+        this.filterMethod(obj);
+        flag = false;
       }
       if (
-        this.$refs.elementSetCh &&
-        this.$refs.elementSetCh.columnConfig &&
-        this.$refs.elementSetCh.columnConfig.filteredValue !== []
-      ) {
-        let obj = {}
-        obj.elementSetCh = this.$refs.elementSetCh.columnConfig.filteredValue
-        this.filterMethod(obj)
-        flag = false
+      this.$refs.elementSetCh &&
+      this.$refs.elementSetCh.columnConfig &&
+      this.$refs.elementSetCh.columnConfig.filteredValue !== [])
+      {
+        let obj = {};
+        obj.elementSetCh = this.$refs.elementSetCh.columnConfig.filteredValue;
+        this.filterMethod(obj);
+        flag = false;
       }
       if (
-        this.$refs.semanticType &&
-        this.$refs.semanticType.columnConfig &&
-        this.$refs.semanticType.columnConfig.order != null
-      ) {
-        let obj = {}
-        obj.prop = 'semanticType'
-        obj.order = this.$refs.semanticType.columnConfig.order
-        this.sortChange(obj)
-        flag = false
+      this.$refs.semanticType &&
+      this.$refs.semanticType.columnConfig &&
+      this.$refs.semanticType.columnConfig.order != null)
+      {
+        let obj = {};
+        obj.prop = 'semanticType';
+        obj.order = this.$refs.semanticType.columnConfig.order;
+        this.sortChange(obj);
+        flag = false;
       }
       if (
-        this.$refs.elementSetCh &&
-        this.$refs.elementSetCh.columnConfig &&
-        this.$refs.elementSetCh.columnConfig.order != null
-      ) {
-        let obj = {}
-        obj.prop = 'elementSetCh'
-        obj.order = this.$refs.elementSetCh.columnConfig.order
-        this.sortChange(obj)
-        flag = false
+      this.$refs.elementSetCh &&
+      this.$refs.elementSetCh.columnConfig &&
+      this.$refs.elementSetCh.columnConfig.order != null)
+      {
+        let obj = {};
+        obj.prop = 'elementSetCh';
+        obj.order = this.$refs.elementSetCh.columnConfig.order;
+        this.sortChange(obj);
+        flag = false;
       }
       if (flag) {
-        this.allShowTable = this.resultTable
+        this.allShowTable = this.resultTable;
         this.showTable = this.allShowTable.slice(
           (this.pageIndex - 1) * this.pageSize,
           this.pageIndex * this.pageSize
-        )
-        this.total = this.allShowTable.length
-        this.pageIndex = 1
+        );
+        this.total = this.allShowTable.length;
+        this.pageIndex = 1;
       }
     },
     clearContent() {
-      this.pageIndex = 1
-      this.pageSize = 6
-      this.total = 0
-      this.showTable = []
-      this.allShowTable = []
-      this.resultTable = []
-      this.filters.termFilter = []
-      this.$refs.dataTable.clearFilter()
-      this.$refs.dataTable.clearSort()
+      this.pageIndex = 1;
+      this.pageSize = 6;
+      this.total = 0;
+      this.showTable = [];
+      this.allShowTable = [];
+      this.resultTable = [];
+      this.filters.termFilter = [];
+      this.$refs.dataTable.clearFilter();
+      this.$refs.dataTable.clearSort();
     },
     onSubmit() {
-      let tableName = []
+      let tableName = [];
       this.allShowTable.forEach((item) => {
         if (tableName.indexOf(item.tableNameEn) === -1) {
-          tableName.push(item.tableNameEn)
+          tableName.push(item.tableNameEn);
         }
-      })
-      this.$emit('termSetting', tableName)
-      this.$emit('closeDialog', 1)
+      });
+      this.$emit('termSetting', tableName);
+      this.$emit('closeDialog', 1);
     },
     resetTerms() {
-      this.fieldTermConfirmed = []
-      this.fieldTerms = []
-      this.clearContent()
+      this.fieldTermConfirmed = [];
+      this.fieldTerms = [];
+      this.clearContent();
     },
     rowClick(rowIndex, rowData, column) {
       if (rowIndex) {
-        this.$refs.dataTable.toggleRowSelection(rowIndex)
+        this.$refs.dataTable.toggleRowSelection(rowIndex);
       }
     },
     selectGroupChange(selection) {
-      this.selectedRow = selection
+      this.selectedRow = selection;
     },
     pageChange(pageIndex) {
-      this.pageIndex = pageIndex
+      this.pageIndex = pageIndex;
       this.showTable = this.allShowTable.slice(
         (this.pageIndex - 1) * this.pageSize,
         this.pageIndex * this.pageSize
-      )
+      );
     },
     pageSizeChange(pageSize) {
-      this.pageIndex = 1
-      this.pageSize = pageSize
+      this.pageIndex = 1;
+      this.pageSize = pageSize;
       this.showTable = this.allShowTable.slice(
         (this.pageIndex - 1) * this.pageSize,
         this.pageIndex * this.pageSize
-      )
+      );
     },
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
-        type: type,
-      })
-    },
+        type: type
+      });
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 300 + 'px'
-    },
-  },
-}
-</script>
+      return window.innerHeight - 300 + 'px';
+    }
+  }
+};</script>
 
 <style lang="scss" rel="stylesheet/scss" scoped>
 @import 'src/styles/index.scss';

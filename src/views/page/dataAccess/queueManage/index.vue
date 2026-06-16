@@ -123,28 +123,28 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   Top as ElIconTop,
   Bottom as ElIconBottom,
-  Edit as ElIconEditOutline,
-} from '@element-plus/icons'
+  Edit as ElIconEditOutline } from
+'@element-plus/icons';
 import {
   queryWaitInfoPageByTaskName,
   getUpdateWaitOrderPower,
-  updateWaitOrder,
-} from '@/api/dataAccess/dataAccess'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import { clearInterval } from 'timers'
-import { ElMessageBox as MessageBox } from 'element-plus'
+  updateWaitOrder } from
+'@/api/dataAccess/dataAccess';
+
+import SimpleButton from '@/components/df-commons/df-button';
+import { clearInterval } from 'timers';
+import { ElMessageBox as MessageBox } from 'element-plus';
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     ElIconTop,
     ElIconBottom,
-    ElIconEditOutline,
+    ElIconEditOutline
   },
   name: 'recordManage',
   data() {
@@ -155,151 +155,151 @@ export default {
       countTimer: 200,
       timerId: null,
       editIndex: -1,
-      editNum: undefined,
-    }
+      editNum: undefined
+    };
   },
   created() {
-    this.getTableData()
+    this.getTableData();
   },
   methods: {
     getImageUrl,
     searchHandle(val) {
-      this.currentInputVal = val
-      this.getTableData()
+      this.currentInputVal = val;
+      this.getTableData();
     },
     clearSearchHandle() {
-      this.currentInputVal = ''
+      this.currentInputVal = '';
       this.$nextTick(() => {
-        this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal()
-      })
+        this.$refs.simpleSearch && this.$refs.simpleSearch.clearInputVal();
+      });
     },
     getTableData() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        taskName: this.currentInputVal,
-      }
+        taskName: this.currentInputVal
+      };
       return new Promise((resolve, reject) => {
-        queryWaitInfoPageByTaskName(params)
-          .then((response) => {
-            this.loading = false
-            this.tableData = response.data.list || []
+        queryWaitInfoPageByTaskName(params).
+        then((response) => {
+          this.loading = false;
+          this.tableData = response.data.list || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 刷新
     handleRefresh() {
-      this.clearSearchHandle()
-      this.getTableData()
+      this.clearSearchHandle();
+      this.getTableData();
     },
     // 编辑
     handleEdit() {
       return new Promise((resolve, reject) => {
-        getUpdateWaitOrderPower()
-          .then((response) => {
-            this.loading = false
-            if (response.data == true) {
-              this.isEdit = true
-              // 开始倒计时
-              this.countDown()
-            } else {
-              this.$message.warning('正在编辑中...')
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getUpdateWaitOrderPower().
+        then((response) => {
+          this.loading = false;
+          if (response.data == true) {
+            this.isEdit = true;
+            // 开始倒计时
+            this.countDown();
+          } else {
+            this.$message.warning('正在编辑中...');
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
       // 刷新
-      this.handleRefresh()
+      this.handleRefresh();
     },
     // 保存
     handleSave() {
-      let params = this.tableData
+      let params = this.tableData;
       return new Promise((resolve, reject) => {
-        updateWaitOrder(params)
-          .then((response) => {
-            this.loading = false
-            // 停止倒计时
-            this.closeCount()
-            this.$message.success('保存成功')
+        updateWaitOrder(params).
+        then((response) => {
+          this.loading = false;
+          // 停止倒计时
+          this.closeCount();
+          this.$message.success('保存成功');
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 开启倒计时
     countDown() {
-      this.countTimer = 200
+      this.countTimer = 200;
       this.timerId = setInterval(() => {
         if (this.countTimer > 0) {
-          this.countTimer--
+          this.countTimer--;
           // 在剩余20s时提醒！
           if (this.countTimer === 20) {
-            this.couneText()
-            const h = this.$createElement
+            this.couneText();
+            const h = this.$createElement;
             const text = h('p', { key: new Date().getTime() }, [
-              h('span', null, '剩余 '),
-              h(
-                'span',
-                { class: 'queueTime', style: 'color: #FF5959' },
-                '20秒'
-              ),
-              h('span', null, ' 修改时间，是否立即保存?'),
-            ])
+            h('span', null, '剩余 '),
+            h(
+              'span',
+              { class: 'queueTime', style: 'color: #FF5959' },
+              '20秒'
+            ),
+            h('span', null, ' 修改时间，是否立即保存?')]
+            );
             MessageBox.confirm(text, '警告', {
               confirmButtonText: '保存',
               cancelButtonText: '取消',
-              type: 'warning',
-            })
-              .then(() => {
-                this.handleSave()
-              })
-              .catch(() => {})
+              type: 'warning'
+            }).
+            then(() => {
+              this.handleSave();
+            }).
+            catch(() => {});
           }
           if (this.countTimer < 20) {
-            this.couneText()
+            this.couneText();
           }
         }
         // 倒计时结束！
         else {
-          this.closeCount()
+          this.closeCount();
           // 倒计时结束，未保存，则刷新数据
-          this.handleRefresh()
+          this.handleRefresh();
         }
-      }, 1000)
+      }, 1000);
     },
     closeCount() {
-      window.clearInterval(this.timerId)
-      MessageBox.close()
-      this.editIndex = -1
-      this.isEdit = false
+      window.clearInterval(this.timerId);
+      MessageBox.close();
+      this.editIndex = -1;
+      this.isEdit = false;
     },
     // 修改弹框内的提示时间
     couneText() {
       try {
-        let messageDom = document.querySelector('.el-message-box__message')
-          .children[0]
+        let messageDom = document.querySelector('.el-message-box__message').
+        children[0];
         messageDom.getElementsByClassName(
           'queueTime'
-        )[0].innerHTML = `${this.countTimer}秒`
+        )[0].innerHTML = `${this.countTimer}秒`;
       } catch (e) {}
     },
     // 排序
     handleSort(row, index) {
-      this.editIndex = index
-      this.editNum = undefined
+      this.editIndex = index;
+      this.editNum = undefined;
     },
     sortConfirm(index) {
       if (this.editNum) {
@@ -307,31 +307,30 @@ export default {
           this.editNum - 1,
           1,
           this.tableData[index]
-        )[0]
+        )[0];
       }
-      this.editIndex = -1
+      this.editIndex = -1;
     },
     // 上移
     upGo(row, index) {
-      let fieldIndex = this.tableData.findIndex((item) => item.id == row.id)
+      let fieldIndex = this.tableData.findIndex((item) => item.id == row.id);
       this.tableData[fieldIndex] = this.tableData.splice(
         fieldIndex - 1,
         1,
         this.tableData[fieldIndex]
-      )[0]
+      )[0];
     },
     // 下移
     downGo(row, index) {
-      let fieldIndex = this.tableData.findIndex((item) => item.id == row.id)
+      let fieldIndex = this.tableData.findIndex((item) => item.id == row.id);
       this.tableData[fieldIndex] = this.tableData.splice(
         fieldIndex + 1,
         1,
         this.tableData[fieldIndex]
-      )[0]
-    },
-  },
-}
-</script>
+      )[0];
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .queue-manage {

@@ -60,11 +60,11 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import SearchLog from '@/components/df-search-log/df-search-log'
-import SimpleButton from '@/components/df-commons/df-button'
-import { ElMessage as Message } from 'element-plus'
-import { getTaskLog } from '@/api/datawork/TaskMonitor'
+import { Search as ElIconSearch } from '@element-plus/icons';
+import SearchLog from '@/components/df-search-log/df-search-log';
+
+import { ElMessage as Message } from 'element-plus';
+import { getTaskLog } from '@/api/datawork/TaskMonitor';
 
 export default {
   data() {
@@ -74,70 +74,69 @@ export default {
       inputVal: '',
       keyword: '',
       content: '',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'taskLog',
   components: {
-    'simple-button': SimpleButton,
-    'search-log': SearchLog,
+
+    'search-log': SearchLog
   },
   mounted() {
-    this.init()
+    this.init();
   },
   methods: {
     init() {
-      this.taskId = this.$route.query.taskId
-      this.queryLog()
+      this.taskId = this.$route.query.taskId;
+      this.queryLog();
     },
     queryLog() {
-      this.loading = true
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getTaskLog(this.taskId)
-          .then((response) => {
-            this.content = response.data
-              .replace(/(\r\n)/g, '</br>')
-              .replace(/\t/g, '&emsp;&emsp;')
+        getTaskLog(this.taskId).
+        then((response) => {
+          this.content = response.data.
+          replace(/(\r\n)/g, '</br>').
+          replace(/\t/g, '&emsp;&emsp;');
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     copyAction() {
-      let _this = this
+      let _this = this;
       _this.$copyText(_this.content).then(
         function (e) {
-          _this.sendMessage('复制成功', 'success')
+          _this.sendMessage('复制成功', 'success');
         },
         function (e) {
-          _this.sendMessage('复制失败', 'error')
+          _this.sendMessage('复制失败', 'error');
         }
-      )
+      );
     },
     searchText() {
-      this.keyword = this.inputVal
+      this.keyword = this.inputVal;
     },
     searchNext() {
-      this.$refs.log.searchNext()
+      this.$refs.log.searchNext();
     },
     searchLast() {
-      this.$refs.log.searchLast()
+      this.$refs.log.searchLast();
     },
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
-    },
-  },
-}
-</script>
+        duration: 2 * 1000
+      });
+    }
+  }
+};</script>
 
 <style scoped>
 .el-row + .el-row {

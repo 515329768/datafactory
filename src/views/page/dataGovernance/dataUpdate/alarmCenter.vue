@@ -157,18 +157,18 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import echarts from 'echarts'
-import commonChart from '@/components/df-common-chart/index.vue'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { timeStampToTime } from '@/utils/index'
-import { getAlarmData, getAlarmList } from '@/api/dataUpdate/dataUpdate'
+import { getImageUrl } from '@/utils/images';
+import echarts from 'echarts';
+
+
+import { timeStampToTime } from '@/utils/index';
+import { getAlarmData, getAlarmList } from '@/api/dataUpdate/dataUpdate';
 export default {
   name: 'alarmCenter',
-  components: {
-    commonChart,
-    'simple-search': SimpleSearch,
-  },
+
+
+
+
   data() {
     return {
       loading: false,
@@ -188,77 +188,77 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       tableLoad: false,
       sortOrder: '',
-      sortBy: '',
-    }
+      sortBy: ''
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 300
+      return window.innerHeight - 300;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['告警中心'] || []
+      return this.$store.state.permission.operateAuth['告警中心'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   mounted() {
-    this.getChartData()
+    this.getChartData();
 
-    this.getAlarmList()
+    this.getAlarmList();
   },
   methods: {
     getImageUrl,
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
+      let column = data.prop;
+      let order = data.order;
 
-      this.sortBy = order ? column : ''
+      this.sortBy = order ? column : '';
       this.sortOrder =
-        order === 'descending' ? 'desc' : order === 'ascending' ? 'asc' : ''
-      this.page.currentpage = 1
+      order === 'descending' ? 'desc' : order === 'ascending' ? 'asc' : '';
+      this.page.currentpage = 1;
 
-      this.getAlarmList()
+      this.getAlarmList();
     },
 
     getAlarmList(alarmModule = '', alarmStatus = '') {
-      this.tableLoad = true
-      let timeVal = ''
+      this.tableLoad = true;
+      let timeVal = '';
       switch (this.searchTime) {
         case '1':
-          timeVal = timeStampToTime(new Date() - 24 * 3600 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 24 * 3600 * 1000);
+          break;
         case '3':
-          timeVal = timeStampToTime(new Date() - 24 * 3600 * 3 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 24 * 3600 * 3 * 1000);
+          break;
         case '7':
-          timeVal = timeStampToTime(new Date() - 24 * 3600 * 7 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 24 * 3600 * 7 * 1000);
+          break;
         case '6':
-          timeVal = timeStampToTime(new Date() - 6 * 3600 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 6 * 3600 * 1000);
+          break;
         case '12':
-          timeVal = timeStampToTime(new Date() - 12 * 3600 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 12 * 3600 * 1000);
+          break;
         default:
-          break
+          break;
       }
 
-      const { currentpage, pagesize } = this.page
+      const { currentpage, pagesize } = this.page;
 
       let params = {
         searchTime: timeVal,
@@ -270,51 +270,51 @@ export default {
         sortOrder: this.sortOrder,
         sortBy: this.sortBy,
         pageNum: currentpage,
-        pageSize: pagesize,
-      }
+        pageSize: pagesize
+      };
       return new Promise((resolve, reject) => {
-        getAlarmList(params)
-          .then((response) => {
-            // 表格数据
-            this.tableData = response.data.rows || []
+        getAlarmList(params).
+        then((response) => {
+          // 表格数据
+          this.tableData = response.data.rows || [];
 
-            const total = response.data.total
+          const total = response.data.total;
 
-            this.page.total = total
+          this.page.total = total;
 
-            this.tableLoad = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.tableLoad = false
-            reject(error)
-          })
-      })
+          this.tableLoad = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.tableLoad = false;
+          reject(error);
+        });
+      });
     },
     getChartData(alarmModule = '', alarmStatus = '') {
-      this.loading = true
-      let timeVal = ''
+      this.loading = true;
+      let timeVal = '';
       switch (this.searchTime) {
         case '1':
-          timeVal = timeStampToTime(new Date() - 24 * 3600 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 24 * 3600 * 1000);
+          break;
         case '3':
-          timeVal = timeStampToTime(new Date() - 24 * 3600 * 3 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 24 * 3600 * 3 * 1000);
+          break;
         case '7':
-          timeVal = timeStampToTime(new Date() - 24 * 3600 * 7 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 24 * 3600 * 7 * 1000);
+          break;
         case '6':
-          timeVal = timeStampToTime(new Date() - 6 * 3600 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 6 * 3600 * 1000);
+          break;
         case '12':
-          timeVal = timeStampToTime(new Date() - 12 * 3600 * 1000)
-          break
+          timeVal = timeStampToTime(new Date() - 12 * 3600 * 1000);
+          break;
         default:
-          break
+          break;
       }
 
-      const { currentpage, pagesize } = this.page
+      const { currentpage, pagesize } = this.page;
 
       let params = {
         searchTime: timeVal,
@@ -324,254 +324,253 @@ export default {
         alarmStatusFilter: this.alarmStatusFilter,
         alarmModuleFilter: this.alarmModuleFilter,
         pageNum: currentpage,
-        pageSize: pagesize,
-      }
+        pageSize: pagesize
+      };
       return new Promise((resolve, reject) => {
-        getAlarmData(params)
-          .then((response) => {
-            // 筛选list
-            let moduleFilterList = [],
-              statusFilterList = []
-            response.data.alarmModuleFilterList.forEach((item) => {
-              moduleFilterList.push({
-                text: item.key,
-                value: item.value,
-              })
-            })
-            this.alarmModuleFilterList = moduleFilterList
-            response.data.alarmStatusFilterList.forEach((item) => {
-              statusFilterList.push({
-                text: item.key,
-                value: item.value,
-              })
-            })
-            this.alarmStatusFilterList = statusFilterList
+        getAlarmData(params).
+        then((response) => {
+          // 筛选list
+          let moduleFilterList = [],
+            statusFilterList = [];
+          response.data.alarmModuleFilterList.forEach((item) => {
+            moduleFilterList.push({
+              text: item.key,
+              value: item.value
+            });
+          });
+          this.alarmModuleFilterList = moduleFilterList;
+          response.data.alarmStatusFilterList.forEach((item) => {
+            statusFilterList.push({
+              text: item.key,
+              value: item.value
+            });
+          });
+          this.alarmStatusFilterList = statusFilterList;
 
-            // 图表数据
-            this.alarmModuleChart = response.data.alarmModuleChart || []
-            this.alarmStatusChart = response.data.alarmStatusChart || []
-            this.getModelData(this.alarmModuleChart)
-            this.getStatusData(this.alarmStatusChart)
+          // 图表数据
+          this.alarmModuleChart = response.data.alarmModuleChart || [];
+          this.alarmStatusChart = response.data.alarmStatusChart || [];
+          this.getModelData(this.alarmModuleChart);
+          this.getStatusData(this.alarmStatusChart);
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     searchHandle(val) {
-      this.currentInputVal = val
-      this.getAlarmList()
+      this.currentInputVal = val;
+      this.getAlarmList();
     },
     changeTime() {
-      this.orderBy = ''
-      this.orderType = ''
-      this.getAlarmList()
+      this.orderBy = '';
+      this.orderType = '';
+      this.getAlarmList();
     },
     // 过滤
     filterChange(filters) {
       if (Array.isArray(filters.levelName)) {
-        this.alarmStatusFilter = filters.levelName.join(',')
+        this.alarmStatusFilter = filters.levelName.join(',');
       }
       if (Array.isArray(filters.alarmmodule)) {
-        this.alarmModuleFilter = filters.alarmmodule.join(',')
+        this.alarmModuleFilter = filters.alarmmodule.join(',');
       }
-      this.getAlarmList()
+      this.getAlarmList();
     },
     filterMethod() {
-      return true
+      return true;
     },
     // 前端分页
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getAlarmList()
+      this.page.currentpage = val;
+      this.getAlarmList();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getAlarmList()
+      this.page.pagesize = val;
+      this.getAlarmList();
     },
 
     // 点击图表搜索表格
     handleClickModel(param) {
-      this.alarmStatusFilter = ''
-      this.alarmModuleFilter = ''
-      this.$refs.multipleTable.clearFilter()
-      this.page.currentpage = 1
+      this.alarmStatusFilter = '';
+      this.alarmModuleFilter = '';
+      this.$refs.multipleTable.clearFilter();
+      this.page.currentpage = 1;
 
-      this.getAlarmList(param.name, '')
+      this.getAlarmList(param.name, '');
     },
     handleClickStatus(param) {
-      this.alarmStatusFilter = ''
-      this.alarmModuleFilter = ''
-      this.$refs.multipleTable.clearFilter()
+      this.alarmStatusFilter = '';
+      this.alarmModuleFilter = '';
+      this.$refs.multipleTable.clearFilter();
 
-      this.page.currentpage = 1
+      this.page.currentpage = 1;
 
-      this.getAlarmList('', param.name)
+      this.getAlarmList('', param.name);
     },
     // 告警模块
     getModelData(arr) {
       let option = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           left: '5%',
           right: '5%',
           bottom: '10%',
           top: '12%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: arr.map((item) => item.key),
           axisLabel: {
-            color: '#747474',
+            color: '#747474'
           },
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
-          },
+            show: false
+          }
         },
         yAxis: {
           type: 'value',
           axisLabel: {
-            color: '#747474',
+            color: '#747474'
           },
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
-          },
+            show: false
+          }
         },
         series: [
-          {
-            type: 'bar',
-            data: arr.map((item) => item.value),
-            barWidth: '30%',
-            label: {
-              show: true,
-              position: 'top',
-              color: '#00c2de',
-            },
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  {
-                    offset: 1,
-                    color: '#aeecf5',
-                  },
-                  {
-                    offset: 0,
-                    color: '#00c3de',
-                  },
-                ]),
-              },
-            },
+        {
+          type: 'bar',
+          data: arr.map((item) => item.value),
+          barWidth: '30%',
+          label: {
+            show: true,
+            position: 'top',
+            color: '#00c2de'
           },
-        ],
-      }
-      this.optionModelData = { ...option }
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              {
+                offset: 1,
+                color: '#aeecf5'
+              },
+              {
+                offset: 0,
+                color: '#00c3de'
+              }]
+              )
+            }
+          }
+        }]
+
+      };
+      this.optionModelData = { ...option };
     },
     // 告警状态
     getStatusData(arr) {
       this.optionStatusData = {
         tooltip: {
           trigger: 'item',
-          formatter: '{b} : {c} ({d}%)',
+          formatter: '{b} : {c} ({d}%)'
         },
         series: [
+        {
+          name: '告警状态',
+          type: 'pie',
+          radius: '70%',
+          center: ['50%', '50%'],
+          data: [
           {
-            name: '告警状态',
-            type: 'pie',
-            radius: '70%',
-            center: ['50%', '50%'],
-            data: [
-              {
-                value:
-                  (arr.filter((item) => item.key == '一般').length &&
-                    arr.filter((item) => item.key == '一般')[0].value) ||
-                  '',
-                name: '一般',
-              },
-              {
-                value:
-                  (arr.filter((item) => item.key == '严重').length &&
-                    arr.filter((item) => item.key == '严重')[0].value) ||
-                  '',
-                name: '严重',
-              },
-              {
-                value:
-                  (arr.filter((item) => item.key == '警告').length &&
-                    arr.filter((item) => item.key == '警告')[0].value) ||
-                  '',
-                name: '警告',
-              },
-            ],
-            itemStyle: {
-              normal: {
-                color: function (params) {
-                  var colorList = [
-                    {
-                      c1: '#aeecf5',
-                      c2: '#00c3de',
-                    },
-                    {
-                      c1: '#ff6f6f',
-                      c2: '#ffb0b1',
-                    },
-                    {
-                      c1: '#ffc775',
-                      c2: '#ffdba3',
-                    },
-                  ]
-                  return new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-                    {
-                      offset: 0,
-                      color: colorList[params.dataIndex].c1,
-                    },
-                    {
-                      offset: 1,
-                      color: colorList[params.dataIndex].c2,
-                    },
-                  ])
-                },
-                label: {
-                  show: true,
-                  formatter: '{b}：{d}% \n\n',
-                },
-                borderColor: '#fff',
-                borderWidth: arr.length <= 1 ? 0 : 3,
-              },
-            },
-            labelLine: {
-              normal: {
-                length2: 60,
-              },
-            },
+            value:
+            arr.filter((item) => item.key == '一般').length &&
+            arr.filter((item) => item.key == '一般')[0].value ||
+            '',
+            name: '一般'
           },
-        ],
-      }
+          {
+            value:
+            arr.filter((item) => item.key == '严重').length &&
+            arr.filter((item) => item.key == '严重')[0].value ||
+            '',
+            name: '严重'
+          },
+          {
+            value:
+            arr.filter((item) => item.key == '警告').length &&
+            arr.filter((item) => item.key == '警告')[0].value ||
+            '',
+            name: '警告'
+          }],
+
+          itemStyle: {
+            normal: {
+              color: function (params) {
+                var colorList = [
+                {
+                  c1: '#aeecf5',
+                  c2: '#00c3de'
+                },
+                {
+                  c1: '#ff6f6f',
+                  c2: '#ffb0b1'
+                },
+                {
+                  c1: '#ffc775',
+                  c2: '#ffdba3'
+                }];
+
+                return new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+                {
+                  offset: 0,
+                  color: colorList[params.dataIndex].c1
+                },
+                {
+                  offset: 1,
+                  color: colorList[params.dataIndex].c2
+                }]
+                );
+              },
+              label: {
+                show: true,
+                formatter: '{b}：{d}% \n\n'
+              },
+              borderColor: '#fff',
+              borderWidth: arr.length <= 1 ? 0 : 3
+            }
+          },
+          labelLine: {
+            normal: {
+              length2: 60
+            }
+          }
+        }]
+
+      };
     },
     jumpTo(row) {
       this.$router.push({
         name: 'governanceTracking',
         query: {
           jumpUrl: 'alarmCenter',
-          row: row,
-        },
-      })
-    },
-  },
-}
-</script>
+          row: row
+        }
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .alarm-center {

@@ -92,19 +92,19 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { getTableStructure } from '@/api/tableOrganization/organizationDetail'
-import SearchInput from '@/components/df-search-input'
+import { getImageUrl } from '@/utils/images';
+import { getTableStructure } from '@/api/tableOrganization/organizationDetail';
+
 export default {
   name: 'TableStructurePane',
-  components: {
-    SearchInput,
-  },
+
+
+
   props: {
     tableType: String,
     tableProject: String,
     tableNameEn: String,
-    resourceId: String,
+    resourceId: String
   },
   data() {
     return {
@@ -116,126 +116,125 @@ export default {
       pageSize: 20,
       pageSizes: [10, 20, 30, 50, 100],
       totalCount: 0,
-      placeholder: '请输入字段名称或描述',
-    }
+      placeholder: '请输入字段名称或描述'
+    };
   },
   mounted() {
     this.$nextTick(() => {
-      this.$refs.structureTable && this.$refs.structureTable.doLayout()
-    })
-    this.getTableStructureList()
+      this.$refs.structureTable && this.$refs.structureTable.doLayout();
+    });
+    this.getTableStructureList();
   },
   methods: {
     getImageUrl,
     // 获取字段信息
     getTableStructureList() {
-      let _this = this
+      let _this = this;
       let param = {
         tableType: _this.tableType, //表类型
         tableProject: _this.tableProject, //项目名称
         tableNameEn: _this.tableNameEn, //表名
-        resourceId: _this.resourceId,
-      }
-      _this.loading = true
+        resourceId: _this.resourceId
+      };
+      _this.loading = true;
       return new Promise((resolve, reject) => {
-        getTableStructure(param)
-          .then((response) => {
-            _this.loading = false
-            _this.showData = response.data
-            _this.allData = response.data
-            _this.currentPage = 1
-            if (_this.showData != null) {
-              _this.structureTableData = _this.showData.slice(
-                (_this.currentPage - 1) * _this.pageSize,
-                _this.currentPage * _this.pageSize
-              )
-            }
-            _this.totalCount = response.data.length
-            resolve(response)
-          })
-          .catch((error) => {
-            _this.loading = false
-            _this.allData = []
-            _this.structureTableData = []
-            reject(error)
-          })
-      })
+        getTableStructure(param).
+        then((response) => {
+          _this.loading = false;
+          _this.showData = response.data;
+          _this.allData = response.data;
+          _this.currentPage = 1;
+          if (_this.showData != null) {
+            _this.structureTableData = _this.showData.slice(
+              (_this.currentPage - 1) * _this.pageSize,
+              _this.currentPage * _this.pageSize
+            );
+          }
+          _this.totalCount = response.data.length;
+          resolve(response);
+        }).
+        catch((error) => {
+          _this.loading = false;
+          _this.allData = [];
+          _this.structureTableData = [];
+          reject(error);
+        });
+      });
     },
     // 分页
     handleSizeChange(val) {
-      this.pageSize = val
+      this.pageSize = val;
       this.structureTableData = this.showData.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
+      );
     },
     handleCurrentChange(val) {
-      this.currentPage = val
+      this.currentPage = val;
       this.structureTableData = this.showData.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
+      );
     },
     filterStatus(value, row) {
-      return true
+      return true;
     },
     filterMethod(filter) {
-      let tableData = this.allData
-      console.log(tableData)
-      console.log(filter.isPartitionField)
+      let tableData = this.allData;
+      console.log(tableData);
+      console.log(filter.isPartitionField);
       if (filter.isPartitionField.length > 0) {
         if (filter.isPartitionField[0] === '是') {
-          tableData = tableData.filter((item) => item.isPartitionField === '是')
+          tableData = tableData.filter((item) => item.isPartitionField === '是');
         } else {
           tableData = tableData.filter(
             (item) =>
-              item.isPartitionField === '否' ||
-              item.isPartitionField === '' ||
-              item.isPartitionField === null
-          )
+            item.isPartitionField === '否' ||
+            item.isPartitionField === '' ||
+            item.isPartitionField === null
+          );
         }
       }
-      this.currentPage = 1
-      this.showData = tableData
-      this.totalCount = tableData.length
+      this.currentPage = 1;
+      this.showData = tableData;
+      this.totalCount = tableData.length;
       this.structureTableData = tableData.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
+      );
     },
     // 查询
     search(inputVal) {
-      let tableData = this.allData
+      let tableData = this.allData;
       if (inputVal.trim()) {
         // tableData = tableData.filter(item => item.fieldName.indexOf(inputVal)!=-1 || item.comments.indexOf(inputVal)!=-1);
         tableData = tableData.filter(
           (item) => item.fieldName == inputVal || item.comments == inputVal
-        )
+        );
       }
-      this.currentPage = 1
-      this.showData = tableData
-      this.totalCount = tableData.length
+      this.currentPage = 1;
+      this.showData = tableData;
+      this.totalCount = tableData.length;
       this.structureTableData = tableData.slice(
         (this.currentPage - 1) * this.pageSize,
         this.currentPage * this.pageSize
-      )
-    },
+      );
+    }
   },
   watch: {
     tableNameEn(newDate, oldData) {
       this.$nextTick(() => {
-        this.$refs.structureTable && this.$refs.structureTable.doLayout()
-      })
-      this.getTableStructureList()
-    },
+        this.$refs.structureTable && this.$refs.structureTable.doLayout();
+      });
+      this.getTableStructureList();
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight
-    },
-  },
-}
-</script>
+      return window.innerHeight;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

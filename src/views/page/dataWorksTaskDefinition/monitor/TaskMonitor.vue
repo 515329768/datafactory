@@ -562,11 +562,11 @@
 </template>
 
 <script>
-import { View as ElIconView, Search as ElIconSearch } from '@element-plus/icons'
-import { parseTime } from '@/utils/index'
-import SearchInput from '@/components/df-search-input/index'
-import { getTaskInOutRecord, getTaskInfo } from '@/api/datawork/TaskMonitor'
-import SimpleButton from '@/components/df-commons/df-button'
+import { View as ElIconView, Search as ElIconSearch } from '@element-plus/icons';
+import { parseTime } from '@/utils/index';
+import SearchInput from '@/components/df-search-input/index';
+import { getTaskInOutRecord, getTaskInfo } from '@/api/datawork/TaskMonitor';
+
 
 export default {
   data() {
@@ -599,12 +599,12 @@ export default {
       tablePaginationParameter: {
         currentPage: 1,
         pageSize: 20,
-        totalCount: 0,
+        totalCount: 0
       },
       // 表格中的相关参数
       tableParameter: {
         column: '',
-        order: '',
+        order: ''
       },
       // 表头筛选的的相关参数
       tableFilterHeader: {
@@ -617,87 +617,87 @@ export default {
         projectNameShowList: [],
         statusShowList: [],
         prgTypeShowList: [],
-        businessShowList: [],
+        businessShowList: []
       },
       pickerOptions: {
         shortcuts: [
-          {
-            text: '昨天',
-            onClick(picker) {
-              const end = new Date(new Date().toLocaleDateString())
-              const start = new Date(new Date().toLocaleDateString())
-              start.setDate(start.getDate() - 1)
-              end.setDate(end.getDate())
-              picker.$emit('pick', [start, end])
-            },
-          },
-          {
-            text: '前天',
-            onClick(picker) {
-              const end = new Date(new Date().toLocaleDateString())
-              const start = new Date(new Date().toLocaleDateString())
-              start.setDate(start.getDate() - 2)
-              end.setDate(end.getDate() - 1)
-              picker.$emit('pick', [start, end])
-            },
-          },
-        ],
+        {
+          text: '昨天',
+          onClick(picker) {
+            const end = new Date(new Date().toLocaleDateString());
+            const start = new Date(new Date().toLocaleDateString());
+            start.setDate(start.getDate() - 1);
+            end.setDate(end.getDate());
+            picker.$emit('pick', [start, end]);
+          }
+        },
+        {
+          text: '前天',
+          onClick(picker) {
+            const end = new Date(new Date().toLocaleDateString());
+            const start = new Date(new Date().toLocaleDateString());
+            start.setDate(start.getDate() - 2);
+            end.setDate(end.getDate() - 1);
+            picker.$emit('pick', [start, end]);
+          }
+        }]
+
       },
       // 是否显示高级条件标志
       showOtherParamer: false,
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   components: {
-    'simple-button': SimpleButton,
+
     SearchInput,
-    ElIconView,
+    ElIconView
   },
   name: 'data-normal-report',
   mounted() {
-    this.init()
+    this.init();
   },
   methods: {
     init() {
-      this.taskIds = this.$route.query.taskIds
-      this.searchTask()
+      this.taskIds = this.$route.query.taskIds;
+      this.searchTask();
     },
     initPage() {
-      this.nodeNameInput = undefined
-      this.taskOpenDate = undefined
-      this.taskOpenDateBegin = undefined
-      this.taskOpenDateEnd = undefined
-      this.taskEndDate = undefined
-      this.taskEndDateBegin = undefined
-      this.taskEndDateEnd = undefined
-      this.runningTimeBegin = undefined
-      this.runningTimeEnd = undefined
-      this.outputRecordBegin = undefined
-      this.outputRecordEnd = undefined
-      this.cpuConsumptionBegin = undefined
-      this.cpuConsumptionEnd = undefined
-      this.memoryConsumptionBegin = undefined
-      this.memoryConsumptionEnd = undefined
-      this.taskIds = undefined
+      this.nodeNameInput = undefined;
+      this.taskOpenDate = undefined;
+      this.taskOpenDateBegin = undefined;
+      this.taskOpenDateEnd = undefined;
+      this.taskEndDate = undefined;
+      this.taskEndDateBegin = undefined;
+      this.taskEndDateEnd = undefined;
+      this.runningTimeBegin = undefined;
+      this.runningTimeEnd = undefined;
+      this.outputRecordBegin = undefined;
+      this.outputRecordEnd = undefined;
+      this.cpuConsumptionBegin = undefined;
+      this.cpuConsumptionEnd = undefined;
+      this.memoryConsumptionBegin = undefined;
+      this.memoryConsumptionEnd = undefined;
+      this.taskIds = undefined;
 
-      this.$refs.multipleTable.clearFilter()
-      this.$refs.multipleTable.clearSort()
-      this.searchTask()
+      this.$refs.multipleTable.clearFilter();
+      this.$refs.multipleTable.clearSort();
+      this.searchTask();
     },
     formatDate(row, column) {
-      let data = row[column.property]
+      let data = row[column.property];
       if (data == null) {
-        return null
+        return null;
       }
-      return parseTime(new Date(data), '{y}-{m}-{d} {h}:{i}:{s}')
+      return parseTime(new Date(data), '{y}-{m}-{d} {h}:{i}:{s}');
     },
     viewLog(row) {
       this.$router.push({
         name: 'taskLog',
         query: {
-          taskId: row.taskId,
-        },
-      })
+          taskId: row.taskId
+        }
+      });
       // let title;
       // if(row.nodeName){
       //     title = "【"+row.nodeName+"】执行日志";
@@ -706,38 +706,38 @@ export default {
       // }
     },
     viewInoutTable(row) {
-      this.inoutLoading = true
-      this.inoutTableVisible = true
-      this.inoutTableTitle = '【' + row.nodeName + '】输入输出详情'
+      this.inoutLoading = true;
+      this.inoutTableVisible = true;
+      this.inoutTableTitle = '【' + row.nodeName + '】输入输出详情';
       return new Promise((resolve, reject) => {
-        getTaskInOutRecord(row.taskId)
-          .then((response) => {
-            let pageValue = response.data
-            if (pageValue === null) {
-              this.inoutTableData = []
-            } else {
-              this.inoutTableData = pageValue
-            }
-            this.inoutTableVisible = true
-            this.inoutLoading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.inoutLoading = false
-            this.inoutTableVisible = false
-            reject(error)
-          })
-      })
+        getTaskInOutRecord(row.taskId).
+        then((response) => {
+          let pageValue = response.data;
+          if (pageValue === null) {
+            this.inoutTableData = [];
+          } else {
+            this.inoutTableData = pageValue;
+          }
+          this.inoutTableVisible = true;
+          this.inoutLoading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.inoutLoading = false;
+          this.inoutTableVisible = false;
+          reject(error);
+        });
+      });
     },
     // 搜索按钮的点击事件，查询数据
     searchTask() {
       if (this.taskOpenDate) {
-        this.taskOpenDateBegin = parseTime(this.taskOpenDate[0])
-        this.taskOpenDateEnd = parseTime(this.taskOpenDate[1])
+        this.taskOpenDateBegin = parseTime(this.taskOpenDate[0]);
+        this.taskOpenDateEnd = parseTime(this.taskOpenDate[1]);
       }
       if (this.taskEndDate) {
-        this.taskEndDateBegin = parseTime(this.taskEndDate[0])
-        this.taskEndDateEnd = parseTime(this.taskEndDate[1])
+        this.taskEndDateBegin = parseTime(this.taskEndDate[0]);
+        this.taskEndDateEnd = parseTime(this.taskEndDate[1]);
       }
       let queryParams = {
         taskIds: this.taskIds,
@@ -763,143 +763,142 @@ export default {
         pageNum: this.tablePaginationParameter.currentPage,
         pageSize: this.tablePaginationParameter.pageSize,
         sortName: this.tableParameter.column,
-        sortBy: this.tableParameter.order,
-      }
-      this.loading = true
-      getTaskInfo(queryParams)
-        .then((response) => {
-          let pageValue = response.data.pageInfoMap
-          if (pageValue === null) {
-            this.tableData = []
-            this.tablePaginationParameter.totalCount = 0
-          } else {
-            this.tableData = pageValue.rows
-            this.tableData.forEach((item, index) => {
-              item.rowNumber =
-                (this.tablePaginationParameter.currentPage - 1) *
-                  this.tablePaginationParameter.pageSize +
-                1 +
-                index
-            })
-            this.tablePaginationParameter.totalCount = pageValue.total
-          }
-          this.tableFilterHeader.projectNameShowList =
-            response.data.projectNameShowList
-          this.tableFilterHeader.statusShowList = response.data.statusShowList
-          this.tableFilterHeader.prgTypeShowList = response.data.prgTypeShowList
-          this.tableFilterHeader.businessShowList =
-            response.data.businessShowList
+        sortBy: this.tableParameter.order
+      };
+      this.loading = true;
+      getTaskInfo(queryParams).
+      then((response) => {
+        let pageValue = response.data.pageInfoMap;
+        if (pageValue === null) {
+          this.tableData = [];
+          this.tablePaginationParameter.totalCount = 0;
+        } else {
+          this.tableData = pageValue.rows;
+          this.tableData.forEach((item, index) => {
+            item.rowNumber =
+            (this.tablePaginationParameter.currentPage - 1) *
+            this.tablePaginationParameter.pageSize +
+            1 +
+            index;
+          });
+          this.tablePaginationParameter.totalCount = pageValue.total;
+        }
+        this.tableFilterHeader.projectNameShowList =
+        response.data.projectNameShowList;
+        this.tableFilterHeader.statusShowList = response.data.statusShowList;
+        this.tableFilterHeader.prgTypeShowList = response.data.prgTypeShowList;
+        this.tableFilterHeader.businessShowList =
+        response.data.businessShowList;
 
-          this.loading = false
-        })
-        .catch(() => {
-          this.initTableData()
-          this.loading = false
-        })
+        this.loading = false;
+      }).
+      catch(() => {
+        this.initTableData();
+        this.loading = false;
+      });
     },
     // 监听表格的排序方法
     sortChangeTable(data) {
-      let column = data.prop
+      let column = data.prop;
       // ascending descending null
-      let order = data.order
-      this.tableParameter.column = column
+      let order = data.order;
+      this.tableParameter.column = column;
       if (order === 'ascending') {
-        this.tableParameter.order = 'asc'
+        this.tableParameter.order = 'asc';
       } else if (order === 'descending') {
-        this.tableParameter.order = 'desc'
+        this.tableParameter.order = 'desc';
       } else {
-        this.tableParameter.column = ''
-        this.tableParameter.order = ''
+        this.tableParameter.column = '';
+        this.tableParameter.order = '';
       }
       // 重新获取表格中的数据
-      this.searchTask()
+      this.searchTask();
     },
     // 收缩栏
     extendClickShow(arrow) {
       if (this.extendShow) {
-        this.extendShow = false
-        arrow.className = 'el-icon-arrow-down'
-        arrow.text = ' 更多'
-        this.showOtherParamer
-          ? (this.showOtherParamer = false)
-          : (this.showOtherParamer = true)
+        this.extendShow = false;
+        arrow.className = 'el-icon-arrow-down';
+        arrow.text = ' 更多';
+        this.showOtherParamer ?
+        this.showOtherParamer = false :
+        this.showOtherParamer = true;
       } else {
-        this.extendShow = true
-        arrow.className = 'el-icon-arrow-up'
-        arrow.text = ' 收起'
-        this.showOtherParamer
-          ? (this.showOtherParamer = false)
-          : (this.showOtherParamer = true)
+        this.extendShow = true;
+        arrow.className = 'el-icon-arrow-up';
+        arrow.text = ' 收起';
+        this.showOtherParamer ?
+        this.showOtherParamer = false :
+        this.showOtherParamer = true;
       }
     },
 
     //-----------------分页插件会用到的方法 --------------------------
     // 每页大小改变之后的效果
     handleSizeChange(val) {
-      this.tablePaginationParameter.pageSize = val
-      this.searchTask()
+      this.tablePaginationParameter.pageSize = val;
+      this.searchTask();
     },
     // 第几页发生改变之后的效果
     handleCurrentChange(val) {
-      this.tablePaginationParameter.currentPage = val
-      this.searchTask()
+      this.tablePaginationParameter.currentPage = val;
+      this.searchTask();
     },
     //-----------------分页插件会用到的方法 --------------------------
     // 表格的选择框条件改变后的触发事件
     tableFilterChange(filters) {
       //  字段的 column-index
-      let rowName = null
+      let rowName = null;
       //  选择的值  如果值为 undefined 表示查询所有
-      let val = null
+      let val = null;
       for (const i in filters) {
-        rowName = i
-        val = filters[i]
+        rowName = i;
+        val = filters[i];
       }
       if (val != null) {
         if (val.length === 0) {
-          val = null
+          val = null;
         }
       }
 
       // 点击筛选之后的触发事件，重新存储筛选到的数据
       if (rowName === 'projectName') {
-        this.tableFilterHeader.projectNameFilterList = val
+        this.tableFilterHeader.projectNameFilterList = val;
       } else if (rowName === 'status') {
-        this.tableFilterHeader.statusFilterList = val
+        this.tableFilterHeader.statusFilterList = val;
       } else if (rowName === 'prgType') {
-        this.tableFilterHeader.prgTypeFilterList = val
+        this.tableFilterHeader.prgTypeFilterList = val;
       } else if (rowName === 'businessName') {
-        this.tableFilterHeader.businessNameFilterList = val
+        this.tableFilterHeader.businessNameFilterList = val;
       } else {
-        this.$message.error('表头字段：' + rowName + '没有做出筛选事件')
+        this.$message.error('表头字段：' + rowName + '没有做出筛选事件');
       }
       // 重新查询表的信息
-      this.searchTask()
+      this.searchTask();
     },
     collapseClick(target) {
       if (this.activeNames === '1') {
-        this.activeNames = '0'
-        target.className = 'el-icon-caret-bottom collapseicon'
+        this.activeNames = '0';
+        target.className = 'el-icon-caret-bottom collapseicon';
       } else {
-        this.activeNames = '1'
-        target.className = 'el-icon-caret-top collapseicon'
+        this.activeNames = '1';
+        target.className = 'el-icon-caret-top collapseicon';
       }
     },
     // ---------------------
     initTableData() {
-      this.tableData = []
-      this.tablePaginationParameter.currentPage = 1
-      this.tablePaginationParameter.pageSize = 10
-      this.tablePaginationParameter.totalCount = 0
-    },
+      this.tableData = [];
+      this.tablePaginationParameter.currentPage = 1;
+      this.tablePaginationParameter.pageSize = 10;
+      this.tablePaginationParameter.totalCount = 0;
+    }
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight
-    },
-  },
-}
-</script>
+      return window.innerHeight;
+    }
+  }
+};</script>
 
 <style scoped>
 .other-query .el-collapse-item__content {

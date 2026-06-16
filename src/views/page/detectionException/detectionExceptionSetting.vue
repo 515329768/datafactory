@@ -234,12 +234,12 @@
 <script>
 import {
   saveOrUpdateDataAlarmSetting,
-  getDataAlarmSetting,
-} from '@/api/detectionException'
-import { ElMessage as Message } from 'element-plus'
-import { checkInt, check02n } from '@/utils/validate'
-import simpleToolTip from '@/components/df-commons/df-tooltip'
-import detectionExceptionSetting from '@/views/page/detectionException/detectionExceptionSetting'
+  getDataAlarmSetting } from
+'@/api/detectionException';
+import { ElMessage as Message } from 'element-plus';
+import { checkInt, check02n } from '@/utils/validate';
+
+import detectionExceptionSetting from '@/views/page/detectionException/detectionExceptionSetting';
 export default {
   name: '',
   data() {
@@ -252,7 +252,7 @@ export default {
         checked: true,
         type: 'normal',
         configType: 'commons',
-        exceptionAlarmType: 'offlineReportResultCleanCycle',
+        exceptionAlarmType: 'offlineReportResultCleanCycle'
       },
 
       detectionDetailReportExpireTime: {
@@ -263,7 +263,7 @@ export default {
         checked: true,
         type: 'normal',
         configType: 'commons',
-        exceptionAlarmType: 'detectionDetailReportExpireTime',
+        exceptionAlarmType: 'detectionDetailReportExpireTime'
       },
 
       dqcHistoryExceptionExpireTime: {
@@ -274,173 +274,173 @@ export default {
         checked: true,
         type: 'normal',
         configType: 'commons',
-        exceptionAlarmType: 'dqcHistoryExceptionExpireTime',
+        exceptionAlarmType: 'dqcHistoryExceptionExpireTime'
       },
 
       dynamicValidateForm: {
         dirtyDataSet: [
-          {
-            id: 16,
-            text: '每次检测保留异常数据条数：',
-            lower: '',
-            upper: '1000',
-            checked: true,
-            type: 'dirtyDataSet',
-            configType: 'commons',
-            exceptionAlarmType: 'dirtyDataExceptionSaveNum',
-          },
-          {
-            id: 17,
-            text: '异常样例数据保留天数：',
-            lower: '',
-            upper: '7',
-            checked: true,
-            type: 'dirtyDataSet',
-            configType: 'commons',
-            exceptionAlarmType: 'dirtyDataExceptionExpireTime',
-          },
-        ],
+        {
+          id: 16,
+          text: '每次检测保留异常数据条数：',
+          lower: '',
+          upper: '1000',
+          checked: true,
+          type: 'dirtyDataSet',
+          configType: 'commons',
+          exceptionAlarmType: 'dirtyDataExceptionSaveNum'
+        },
+        {
+          id: 17,
+          text: '异常样例数据保留天数：',
+          lower: '',
+          upper: '7',
+          checked: true,
+          type: 'dirtyDataSet',
+          configType: 'commons',
+          exceptionAlarmType: 'dirtyDataExceptionExpireTime'
+        }],
+
         configs: [
-          {
-            id: 1,
-            text: '主键唯一性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'normal',
-            configType: 'commons',
-            exceptionAlarmType: 'primaykey_uniqueness',
-          },
-          {
-            id: 2,
-            text: '数据唯一性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'normal',
-            configType: 'commons',
-            exceptionAlarmType: 'field_uniqueness',
-          },
-          {
-            id: 3,
-            text: '属性完整性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'normal',
-            configType: 'commons',
-            exceptionAlarmType: 'attribute_completeness',
-          },
-          {
-            id: 6,
-            text: '记录完整性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'normal',
-            configType: 'commons',
-            exceptionAlarmType: 'Record_completion',
-          },
-          {
-            id: 7,
-            text: '接入及时性检测异常告警，延时超过',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'realtime',
-            configType: 'commons',
-            exceptionAlarmType: 'Incept_real_time',
-          },
-        ],
+        {
+          id: 1,
+          text: '主键唯一性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'normal',
+          configType: 'commons',
+          exceptionAlarmType: 'primaykey_uniqueness'
+        },
+        {
+          id: 2,
+          text: '数据唯一性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'normal',
+          configType: 'commons',
+          exceptionAlarmType: 'field_uniqueness'
+        },
+        {
+          id: 3,
+          text: '属性完整性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'normal',
+          configType: 'commons',
+          exceptionAlarmType: 'attribute_completeness'
+        },
+        {
+          id: 6,
+          text: '记录完整性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'normal',
+          configType: 'commons',
+          exceptionAlarmType: 'Record_completion'
+        },
+        {
+          id: 7,
+          text: '接入及时性检测异常告警，延时超过',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'realtime',
+          configType: 'commons',
+          exceptionAlarmType: 'Incept_real_time'
+        }],
+
         exceptionConfigs: [
-          {
-            id: 9,
-            text: '数据项值域有效性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'exception',
-            configType: 'commons',
-            exceptionAlarmType: 'range_validity',
-          },
-          {
-            id: 10,
-            text: '数据项格式有效性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'exception',
-            configType: 'commons',
-            exceptionAlarmType: 'format_validity',
-          },
-          {
-            id: 11,
-            text: '数据项逻辑有效性检测结果异常告警，告警阈值：违规记录数>=',
-            lower: '',
-            upper: '',
-            checked: false,
-            type: 'exception',
-            configType: 'commons',
-            exceptionAlarmType: 'logic_validity',
-          },
-        ],
+        {
+          id: 9,
+          text: '数据项值域有效性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'exception',
+          configType: 'commons',
+          exceptionAlarmType: 'range_validity'
+        },
+        {
+          id: 10,
+          text: '数据项格式有效性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'exception',
+          configType: 'commons',
+          exceptionAlarmType: 'format_validity'
+        },
+        {
+          id: 11,
+          text: '数据项逻辑有效性检测结果异常告警，告警阈值：违规记录数>=',
+          lower: '',
+          upper: '',
+          checked: false,
+          type: 'exception',
+          configType: 'commons',
+          exceptionAlarmType: 'logic_validity'
+        }],
+
         assessConfigs: [
-          {
-            id: 12,
-            text: '优：所有检测指标合法率平均值>=',
-            lower: '',
-            upper: '',
-            checked: true,
-            type: 'qualityScore',
-            configType: 'commons',
-            exceptionAlarmType: 'score_A',
-          },
-          {
-            id: 13,
-            text: '良：所有检测指标合法率平均值>=',
-            lower: '',
-            upper: '',
-            checked: true,
-            type: 'qualityScore',
-            configType: 'commons',
-            exceptionAlarmType: 'score_B',
-          },
-          {
-            id: 14,
-            text: '合：所有检测指标合法率平均值>=',
-            lower: '',
-            upper: '',
-            checked: true,
-            type: 'qualityScore',
-            configType: 'commons',
-            exceptionAlarmType: 'score_C',
-          },
-          {
-            id: 15,
-            text: '差：所有检测指标合法率平均值<',
-            lower: '',
-            upper: '',
-            checked: true,
-            type: 'qualityScore',
-            configType: 'commons',
-            exceptionAlarmType: 'score_D',
-          },
-        ],
+        {
+          id: 12,
+          text: '优：所有检测指标合法率平均值>=',
+          lower: '',
+          upper: '',
+          checked: true,
+          type: 'qualityScore',
+          configType: 'commons',
+          exceptionAlarmType: 'score_A'
+        },
+        {
+          id: 13,
+          text: '良：所有检测指标合法率平均值>=',
+          lower: '',
+          upper: '',
+          checked: true,
+          type: 'qualityScore',
+          configType: 'commons',
+          exceptionAlarmType: 'score_B'
+        },
+        {
+          id: 14,
+          text: '合：所有检测指标合法率平均值>=',
+          lower: '',
+          upper: '',
+          checked: true,
+          type: 'qualityScore',
+          configType: 'commons',
+          exceptionAlarmType: 'score_C'
+        },
+        {
+          id: 15,
+          text: '差：所有检测指标合法率平均值<',
+          lower: '',
+          upper: '',
+          checked: true,
+          type: 'qualityScore',
+          configType: 'commons',
+          exceptionAlarmType: 'score_D'
+        }]
+
       },
       //页面上数据的顺序，如果要改页面上的顺序，需同时改以下的顺序
       exceptionAlarmName: [
-        '主键唯一性',
-        '数据唯一性',
-        '业务合理性',
-        '属性完整性',
-        //'关系完整性',
-        '记录完整性',
-        '接入及时性',
-        //'更新及时性',
-        '值域有效性',
-        '格式有效性',
-        '逻辑合理性',
-      ],
+      '主键唯一性',
+      '数据唯一性',
+      '业务合理性',
+      '属性完整性',
+      //'关系完整性',
+      '记录完整性',
+      '接入及时性',
+      //'更新及时性',
+      '值域有效性',
+      '格式有效性',
+      '逻辑合理性'],
+
       exceptionAlarmStatus: [],
       exceptionAlarmNum: [],
       exceptionAlarmPercent: [],
@@ -452,73 +452,73 @@ export default {
         pageNo: 1,
         limit: 10,
         total: 0,
-        sizes: [10, 20],
-      },
-    }
+        sizes: [10, 20]
+      }
+    };
   },
   created() {
-    this.getSetting()
+    this.getSetting();
   },
   watch: {
     exceptionAlarmNum: {
       handler(newP, oldP) {
-        console.log(newP)
+        console.log(newP);
       },
       immediate: true,
-      deep: true,
-    },
+      deep: true
+    }
   },
   methods: {
     uuid() {
-      var s = []
-      var hexDigits = '0123456789abcdef'
+      var s = [];
+      var hexDigits = '0123456789abcdef';
       for (var i = 0; i < 36; i++) {
-        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1)
+        s[i] = hexDigits.substr(Math.floor(Math.random() * 0x10), 1);
       }
-      s[14] = '4' // bits 12-15 of the time_hi_and_version field to 0010
-      s[19] = hexDigits.substr((s[19] & 0x3) | 0x8, 1) // bits 6-7 of the clock_seq_hi_and_reserved to 01
-      s[8] = s[13] = s[18] = s[23] = ''
-      var uuid = s.join('')
-      return uuid
+      s[14] = '4'; // bits 12-15 of the time_hi_and_version field to 0010
+      s[19] = hexDigits.substr(s[19] & 0x3 | 0x8, 1); // bits 6-7 of the clock_seq_hi_and_reserved to 01
+      s[8] = s[13] = s[18] = s[23] = '';
+      var uuid = s.join('');
+      return uuid;
     },
     alarmCheckChange(item) {
-      this.$refs.dynamicValidateForm.clearValidate(item)
+      this.$refs.dynamicValidateForm.clearValidate(item);
     },
     checkAlarmConfig(rule, value, callback) {
-      if (!value.checked) callback()
+      if (!value.checked) callback();
       switch (value.type) {
         case 'normal': //通用异常设置
         case 'exception': //数据项检测异常设置
           if (!value.lower && !value.upper) {
             //如果两个都空，是不允许的
-            callback(new Error('违规记录数和合格比例不能都为空!'))
+            callback(new Error('违规记录数和合格比例不能都为空!'));
           }
 
           if (value.lower) {
             if (!checkInt(value.lower)) {
               //验证是否为数字
-              callback(new Error('记录数应该是数值，请输入合法的记录数'))
+              callback(new Error('记录数应该是数值，请输入合法的记录数'));
             } else {
               if (value.lower > 999999999999) {
-                callback(new Error('记录数不能大于999999999999'))
+                callback(new Error('记录数不能大于999999999999'));
               }
             }
           }
           if (value.upper) {
             if (!checkInt(value.upper)) {
-              callback(new Error('合格比例为数值，请输入合格的数值！'))
+              callback(new Error('合格比例为数值，请输入合格的数值！'));
             }
             if (value.upper - 0 < 0 || value.upper - 100 > 0) {
               //验证0-100的数字
-              callback(new Error('比例的数值应该在0-100之内，请输入合法的比例'))
+              callback(new Error('比例的数值应该在0-100之内，请输入合法的比例'));
             }
           }
 
-          break
+          break;
         case 'qualityScore': //质量报告成绩验证
           if (value.lower) {
             if (!checkInt(value.lower)) {
-              callback(new Error('合法率平均值为数值，请输入合格的数值！'))
+              callback(new Error('合法率平均值为数值，请输入合格的数值！'));
             }
             if (value.upper - 0 < 0 || value.upper - 100 > 0) {
               //验证0-100的数字
@@ -526,14 +526,14 @@ export default {
                 new Error(
                   '合法率平均值的数值应该在0-100之内，请输入合法的合法率平均值'
                 )
-              )
+              );
             }
           } else if (value.exceptionAlarmType != 'score_D') {
-            callback(new Error('请设置合法率平均值'))
+            callback(new Error('请设置合法率平均值'));
           }
           if (value.upper) {
             if (!checkInt(value.upper)) {
-              callback(new Error('合法率平均值为数值，请输入合格的数值！'))
+              callback(new Error('合法率平均值为数值，请输入合格的数值！'));
             }
             if (value.upper - 0 < 0 || value.upper - 100 > 0) {
               //验证0-100的数字
@@ -541,125 +541,125 @@ export default {
                 new Error(
                   '合法率平均值的数值应该在0-100之内，请输入合法的合法率平均值'
                 )
-              )
+              );
             }
             if (value.lower && value.lower >= value.upper) {
-              callback(new Error('合法率平均值的最大值应大于最小值'))
+              callback(new Error('合法率平均值的最大值应大于最小值'));
             }
           } else if (value.exceptionAlarmType != 'score_A') {
-            callback(new Error('请设置合法率平均值'))
+            callback(new Error('请设置合法率平均值'));
           }
 
-          break
+          break;
         case 'dirtyDataSet': //异常数据的验证
           if (value.exceptionAlarmType == 'dirtyDataExceptionExpireTime') {
             if (value.upper < 3 || value.upper > 30) {
-              callback(new Error('异常数据保留时间为3~30天'))
+              callback(new Error('异常数据保留时间为3~30天'));
             }
           }
           if (value.exceptionAlarmType == 'dirtyDataExceptionSaveNum') {
             if (value.upper < 10 || value.upper > 20000) {
-              callback(new Error('请输入10~20000之间的整数'))
+              callback(new Error('请输入10~20000之间的整数'));
             }
           }
-          break
+          break;
       }
-      callback()
+      callback();
     },
     // 获取配置
     getSetting() {
-      this.loading = true
+      this.loading = true;
       //获取通用设置，不需要id
       let parmas = {
           alarmId: '',
-          type: 'commons',
+          type: 'commons'
         },
-        _this = this
+        _this = this;
 
-      getDataAlarmSetting(parmas)
-        .then((response) => {
-          let resultDataList = response.data.data
-          if (resultDataList.length != 0) {
-            _this.initAlarmConfig(
-              _this.dynamicValidateForm.assessConfigs,
-              resultDataList
-            )
-            _this.initAlarmConfig(
-              _this.dynamicValidateForm.exceptionConfigs,
-              resultDataList
-            )
-            _this.initAlarmConfig(
-              _this.dynamicValidateForm.dirtyDataSet,
-              resultDataList
-            )
-            _this.initAlarmConfig(
-              _this.dynamicValidateForm.configs,
-              resultDataList
-            )
-            _this.alarmId = response.data.alarmId
-          }
-          if (
-            _this.alarmId == '' ||
-            _this.alarmId == null ||
-            _this.alarmId == undefined
-          ) {
-            _this.alarmId = _this.uuid()
-          }
-        })
-        .catch(() => {
-          this.loading = false
-        })
+      getDataAlarmSetting(parmas).
+      then((response) => {
+        let resultDataList = response.data.data;
+        if (resultDataList.length != 0) {
+          _this.initAlarmConfig(
+            _this.dynamicValidateForm.assessConfigs,
+            resultDataList
+          );
+          _this.initAlarmConfig(
+            _this.dynamicValidateForm.exceptionConfigs,
+            resultDataList
+          );
+          _this.initAlarmConfig(
+            _this.dynamicValidateForm.dirtyDataSet,
+            resultDataList
+          );
+          _this.initAlarmConfig(
+            _this.dynamicValidateForm.configs,
+            resultDataList
+          );
+          _this.alarmId = response.data.alarmId;
+        }
+        if (
+        _this.alarmId == '' ||
+        _this.alarmId == null ||
+        _this.alarmId == undefined)
+        {
+          _this.alarmId = _this.uuid();
+        }
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     initAlarmConfig(srcList, dataList) {
       srcList.forEach((e) => {
         dataList.forEach((element) => {
           if (e.exceptionAlarmType == element.exceptionAlarmType) {
-            e.lower = element.lower
-            e.upper = element.upper
-            e.checked = element.checked
+            e.lower = element.lower;
+            e.upper = element.upper;
+            e.checked = element.checked;
           }
-        })
-      })
+        });
+      });
     },
     // 保存配置
     saveSetting() {
-      let validateResult = false
+      let validateResult = false;
       this.$refs.dynamicValidateForm.validate((vali) => {
         if (!vali) {
           //验证成功
-          this.$message.error('勾选的内容请正确填写!')
-          return false
+          this.$message.error('勾选的内容请正确填写!');
+          return false;
         } else {
-          validateResult = true
-          return true
+          validateResult = true;
+          return true;
         }
-      })
+      });
       if (!validateResult) {
         //验证失败
-        return
+        return;
       }
-      var formList = this.dynamicValidateForm.configs
-        .concat(this.dynamicValidateForm.exceptionConfigs)
-        .concat(this.dynamicValidateForm.assessConfigs)
-        .concat(this.dynamicValidateForm.dirtyDataSet)
-      formList.push(this.offlineReportResultCleanCycle)
-      formList.push(this.detectionDetailReportExpireTime)
-      formList.push(this.dqcHistoryExceptionExpireTime)
+      var formList = this.dynamicValidateForm.configs.
+      concat(this.dynamicValidateForm.exceptionConfigs).
+      concat(this.dynamicValidateForm.assessConfigs).
+      concat(this.dynamicValidateForm.dirtyDataSet);
+      formList.push(this.offlineReportResultCleanCycle);
+      formList.push(this.detectionDetailReportExpireTime);
+      formList.push(this.dqcHistoryExceptionExpireTime);
 
       formList.forEach((element) => {
-        element.id = this.alarmId
-      })
+        element.id = this.alarmId;
+      });
       let parmas = {
           alarmId: this.alarmId, //传回ID，如果已经有的就修改
           dataAlarmSettingList: formList,
-          type: 'commons',
+          type: 'commons'
         },
-        _this = this
+        _this = this;
       saveOrUpdateDataAlarmSetting(parmas).then((response) => {
-        _this.alarmDialogVisible = false
-        _this.$message.success('告警设置成功!')
-        _this.alarmId = response.data //返回id
-      })
+        _this.alarmDialogVisible = false;
+        _this.$message.success('告警设置成功!');
+        _this.alarmId = response.data; //返回id
+      });
     },
     // 提示信息
     sendMessage(messageText, type) {
@@ -667,28 +667,27 @@ export default {
         return Message({
           message: messageText,
           type: 'error',
-          duration: 2 * 1000,
-        })
+          duration: 2 * 1000
+        });
       } else {
         return Message({
           message: messageText,
           type: 'info',
-          duration: 2 * 1000,
-        })
+          duration: 2 * 1000
+        });
       }
-    },
+    }
   },
   components: {
-    detectionExceptionSetting: detectionExceptionSetting,
-    'simple-tooltip': simpleToolTip,
+    detectionExceptionSetting: detectionExceptionSetting
+
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 70 + 'px'
-    },
-  },
-}
-</script>
+      return window.innerHeight - 70 + 'px';
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

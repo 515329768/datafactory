@@ -27,81 +27,80 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
+
 import {
   getAccessBillById,
-  getProviderBillById,
-} from '@/api/dataJob/dataReconciliation'
-import { objectFreeze } from '@/utils/index'
+  getProviderBillById } from
+'@/api/dataJob/dataReconciliation';
+import { objectFreeze } from '@/utils/index';
 import {
   AccTypeOptions,
   AccMethodOptions,
-  AccFromOptions,
+  AccFromOptions
   // DateOptions,
   // TimeOptions,
-} from '../config'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import cloneDeep from 'lodash/cloneDeep'
-import commonMessage from '@/mixins/common-message'
-import { AcceptorDetails, ProviderDetails } from './detail-config'
+} from '../config';
+
+import cloneDeep from 'lodash/cloneDeep';
+import commonMessage from '@/mixins/common-message';
+import { AcceptorDetails, ProviderDetails } from './detail-config';
 
 export default {
   name: 'ConfimSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     detailData: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
-  components: {
-    DfSubTitle,
-    DfBaseDialog,
-  },
+
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {
     visible(val) {
-      if (val) this.initData()
-    },
+      if (val) this.initData();
+    }
   },
   data() {
     return {
       dialogVisible: false,
-      listData: [],
-    }
+      listData: []
+    };
   },
   methods: {
     getList(dialogConfig) {},
     initData() {
-      const { detailData, dialogConfig } = this
+      const { detailData, dialogConfig } = this;
       const list =
-        dialogConfig.type === 'acceptor' ? AcceptorDetails : ProviderDetails
+      dialogConfig.type === 'acceptor' ? AcceptorDetails : ProviderDetails;
       list.forEach((item) => {
-        const value = detailData[item.prop]
+        const value = detailData[item.prop];
         if (!value && value !== 0) {
-          item.value = '-'
+          item.value = '-';
         } else {
-          const _value = item.propMethod ? item.propMethod(value) : value
-          item.value = _value
-          item.title = _value
+          const _value = item.propMethod ? item.propMethod(value) : value;
+          item.value = _value;
+          item.title = _value;
         }
-      })
-      this.listData = list
+      });
+      this.listData = list;
     },
     handleClose() {
-      this.$emit('close')
-    },
-  },
-}
-</script>
+      this.$emit('close');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 $boderColor: #ebeef5;

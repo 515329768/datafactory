@@ -11,52 +11,51 @@
 </template>
 
 <script>
-import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import commonMessage from '@/mixins/common-message'
+import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation';
+
+import commonMessage from '@/mixins/common-message';
 
 export default {
   name: 'ConfimSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     type: {
       type: String,
-      default: '',
+      default: ''
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     selectionData: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
-  components: {
-    DfBaseDialog,
-  },
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {},
   data() {
     return {
-      dialogVisible: false,
-    }
+      dialogVisible: false
+    };
   },
   methods: {
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     handleSubmit() {
-      const { type } = this.dialogConfig
-      this.$emit('updateValue', {}, type)
-    },
-  },
-}
-</script>
+      const { type } = this.dialogConfig;
+      this.$emit('updateValue', {}, type);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dialog-tip {

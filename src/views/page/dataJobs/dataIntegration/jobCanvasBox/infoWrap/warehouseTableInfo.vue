@@ -148,9 +148,9 @@
 </template>
 
 <script>
-import { Search as ElIconSearch } from '@element-plus/icons'
-import { getTableDetailInfo } from '@/api/dataWarehouse/dataWarehouse'
-import baseTable from '@/components/df-base-table/index'
+import { Search as ElIconSearch } from '@element-plus/icons';
+import { getTableDetailInfo } from '@/api/dataWarehouse/dataWarehouse';
+
 export default {
   data() {
     return {
@@ -161,55 +161,55 @@ export default {
       structureData: [],
       structureDataFiltered: [],
       structureColumns: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'length',
-          label: '长度',
-          formatter: function (row) {
-            if (row.length == 0) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'length',
+        label: '长度',
+        formatter: function (row) {
+          if (row.length == 0) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      }],
+
       structureColumnsNoLength: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      }],
+
       structurePager: {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       sampleData: [],
       sampleColumns: [],
@@ -218,79 +218,79 @@ export default {
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       partitionData: [],
       partitionColumns: [
-        {
-          show: true,
-          prop: 'partitionValue',
-          label: '分区名称',
-        },
-        {
-          show: true,
-          prop: 'numRows',
-          label: '记录数',
-          formatter: function (row) {
-            if (row.numRows == -1) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'physicalSize',
-          label: '分区大小(KB)',
-          minWidth: '105px',
-          formatter: function (row) {
-            if (row.physicalSize == -1) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'createTime',
-          label: '分区创建时间',
-          minWidth: '100px',
-        },
-        {
-          show: true,
-          prop: 'lastUpdateTime',
-          label: '数据更新时间',
-          minWidth: '100px',
-        },
-      ],
+      {
+        show: true,
+        prop: 'partitionValue',
+        label: '分区名称'
+      },
+      {
+        show: true,
+        prop: 'numRows',
+        label: '记录数',
+        formatter: function (row) {
+          if (row.numRows == -1) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'physicalSize',
+        label: '分区大小(KB)',
+        minWidth: '105px',
+        formatter: function (row) {
+          if (row.physicalSize == -1) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'createTime',
+        label: '分区创建时间',
+        minWidth: '100px'
+      },
+      {
+        show: true,
+        prop: 'lastUpdateTime',
+        label: '数据更新时间',
+        minWidth: '100px'
+      }],
+
       partitionPager: {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       queryName: '',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   props: ['dialogVisible', 'nodeData'],
-  components: {
-    baseTable: baseTable,
-  },
+
+
+
   computed: {
     resourceType() {
-      return this.nodeData.resourceType || ''
-    },
+      return this.nodeData.resourceType || '';
+    }
   },
   watch: {
     dialogVisible: {
       handler(val) {
-        this.isShow = val
+        this.isShow = val;
         if (val) {
-          this.detailView()
+          this.detailView();
         }
       },
-      immediate: true,
-    },
+      immediate: true
+    }
   },
   created() {},
   methods: {
@@ -300,118 +300,117 @@ export default {
         params = {
           resourceId: this.nodeData.resourceId,
           project: this.nodeData.project,
-          tableNameEn: this.nodeData.tableName,
-        }
-      _this.detailLoading = true
+          tableNameEn: this.nodeData.tableName
+        };
+      _this.detailLoading = true;
       return new Promise((resolve, reject) => {
-        getTableDetailInfo(params)
-          .then((response) => {
-            resolve(response)
-            _this.detailLoading = false
-            _this.detailInfo = response.data
+        getTableDetailInfo(params).
+        then((response) => {
+          resolve(response);
+          _this.detailLoading = false;
+          _this.detailInfo = response.data;
 
-            if (
-              response.data.partitionFields &&
-              response.data.partitionFields.length > 0
-            ) {
-              // 分区字段
-              let partitionFields = response.data.partitionFields.map(
-                (item) => {
-                  return item.fieldName
-                }
-              )
-              _this.detailInfo.partitionFields = partitionFields.join(',')
-            }
-            _this.structureData = response.data.fieldInfos
-              ? response.data.fieldInfos
-              : []
-            _this.structureDataFiltered = _this.structureData
-            _this.structurePager.total = response.data.fieldInfos
-              ? response.data.fieldInfos.length
-              : 0
-            _this.structurePager.pageNo = 1
-            if (
-              response.data.fieldInfos &&
-              response.data.fieldInfos.length > 0
-            ) {
-              let fieldNames = response.data.fieldInfos.map((item) => {
-                return item.fieldName
-              })
-              for (let i = 0; i < fieldNames.length; i++) {
-                let column = {
-                  show: true,
-                  prop: fieldNames[i],
-                  label: fieldNames[i],
-                }
-                _this.sampleColumns.push(column)
+          if (
+          response.data.partitionFields &&
+          response.data.partitionFields.length > 0)
+          {
+            // 分区字段
+            let partitionFields = response.data.partitionFields.map(
+              (item) => {
+                return item.fieldName;
               }
+            );
+            _this.detailInfo.partitionFields = partitionFields.join(',');
+          }
+          _this.structureData = response.data.fieldInfos ?
+          response.data.fieldInfos :
+          [];
+          _this.structureDataFiltered = _this.structureData;
+          _this.structurePager.total = response.data.fieldInfos ?
+          response.data.fieldInfos.length :
+          0;
+          _this.structurePager.pageNo = 1;
+          if (
+          response.data.fieldInfos &&
+          response.data.fieldInfos.length > 0)
+          {
+            let fieldNames = response.data.fieldInfos.map((item) => {
+              return item.fieldName;
+            });
+            for (let i = 0; i < fieldNames.length; i++) {
+              let column = {
+                show: true,
+                prop: fieldNames[i],
+                label: fieldNames[i]
+              };
+              _this.sampleColumns.push(column);
             }
-            _this.sampleData = response.data.exampleData
-              ? response.data.exampleData
-              : []
-            _this.samplePager.total = response.data.exampleData
-              ? response.data.exampleData.length
-              : 0
-            _this.samplePager.pageNo = 1
-            if (
-              response.data.partitionInfos &&
-              response.data.partitionInfos.length > 0
-            ) {
-              // 最新分区
-              _this.detailInfo.lastPartition =
-                response.data.partitionInfos[
-                  response.data.partitionInfos.length - 1
-                ].partitionValue
-            }
-            _this.partitionData = response.data.partitionInfos
-              ? response.data.partitionInfos
-              : []
-            _this.partitionPager.total = response.data.partitionInfos
-              ? response.data.partitionInfos.length
-              : 0
-            _this.partitionPager.pageNo = 1
-          })
-          .catch((error) => {
-            _this.detailLoading = false
-            reject(error)
-          })
-      })
+          }
+          _this.sampleData = response.data.exampleData ?
+          response.data.exampleData :
+          [];
+          _this.samplePager.total = response.data.exampleData ?
+          response.data.exampleData.length :
+          0;
+          _this.samplePager.pageNo = 1;
+          if (
+          response.data.partitionInfos &&
+          response.data.partitionInfos.length > 0)
+          {
+            // 最新分区
+            _this.detailInfo.lastPartition =
+            response.data.partitionInfos[
+            response.data.partitionInfos.length - 1].
+            partitionValue;
+          }
+          _this.partitionData = response.data.partitionInfos ?
+          response.data.partitionInfos :
+          [];
+          _this.partitionPager.total = response.data.partitionInfos ?
+          response.data.partitionInfos.length :
+          0;
+          _this.partitionPager.pageNo = 1;
+        }).
+        catch((error) => {
+          _this.detailLoading = false;
+          reject(error);
+        });
+      });
     },
     // 搜索数据结构
     queryStructure() {
       if (this.queryName) {
         let temp = this.structureData.filter(
           (i) =>
-            i.fieldName &&
-            i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
-              -1
-        )
-        this.structureDataFiltered = temp
+          i.fieldName &&
+          i.fieldName.toUpperCase().indexOf(this.queryName.toUpperCase()) !=
+          -1
+        );
+        this.structureDataFiltered = temp;
       } else {
         this.structureDataFiltered = JSON.parse(
           JSON.stringify(this.structureData)
-        )
+        );
       }
-      this.structurePager.pageNo = 1
-      this.structurePager.total = this.structureDataFiltered.length
+      this.structurePager.pageNo = 1;
+      this.structurePager.total = this.structureDataFiltered.length;
     },
 
     closeDialog() {
-      this.isShow = false
-      this.tabShow = 'info'
-      this.structureData = []
-      this.structureDataFiltered = []
-      this.structurePager.total = 0
-      this.sampleData = []
-      this.samplePager.total = 0
-      this.partitionData = []
-      this.partitionPager.total = 0
-      this.sampleColumns = []
-      this.$emit('hideDialog')
-    },
-  },
-}
-</script>
+      this.isShow = false;
+      this.tabShow = 'info';
+      this.structureData = [];
+      this.structureDataFiltered = [];
+      this.structurePager.total = 0;
+      this.sampleData = [];
+      this.samplePager.total = 0;
+      this.partitionData = [];
+      this.partitionPager.total = 0;
+      this.sampleColumns = [];
+      this.$emit('hideDialog');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dialog-content {

@@ -178,17 +178,17 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import SimpleButton from '@/components/df-commons/df-button'
+import { getImageUrl } from '@/utils/images';
+
 import {
   getGeneralSetting,
-  saveOrUpdateGeneralSetting,
-} from '@/api/resourceManage/generalManage'
+  saveOrUpdateGeneralSetting } from
+'@/api/resourceManage/generalManage';
 export default {
   name: 'dataAssets',
-  components: {
-    'simple-button': SimpleButton,
-  },
+
+
+
   props: {
     parentId: {
       type: null
@@ -204,24 +204,24 @@ export default {
     }
   },
   created() {
-    this.getSetting()
+    this.getSetting();
   },
   data() {
     let pushModeValidator = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请选择推送模式！'))
+        callback(new Error('请选择推送模式！'));
       }
       let flag =
-        this.dataSource &&
-        this.dataSource.find((item) => {
-          return value == item.pushMode
-        })
+      this.dataSource &&
+      this.dataSource.find((item) => {
+        return value == item.pushMode;
+      });
       if (!this.isEdit && flag) {
-        callback(new Error('同一种推送方式只能添加一次！请选择其他推送模式！'))
+        callback(new Error('同一种推送方式只能添加一次！请选择其他推送模式！'));
       } else {
-        callback()
+        callback();
       }
-    }
+    };
     return {
       loading: false,
       loadingOK: false,
@@ -238,7 +238,7 @@ export default {
         isEnable: true,
         topic: '',
         remark: '',
-        pushAlarmInfoUrl: '',
+        pushAlarmInfoUrl: ''
       },
       formLabelWidth: '120px',
       levelOptions: ['一般', '告警', '严重'],
@@ -247,70 +247,70 @@ export default {
           required: true,
           // message: "请选择推送模式！",
           trigger: 'blur',
-          validator: pushModeValidator,
+          validator: pushModeValidator
         },
         alarmLevel: {
           required: true,
           message: '请选择告警级别！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         isEnable: {
           required: true,
           message: '启用状态必选！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         zookeeperIP: {
           required: true,
           message: 'zookeeperIP必填！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         clusterAddr: {
           required: true,
           message: 'clusterAddr必填！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         topic: {
           required: true,
           message: 'topic必填！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         pushAlarmInfoUrl: {
           required: true,
           message: '接口地址必填！',
-          trigger: 'blur',
-        },
-      },
-    }
+          trigger: 'blur'
+        }
+      }
+    };
   },
   methods: {
     getImageUrl,
     initSetting() {},
     getSetting() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        parentId: this.parentId,
-      }
+        parentId: this.parentId
+      };
       return new Promise((resolve, reject) => {
-        getGeneralSetting(params)
-          .then((response) => {
-            this.loading = false
-            const { data } = response
-            const { thresholdValue } = data || { thresholdValue: [] }
+        getGeneralSetting(params).
+        then((response) => {
+          this.loading = false;
+          const { data } = response;
+          const { thresholdValue } = data || { thresholdValue: [] };
 
-            const { warnPush } = thresholdValue
-            this.dataSource = warnPush || []
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-            this.$message({
-              type: 'faile',
-            })
-          })
-      })
+          const { warnPush } = thresholdValue;
+          this.dataSource = warnPush || [];
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+          this.$message({
+            type: 'faile'
+          });
+        });
+      });
     },
     initForm() {
-      this.$refs.form && this.$refs.form.clearValidate()
+      this.$refs.form && this.$refs.form.clearValidate();
       this.form = {
         alarmLevel: ['一般'],
         pushMode: '',
@@ -319,76 +319,76 @@ export default {
         pushAlarmInfoUrl: '',
         isEnable: true,
         topic: '',
-        remark: '',
-      }
+        remark: ''
+      };
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     add() {
-      this.initForm()
-      this.dialogFormVisible = true
+      this.initForm();
+      this.dialogFormVisible = true;
     },
     edit() {
-      this.initForm()
+      this.initForm();
       if (this.multipleSelection.length !== 1) {
-        this.$message.warning('请选择且只选择一条数据进行操作')
+        this.$message.warning('请选择且只选择一条数据进行操作');
       } else {
-        this.dialogFormVisible = true
-        this.isEdit = true
-        let row = this.multipleSelection[0]
-        let alarmLevelList = row.alarmLevel.split(',')
-        let isEnable = JSON.parse(row.isEnable)
+        this.dialogFormVisible = true;
+        this.isEdit = true;
+        let row = this.multipleSelection[0];
+        let alarmLevelList = row.alarmLevel.split(',');
+        let isEnable = JSON.parse(row.isEnable);
 
         this.form = {
           ...this.multipleSelection[0],
           alarmLevel: alarmLevelList,
-          isEnable: isEnable,
-        }
+          isEnable: isEnable
+        };
       }
     },
     beforeDelete(callBack) {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        callBack(false)
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        callBack(false);
+        return;
       }
-      callBack(true)
+      callBack(true);
     },
     del() {
-      let ids = this.multipleSelection.map((item) => item.id)
+      let ids = this.multipleSelection.map((item) => item.id);
       ids.forEach((id) => {
-        const sIndex = this.dataSource.findIndex((item) => item.id === id)
-        this.dataSource.splice(sIndex, 1)
-      })
+        const sIndex = this.dataSource.findIndex((item) => item.id === id);
+        this.dataSource.splice(sIndex, 1);
+      });
     },
     handleOk(boolean, obj) {
       this.$refs.form.validate((valid) => {
-        console.log(valid)
+        console.log(valid);
         if (valid) {
-          this.handleSubmit()
+          this.handleSubmit();
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     // form 运维方式下拉框变化时清空一下表单的校验结果
     selectChange() {
-      this.$refs.form && this.$refs.form.clearValidate()
+      this.$refs.form && this.$refs.form.clearValidate();
     },
     handleSubmit() {
-      const alarmLevel = this.form.alarmLevel.map((item) => item).join(',')
-      this.loadingOK = true
+      const alarmLevel = this.form.alarmLevel.map((item) => item).join(',');
+      this.loadingOK = true;
       if (this.isEdit) {
         let params = {
           id: this.multipleSelection[0].id,
           ...this.form,
-          alarmLevel,
-        }
+          alarmLevel
+        };
         const sIndex = this.dataSource.findIndex(
           (item) => item.id === this.multipleSelection[0].id
-        )
-        this.dataSource.splice(sIndex, 1, params)
+        );
+        this.dataSource.splice(sIndex, 1, params);
       } else {
         if (this.form.pushMode === this.pushModeList[0]) {
           let thresholdValueAlarmPush = {
@@ -398,22 +398,22 @@ export default {
             zookeeperIP: this.form.zookeeperIP,
             clusterAddr: this.form.clusterAddr,
             topic: this.form.topic,
-            remark: this.form.remark,
-          }
-          this.dataSource.push(thresholdValueAlarmPush)
+            remark: this.form.remark
+          };
+          this.dataSource.push(thresholdValueAlarmPush);
         } else if (this.form.pushMode === this.pushModeList[1]) {
           let thresholdValueAlarmPush = {
             pushMode: this.form.pushMode,
             alarmLevel,
             isEnable: JSON.parse(this.form.isEnable),
             pushAlarmInfoUrl: this.form.pushAlarmInfoUrl,
-            remark: this.form.remark,
-          }
-          this.dataSource.push(thresholdValueAlarmPush)
+            remark: this.form.remark
+          };
+          this.dataSource.push(thresholdValueAlarmPush);
         }
 
-        this.loadingOK = false
-        this.dialogFormVisible = false
+        this.loadingOK = false;
+        this.dialogFormVisible = false;
       }
     },
 
@@ -424,28 +424,27 @@ export default {
         treeType: this.treeType,
         isActive: this.isActive,
         thresholdValue: {
-          warnPush: this.dataSource,
-        },
-      }
+          warnPush: this.dataSource
+        }
+      };
       return new Promise((resolve, reject) => {
-        saveOrUpdateGeneralSetting(params)
-          .then(() => {
-            this.loading = false
-            this.$message({
-              type: 'success',
-              message: this.parentName + '配置保存成功',
-            })
-            resolve()
-          })
-          .catch((err) => {
-            this.loading = false
-            reject(err)
-          })
-      })
-    },
-  },
-}
-</script>
+        saveOrUpdateGeneralSetting(params).
+        then(() => {
+          this.loading = false;
+          this.$message({
+            type: 'success',
+            message: this.parentName + '配置保存成功'
+          });
+          resolve();
+        }).
+        catch((err) => {
+          this.loading = false;
+          reject(err);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .tab-content {

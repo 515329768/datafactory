@@ -7,29 +7,28 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
-import Breadcrumb from '@/components/df-breadcrumb'
+import { mapGetters } from 'vuex';
+
 // import Hamburger from '@/components/df-hamburger'
 
 export default {
-  components: {
-    Breadcrumb,
-    // Hamburger
-  },
+
+
+
+
   computed: {
     ...mapGetters(['sidebar']),
     mainTitle() {
-      return this.$store.state.common.mainTitle
-    },
+      return this.$store.state.common.mainTitle;
+    }
   },
   mounted() {},
   methods: {
     toggleSideBar() {
-      this.$store.dispatch('app/toggleSideBar')
-    },
-  },
-}
-</script>
+      this.$store.dispatch('app/toggleSideBar');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .navbar {

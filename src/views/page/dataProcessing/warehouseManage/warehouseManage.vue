@@ -117,25 +117,25 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import SimpleSearch from '@/components/df-commons/df-search'
-import warehouseTactics from './warehouseTactics'
-import fieldInfo from './fieldInfo'
-import mixinPage from '../mixins/pagination.vue'
-import { mixin } from '../mixins/pagination.js'
+import { getImageUrl } from '@/utils/images';
+
+import warehouseTactics from './warehouseTactics';
+import fieldInfo from './fieldInfo';
+import mixinPage from '../mixins/pagination.vue';
+import { mixin } from '../mixins/pagination.js';
 import {
   platformRelateList,
   platformFieldList,
-  savePlatformRelate,
-} from '@/api/dataProcessing/warehouseManage'
-import isEqual from 'lodash/isEqual'
+  savePlatformRelate } from
+'@/api/dataProcessing/warehouseManage';
+import isEqual from 'lodash/isEqual';
 
 export default {
   components: {
     mixinPage,
-    'simple-search': SimpleSearch,
+
     warehouseTactics,
-    fieldInfo,
+    fieldInfo
   },
   name: 'wareouseManage',
   mixins: [mixin],
@@ -151,122 +151,122 @@ export default {
       rowData: {},
       fieldData: [], // 弹框内字段列表
       loadFlag: true, // 首次打开页面
-      queryValue: {}, // 页面中携带的参数信息
-    }
+      queryValue: {} // 页面中携带的参数信息
+    };
   },
   created() {
-    this.platformRelateList()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.platformRelateList();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
-      this.queryValue = Object.assign({}, this.$route.query)
-      this.platformRelateList()
+      this.queryValue = Object.assign({}, this.$route.query);
+      this.platformRelateList();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   mounted() {},
   methods: {
     getImageUrl,
     isTactics(val) {
-      let arr = [5, 12, 4, 1, 15, 16] // 'huawei-hive', 'cdh-hive', 'hbase', 'odps', 'mq', 'redis'
+      let arr = [5, 12, 4, 1, 15, 16]; // 'huawei-hive', 'cdh-hive', 'hbase', 'odps', 'mq', 'redis'
       return (
-        (val.platType && arr.indexOf(val.platType) == -1) || !val.importFlag
-      )
+        val.platType && arr.indexOf(val.platType) == -1 || !val.importFlag);
+
     },
 
     // 搜索
     searchHandle(val) {
       if (!val) {
-        this.tableData = this.platformRelateData
+        this.tableData = this.platformRelateData;
       } else {
         this.tableData = this.platformRelateData.filter((item) => {
           if (item.tableName && item.tableName.indexOf(val) > -1) {
-            return item
+            return item;
           }
-        })
+        });
       }
     },
 
     // 入库管理列表
     platformRelateList() {
       let params = {
-        strDataEngName: this.$route.query.resourceName,
-      }
+        strDataEngName: this.$route.query.resourceName
+      };
       return new Promise((resolve, reject) => {
-        platformRelateList(params)
-          .then((res) => {
-            this.platformRelateData = res.data || []
-            this.tableData = this.platformRelateData
-            // 筛选下拉数据
-            this.typeList = []
-            this.projectList = []
-            let platTypeNameArr = this.platformRelateData.filter(
-              (item, index, arr) => {
-                return (
-                  arr.findIndex((x) => x.platTypeName == item.platTypeName) ===
-                  index
-                )
-              }
-            )
-            platTypeNameArr.forEach((item) => {
-              this.typeList.push({
-                text: item.platTypeName,
-                value: item.platTypeName,
-              })
-            })
-            let userProjectNameArr = this.platformRelateData.filter(
-              (item, index, arr) => {
-                return (
-                  arr.findIndex(
-                    (x) => x.userProjectName == item.userProjectName
-                  ) === index
-                )
-              }
-            )
-            userProjectNameArr.forEach((item) => {
-              this.projectList.push({
-                text: item.userProjectName,
-                value: item.userProjectName,
-              })
-            })
-          })
-          .catch((err) => {
-            reject(err)
-          })
-      })
+        platformRelateList(params).
+        then((res) => {
+          this.platformRelateData = res.data || [];
+          this.tableData = this.platformRelateData;
+          // 筛选下拉数据
+          this.typeList = [];
+          this.projectList = [];
+          let platTypeNameArr = this.platformRelateData.filter(
+            (item, index, arr) => {
+              return (
+                arr.findIndex((x) => x.platTypeName == item.platTypeName) ===
+                index);
+
+            }
+          );
+          platTypeNameArr.forEach((item) => {
+            this.typeList.push({
+              text: item.platTypeName,
+              value: item.platTypeName
+            });
+          });
+          let userProjectNameArr = this.platformRelateData.filter(
+            (item, index, arr) => {
+              return (
+                arr.findIndex(
+                  (x) => x.userProjectName == item.userProjectName
+                ) === index);
+
+            }
+          );
+          userProjectNameArr.forEach((item) => {
+            this.projectList.push({
+              text: item.userProjectName,
+              value: item.userProjectName
+            });
+          });
+        }).
+        catch((err) => {
+          reject(err);
+        });
+      });
     },
 
     // 过滤
     filterMethod(value, row, column) {
-      const property = column['property']
-      return row[property] === value
+      const property = column['property'];
+      return row[property] === value;
     },
 
     handleEdit(row, val) {
-      this.rowData = Object.assign({}, row)
+      this.rowData = Object.assign({}, row);
       // 字段信息
       if (val == 'field') {
         let params = {
-          pfrGuid: row.pfrGuid,
-        }
+          pfrGuid: row.pfrGuid
+        };
         return new Promise((resolve, reject) => {
-          platformFieldList(params)
-            .then((res) => {
-              this.fieldData = res.data || []
-              this.infoVisible = true
-            })
-            .catch((err) => {
-              reject(err)
-            })
-        })
+          platformFieldList(params).
+          then((res) => {
+            this.fieldData = res.data || [];
+            this.infoVisible = true;
+          }).
+          catch((err) => {
+            reject(err);
+          });
+        });
       }
       // 入库策略
       else {
-        this.tacticsVisible = true
+        this.tacticsVisible = true;
       }
     },
 
@@ -275,21 +275,20 @@ export default {
       let params = {
         platformRelateVOS: this.platformRelateData,
         strDataEngName: this.$route.query.resourceName,
-        oObjGuid: this.$route.query.oObjGuid,
-      }
+        oObjGuid: this.$route.query.oObjGuid
+      };
       return new Promise((resolve, reject) => {
-        savePlatformRelate(params)
-          .then(() => {
-            this.$message.success('保存成功')
-          })
-          .catch((err) => {
-            reject(err)
-          })
-      })
-    },
-  },
-}
-</script>
+        savePlatformRelate(params).
+        then(() => {
+          this.$message.success('保存成功');
+        }).
+        catch((err) => {
+          reject(err);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .search-bar {

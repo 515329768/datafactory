@@ -458,10 +458,10 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { formatDate } from '@/utils/index'
-import SimpleSearch from '@/components/df-commons/df-search'
-import baseTable from '@/components/df-base-table/index'
+import { getImageUrl } from '@/utils/images';
+import { formatDate } from '@/utils/index';
+
+
 import {
   getTablesByResId,
   refreshProject,
@@ -469,14 +469,14 @@ import {
   getTableDetailInfo,
   getRefreshInfo,
   exportTableExampleData,
-  getAsyncProjectList,
-} from '@/api/dataWarehouse/dataWarehouse'
+  getAsyncProjectList } from
+'@/api/dataWarehouse/dataWarehouse';
 
 import {
   getTableNameCh,
-  getRegisteredList,
-} from '@/api/dataWarehouse/resourceRegister'
-import { setLocalStorageData } from '@/utils'
+  getRegisteredList } from
+'@/api/dataWarehouse/resourceRegister';
+import { setLocalStorageData } from '@/utils';
 export default {
   data() {
     return {
@@ -503,56 +503,56 @@ export default {
       structureData: [],
       structureDataFiltered: [],
       structureColumns: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'length',
-          label: '长度',
-          formatter: function (row) {
-            if (row.length == 0) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'length',
+        label: '长度',
+        formatter: function (row) {
+          if (row.length == 0) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      }],
+
       structureColumnsNoLength: [
-        {
-          show: true,
-          prop: 'fieldName',
-          label: '字段名称',
-        },
-        {
-          show: true,
-          prop: 'type',
-          label: '类型',
-        },
-        {
-          show: true,
-          prop: 'comments',
-          label: '字段描述',
-        },
-      ],
+      {
+        show: true,
+        prop: 'fieldName',
+        label: '字段名称'
+      },
+      {
+        show: true,
+        prop: 'type',
+        label: '类型'
+      },
+      {
+        show: true,
+        prop: 'comments',
+        label: '字段描述'
+      }],
+
       fieldObjs: {},
       structurePager: {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       sampleData: [],
       sampleColumns: [],
@@ -561,67 +561,67 @@ export default {
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       partitionData: [],
       partitionColumns: [
-        {
-          show: true,
-          prop: 'partitionValue',
-          label: '分区名称',
-        },
-        {
-          show: true,
-          prop: 'numRows',
-          label: '记录数',
-          formatter: function (row) {
-            if (row.numRows == -1) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'physicalSize',
-          label: '分区大小(KB)',
-          minWidth: '105px',
-          formatter: function (row) {
-            if (row.physicalSize == -1) {
-              return '-'
-            }
-          },
-        },
-        {
-          show: true,
-          prop: 'createTime',
-          label: '分区创建时间',
-          minWidth: '100px',
-        },
-        {
-          show: true,
-          prop: 'lastUpdateTime',
-          label: '数据更新时间',
-          minWidth: '100px',
-        },
-      ],
+      {
+        show: true,
+        prop: 'partitionValue',
+        label: '分区名称'
+      },
+      {
+        show: true,
+        prop: 'numRows',
+        label: '记录数',
+        formatter: function (row) {
+          if (row.numRows == -1) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'physicalSize',
+        label: '分区大小(KB)',
+        minWidth: '105px',
+        formatter: function (row) {
+          if (row.physicalSize == -1) {
+            return '-';
+          }
+        }
+      },
+      {
+        show: true,
+        prop: 'createTime',
+        label: '分区创建时间',
+        minWidth: '100px'
+      },
+      {
+        show: true,
+        prop: 'lastUpdateTime',
+        label: '数据更新时间',
+        minWidth: '100px'
+      }],
+
       partitionPager: {
         pageNo: 1,
         limit: 10,
         sizes: [10, 20, 30, 50, 100],
         total: 0,
-        pagerCount: 5,
+        pagerCount: 5
       },
       projectNameFilters: [],
       lastestUpdateTime: '',
       tableNameCh: '',
       refreshSettingDialogVisible: false,
       refreshSetting: {
-        projects: [],
+        projects: []
       },
       refreshSettingRules: {
         projects: [
-          { required: true, message: '请选择同步项目空间', trigger: 'change' },
-        ],
+        { required: true, message: '请选择同步项目空间', trigger: 'change' }]
+
       },
       refreshSettingProjectList: [],
       confirmDialogVisible: false,
@@ -631,18 +631,18 @@ export default {
       //1  注册新数据资源  2 更新已注册资源
       registerRadio: '',
       options: [
-        {
-          label: '注册新数据资源',
-          value: 1,
-        },
-        {
-          label: '更新已注册资源',
-          value: 1,
-        },
-      ],
+      {
+        label: '注册新数据资源',
+        value: 1
+      },
+      {
+        label: '更新已注册资源',
+        value: 1
+      }],
+
       registerOptions: [],
-      registerValue: '',
-    }
+      registerValue: ''
+    };
   },
   name: 'warehouseData',
   props: {
@@ -652,15 +652,15 @@ export default {
     version: String,
     isLocal: Number,
     projects: Array,
-    isDataExchange: Boolean,
+    isDataExchange: Boolean
   },
-  components: {
-    'simple-search': SimpleSearch,
-    baseTable: baseTable,
-  },
+
+
+
+
   created() {
-    this.getTablesByResId()
-    this.getRefreshInfo()
+    this.getTablesByResId();
+    this.getRefreshInfo();
   },
   methods: {
     getImageUrl,
@@ -669,34 +669,34 @@ export default {
       const params = {
         project: this.toStandardObject.project,
         resourceId: this.toStandardObject.resourceId,
-        tableNameEn: this.toStandardObject.tableNameEn,
-      }
+        tableNameEn: this.toStandardObject.tableNameEn
+      };
 
-      exportTableExampleData(params)
-        .then((response) => {
-          if (response.status === 0 || response.status === 1) {
-            message(response.message || '出错了!')
-            return
-          }
-          const blob = new Blob([response], {
-            type: 'application/vnd.ms-excel;charset=utf-8',
-          })
-          let fileName = `数据预览` + new Date().getTime() + '.xlsx'
-          const elink = document.createElement('a')
-          elink.download = fileName
-          elink.style.display = 'none'
-          elink.href = URL.createObjectURL(blob)
-          document.body.appendChild(elink)
-          elink.click()
-          URL.revokeObjectURL(elink.href)
-          document.body.removeChild(elink)
-        })
-        .catch((error) => {})
+      exportTableExampleData(params).
+      then((response) => {
+        if (response.status === 0 || response.status === 1) {
+          message(response.message || '出错了!');
+          return;
+        }
+        const blob = new Blob([response], {
+          type: 'application/vnd.ms-excel;charset=utf-8'
+        });
+        let fileName = `数据预览` + new Date().getTime() + '.xlsx';
+        const elink = document.createElement('a');
+        elink.download = fileName;
+        elink.style.display = 'none';
+        elink.href = URL.createObjectURL(blob);
+        document.body.appendChild(elink);
+        elink.click();
+        URL.revokeObjectURL(elink.href);
+        document.body.removeChild(elink);
+      }).
+      catch((error) => {});
     },
     // 确认弹框关闭
     closeConfirmDialog() {
-      this.confirmDialogVisible = false
-      this.toStandardObject = {}
+      this.confirmDialogVisible = false;
+      this.toStandardObject = {};
     },
     // 确认跳转至数据对标
     sureToStandard() {
@@ -711,25 +711,25 @@ export default {
         resourceId: this.toStandardObject.resId,
         isRegistered: this.toStandardObject.isRegistered,
         isStandard: this.toStandardObject.isStandard,
-        centerId: this.centerId,
-      }
+        centerId: this.centerId
+      };
       this.$router.push({
         name: 'tableBuildingAdd',
         query: {
-          tableInfo: JSON.stringify(param),
-        },
-      })
-      this.closeConfirmDialog()
+          tableInfo: JSON.stringify(param)
+        }
+      });
+      this.closeConfirmDialog();
     },
     // 跳转至新建映射页面
     async sureToMapping(row) {
       if (this.disabledAdd) {
-        return
+        return;
       }
       if (row.tableNameCN != '' && row.tableNameCN != null) {
-        this.tableNameCh = row.tableNameCN
+        this.tableNameCh = row.tableNameCN;
       } else {
-        await this.getTableNameCh(row)
+        await this.getTableNameCh(row);
       }
       let param = {
         tableNameEn: row.tableNameEN,
@@ -742,114 +742,114 @@ export default {
         resourceId: row.resId,
         isRegistered: row.isRegistered,
         isStandard: row.isStandard,
-        centerId: this.centerId,
-      }
+        centerId: this.centerId
+      };
       this.$router.push({
         name: 'tableBuildingAdd',
         query: {
-          tableInfo: JSON.stringify(param),
-        },
-      })
+          tableInfo: JSON.stringify(param)
+        }
+      });
     },
     // 搜索数据结构
     queryStructure(val) {
       if (val) {
         let temp = this.structureData.filter(
           (i) =>
-            i.fieldName &&
-            i.fieldName.toUpperCase().indexOf(val.toUpperCase()) !=
-              -1
-        )
-        this.structureDataFiltered = temp
+          i.fieldName &&
+          i.fieldName.toUpperCase().indexOf(val.toUpperCase()) !=
+          -1
+        );
+        this.structureDataFiltered = temp;
       } else {
         this.structureDataFiltered = JSON.parse(
           JSON.stringify(this.structureData)
-        )
+        );
       }
-      this.structurePager.pageNo = 1
-      this.structurePager.total = this.structureDataFiltered.length
+      this.structurePager.pageNo = 1;
+      this.structurePager.total = this.structureDataFiltered.length;
     },
     // 同步项目空间集合获取
     getProjects(projectNameList) {
       if (this.projects && this.projects.length > 0) {
-        this.refreshSettingProjectList = this.projects
+        this.refreshSettingProjectList = this.projects;
       } else if (projectNameList && projectNameList.length > 0) {
-        this.refreshSettingProjectList = projectNameList
+        this.refreshSettingProjectList = projectNameList;
       }
     },
     // 关闭同步设置弹框
     closeRefreshSettingDialog() {
-      this.refreshSettingDialogVisible = false
-      this.refreshSetting.projects = []
-      this.$refs['refreshSetting'].resetFields()
+      this.refreshSettingDialogVisible = false;
+      this.refreshSetting.projects = [];
+      this.$refs['refreshSetting'].resetFields();
     },
     // 提交同步设置
     submitRefreshSetting(projectList) {
       if (this.refreshSettingDialogVisible) {
         this.$refs['refreshSetting'].validate((valid) => {
           if (valid) {
-            this.doRefreshSetting(projectList)
+            this.doRefreshSetting(projectList);
           } else {
-            return false
+            return false;
           }
-        })
+        });
       } else {
         // 同步连接信息中的项目空间
         if (this.projects && this.projects.length > 0) {
-          this.doRefreshSetting(projectList)
+          this.doRefreshSetting(projectList);
         } else {
           // 未指定项目空间的同步全部
-          this.doRefreshSetting()
+          this.doRefreshSetting();
         }
       }
     },
     // 同步
     doRefreshSetting(projectList) {
       let _this = this,
-        projects = ''
+        projects = '';
       if (projectList && projectList.length > 0) {
-        projects = projectList.join(',')
+        projects = projectList.join(',');
       }
       let params = {
         resourceId: _this.resourceId,
-        projects: projects,
-      }
+        projects: projects
+      };
       if (_this.refreshSettingDialogVisible) {
-        _this.closeRefreshSettingDialog()
+        _this.closeRefreshSettingDialog();
       }
-      _this.loading = true
+      _this.loading = true;
       return new Promise((resolve, reject) => {
-        refreshProject(params)
-          .then((response) => {
-            resolve(response)
-            _this.getTablesByResId()
-            _this.getRefreshInfo()
-          })
-          .catch((error) => {
-            _this.loading = false
-            reject(error)
-          })
-      })
+        refreshProject(params).
+        then((response) => {
+          resolve(response);
+          _this.getTablesByResId();
+          _this.getRefreshInfo();
+        }).
+        catch((error) => {
+          _this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 搜索
     querySearch(val) {
-      this.searchName = val
+      this.searchName = val;
 
-      this.currentPage = 1
-      this.totalCount = 0
-      this.tableList = []
-      this.getTablesByResId()
+      this.currentPage = 1;
+      this.totalCount = 0;
+      this.tableList = [];
+      this.getTablesByResId();
     },
     // 搜索项不为空
     initSearch() {
-      this.currentPage = 1
-      this.totalCount = 0
-      this.tableList = []
-      this.getTablesByResId()
+      this.currentPage = 1;
+      this.totalCount = 0;
+      this.tableList = [];
+      this.getTablesByResId();
     },
     // 获取列表数据
     getTablesByResId() {
-      this.closeDetailDialog()
+      this.closeDetailDialog();
       let _this = this,
         params = {
           resId: _this.resourceId,
@@ -861,69 +861,69 @@ export default {
           isRegistered: _this.isRegistered,
           isStandard: _this.isStandard,
           pageNum: _this.currentPage,
-          pageSize: _this.pageSize,
-        }
+          pageSize: _this.pageSize
+        };
 
-      _this.loading = true
+      _this.loading = true;
       return new Promise((resolve, reject) => {
-        getTablesByResId(params)
-          .then((response) => {
-            _this.loading = false
-            resolve(response)
-            _this.tableList = response.data.pageData
-            _this.totalCount = response.data.total
-          })
-          .catch((error) => {
-            _this.loading = false
-            reject(error)
-          })
-      })
+        getTablesByResId(params).
+        then((response) => {
+          _this.loading = false;
+          resolve(response);
+          _this.tableList = response.data.pageData;
+          _this.totalCount = response.data.total;
+        }).
+        catch((error) => {
+          _this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 获取最近同步时间
     getRefreshInfo() {
       let _this = this,
         params = {
-          resId: _this.resourceId,
-        }
+          resId: _this.resourceId
+        };
       return new Promise((resolve, reject) => {
-        getRefreshInfo(params)
-          .then((response) => {
-            resolve(response)
-            _this.lastestUpdateTime = response.data.lastestUpdateTime
-              ? formatDate(
-                  new Date(response.data.lastestUpdateTime),
-                  'yyyy-MM-dd HH:mm:ss'
-                )
-              : ''
-            _this.projectNameFilters = []
-            let projectNameList = response.data.projects
-              ? response.data.projects
-              : []
-            projectNameList.forEach((v) => {
-              let item = {
-                text: v,
-                value: v,
-              }
-              _this.projectNameFilters.push(item)
-            })
-            _this.getProjects(projectNameList)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getRefreshInfo(params).
+        then((response) => {
+          resolve(response);
+          _this.lastestUpdateTime = response.data.lastestUpdateTime ?
+          formatDate(
+            new Date(response.data.lastestUpdateTime),
+            'yyyy-MM-dd HH:mm:ss'
+          ) :
+          '';
+          _this.projectNameFilters = [];
+          let projectNameList = response.data.projects ?
+          response.data.projects :
+          [];
+          projectNameList.forEach((v) => {
+            let item = {
+              text: v,
+              value: v
+            };
+            _this.projectNameFilters.push(item);
+          });
+          _this.getProjects(projectNameList);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 关闭弹框
     closeDetailDialog() {
-      this.isHightLight = false
-      this.detailDialogVisible = false
-      this.tabShow = 'info'
-      this.detailInfo = {}
-      this.structureData = []
-      this.structureDataFiltered = []
-      this.sampleData = []
-      this.partitionData = []
-      this.sampleColumns = []
+      this.isHightLight = false;
+      this.detailDialogVisible = false;
+      this.tabShow = 'info';
+      this.detailInfo = {};
+      this.structureData = [];
+      this.structureDataFiltered = [];
+      this.sampleData = [];
+      this.partitionData = [];
+      this.sampleColumns = [];
     },
     // 刷新表信息
     refreshTableInfo(row) {
@@ -931,26 +931,26 @@ export default {
         params = {
           resId: row.resId,
           project: row.projectName,
-          tableNameEn: row.tableNameEN,
-        }
+          tableNameEn: row.tableNameEN
+        };
       return new Promise((resolve, reject) => {
-        refreshTableInfo(params)
-          .then((response) => {
-            resolve(response)
-            _this.sendMessage('刷新成功', 'success')
-            this.query(this.$refs.simpleSearch.inputVal)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        refreshTableInfo(params).
+        then((response) => {
+          resolve(response);
+          _this.sendMessage('刷新成功', 'success');
+          this.query(this.$refs.simpleSearch.inputVal);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 探查
     detect(row) {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.closeDetailDialog()
+      this.closeDetailDialog();
       let param = {
         resourceId: row.resId,
         resourceType: this.resourceType,
@@ -958,34 +958,34 @@ export default {
         project: row.projectName,
         tableNameEN: row.tableNameEN,
         tableNameCN: row.tableNameCN,
-        tableType: row.tableType,
-      }
+        tableType: row.tableType
+      };
       let routeData = this.$router.resolve({
         path: '/dataJobs/explorationAnalysis',
-        query: param,
-      })
-      window.open(routeData.href, '_blank')
+        query: param
+      });
+      window.open(routeData.href, '_blank');
     },
     // 注册
     async register(row) {
       if (this.disabledAdd) {
-        return
+        return;
       }
       if (row.isStandard != 2) {
         if (row.inObject != 2) {
           // object不存在同名标准
-          this.sendMessage('非标准表不允许注册，请先做数据标准！', 'warning')
+          this.sendMessage('非标准表不允许注册，请先做数据标准！', 'warning');
         } else {
           // object存在同名标准
-          this.toStandardObject = row
-          this.confirmDialogVisible = true
+          this.toStandardObject = row;
+          this.confirmDialogVisible = true;
         }
-        return
+        return;
       }
       if (row.tableNameCN != '' && row.tableNameCN != null) {
-        this.tableNameCh = row.tableNameCN
+        this.tableNameCh = row.tableNameCN;
       } else {
-        await this.getTableNameCh(row)
+        await this.getTableNameCh(row);
       }
       let param = {
         tableNameEn: row.tableNameEN,
@@ -997,35 +997,35 @@ export default {
         resourceId: row.resId,
         isRegistered: row.isRegistered,
         centerId: this.centerId,
-        registerSource: 'sjck',
-      }
-      const sjzybsf = this.registerValue
-      this.closeRegisterDialog()
+        registerSource: 'sjck'
+      };
+      const sjzybsf = this.registerValue;
+      this.closeRegisterDialog();
       const obj = {
         sjzybsf: sjzybsf,
         tableId: row.tableId,
-        tableinfoId: row.tableinfoId,
-      }
+        tableinfoId: row.tableinfoId
+      };
 
-      this.goResourceRegisterPage([param], false, obj)
+      this.goResourceRegisterPage([param], false, obj);
     },
     // 批量注册
     async batcnRegister() {
       if (this.multipleSelection.length < 1) {
-        this.sendMessage('请至少选择一条数据', 'warning')
-        return
+        this.sendMessage('请至少选择一条数据', 'warning');
+        return;
       }
-      let paramList = []
+      let paramList = [];
       for (let i = 0; i < this.multipleSelection.length; i++) {
-        let row = this.multipleSelection[i]
+        let row = this.multipleSelection[i];
         if (row.isStandard != 2) {
-          this.sendMessage('请先进行数据定义操作', 'warning')
-          return
+          this.sendMessage('请先进行数据定义操作', 'warning');
+          return;
         }
         if (row.tableNameCN != '' && row.tableNameCN != null) {
-          this.tableNameCh = row.tableNameCN
+          this.tableNameCh = row.tableNameCN;
         } else {
-          await this.getTableNameCh(row)
+          await this.getTableNameCh(row);
         }
         let param = {
           tableNameEn: row.tableNameEN,
@@ -1036,18 +1036,18 @@ export default {
           detectId: row.detectId,
           resourceId: row.resId,
           centerId: this.centerId,
-          registerSource: 'sjck',
-        }
-        paramList.push(param)
+          registerSource: 'sjck'
+        };
+        paramList.push(param);
       }
 
       const obj = {
         sjzybsf: '',
         tableId: '',
-        tableinfoId: '',
-      }
+        tableinfoId: ''
+      };
 
-      this.goResourceRegisterPage(paramList, true, obj)
+      this.goResourceRegisterPage(paramList, true, obj);
     },
     /**
      * @description: 跳转编辑页面
@@ -1056,340 +1056,339 @@ export default {
      */
 
     goResourceRegisterPage(list, isBlank, parmas) {
-      const resourceRegisterKey = `resourceRegister_${new Date().getTime()}`
-      setLocalStorageData(resourceRegisterKey, list, true)
-      const path = '/dataWareHouse/ResourceRegister'
-      const query = { resourceRegisterKey, ...parmas }
+      const resourceRegisterKey = `resourceRegister_${new Date().getTime()}`;
+      setLocalStorageData(resourceRegisterKey, list, true);
+      const path = '/dataWareHouse/ResourceRegister';
+      const query = { resourceRegisterKey, ...parmas };
 
       if (isBlank) {
-        const routeData = this.$router.resolve({ path, query })
-        window.open(routeData.href, '_blank')
+        const routeData = this.$router.resolve({ path, query });
+        window.open(routeData.href, '_blank');
       } else {
         this.$router.push({
           name: 'resourceRegister',
-          query,
-        })
+          query
+        });
       }
     },
     getTableNameCh(row) {
-      let tableNameEn = row.tableNameEN
-      let tableId = row.tableId
+      let tableNameEn = row.tableNameEN;
+      let tableId = row.tableId;
       let params = {
         tableNameEn: tableNameEn,
-        tableId: tableId,
-      }
+        tableId: tableId
+      };
       return new Promise((resolve, reject) => {
-        getTableNameCh(params)
-          .then((response) => {
-            resolve(response)
-            this.tableNameCh = response.data.tableNameCh
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getTableNameCh(params).
+        then((response) => {
+          resolve(response);
+          this.tableNameCh = response.data.tableNameCh;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 获取选中内容
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     // 刷新
     refresh() {
-      let _this = this
-      _this.closeDetailDialog()
+      let _this = this;
+      _this.closeDetailDialog();
 
-      this.refreshSettingDialogVisible = true
+      this.refreshSettingDialogVisible = true;
 
-      this.getAsyncProjectListFn()
+      this.getAsyncProjectListFn();
     },
     getAsyncProjectListFn() {
-      const _this = this
-      this.asyncOptionsLoad = true
+      const _this = this;
+      this.asyncOptionsLoad = true;
       getAsyncProjectList({
-        resourceId: _this.resourceId,
-      })
-        .then((res) => {
-          const arr = Array.isArray(res.data)
-            ? res.data.map((item) => item.projectName)
-            : []
-          const brr = arr.map((item) => {
-            return {
-              label: item,
-              value: item,
-            }
-          })
-          _this.refreshSettingProjectList = brr
-        })
-        .catch(() => {
-          _this.refreshSettingProjectList = []
-        })
-        .finally(() => {
-          _this.asyncOptionsLoad = false
-        })
+        resourceId: _this.resourceId
+      }).
+      then((res) => {
+        const arr = Array.isArray(res.data) ?
+        res.data.map((item) => item.projectName) :
+        [];
+        const brr = arr.map((item) => {
+          return {
+            label: item,
+            value: item
+          };
+        });
+        _this.refreshSettingProjectList = brr;
+      }).
+      catch(() => {
+        _this.refreshSettingProjectList = [];
+      }).
+      finally(() => {
+        _this.asyncOptionsLoad = false;
+      });
     },
     // 每页数量调整
     handleSizeChange(val) {
-      this.pageSize = val
-      this.getTablesByResId()
+      this.pageSize = val;
+      this.getTablesByResId();
     },
     // 翻页
     handleCurrentChange(val) {
-      this.currentPage = val
-      this.getTablesByResId()
+      this.currentPage = val;
+      this.getTablesByResId();
     },
     // 行点击
     rowClick(row) {
       if (this.detailDialogVisible) {
-        this.detailView(row)
+        this.detailView(row);
       }
     },
     // 数据名称点击
     detailViewHandle(row) {
-      this.toStandardObject.project = row.projectName
-      this.toStandardObject.resourceId = row.resId
-      this.toStandardObject.tableNameEn = row.tableNameEN
+      this.toStandardObject.project = row.projectName;
+      this.toStandardObject.resourceId = row.resId;
+      this.toStandardObject.tableNameEn = row.tableNameEN;
 
-      this.detailDialogVisible = true
+      this.detailDialogVisible = true;
     },
     // 数据详情查看
     detailView(row) {
-      this.isHightLight = true
-      this.detailDialogVisible = true
-      this.detailInfo = {}
-      this.structureData = []
-      this.structureDataFiltered = []
-      this.structurePager.total = 0
-      this.sampleData = []
-      this.samplePager.total = 0
-      this.partitionData = []
-      this.partitionPager.total = 0
-      this.sampleColumns = []
-      let _this = this
+      this.isHightLight = true;
+      this.detailDialogVisible = true;
+      this.detailInfo = {};
+      this.structureData = [];
+      this.structureDataFiltered = [];
+      this.structurePager.total = 0;
+      this.sampleData = [];
+      this.samplePager.total = 0;
+      this.partitionData = [];
+      this.partitionPager.total = 0;
+      this.sampleColumns = [];
+      let _this = this;
       const params = {
         resourceId: row.resId,
         project: row.projectName,
-        tableNameEn: row.tableNameEN,
-      }
-      _this.detailLoading = true
+        tableNameEn: row.tableNameEN
+      };
+      _this.detailLoading = true;
       return new Promise((resolve, reject) => {
-        getTableDetailInfo(params)
-          .then((response) => {
-            resolve(response)
+        getTableDetailInfo(params).
+        then((response) => {
+          resolve(response);
 
-            _this.detailLoading = false
+          _this.detailLoading = false;
 
-            const { fieldInfos } = response.data || {
-              fieldInfos: [],
-            }
-            let obj = {}
-            fieldInfos.forEach((item) => {
-              obj[item.fieldName] = item.comments
-            })
+          const { fieldInfos } = response.data || {
+            fieldInfos: []
+          };
+          let obj = {};
+          fieldInfos.forEach((item) => {
+            obj[item.fieldName] = item.comments;
+          });
 
-            this.fieldObjs = obj
+          this.fieldObjs = obj;
 
-            _this.detailInfo = response.data
-            if (
-              response.data.partitionFields &&
-              response.data.partitionFields.length > 0
-            ) {
-              // 分区字段
-              let partitionFields = response.data.partitionFields.map(
-                (item) => {
-                  return item.fieldName
-                }
-              )
-              _this.detailInfo.partitionFields = partitionFields.join(',')
-            }
-            _this.structureData = response.data.fieldInfos
-              ? response.data.fieldInfos
-              : []
-            _this.structureDataFiltered = _this.structureData
-            _this.structurePager.total = response.data.fieldInfos
-              ? response.data.fieldInfos.length
-              : 0
-            _this.structurePager.pageNo = 1
-
-            const fieldNames = response.data.fieldInfos || []
-
-            if (fieldNames.length > 0) {
-              for (let i = 0; i < fieldNames.length; i++) {
-                let column = {
-                  show: true,
-                  prop: fieldNames[i].fieldName,
-                  label: fieldNames[i].fieldName,
-                  chLabel: fieldNames[i].comments,
-                }
-                _this.sampleColumns.push(column)
+          _this.detailInfo = response.data;
+          if (
+          response.data.partitionFields &&
+          response.data.partitionFields.length > 0)
+          {
+            // 分区字段
+            let partitionFields = response.data.partitionFields.map(
+              (item) => {
+                return item.fieldName;
               }
+            );
+            _this.detailInfo.partitionFields = partitionFields.join(',');
+          }
+          _this.structureData = response.data.fieldInfos ?
+          response.data.fieldInfos :
+          [];
+          _this.structureDataFiltered = _this.structureData;
+          _this.structurePager.total = response.data.fieldInfos ?
+          response.data.fieldInfos.length :
+          0;
+          _this.structurePager.pageNo = 1;
+
+          const fieldNames = response.data.fieldInfos || [];
+
+          if (fieldNames.length > 0) {
+            for (let i = 0; i < fieldNames.length; i++) {
+              let column = {
+                show: true,
+                prop: fieldNames[i].fieldName,
+                label: fieldNames[i].fieldName,
+                chLabel: fieldNames[i].comments
+              };
+              _this.sampleColumns.push(column);
             }
-            _this.sampleData = response.data.exampleData
-              ? response.data.exampleData
-              : []
-            _this.samplePager.total = response.data.exampleData
-              ? response.data.exampleData.length
-              : 0
-            _this.samplePager.pageNo = 1
-            if (
-              response.data.partitionInfos &&
-              response.data.partitionInfos.length > 0
-            ) {
-              // 最新分区
-              _this.detailInfo.lastPartition =
-                response.data.partitionInfos[
-                  response.data.partitionInfos.length - 1
-                ].partitionValue
-            }
-            _this.partitionData = response.data.partitionInfos
-              ? response.data.partitionInfos
-              : []
-            _this.partitionPager.total = response.data.partitionInfos
-              ? response.data.partitionInfos.length
-              : 0
-            _this.partitionPager.pageNo = 1
-          })
-          .catch((error) => {
-            _this.detailLoading = false
-            reject(error)
-          })
-      })
+          }
+          _this.sampleData = response.data.exampleData ?
+          response.data.exampleData :
+          [];
+          _this.samplePager.total = response.data.exampleData ?
+          response.data.exampleData.length :
+          0;
+          _this.samplePager.pageNo = 1;
+          if (
+          response.data.partitionInfos &&
+          response.data.partitionInfos.length > 0)
+          {
+            // 最新分区
+            _this.detailInfo.lastPartition =
+            response.data.partitionInfos[
+            response.data.partitionInfos.length - 1].
+            partitionValue;
+          }
+          _this.partitionData = response.data.partitionInfos ?
+          response.data.partitionInfos :
+          [];
+          _this.partitionPager.total = response.data.partitionInfos ?
+          response.data.partitionInfos.length :
+          0;
+          _this.partitionPager.pageNo = 1;
+        }).
+        catch((error) => {
+          _this.detailLoading = false;
+          reject(error);
+        });
+      });
     },
     // 过滤
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       //  选择的值  如果值为 undefined 表示查询所有
-      let val = null
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
       // 项目空间
       if (row === 'projectName') {
-        this.projectName = val
+        this.projectName = val;
       } else if (row === 'tableType') {
         // 数据类型
-        this.tableType = val.split(',').length == 2 ? 0 : val
+        this.tableType = val.split(',').length == 2 ? 0 : val;
       } else if (row === 'isDetected') {
         // 数据探查
-        this.isDetected = val.split(',').length == 2 ? 0 : val
+        this.isDetected = val.split(',').length == 2 ? 0 : val;
       } else if (row === 'isRegistered') {
         // 资源注册
-        this.isRegistered = val.split(',').length == 2 ? 0 : val
+        this.isRegistered = val.split(',').length == 2 ? 0 : val;
       } else if (row === 'isStandard') {
         // 数据对标
-        this.isStandard = val.split(',').length == 2 ? 0 : val
+        this.isStandard = val.split(',').length == 2 ? 0 : val;
       }
-      this.initSearch()
+      this.initSearch();
     },
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     filterStatus(value, row) {
-      return true
+      return true;
     },
     // 提示语
     sendMessage(messageText, type) {
       this.$message({
         message: messageText,
         type: type,
-        showClose: true,
-      })
+        showClose: true
+      });
     },
     async openRegister(row) {
-      this.curRow = row
-      await this.getRegisteredListFn(row)
-      this.registerDialogVisible = true
+      this.curRow = row;
+      await this.getRegisteredListFn(row);
+      this.registerDialogVisible = true;
     },
     closeRegisterDialog() {
-      this.registerDialogVisible = false
-      this.curRow = null
-      this.registerValue = ''
-      this.registerRadio = ''
+      this.registerDialogVisible = false;
+      this.curRow = null;
+      this.registerValue = '';
+      this.registerRadio = '';
     },
     getRegisteredListFn(row) {
-      const tableinfoId = row.tableinfoId
+      const tableinfoId = row.tableinfoId;
       return new Promise((resolve) => {
-        getRegisteredList({ tableInfoId: tableinfoId })
-          .then((res) => {
-            // tableName   sjxjzwmc   sjzybsf
+        getRegisteredList({ tableInfoId: tableinfoId }).
+        then((res) => {
+          // tableName   sjxjzwmc   sjzybsf
 
-            const arr = res.data || []
-            const brr = arr.map((item) => {
-              return {
-                label: item.sjxjzwmc + '(' + item.sjzybsf + ')',
-                value: item.sjzybsf,
-              }
-            })
+          const arr = res.data || [];
+          const brr = arr.map((item) => {
+            return {
+              label: item.sjxjzwmc + '(' + item.sjzybsf + ')',
+              value: item.sjzybsf
+            };
+          });
 
-            this.registerOptions = brr
-          })
-          .catch(() => {
-            this.registerOptions = []
-          })
-          .finally(() => {
-            resolve()
-          })
-      })
+          this.registerOptions = brr;
+        }).
+        catch(() => {
+          this.registerOptions = [];
+        }).
+        finally(() => {
+          resolve();
+        });
+      });
     },
 
     confirmRegisterDialog() {
       if (!this.registerRadio) {
-        this.$message.info('请先选择')
-        return
+        this.$message.info('请先选择');
+        return;
       }
-      const obj = JSON.parse(JSON.stringify(this.curRow))
+      const obj = JSON.parse(JSON.stringify(this.curRow));
 
       if (this.registerRadio === '1') {
-        this.closeRegisterDialog()
-        this.register(obj)
-        return
+        this.closeRegisterDialog();
+        this.register(obj);
+        return;
       }
 
       if (!this.registerValue) {
-        this.$message.info('请选择已注册资源')
-        return
+        this.$message.info('请选择已注册资源');
+        return;
       }
 
-      this.register(obj)
-    },
+      this.register(obj);
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 259
+      return window.innerHeight - 259;
     },
     detailTableHeight: function () {
-      return '400px'
+      return '400px';
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据仓库'] || []
+      return this.$store.state.permission.operateAuth['数据仓库'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
-  },
-}
-</script>
+      return !this.operateAuth.includes('查询');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .warehouse-data {

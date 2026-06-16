@@ -212,33 +212,33 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import echarts from 'echarts'
-import commonChart from '@/components/df-common-chart/index.vue'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import quotaStack from './components/quotaStack'
-import uniquePassRatio from './components/uniquePassRatio'
-import RealTimePassRatio from './components/RealTimePassRatio'
-import classificationTable from './components/classificationTable'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+import echarts from 'echarts';
+
+import SimpleSearch from '@/components/df-commons/df-search';
+import SimpleButton from '@/components/df-commons/df-button';
+import quotaStack from './components/quotaStack';
+import uniquePassRatio from './components/uniquePassRatio';
+import RealTimePassRatio from './components/RealTimePassRatio';
+import classificationTable from './components/classificationTable';
 import {
   getReportByExecuteRecordId,
   getReportByTaskId,
   getReportByTableNameEn,
-  getFieldHistoryPassRatio,
-} from '@/api/dataQuality/qualityManage'
-import isEqual from 'lodash/isEqual'
+  getFieldHistoryPassRatio } from
+'@/api/dataQuality/qualityManage';
+import isEqual from 'lodash/isEqual';
 
 export default {
   components: {
-    commonChart,
+
     quotaStack,
     uniquePassRatio,
     RealTimePassRatio,
     classificationTable,
     'simple-search': SimpleSearch,
     'simple-button': SimpleButton,
-    ElIconQuestion,
+    ElIconQuestion
   },
   name: 'dataQualityReport',
   data() {
@@ -250,12 +250,12 @@ export default {
         taskName: '',
         detectNum: '',
         beginTimeFormat: '',
-        endTimeFormat: '',
+        endTimeFormat: ''
       },
       fieldReports: [],
       reportInfo: {
         summary: '',
-        result: '',
+        result: ''
       },
       attrFieldReports: [], // 属性完整性表格数据
       formatFieldReports: [], // 格式有效性表格数据
@@ -271,254 +271,253 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   created() {
-    this.getReportByExecuteRecordIdAndTaskId()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.getReportByExecuteRecordIdAndTaskId();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
       // 先清空之前的数据
       Object.assign(this.$data, this.$options.data.call(this), {
         loadFlag: this.loadFlag,
-        queryValue: this.queryValue,
-      })
-      this.queryValue = Object.assign({}, this.$route.query)
+        queryValue: this.queryValue
+      });
+      this.queryValue = Object.assign({}, this.$route.query);
       // 从其他页面跳转进来时，重新加载数据
-      this.getReportByExecuteRecordIdAndTaskId()
+      this.getReportByExecuteRecordIdAndTaskId();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     getReportByExecuteRecordIdAndTaskId() {
-      this.loading = true
+      this.loading = true;
 
-      this.taskType = this.$route.query.taskType
+      this.taskType = this.$route.query.taskType;
       let methodsUrl = getReportByExecuteRecordId,
-        params = {}
+        params = {};
       /** 1. 从核检执行记录进来时 */
       if (this.$route.query.jumpUrl == 'executeRecord') {
-        methodsUrl = getReportByExecuteRecordId
+        methodsUrl = getReportByExecuteRecordId;
         params = {
-          recordId: this.$route.query.recordId,
-        }
+          recordId: this.$route.query.recordId
+        };
       }
       /** 2. 从核检执行记录进来时 */
       if (this.$route.query.jumpUrl == 'task') {
-        methodsUrl = getReportByTaskId
+        methodsUrl = getReportByTaskId;
         params = {
-          taskId: this.$route.query.taskId,
-        }
+          taskId: this.$route.query.taskId
+        };
       }
       /** 3. 从资产详情进来时 */
       if (this.$route.query.jumpUrl == 'tableResource') {
-        methodsUrl = getReportByTableNameEn
+        methodsUrl = getReportByTableNameEn;
         params = {
-          tableNameEn: this.$route.query.tableNameEn,
-        }
+          tableNameEn: this.$route.query.tableNameEn
+        };
       }
 
       return new Promise((resolve, reject) => {
-        methodsUrl(params)
-          .then((response) => {
-            if (!!response.data) {
-              let { executeRecord, fieldReports, reportInfo } =
-                response.data || {}
-              // 实体报告标题名改为数据名称,如果数据名称为空则显示任务名称
-              executeRecord.taskName =
-                executeRecord.dataName == '' || executeRecord.dataName == null
-                  ? executeRecord.taskName
-                  : executeRecord.dataName
-              this.executeRecord = executeRecord
-              this.reportInfo = reportInfo
-              this.fieldReports = fieldReports
+        methodsUrl(params).
+        then((response) => {
+          if (!!response.data) {
+            let { executeRecord, fieldReports, reportInfo } =
+            response.data || {};
+            // 实体报告标题名改为数据名称,如果数据名称为空则显示任务名称
+            executeRecord.taskName =
+            executeRecord.dataName == '' || executeRecord.dataName == null ?
+            executeRecord.taskName :
+            executeRecord.dataName;
+            this.executeRecord = executeRecord;
+            this.reportInfo = reportInfo;
+            this.fieldReports = fieldReports;
 
-              // 属性完整性
-              let attr = this.fieldReports.filter(
-                (item) =>
-                  item.quotaSecondClassification == 'ATTRIBUTE_COMPLETENESS'
-              )
-              this.attrFieldReports = this.$deepcopy(attr)
-              // 格式有效性
-              let format = this.fieldReports.filter(
-                (item) => item.quotaSecondClassification == 'FORMAT_VALIDITY'
-              )
-              this.formatFieldReports = this.$deepcopy(format)
-              // 属性完整性
-              let logical = this.fieldReports.filter(
-                (item) => item.quotaSecondClassification == 'LOGICAL_VALIDITY'
-              )
-              this.logicalFieldReports = this.$deepcopy(logical)
-              // 值域有效性
-              let range = this.fieldReports.filter(
-                (item) => item.quotaSecondClassification == 'RANGE_VALIDITY'
-              )
-              this.rangeFieldReports = this.$deepcopy(range)
-            }
+            // 属性完整性
+            let attr = this.fieldReports.filter(
+              (item) =>
+              item.quotaSecondClassification == 'ATTRIBUTE_COMPLETENESS'
+            );
+            this.attrFieldReports = this.$deepcopy(attr);
+            // 格式有效性
+            let format = this.fieldReports.filter(
+              (item) => item.quotaSecondClassification == 'FORMAT_VALIDITY'
+            );
+            this.formatFieldReports = this.$deepcopy(format);
+            // 属性完整性
+            let logical = this.fieldReports.filter(
+              (item) => item.quotaSecondClassification == 'LOGICAL_VALIDITY'
+            );
+            this.logicalFieldReports = this.$deepcopy(logical);
+            // 值域有效性
+            let range = this.fieldReports.filter(
+              (item) => item.quotaSecondClassification == 'RANGE_VALIDITY'
+            );
+            this.rangeFieldReports = this.$deepcopy(range);
+          }
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     getFieldPassRatio(row, type) {
-      this.loading = true
+      this.loading = true;
       let params = {
         reportId: this.reportInfo.reportId,
         type: type,
-        fieldNameEn: row.fieldNameEn,
-      }
+        fieldNameEn: row.fieldNameEn
+      };
       return new Promise((resolve, reject) => {
-        getFieldHistoryPassRatio(params)
-          .then((response) => {
-            this.dialogVisible = true
-            this.dialogTitle = `【${row.fieldNameCh}】历史合格率`
-            let obj = response.data || {}
-            let xAxisData = Object.keys(obj)
-            this.tableHead = this.$deepcopy(xAxisData)
-            this.tableHead.unshift('检测信息')
-            this.tableData = []
-            let seriesData = [],
-              totalObj = { 检测信息: '检测数量(条)' },
-              passNumObj = { 检测信息: '合格数量(条)' },
-              passRatioObj = { 检测信息: '通过率(%)' }
-            for (let key in obj) {
-              seriesData.push(obj[key].passRatio)
-              totalObj[key] = obj[key].total
-              passNumObj[key] = obj[key].passNum
-              passRatioObj[key] = obj[key].passRatio
-            }
-            this.tableData.push(totalObj, passNumObj, passRatioObj)
-            let option = { xAxisData, seriesData }
-            this.$nextTick(() => {
-              this.getLineData(option)
-            })
+        getFieldHistoryPassRatio(params).
+        then((response) => {
+          this.dialogVisible = true;
+          this.dialogTitle = `【${row.fieldNameCh}】历史合格率`;
+          let obj = response.data || {};
+          let xAxisData = Object.keys(obj);
+          this.tableHead = this.$deepcopy(xAxisData);
+          this.tableHead.unshift('检测信息');
+          this.tableData = [];
+          let seriesData = [],
+            totalObj = { 检测信息: '检测数量(条)' },
+            passNumObj = { 检测信息: '合格数量(条)' },
+            passRatioObj = { 检测信息: '通过率(%)' };
+          for (let key in obj) {
+            seriesData.push(obj[key].passRatio);
+            totalObj[key] = obj[key].total;
+            passNumObj[key] = obj[key].passNum;
+            passRatioObj[key] = obj[key].passRatio;
+          }
+          this.tableData.push(totalObj, passNumObj, passRatioObj);
+          let option = { xAxisData, seriesData };
+          this.$nextTick(() => {
+            this.getLineData(option);
+          });
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     getLineData(params) {
       this.lineOptionData = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           left: '5%',
           right: '5%',
           bottom: '10%',
           top: '10%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: params.xAxisData,
           axisLabel: {
             textStyle: {
-              color: '#666666',
+              color: '#666666'
             },
-            interval: 0,
+            interval: 0
           },
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
+            show: false
           },
           axisPointer: {
-            type: 'shadow',
-          },
+            type: 'shadow'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
+            show: false
           },
           axisLabel: {
             formatter: '{value}',
-            color: '#666666',
-          },
+            color: '#666666'
+          }
         },
         series: [
-          {
-            name: '合格率',
-            type: 'line',
-            smooth: 0.6,
-            symbolSize: 8,
-            lineStyle: {
-              width: 4,
-            },
-            data: params.seriesData,
-            label: {
-              show: true,
-              position: 'top',
-              color: '#00c3de',
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                  {
-                    offset: 1,
-                    color: '#3578fb',
-                  },
-                  {
-                    offset: 0,
-                    color: '#32c6e1',
-                  },
-                ]),
-              },
-            },
+        {
+          name: '合格率',
+          type: 'line',
+          smooth: 0.6,
+          symbolSize: 8,
+          lineStyle: {
+            width: 4
           },
-        ],
-      }
+          data: params.seriesData,
+          label: {
+            show: true,
+            position: 'top',
+            color: '#00c3de',
+            formatter: '{c} %'
+          },
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+              {
+                offset: 1,
+                color: '#3578fb'
+              },
+              {
+                offset: 0,
+                color: '#32c6e1'
+              }]
+              )
+            }
+          }
+        }]
+
+      };
     },
     // 从数据质量报告的的查看错误数据按钮跳转
     checkDirtyData() {
-      if (!this.reportInfo.reportId) return
+      if (!this.reportInfo.reportId) return;
       this.$router.push({
         name: 'dirtyData',
         query: {
           jumpUrl: 'report',
-          reportId: this.reportInfo.reportId,
-        },
-      })
+          reportId: this.reportInfo.reportId
+        }
+      });
     },
     // 导出页面为PDF
     exportPdf() {
-      this.isExport = true
+      this.isExport = true;
       this.$nextTick(() => {
-        this.getPdf('reportContainer', '质量报告')
-        this.isExport = false
-      })
-    },
-  },
-}
-</script>
+        this.getPdf('reportContainer', '质量报告');
+        this.isExport = false;
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .dataQualityReport {

@@ -452,12 +452,12 @@
 
 <script>
 //按需加载echarts
-import echarts from '@/plugins/echarts.js'
-import { export_json_to_excel } from '@/plugins/Export2Excel'
-import simpleToolTip from '@/components/df-commons/df-tooltip'
-import { getPreDays } from '@/utils/validate.js'
-import SimpleButton from '@/components/df-commons/df-button'
-import SearchInput from '@/components/df-search-input'
+import echarts from '@/plugins/echarts.js';
+import { export_json_to_excel } from '@/plugins/Export2Excel';
+
+import { getPreDays } from '@/utils/validate.js';
+
+
 import {
   historicalUniquenessCount,
   historicalPassRatio,
@@ -467,21 +467,21 @@ import {
   getNumberOfFieldDetection,
   getBusinessDetectionResults,
   getErrorData,
-  judgeExpire,
-} from '@/api/reporter'
+  judgeExpire } from
+'@/api/reporter';
 
 //图标用到的主题颜色
-const COLOR = ['#49d3a4', '#f47171', '#40beff', '#fab149']
+const COLOR = ['#49d3a4', '#f47171', '#40beff', '#fab149'];
 export default {
   name: 'OffLineContent',
   props: {
-    currentReportID: { type: String, required: true },
+    currentReportID: { type: String, required: true }
   },
-  components: {
-    'simple-button': SimpleButton,
-    'simple-tooltip': simpleToolTip,
-    SearchInput,
-  },
+
+
+
+
+
   data() {
     return {
       currentFieldName: '',
@@ -508,13 +508,13 @@ export default {
       ],
       errorDataDialogVisiable: false,
       testData: [
-        {
-          businessMemo: '这是业务描述',
-          errorNum: '这是错误条数',
-          isError: '结果是否合理',
-          errorData: '错误数据的查看，点这里',
-        },
-      ],
+      {
+        businessMemo: '这是业务描述',
+        errorNum: '这是错误条数',
+        isError: '结果是否合理',
+        errorData: '错误数据的查看，点这里'
+      }],
+
       businessDetectionResults: [],
       handleDictionaryValuesDialog: false,
       tableSwitch: false,
@@ -543,243 +543,243 @@ export default {
       loadingField: false,
       loadingBusinessDetectionResults: false,
       dictionaryValueList: [],
-      tableNameEN: '',
-    }
+      tableNameEN: ''
+    };
   },
   computed: {
     listenreportIDOff() {
-      return this.$store.getters.reportIDOff
-    },
+      return this.$store.getters.reportIDOff;
+    }
   },
   mounted() {
-    this.initEchart()
+    this.initEchart();
   },
   methods: {
     toDqcDirtyData() {
       let params = {
-        reportId: this.reportID,
-      }
+        reportId: this.reportID
+      };
 
       judgeExpire(params).then(() => {
         this.$router.push({
           name: 'dirtyData',
-          query: params,
-        })
-      })
+          query: params
+        });
+      });
     },
     searchRateTableData(inputVal) {
-      this.rateDetectionValue = inputVal
-      this.getDataOfFieldDetection()
+      this.rateDetectionValue = inputVal;
+      this.getDataOfFieldDetection();
     },
     searchTableData(inputVal) {
-      this.detectionValue = inputVal
-      this.getDataNumberOfFieldDetection()
+      this.detectionValue = inputVal;
+      this.getDataNumberOfFieldDetection();
     },
     filterStatus(value, row) {
-      return true
+      return true;
     },
     offLineRateFilter(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       //  选择的值  如果值为 undefined 表示查询所有
-      let val = null
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
       switch (row) {
         case 'attributeCompletenessRateStr':
-          this.attributeCompletenessRateStr = val
-          break
+          this.attributeCompletenessRateStr = val;
+          break;
         case 'formatValidityRateStr':
-          this.formatValidityRateStr = val
-          break
+          this.formatValidityRateStr = val;
+          break;
         case 'logicValidityRateStr':
-          this.logicValidityRateStr = val
-          break
+          this.logicValidityRateStr = val;
+          break;
         case 'rangeValidityRateStr':
-          this.rangeValidityRateStr = val
-          break
+          this.rangeValidityRateStr = val;
+          break;
       }
       //重新获取列表
-      this.getDataOfFieldDetection()
+      this.getDataOfFieldDetection();
     },
     offLineNumberFilter(filters) {
-      let row = null
-      let val = null
+      let row = null;
+      let val = null;
       for (const i in filters) {
-        row = i
-        val = this.transformArrayToStr(filters[i])
+        row = i;
+        val = this.transformArrayToStr(filters[i]);
       }
       if (val === undefined) {
-        val = ''
+        val = '';
       }
       switch (row) {
         case 'attributeCompletenessNumberStr':
-          this.attributeCompletenessNumberStr = val
-          break
+          this.attributeCompletenessNumberStr = val;
+          break;
         case 'formatValidityNumberStr':
-          this.formatValidityNumberStr = val
-          break
+          this.formatValidityNumberStr = val;
+          break;
         case 'logicValidityNumberStr':
-          this.logicValidityNumberStr = val
-          break
+          this.logicValidityNumberStr = val;
+          break;
         case 'rangeValidityNumberStr':
-          this.rangeValidityNumberStr = val
-          break
+          this.rangeValidityNumberStr = val;
+          break;
       }
       //重新获取列表
-      this.getDataNumberOfFieldDetection()
+      this.getDataNumberOfFieldDetection();
     },
 
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
 
     showErrorDataDialog(row) {
-      this.errorDataDialogVisiable = true
-      this.loadingErrorData = true
+      this.errorDataDialogVisiable = true;
+      this.loadingErrorData = true;
       let params = {
-          id: row.id,
+          id: row.id
         },
-        _this = this
-      getErrorData(params)
-        .then((response) => {
-          _this.errorDataCols = response.data.colNameList
-          _this.errorData = response.data.data
-          _this.loadingErrorData = false
-        })
-        .catch(() => {
-          _this.loadingErrorData = false
-        })
+        _this = this;
+      getErrorData(params).
+      then((response) => {
+        _this.errorDataCols = response.data.colNameList;
+        _this.errorData = response.data.data;
+        _this.loadingErrorData = false;
+      }).
+      catch(() => {
+        _this.loadingErrorData = false;
+      });
     },
     exportExcel() {
-      const tHeader = ['检测表名', '检测字段名', '元素编码', '新增字典项']
+      const tHeader = ['检测表名', '检测字段名', '元素编码', '新增字典项'];
       // 上面设置Excel的表格第一行的标题
       const filterVal = [
-        'tableNameEN',
-        'fieldNameZH',
-        'fieldID',
-        'dictionaryValues',
-      ]
+      'tableNameEN',
+      'fieldNameZH',
+      'fieldID',
+      'dictionaryValues'];
+
       // 上面的index、nickName、name是tableData里对象的属性
-      const list = this.dictionaryValueList //把data里的tableData存到list
-      const data = this.formatJson(filterVal, list)
-      export_json_to_excel(tHeader, data, '新增码表值')
+      const list = this.dictionaryValueList; //把data里的tableData存到list
+      const data = this.formatJson(filterVal, list);
+      export_json_to_excel(tHeader, data, '新增码表值');
     },
     formatJson(filterVal, jsonData) {
-      return jsonData.map((v) => filterVal.map((j) => v[j]))
+      return jsonData.map((v) => filterVal.map((j) => v[j]));
     },
     handleDictionaryExport() {
       //字典导出
       // window.location.href = BaseUrl.regularExportUrl + '?fileType=' + this.regularForm.fileType ;
-      this.exportExcel()
+      this.exportExcel();
     },
     handleDictionaryValues(row) {
       if (!row.dictionaryValues) {
-        return
+        return;
       }
-      this.dictionaryValueList.splice(0, this.dictionaryValueList.length) //先清除
-      this.handleDictionaryValuesDialog = true
-      let dictionarys = row.dictionaryValues.split(',') //数组
+      this.dictionaryValueList.splice(0, this.dictionaryValueList.length); //先清除
+      this.handleDictionaryValuesDialog = true;
+      let dictionarys = row.dictionaryValues.split(','); //数组
       // let array = new Array(dictionarys.length);
       dictionarys.forEach((e) => {
         let newRow = {
           tableNameEN: this.tableNameEN,
           fieldNameZH: row.fieldNameZH,
           fieldID: row.fieldID,
-          dictionaryValues: e,
-        }
-        this.dictionaryValueList.push(newRow)
-      })
+          dictionaryValues: e
+        };
+        this.dictionaryValueList.push(newRow);
+      });
     },
     clear() {
-      this.reportID = ''
-      this.forceUpdate('')
+      this.reportID = '';
+      this.forceUpdate('');
     },
     forceUpdate(reportID, tableNameEN) {
-      if (reportID) this.reportID = reportID
-      if (tableNameEN) this.tableNameEN = tableNameEN
-      this.initEchart()
-      this.$forceUpdate()
+      if (reportID) this.reportID = reportID;
+      if (tableNameEN) this.tableNameEN = tableNameEN;
+      this.initEchart();
+      this.$forceUpdate();
     },
     formatZHName(row) {
-      let ZHName = ''
+      let ZHName = '';
       switch (row.type) {
         case 'range_validity':
-          ZHName = '值域'
-          break
+          ZHName = '值域';
+          break;
         case 'logic_validity':
-          ZHName = '逻辑'
-          break
+          ZHName = '逻辑';
+          break;
         case 'format_validity':
-          ZHName = '格式'
-          break
+          ZHName = '格式';
+          break;
         case 'attribute_completeness':
-          ZHName = '属性'
-          break
+          ZHName = '属性';
+          break;
       }
-      return ZHName
+      return ZHName;
     },
     initEchart() {
       window.addEventListener('resize', () => {
         /*暂时删除  后面还要*/
         /*this.chartBar = echarts.init(this.$refs.chartBar)
               this.chartBar.resize()*/
-        this.chartLine = echarts.init(this.$refs.chartLine)
-        this.chartLine.resize()
-      })
+        this.chartLine = echarts.init(this.$refs.chartLine);
+        this.chartLine.resize();
+      });
 
       //清空所有的数据
-      echarts.init(this.$refs.chartLine).dispose() //没有数据，销毁
-      this.initEmptyDataChartBar()
-      this.initEmptyDataChartLine()
-      this.initEmptyDataOfUniqueTable()
-      this.uniqueTableData = []
-      this.rangeTestTableData = []
-      this.fieldDetectionRateTableData = []
-      this.businessDetectionResults = []
+      echarts.init(this.$refs.chartLine).dispose(); //没有数据，销毁
+      this.initEmptyDataChartBar();
+      this.initEmptyDataChartLine();
+      this.initEmptyDataOfUniqueTable();
+      this.uniqueTableData = [];
+      this.rangeTestTableData = [];
+      this.fieldDetectionRateTableData = [];
+      this.businessDetectionResults = [];
 
       if (this.reportID) {
         //
-        this.getDataOfChartBar()
-        this.getDataOfUniqueTable()
-        this.getDataOfFieldDetection() /*数据项检测(数据率显示)*/
-        this.getDataNumberOfFieldDetection() /*数据项检测(数据条数)*/
-        this.initBusinessDetectionResults()
+        this.getDataOfChartBar();
+        this.getDataOfUniqueTable();
+        this.getDataOfFieldDetection(); /*数据项检测(数据率显示)*/
+        this.getDataNumberOfFieldDetection(); /*数据项检测(数据条数)*/
+        this.initBusinessDetectionResults();
       }
     },
 
     initBusinessDetectionResults() {
       //获取业务问题检测结果
-      let _this = this
+      let _this = this;
       let params = {
-        reportID: _this.reportID,
-      }
-      _this.loadingBusinessDetectionResults = true
-      getBusinessDetectionResults(params)
-        .then((response) => {
-          _this.loadingBusinessDetectionResults = false
-          _this.businessDetectionResults = response.data
-        })
-        .catch(() => {
-          _this.loadingBusinessDetectionResults = false
-        })
+        reportID: _this.reportID
+      };
+      _this.loadingBusinessDetectionResults = true;
+      getBusinessDetectionResults(params).
+      then((response) => {
+        _this.loadingBusinessDetectionResults = false;
+        _this.businessDetectionResults = response.data;
+      }).
+      catch(() => {
+        _this.loadingBusinessDetectionResults = false;
+      });
     },
     initEmptyDataOfUniqueTable() {},
     initEmptyDataChartBar() {
-      this.drawBar(getPreDays(5), [0, 0, 0, 0, 0], [0, 0, 0, 0, 0])
+      this.drawBar(getPreDays(5), [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]);
     },
     initEmptyDataChartLine() {
       //历史合格率
@@ -791,50 +791,50 @@ export default {
         [0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0],
         [0, 0, 0, 0, 0]
-      )
+      );
     },
     /** 获取检测信息柱状图数据*/
     getDataOfChartBar() {
-      let _this = this
+      let _this = this;
       let params = {
         // dateStrList:_this.echaerDate,
-        reportID: _this.reportID,
-      }
-      _this.loadingBar = true
+        reportID: _this.reportID
+      };
+      _this.loadingBar = true;
       return new Promise((resolve, reject) => {
-        historicalUniquenessCount(params)
-          .then((response) => {
-            _this.loadingBar = false
-            //实际情况需要加判断
+        historicalUniquenessCount(params).
+        then((response) => {
+          _this.loadingBar = false;
+          //实际情况需要加判断
 
-            let list = respinse.data
-            _this.timeLineOfChartBar = Object.keys(list)
-            _this.dataUniqueList = []
-            _this.mainKeyUniqueList = []
-            Object.values(list).forEach((e) => {
-              let dataUnq = {
-                value: e.fieldUniqueness,
-                id: e.reportID,
-              }
-              let primarykey = {
-                value: e.primaykeyUniqueness,
-                id: e.reportID,
-              }
-              _this.dataUniqueList.push(dataUnq)
-              _this.mainKeyUniqueList.push(primarykey)
-            })
-            _this.drawBar(
-              _this.timeLineOfChartBar,
-              _this.mainKeyUniqueList,
-              _this.dataUniqueList
-            )
-            _this.clickBarHandle()
-          })
-          .catch((error) => {
-            _this.loadingBar = false
-            reject(error)
-          })
-      })
+          let list = respinse.data;
+          _this.timeLineOfChartBar = Object.keys(list);
+          _this.dataUniqueList = [];
+          _this.mainKeyUniqueList = [];
+          Object.values(list).forEach((e) => {
+            let dataUnq = {
+              value: e.fieldUniqueness,
+              id: e.reportID
+            };
+            let primarykey = {
+              value: e.primaykeyUniqueness,
+              id: e.reportID
+            };
+            _this.dataUniqueList.push(dataUnq);
+            _this.mainKeyUniqueList.push(primarykey);
+          });
+          _this.drawBar(
+            _this.timeLineOfChartBar,
+            _this.mainKeyUniqueList,
+            _this.dataUniqueList
+          );
+          _this.clickBarHandle();
+        }).
+        catch((error) => {
+          _this.loadingBar = false;
+          reject(error);
+        });
+      });
     },
     /**
      * 绘制检测信息柱状图
@@ -844,352 +844,352 @@ export default {
      */
     drawBar(timeLine = [], listOfMainKey = [], listOfData = []) {
       //实例化echarts对象
-      this.chartBar = echarts.init(document.getElementById('chartBar'))
-      this.chartBar.off('click')
+      this.chartBar = echarts.init(document.getElementById('chartBar'));
+      this.chartBar.off('click');
       this.chartBar.setOption({
         grid: {
           x: '10%',
           y: '15%',
           x2: '15%',
-          y2: '25%',
+          y2: '25%'
         },
         tooltip: {
           trigger: 'axis',
           formatter: function (params) {
-            let html = ''
-            html += params[0].name
+            let html = '';
+            html += params[0].name;
             params.forEach((item, index) => {
               html +=
-                `<div>` +
-                `<b style=width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:` +
-                item.color +
-                `></b>` +
-                item.seriesName +
-                '：' +
-                `<span>` +
-                item.value +
-                `%` +
-                `</span></div>`
-            })
-            return html
-          },
+              `<div>` +
+              `<b style=width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;background:` +
+              item.color +
+              `></b>` +
+              item.seriesName +
+              '：' +
+              `<span>` +
+              item.value +
+              `%` +
+              `</span></div>`;
+            });
+            return html;
+          }
         },
         legend: {
           data: ['主键唯一', '数据唯一'],
           right: '40px',
-          top: '0',
+          top: '0'
         },
         calculable: true,
         xAxis: [
-          {
-            type: 'category',
-            data: timeLine,
-          },
-        ],
+        {
+          type: 'category',
+          data: timeLine
+        }],
+
         yAxis: [
-          {
-            type: 'value',
-            splitLine: {
-              lineStyle: {
-                type: 'dashed',
-              },
-            },
-          },
-        ],
+        {
+          type: 'value',
+          splitLine: {
+            lineStyle: {
+              type: 'dashed'
+            }
+          }
+        }],
+
         series: [
-          {
-            name: '主键唯一',
-            type: 'bar',
-            data: listOfMainKey,
-            itemStyle: {
-              color: function () {
-                return COLOR[0]
-              },
-              barBorderRadius: [4, 4, 0, 0],
+        {
+          name: '主键唯一',
+          type: 'bar',
+          data: listOfMainKey,
+          itemStyle: {
+            color: function () {
+              return COLOR[0];
             },
-            barWidth: 18,
+            barBorderRadius: [4, 4, 0, 0]
           },
-          {
-            name: '数据唯一',
-            type: 'bar',
-            data: listOfData,
-            itemStyle: {
-              color: function () {
-                return COLOR[1]
-              },
-              barBorderRadius: [4, 4, 0, 0],
+          barWidth: 18
+        },
+        {
+          name: '数据唯一',
+          type: 'bar',
+          data: listOfData,
+          itemStyle: {
+            color: function () {
+              return COLOR[1];
             },
-            barWidth: 18,
+            barBorderRadius: [4, 4, 0, 0]
           },
-        ],
-      })
+          barWidth: 18
+        }]
+
+      });
     },
 
     // 柱子单击事件
     clickBarHandle() {
-      let _this = this
+      let _this = this;
       this.chartBar.on('click', function (params) {
         //发起后台请求，将reportID传递到后台，修改主键唯一性表格的内容
-        _this.getDataOfUniqueTable(params.data.id)
-      })
+        _this.getDataOfUniqueTable(params.data.id);
+      });
     },
     /**
      * 获取检测信息表格数据
      */
     getDataOfUniqueTable(reportID) {
-      let _this = this
-      console.log('reportID', reportID)
+      let _this = this;
+      console.log('reportID', reportID);
       let params = {
-        reportID: reportID ? reportID : _this.reportID,
-      }
-      console.log('params:', params)
-      _this.loadingUniq = true
-      uniquenessCountOfLastDetection(params)
-        .then((response) => {
-          _this.loadingUniq = false
-          let list = response.data
-          _this.uniqueTableData = [
-            {
-              detailInfo: '检测开始时间',
-              keyUnique: list['primaykeyUniqueness']['beginTime'],
-              dataUnique: list['fieldUniqueness']['beginTime'],
-            },
-            {
-              detailInfo: '检测结束时间',
-              keyUnique: list['primaykeyUniqueness']['endTime'],
-              dataUnique: list['fieldUniqueness']['endTime'],
-            },
-            {
-              detailInfo: '检测数据条数',
-              keyUnique: list['primaykeyUniqueness']['recordNumber'],
-              dataUnique: list['fieldUniqueness']['recordNumber'],
-            },
-            {
-              detailInfo: '错误数据条数',
-              keyUnique: list['primaykeyUniqueness']['errorNumber'],
-              dataUnique: list['fieldUniqueness']['errorNumber'],
-            },
-            {
-              detailInfo: '正常百分比',
-              keyUnique: list['primaykeyUniqueness']['percentOfPass'],
-              dataUnique: list['fieldUniqueness']['percentOfPass'],
-            },
-          ]
-        })
-        .catch((error) => {
-          _this.loadingUniq = false
-          reject(error)
-        })
+        reportID: reportID ? reportID : _this.reportID
+      };
+      console.log('params:', params);
+      _this.loadingUniq = true;
+      uniquenessCountOfLastDetection(params).
+      then((response) => {
+        _this.loadingUniq = false;
+        let list = response.data;
+        _this.uniqueTableData = [
+        {
+          detailInfo: '检测开始时间',
+          keyUnique: list['primaykeyUniqueness']['beginTime'],
+          dataUnique: list['fieldUniqueness']['beginTime']
+        },
+        {
+          detailInfo: '检测结束时间',
+          keyUnique: list['primaykeyUniqueness']['endTime'],
+          dataUnique: list['fieldUniqueness']['endTime']
+        },
+        {
+          detailInfo: '检测数据条数',
+          keyUnique: list['primaykeyUniqueness']['recordNumber'],
+          dataUnique: list['fieldUniqueness']['recordNumber']
+        },
+        {
+          detailInfo: '错误数据条数',
+          keyUnique: list['primaykeyUniqueness']['errorNumber'],
+          dataUnique: list['fieldUniqueness']['errorNumber']
+        },
+        {
+          detailInfo: '正常百分比',
+          keyUnique: list['primaykeyUniqueness']['percentOfPass'],
+          dataUnique: list['fieldUniqueness']['percentOfPass']
+        }];
+
+      }).
+      catch((error) => {
+        _this.loadingUniq = false;
+        reject(error);
+      });
     },
 
     /**
      * 获取历史合格率折线图数据
      */
     getDataOfChartLine(fieldNameEN) {
-      let _this = this
+      let _this = this;
       let params = {
         fieldNameEN: fieldNameEN,
-        reportID: _this.reportID,
-      }
-      _this.loadingLine = true
-      historicalPassRatio(params)
-        .then((response) => {
-          _this.loadingLine = false
-          //实际情况需要加判断
-          let list = response.data
-          let timeLineOfChartLine = [],
-            attributeCompletion = [],
-            formatValidity = [],
-            logicValidity = [],
-            rangeValidity = [],
-            nullRate = [],
-            illegalRate = []
-          timeLineOfChartLine = Object.keys(list)
+        reportID: _this.reportID
+      };
+      _this.loadingLine = true;
+      historicalPassRatio(params).
+      then((response) => {
+        _this.loadingLine = false;
+        //实际情况需要加判断
+        let list = response.data;
+        let timeLineOfChartLine = [],
+          attributeCompletion = [],
+          formatValidity = [],
+          logicValidity = [],
+          rangeValidity = [],
+          nullRate = [],
+          illegalRate = [];
+        timeLineOfChartLine = Object.keys(list);
 
-          attributeCompletion = Object.values(list).map(
-            (item) => item.attributeCompleteness
-          )
-          formatValidity = Object.values(list).map(
-            (item) => item.formatValidity
-          )
-          logicValidity = Object.values(list).map((item) => item.logicValidity)
-          rangeValidity = Object.values(list).map((item) => item.rangeValidity)
-          nullRate = Object.values(list).map((item) => item.nullRate)
-          illegalRate = Object.values(list).map((item) => item.illegalRate)
+        attributeCompletion = Object.values(list).map(
+          (item) => item.attributeCompleteness
+        );
+        formatValidity = Object.values(list).map(
+          (item) => item.formatValidity
+        );
+        logicValidity = Object.values(list).map((item) => item.logicValidity);
+        rangeValidity = Object.values(list).map((item) => item.rangeValidity);
+        nullRate = Object.values(list).map((item) => item.nullRate);
+        illegalRate = Object.values(list).map((item) => item.illegalRate);
 
-          _this.drawLine(
-            timeLineOfChartLine,
-            attributeCompletion,
-            formatValidity,
-            logicValidity,
-            rangeValidity,
-            nullRate,
-            illegalRate
-          )
-        })
-        .catch((error) => {
-          _this.loadingLine = false
-          reject(error)
-        })
+        _this.drawLine(
+          timeLineOfChartLine,
+          attributeCompletion,
+          formatValidity,
+          logicValidity,
+          rangeValidity,
+          nullRate,
+          illegalRate
+        );
+      }).
+      catch((error) => {
+        _this.loadingLine = false;
+        reject(error);
+      });
     },
     /**
      * 绘制历史合格率折线图
      */
     drawLine(
-      timeLine = [],
-      attributeCompletion = [],
-      formatValidity = [],
-      logicValidity = [],
-      rangeValidity = [],
-      nullValue = [],
-      illegalValue = []
-    ) {
+    timeLine = [],
+    attributeCompletion = [],
+    formatValidity = [],
+    logicValidity = [],
+    rangeValidity = [],
+    nullValue = [],
+    illegalValue = [])
+    {
       //实例化echarts对象
       //this.chartLine = echarts.init(document.getElementById('chartLine'))
-      this.chartLine = echarts.init(this.$refs.chartLine)
+      this.chartLine = echarts.init(this.$refs.chartLine);
 
       this.chartLine.setOption({
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           x: '10%',
           y: '25%',
           x2: '15%',
           y2: '10%',
-          x3: '10%',
+          x3: '10%'
         },
         legend: {
           data: ['值域', '逻辑', '格式', '属性', '非空', '非法值'],
           top: '0',
-          right: '80',
+          right: '80'
         },
 
         calculable: true,
         xAxis: [
-          {
-            // boundaryGap: ['2%', '2%'],
-            boundaryGap: false,
-            type: 'category',
-            data: timeLine,
-            /*axisTick: {
-                alignWithLabel: true,
-              },*/
-            splitLine: {
-              show: true,
-              interval: 0,
-              lineStyle: {
-                type: 'dashed',
-              },
-            },
-            axisTick: {
-              length: 4,
-            },
+        {
+          // boundaryGap: ['2%', '2%'],
+          boundaryGap: false,
+          type: 'category',
+          data: timeLine,
+          /*axisTick: {
+              alignWithLabel: true,
+            },*/
+          splitLine: {
+            show: true,
+            interval: 0,
+            lineStyle: {
+              type: 'dashed'
+            }
           },
-        ],
+          axisTick: {
+            length: 4
+          }
+        }],
+
         yAxis: [
-          {
-            type: 'value',
-            splitLine: {
-              show: false,
-            },
-          },
-        ],
+        {
+          type: 'value',
+          splitLine: {
+            show: false
+          }
+        }],
+
         series: [
-          {
-            name: '值域',
-            type: 'line',
-            data: logicValidity,
-            itemStyle: {
-              color: COLOR[0],
-            },
-            symbol: 'circle',
+        {
+          name: '值域',
+          type: 'line',
+          data: logicValidity,
+          itemStyle: {
+            color: COLOR[0]
           },
-          {
-            name: '逻辑',
-            type: 'line',
-            data: rangeValidity,
-            itemStyle: {
-              color: COLOR[1],
-            },
-            symbol: 'circle',
+          symbol: 'circle'
+        },
+        {
+          name: '逻辑',
+          type: 'line',
+          data: rangeValidity,
+          itemStyle: {
+            color: COLOR[1]
           },
-          {
-            name: '格式',
-            type: 'line',
-            data: formatValidity,
-            itemStyle: {
-              color: COLOR[2],
-            },
-            symbol: 'circle',
+          symbol: 'circle'
+        },
+        {
+          name: '格式',
+          type: 'line',
+          data: formatValidity,
+          itemStyle: {
+            color: COLOR[2]
           },
-          {
-            name: '属性',
-            type: 'line',
-            data: attributeCompletion,
-            itemStyle: {
-              color: COLOR[3],
-            },
-            symbol: 'circle',
+          symbol: 'circle'
+        },
+        {
+          name: '属性',
+          type: 'line',
+          data: attributeCompletion,
+          itemStyle: {
+            color: COLOR[3]
           },
-          {
-            name: '非空',
-            type: 'line',
-            data: nullValue,
-            itemStyle: {
-              color: COLOR[4],
-            },
-            symbol: 'circle',
+          symbol: 'circle'
+        },
+        {
+          name: '非空',
+          type: 'line',
+          data: nullValue,
+          itemStyle: {
+            color: COLOR[4]
           },
-          {
-            name: '非法值',
-            type: 'line',
-            data: illegalValue,
-            itemStyle: {
-              color: COLOR[5],
-            },
-            symbol: 'circle',
+          symbol: 'circle'
+        },
+        {
+          name: '非法值',
+          type: 'line',
+          data: illegalValue,
+          itemStyle: {
+            color: COLOR[5]
           },
-        ],
-      })
+          symbol: 'circle'
+        }]
+
+      });
     },
 
     /**
      * 字段检测详情表格
      */
     getDataOfRangeTestTable(row) {
-      let _this = this
+      let _this = this;
       let params = {
         reportID: _this.reportID,
-        fieldNameEN: row.fieldNameEN,
-      }
-      _this.loadingRange = true
+        fieldNameEN: row.fieldNameEN
+      };
+      _this.loadingRange = true;
       return new Promise((resolve, reject) => {
-        fieldDetectionDetail(params)
-          .then((response) => {
-            //实际情况需要加判断
-            _this.loadingRange = false
-            _this.rangeTestTableData = [...response.data]
-            resolve(response)
-          })
-          .catch((error) => {
-            _this.loadingRange = false
-            reject(error)
-          })
-      })
+        fieldDetectionDetail(params).
+        then((response) => {
+          //实际情况需要加判断
+          _this.loadingRange = false;
+          _this.rangeTestTableData = [...response.data];
+          resolve(response);
+        }).
+        catch((error) => {
+          _this.loadingRange = false;
+          reject(error);
+        });
+      });
     },
 
     //数据项检测结果表格每行单击
     tableClickHandle(row) {
-      this.currentFieldName = row.fieldNameZH
-      this.getDataOfChartLine(row.fieldNameEN)
+      this.currentFieldName = row.fieldNameZH;
+      this.getDataOfChartLine(row.fieldNameEN);
     },
 
     /**
      * 获取数据项(字段)检测-表格数据:数据率显示
      */
     getDataOfFieldDetection(param) {
-      let _this = this
+      let _this = this;
       let params = {
         reportID: _this.reportID,
         currentPage: this.currentPage,
@@ -1198,29 +1198,29 @@ export default {
         attributeCompletenessRateStr: this.attributeCompletenessRateStr,
         logicValidityRateStr: this.logicValidityRateStr,
         rangeValidityRateStr: this.rangeValidityRateStr,
-        searchValue: this.rateDetectionValue,
-      }
-      _this.loadingField = true
-      fieldDetection(params)
-        .then((response) => {
-          _this.loadingField = false
-          _this.fieldDetectionRateTableData = response.data
-          console.log(
-            '_this.fieldDetectionRateTableData:',
-            _this.fieldDetectionRateTableData
-          )
-          _this.totalCount = response.data.total
-          resolve(response)
-        })
-        .catch(() => {
-          _this.loadingField = false
-        })
+        searchValue: this.rateDetectionValue
+      };
+      _this.loadingField = true;
+      fieldDetection(params).
+      then((response) => {
+        _this.loadingField = false;
+        _this.fieldDetectionRateTableData = response.data;
+        console.log(
+          '_this.fieldDetectionRateTableData:',
+          _this.fieldDetectionRateTableData
+        );
+        _this.totalCount = response.data.total;
+        resolve(response);
+      }).
+      catch(() => {
+        _this.loadingField = false;
+      });
     },
     /**
      * 获取数据项(字段)检测-表格数据
      */
     getDataNumberOfFieldDetection(param) {
-      let _this = this
+      let _this = this;
       let params = {
         reportID: _this.reportID,
         currentPage: this.currentPage,
@@ -1229,37 +1229,37 @@ export default {
         attributeCompletenessNumberStr: this.attributeCompletenessNumberStr,
         logicValidityNumberStr: this.logicValidityNumberStr,
         rangeValidityNumberStr: this.rangeValidityNumberStr,
-        searchValue: this.detectionValue,
-      }
-      _this.loadingField = true
-      getNumberOfFieldDetection(params)
-        .then((response) => {
-          _this.loadingField = false
-          _this.fieldDetectionTableData = response.data
-        })
-        .catch(() => {
-          _this.loadingField = false
-        })
+        searchValue: this.detectionValue
+      };
+      _this.loadingField = true;
+      getNumberOfFieldDetection(params).
+      then((response) => {
+        _this.loadingField = false;
+        _this.fieldDetectionTableData = response.data;
+      }).
+      catch(() => {
+        _this.loadingField = false;
+      });
     },
     /*分页*/
     handleSizeChange(val) {
-      let _this = this
-      _this.pageSize = val
-      _this.getDataOfFieldDetection()
+      let _this = this;
+      _this.pageSize = val;
+      _this.getDataOfFieldDetection();
     },
     handleCurrentChange(val) {
-      let _this = this
-      _this.currentPage = val
-      _this.getDataOfFieldDetection()
+      let _this = this;
+      _this.currentPage = val;
+      _this.getDataOfFieldDetection();
     },
     /**
      * 唯一性表头样式
      */
     getTitleClass({ row, column, rowIndex, columnIndex }) {
       if (rowIndex === 0 && columnIndex === 2) {
-        return 'bge7effe'
+        return 'bge7effe';
       } else {
-        return 'bgWhite'
+        return 'bgWhite';
       }
     },
     /**
@@ -1267,31 +1267,31 @@ export default {
      */
     getDetectionCellClass({ row, column, rowIndex, columnIndex }) {
       if (rowIndex === 4 && columnIndex === 1) {
-        return 'color1'
+        return 'color1';
       } else if (rowIndex === 4 && columnIndex === 2) {
-        return 'color2 bge7effe'
+        return 'color2 bge7effe';
       } else if (columnIndex === 2) {
-        return 'bge7effe'
+        return 'bge7effe';
       }
     },
     /**
      * 值域检测--表头样式
      */
     ZYJCTitleClass({ row, column, rowIndex, columnIndex }) {
-      return 'bgWhite'
+      return 'bgWhite';
     },
     /**
      * 值域检测结果--单元格样式
      */
     ZYtableCellClass({ row, column, rowIndex, columnIndex }) {
       if (rowIndex === 4 && columnIndex === 1) {
-        return 'color1'
+        return 'color1';
       } else if (rowIndex === 4 && columnIndex === 2) {
-        return 'color2'
+        return 'color2';
       } else if (rowIndex === 4 && columnIndex === 3) {
-        return 'color3'
+        return 'color3';
       } else if (rowIndex === 4 && columnIndex === 4) {
-        return 'color4'
+        return 'color4';
       }
     },
     /**
@@ -1299,26 +1299,25 @@ export default {
      */
     tableRowClass({ row, rowIndex }) {
       if (rowIndex % 2 !== 0) {
-        return 'bge7effe'
+        return 'bge7effe';
       } else {
-        return ''
+        return '';
       }
     },
     /**
      * 数据项检测表头样式
      */
     SJXTitleClass({ row, column, rowIndex, columnIndex }) {
-      return 'SJXTitleClass'
+      return 'SJXTitleClass';
     },
     /**
      * 数据项检测--单元格样式
      */
     SJXCellClass({ row, column, rowIndex, columnIndex }) {
-      return 'SJXCellClass'
-    },
-  },
-}
-</script>
+      return 'SJXCellClass';
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

@@ -395,14 +395,14 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
-import echarts from 'echarts'
-import commonChart from '@/components/df-common-chart/index.vue'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import { timeStampToTime, formatDate } from '@/utils/index'
-import { getHDMCommon, getHDMData } from '@/api/dataUpdate/dataUpdate'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
+import echarts from 'echarts';
+
+
+import SimpleButton from '@/components/df-commons/df-button';
+import { timeStampToTime, formatDate } from '@/utils/index';
+import { getHDMCommon, getHDMData } from '@/api/dataUpdate/dataUpdate';
 export default {
   data() {
     return {
@@ -411,7 +411,7 @@ export default {
       currentNode: '',
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       loading: false,
       yesterdaySum: '',
@@ -428,13 +428,13 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20],
-        total: 0,
+        total: 0
       },
       searchForm: {
         areaName: '全部',
         operatorName: '全部',
         networkTypeName: '全部',
-        dt: '1',
+        dt: '1'
       },
       areaMenu: [],
       operatorMenu: [],
@@ -456,22 +456,22 @@ export default {
       //   city: ["杭州", "温州", "宁波", "金华", "衢州", "台州", "绍兴", "嘉兴"]
       // }
       dataAreaCity: [],
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'historicalDataMonitor',
   components: {
-    commonChart,
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+
+
+    'simple-button': SimpleButton
   },
   created() {
-    this.getHDMCommon()
+    this.getHDMCommon();
   },
   computed: {
     dialogHeight: function () {
-      return window.innerHeight - 372 + 'px'
-    },
+      return window.innerHeight - 372 + 'px';
+    }
   },
   methods: {
     getImageUrl,
@@ -479,167 +479,167 @@ export default {
     getHDMCommon() {
       return new Promise((resolve, reject) => {
         getHDMCommon().then((response) => {
-          this.treeData = (response.data && response.data.leftTree) || []
+          this.treeData = response.data && response.data.leftTree || [];
           // 默认选中tree中第一条数据
           if (this.treeData.length > 0) {
-            this.handleNodeClick(this.treeData[0])
+            this.handleNodeClick(this.treeData[0]);
             this.$nextTick(() => {
-              this.$refs.nodeTree.setCurrentKey(this.treeData[0].value)
-            })
+              this.$refs.nodeTree.setCurrentKey(this.treeData[0].value);
+            });
           }
           this.yesterdaySum =
-            (response.data && response.data.yesterdaySum) || ''
+          response.data && response.data.yesterdaySum || '';
           this.yesterdayDataCategory =
-            (response.data && response.data.yesterdayDataCategory) || ''
+          response.data && response.data.yesterdayDataCategory || '';
           this.yesterdayLinkRelativeRatio =
-            (response.data && response.data.yesterdayLinkRelativeRatio) || ''
+          response.data && response.data.yesterdayLinkRelativeRatio || '';
           this.yesterdayFluctuateRate =
-            (response.data && response.data.yesterdayFluctuateRate) || ''
-        })
-      })
+          response.data && response.data.yesterdayFluctuateRate || '';
+        });
+      });
     },
     // 获取图表数据
     getHDMData() {
-      this.loading = true
-      let timeVal = ''
-      let curTime = new Date().getTime()
+      this.loading = true;
+      let timeVal = '';
+      let curTime = new Date().getTime();
       switch (this.searchForm.dt) {
         case '1':
-          timeVal = formatDate(new Date(curTime - 24 * 3600 * 1000), 'yyyyMMdd')
-          break
+          timeVal = formatDate(new Date(curTime - 24 * 3600 * 1000), 'yyyyMMdd');
+          break;
         case '7':
           timeVal = formatDate(
             new Date(curTime - 24 * 3600 * 7 * 1000),
             'yyyyMMdd'
-          )
-          break
+          );
+          break;
         case '15':
           timeVal = formatDate(
             new Date(curTime - 24 * 3600 * 15 * 1000),
             'yyyyMMdd'
-          )
-          break
+          );
+          break;
         case '30':
           timeVal = formatDate(
             new Date(curTime - 24 * 3600 * 30 * 1000),
             'yyyyMMdd'
-          )
-          break
+          );
+          break;
         default:
-          break
+          break;
       }
       let params = {
         searchName: this.currentNode,
         areaName: this.searchForm.areaName,
         operatorName: this.searchForm.operatorName,
         networkTypeName: this.searchForm.networkTypeName,
-        dt: timeVal,
-      }
-      getHDMData(params)
-        .then((response) => {
-          this.areaMenu = (response.data && response.data.areaMenu) || []
-          this.operatorMenu =
-            (response.data && response.data.operatorMenu) || []
-          this.networkTypeMenu =
-            (response.data && response.data.networkTypeMenu) || []
-          this.dataClass = (response.data && response.data.dataClass) || []
-          this.appClass = (response.data && response.data.appClass) || []
-          this.eventClass = (response.data && response.data.eventClass) || []
-          this.dataCountTrends =
-            (response.data && response.data.dataCountTrends) || []
-          let dataAreaCount =
-            (response.data && response.data.dataAreaCount) || []
-          this.dataAreaCity =
-            (response.data &&
-              response.data.dataAreaCount &&
-              response.data.dataAreaCount.city) ||
-            []
-          this.getLineData(this.dataCountTrends)
-          this.getBarData(dataAreaCount)
+        dt: timeVal
+      };
+      getHDMData(params).
+      then((response) => {
+        this.areaMenu = response.data && response.data.areaMenu || [];
+        this.operatorMenu =
+        response.data && response.data.operatorMenu || [];
+        this.networkTypeMenu =
+        response.data && response.data.networkTypeMenu || [];
+        this.dataClass = response.data && response.data.dataClass || [];
+        this.appClass = response.data && response.data.appClass || [];
+        this.eventClass = response.data && response.data.eventClass || [];
+        this.dataCountTrends =
+        response.data && response.data.dataCountTrends || [];
+        let dataAreaCount =
+        response.data && response.data.dataAreaCount || [];
+        this.dataAreaCity =
+        response.data &&
+        response.data.dataAreaCount &&
+        response.data.dataAreaCount.city ||
+        [];
+        this.getLineData(this.dataCountTrends);
+        this.getBarData(dataAreaCount);
 
-          this.loading = false
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        this.loading = false;
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     // 左侧树搜索
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     searchVal() {
-      this.$refs.nodeTree.filter(this.filterText)
+      this.$refs.nodeTree.filter(this.filterText);
     },
     handleNodeClick(data) {
-      this.currentNode = data.label
-      this.getHDMData()
+      this.currentNode = data.label;
+      this.getHDMData();
     },
     // 查看更多
     checkMore(type) {
-      this.dialogVisible = true
+      this.dialogVisible = true;
       this.$nextTick(() => {
-        this.$refs.simpleSearch.clearInputVal()
-      })
+        this.$refs.simpleSearch.clearInputVal();
+      });
       switch (type) {
         case 'data':
-          this.dialogTitle = `数据种类(${this.dataClass.length})`
-          this.tableDataAll = this.dataClass
-          break
+          this.dialogTitle = `数据种类(${this.dataClass.length})`;
+          this.tableDataAll = this.dataClass;
+          break;
         case 'app':
-          this.dialogTitle = `应用种类(${this.appClass.length})`
-          this.tableDataAll = this.appClass
-          break
+          this.dialogTitle = `应用种类(${this.appClass.length})`;
+          this.tableDataAll = this.appClass;
+          break;
         case 'event':
-          this.dialogTitle = `事件种类(${this.eventClass.length})`
-          this.tableDataAll = this.eventClass
-          break
+          this.dialogTitle = `事件种类(${this.eventClass.length})`;
+          this.tableDataAll = this.eventClass;
+          break;
       }
-      this.tableDataFilter = this.tableDataAll
-      this.resetTable(this.tableDataFilter)
+      this.tableDataFilter = this.tableDataAll;
+      this.resetTable(this.tableDataFilter);
     },
     searchHandle(val) {
       if (!val) {
-        this.tableDataFilter = this.tableDataAll
-        this.resetTable(this.tableDataFilter)
+        this.tableDataFilter = this.tableDataAll;
+        this.resetTable(this.tableDataFilter);
       } else {
         this.tableDataFilter = this.tableDataAll.filter((item) => {
           if (
-            (item.dataClass && item.dataClass.indexOf(val) > -1) ||
-            (item.appClass && item.appClass.indexOf(val) > -1) ||
-            (item.eventClass && item.eventClass.indexOf(val) > -1)
-          ) {
-            return item
+          item.dataClass && item.dataClass.indexOf(val) > -1 ||
+          item.appClass && item.appClass.indexOf(val) > -1 ||
+          item.eventClass && item.eventClass.indexOf(val) > -1)
+          {
+            return item;
           }
-        })
-        this.resetTable(this.tableDataFilter)
+        });
+        this.resetTable(this.tableDataFilter);
       }
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.page.currentpage = 1
-      this.page.total = array.length
+      this.page.currentpage = 1;
+      this.page.total = array.length;
       this.tableData = array.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
       this.tableData = this.tableDataFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
       this.tableData = this.tableDataFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
 
     // 数据量趋势(折线图)
@@ -648,85 +648,85 @@ export default {
         yiDongCount = [],
         dianXinCount = [],
         lianTongCount = [],
-        allCount = []
+        allCount = [];
       params.forEach((item) => {
-        dt.push(item.dt)
-        yiDongCount.push(item.yiDongCount)
-        dianXinCount.push(item.dianXinCount)
-        lianTongCount.push(item.lianTongCount)
-        allCount.push(item.allCount)
-      })
+        dt.push(item.dt);
+        yiDongCount.push(item.yiDongCount);
+        dianXinCount.push(item.dianXinCount);
+        lianTongCount.push(item.lianTongCount);
+        allCount.push(item.allCount);
+      });
       this.lineOptionData = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         legend: {
           data: ['移动', '电信', '联通', '全部'],
           top: '0',
           right: '0',
           itemWidth: 24,
-          itemHeight: 4,
+          itemHeight: 4
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: dt,
           boundaryGap: false,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
-          },
+              color: '#aaa'
+            }
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
-          },
+              color: '#aaa'
+            }
+          }
         },
         series: [
-          {
-            name: '移动',
-            type: 'line',
-            data: yiDongCount,
-            itemStyle: { color: '#00c2de' },
-          },
-          {
-            name: '电信',
-            type: 'line',
-            data: dianXinCount,
-            itemStyle: { color: '#3478fb' },
-          },
-          {
-            name: '联通',
-            type: 'line',
-            data: lianTongCount,
-            itemStyle: { color: '#ff7070' },
-          },
-          {
-            name: '全部',
-            type: 'line',
-            data: allCount,
-            itemStyle: { color: '#e0c3a7' },
-          },
-        ],
-      }
+        {
+          name: '移动',
+          type: 'line',
+          data: yiDongCount,
+          itemStyle: { color: '#00c2de' }
+        },
+        {
+          name: '电信',
+          type: 'line',
+          data: dianXinCount,
+          itemStyle: { color: '#3478fb' }
+        },
+        {
+          name: '联通',
+          type: 'line',
+          data: lianTongCount,
+          itemStyle: { color: '#ff7070' }
+        },
+        {
+          name: '全部',
+          type: 'line',
+          data: allCount,
+          itemStyle: { color: '#e0c3a7' }
+        }]
+
+      };
     },
     // 数据区域分布
     getBarData(params) {
@@ -737,131 +737,130 @@ export default {
             type: 'shadow',
             shadowStyle: {
               color: '#ffffff',
-              opacity: 0.3,
-            },
-          },
+              opacity: 0.3
+            }
+          }
         },
         legend: {
           data: ['移动', '电信', '联通'],
           top: '0',
           right: '0',
           itemWidth: 8,
-          itemHeight: 8,
+          itemHeight: 8
         },
         grid: {
           left: '3%',
           right: '5%',
           bottom: '10%',
           top: '20%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           splitLine: {
             show: true,
             lineStyle: {
-              color: '#ccc',
-            },
-          },
+              color: '#ccc'
+            }
+          }
         },
         yAxis: {
           type: 'category',
           data: params.city,
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
             show: false,
             lineStyle: {
-              color: '#aaa',
-            },
+              color: '#aaa'
+            }
           },
           splitLine: {
             show: false,
             lineStyle: {
-              color: '#ccc',
-            },
-          },
+              color: '#ccc'
+            }
+          }
         },
         series: [
-          {
-            name: '电信',
-            type: 'bar',
-            stack: 'total',
-            barWidth: 5,
-            data: params.dianXinCount,
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-                  {
-                    offset: 1,
-                    color: '#dce8ff',
-                  },
-                  {
-                    offset: 0,
-                    color: '#377afb',
-                  },
-                ]),
+        {
+          name: '电信',
+          type: 'bar',
+          stack: 'total',
+          barWidth: 5,
+          data: params.dianXinCount,
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+              {
+                offset: 1,
+                color: '#dce8ff'
               },
-            },
-          },
-          {
-            name: '联通',
-            type: 'bar',
-            stack: 'total',
-            barWidth: 5,
-            data: params.lianTongCount,
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-                  {
-                    offset: 1,
-                    color: '#ffcaca',
-                  },
-                  {
-                    offset: 0,
-                    color: '#ff7171',
-                  },
-                ]),
+              {
+                offset: 0,
+                color: '#377afb'
+              }]
+              )
+            }
+          }
+        },
+        {
+          name: '联通',
+          type: 'bar',
+          stack: 'total',
+          barWidth: 5,
+          data: params.lianTongCount,
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+              {
+                offset: 1,
+                color: '#ffcaca'
               },
-            },
-          },
-          {
-            name: '移动',
-            type: 'bar',
-            stack: 'total',
-            data: params.yiDongCount,
-            barWidth: 5,
-            itemStyle: {
-              normal: {
-                color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-                  {
-                    offset: 1,
-                    color: '#b8f5fe',
-                  },
-                  {
-                    offset: 0,
-                    color: '#03c3df',
-                  },
-                ]),
+              {
+                offset: 0,
+                color: '#ff7171'
+              }]
+              )
+            }
+          }
+        },
+        {
+          name: '移动',
+          type: 'bar',
+          stack: 'total',
+          data: params.yiDongCount,
+          barWidth: 5,
+          itemStyle: {
+            normal: {
+              color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
+              {
+                offset: 1,
+                color: '#b8f5fe'
               },
-            },
-          },
-        ],
-      }
-    },
-  },
-}
-</script>
+              {
+                offset: 0,
+                color: '#03c3df'
+              }]
+              )
+            }
+          }
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

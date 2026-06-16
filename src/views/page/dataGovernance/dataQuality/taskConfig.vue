@@ -1124,17 +1124,17 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
+import { getImageUrl } from '@/utils/images';
 import {
   QuestionFilled as ElIconQuestion,
   View as ElIconView,
   Plus as ElIconPlus,
-  Delete as ElIconDelete,
-} from '@element-plus/icons'
-import isEqual from 'lodash/isEqual'
-import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+  Delete as ElIconDelete } from
+'@element-plus/icons';
+import isEqual from 'lodash/isEqual';
+import uuidv1 from 'uuid/v1';
+
+import SimpleButton from '@/components/df-commons/df-button';
 import {
   quotaGetWeight,
   quotaGetList,
@@ -1152,55 +1152,55 @@ import {
   taskFocusOn,
   getDefaultAlarmConfig,
   getETLTaskInfoList,
-  saveOrUpdateTemplate,
-} from '@/api/dataQuality/qualityManage'
-import { setTimeout } from 'timers'
-import updateSec from '@/components/df-commons/df-update-time'
-import cloneDeep from 'lodash/cloneDeep'
+  saveOrUpdateTemplate } from
+'@/api/dataQuality/qualityManage';
+import { setTimeout } from 'timers';
+import updateSec from '@/components/df-commons/df-update-time';
+import cloneDeep from 'lodash/cloneDeep';
 
 const DEFAULT_UPDATE = [
-  {
-    updateFieldNameEn: '',
-    updateFieldNameCh: '',
-    updateFieldFormat: '',
-    inceptFieldNameEn: '',
-    inceptFieldNameCh: '',
-    inceptFieldFormat: '',
-    weight: null,
-  },
-]
+{
+  updateFieldNameEn: '',
+  updateFieldNameCh: '',
+  updateFieldFormat: '',
+  inceptFieldNameEn: '',
+  inceptFieldNameCh: '',
+  inceptFieldFormat: '',
+  weight: null
+}];
+
 
 const TIME_OPTIONS = [
-  {
-    label: '分钟',
-    value: 'MINUTE',
-  },
-  {
-    label: '小时',
-    value: 'HOUR',
-  },
-  {
-    label: '天',
-    value: 'DAY',
-  },
-]
+{
+  label: '分钟',
+  value: 'MINUTE'
+},
+{
+  label: '小时',
+  value: 'HOUR'
+},
+{
+  label: '天',
+  value: 'DAY'
+}];
+
 
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
     'update-sec': updateSec,
     ElIconQuestion,
     ElIconView,
     ElIconPlus,
-    ElIconDelete,
+    ElIconDelete
   },
   name: 'taskConfig',
   computed: {
     isOdps() {
-      const { resType } = this.configData.dataSource || {}
-      return resType === 'odps' || resType === 'ODPS'
-    },
+      const { resType } = this.configData.dataSource || {};
+      return resType === 'odps' || resType === 'ODPS';
+    }
   },
   data() {
     return {
@@ -1221,7 +1221,7 @@ export default {
         ifSaveErrorData: false,
         sqlCondition: '',
         createTime: '',
-        updateTime: '',
+        updateTime: ''
       },
       sqlData: '',
       taskCommonConfig: {
@@ -1241,7 +1241,7 @@ export default {
         updateRealWeight: '',
         updateRealFieldFormat: '',
         updateRealInsertFieldFormat: '',
-        updateRealTimes: DEFAULT_UPDATE,
+        updateRealTimes: DEFAULT_UPDATE
       },
       taskTrigger: {
         scheduleType: 'immediate',
@@ -1254,7 +1254,7 @@ export default {
         timeRange: [],
         type: 'ratio',
         recordsNum: '',
-        percent: 10,
+        percent: 10
       },
       alarmConfig: {
         passScore: '',
@@ -1278,12 +1278,12 @@ export default {
           realTimeNormalUpUnit: 'MINUTE',
           realTimeAlarmLowUnit: 'MINUTE',
           realTimeAlarmUpUnit: 'MINUTE',
-          realTimeSeriousLowUnit: 'MINUTE',
+          realTimeSeriousLowUnit: 'MINUTE'
         },
         alarmPushConfig: {
           // 告警推送配置
           level: [],
-          pushType: [],
+          pushType: []
         },
         qualityScore: {
           excellentLow: '', //良好
@@ -1291,8 +1291,8 @@ export default {
           normalUp: '', //一般--"<"
           passScoreLow: '', //合格--">="
           passScoreUp: '', //合格--"<"
-          failScore: '', //不合格
-        },
+          failScore: '' //不合格
+        }
       },
       loadingSelect: false,
       dataCenterList: [],
@@ -1301,19 +1301,19 @@ export default {
       tableNameList: [],
       knowledgeList: [],
       timeFieldList: [
-        'yyyy/MM/dd HH:mm:ss.SSS',
-        'yyyy-MM-dd HH:mm:ss.SSS',
-        'yyyy/MM/dd HH:mm:ss',
-        'yyyy-MM-dd HH:mm:ss',
-        'yyyyMMddHHmmss',
-        'yyyyMMddHHmmssSSS',
-        'yyyy-MM-dd',
-        'yyyyMMdd',
-        'HH:mm:ss',
-        'HHmmss',
-        'TimeStamp(10)',
-        'yyyy/MM/dd',
-      ],
+      'yyyy/MM/dd HH:mm:ss.SSS',
+      'yyyy-MM-dd HH:mm:ss.SSS',
+      'yyyy/MM/dd HH:mm:ss',
+      'yyyy-MM-dd HH:mm:ss',
+      'yyyyMMddHHmmss',
+      'yyyyMMddHHmmssSSS',
+      'yyyy-MM-dd',
+      'yyyyMMdd',
+      'HH:mm:ss',
+      'HHmmss',
+      'TimeStamp(10)',
+      'yyyy/MM/dd'],
+
       taskInfoList: [],
       quotaList: [],
       ruleList: [],
@@ -1329,343 +1329,343 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       dialogVisible: false,
       ruleData: {
         ruleName: '',
         memo: '',
-        ruleItems: [],
+        ruleItems: []
       },
       logicalList: { OR: '或', AND: '且' },
 
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   created() {
-    this.initPage()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.initPage();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
       // 先清空之前的数据 避免影响新增功能
       Object.assign(this.$data, this.$options.data.call(this), {
         loadFlag: this.loadFlag,
-        queryValue: this.queryValue,
-      })
+        queryValue: this.queryValue
+      });
       this.$nextTick(() => {
-        this.$refs.targetForm && this.$refs.targetForm.clearValidate()
-        this.$refs.triggerForm && this.$refs.triggerForm.clearValidate()
-      })
+        this.$refs.targetForm && this.$refs.targetForm.clearValidate();
+        this.$refs.triggerForm && this.$refs.triggerForm.clearValidate();
+      });
 
-      this.queryValue = Object.assign({}, this.$route.query)
+      this.queryValue = Object.assign({}, this.$route.query);
       // 从其他页面跳转进来时，重新加载数据
-      this.initPage()
+      this.initPage();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     getImageUrl,
     initPage() {
       // 存储数据 OFFLINE，过程数据 ONLINE
-      this.configData.taskType = this.$route.query.taskType
-      this.configData.taskId = this.$route.query.taskId
-      this.quotaGetWeight()
-      this.getKnowledgeList()
+      this.configData.taskType = this.$route.query.taskType;
+      this.configData.taskId = this.$route.query.taskId;
+      this.quotaGetWeight();
+      this.getKnowledgeList();
       if (this.configData.taskId) {
-        this.taskGetConfig()
+        this.taskGetConfig();
       } else {
-        this.getDefaultAlarmConfig()
+        this.getDefaultAlarmConfig();
       }
     },
     taskGetConfig() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        taskId: this.$route.query.taskId,
-      }
+        taskId: this.$route.query.taskId
+      };
       return new Promise((resolve, reject) => {
-        taskGetConfig(params)
-          .then((response) => {
-            if (response.data) {
-              // 检测目标
-              let {
-                focusOn,
-                taskName,
-                dataName,
-                dataCenter,
-                dataSource,
-                projectInfo,
-                tableInfo,
-                ifSaveErrorData,
-                sqlCondition,
-                createTime,
-                updateTime,
-                taskCommonConfig,
-              } = response.data
+        taskGetConfig(params).
+        then((response) => {
+          if (response.data) {
+            // 检测目标
+            let {
+              focusOn,
+              taskName,
+              dataName,
+              dataCenter,
+              dataSource,
+              projectInfo,
+              tableInfo,
+              ifSaveErrorData,
+              sqlCondition,
+              createTime,
+              updateTime,
+              taskCommonConfig
+            } = response.data;
 
-              const { updateRealTimes } = taskCommonConfig
+            const { updateRealTimes } = taskCommonConfig;
 
-              const updateRealTimesArr =
-                updateRealTimes && JSON.parse(updateRealTimes).length > 0
-                  ? JSON.parse(updateRealTimes)
-                  : cloneDeep(DEFAULT_UPDATE)
-              const arr = updateRealTimesArr.map((item) => {
-                return { ...item, id: uuidv1() }
-              })
+            const updateRealTimesArr =
+            updateRealTimes && JSON.parse(updateRealTimes).length > 0 ?
+            JSON.parse(updateRealTimes) :
+            cloneDeep(DEFAULT_UPDATE);
+            const arr = updateRealTimesArr.map((item) => {
+              return { ...item, id: uuidv1() };
+            });
 
-              let configObj = {
-                focusOn,
-                taskName,
-                dataName,
-                dataCenter,
-                dataSource,
-                projectInfo,
-                tableInfo,
-                ifSaveErrorData,
-                sqlCondition,
-                createTime,
-                updateTime,
+            let configObj = {
+              focusOn,
+              taskName,
+              dataName,
+              dataCenter,
+              dataSource,
+              projectInfo,
+              tableInfo,
+              ifSaveErrorData,
+              sqlCondition,
+              createTime,
+              updateTime
+            };
+            Object.assign(this.configData, configObj);
+            this.dataCenterList.push(this.configData.dataCenter);
+            this.dataResourceList.push(this.configData.dataSource);
+            this.projectList.push(this.configData.projectInfo);
+            this.tableNameList.push(this.configData.tableInfo);
+
+            // 检测指标
+            let {
+              knowledgeId,
+              businessField,
+              businessFieldFormat,
+              businessFieldWeight,
+              etlId,
+              etlName,
+              primaryKeyUnique,
+              primaryKeyUniqueWeight,
+              dataUniqueWeight,
+              updateRealField,
+              updateRealInsertField,
+              updateRealWeight,
+              updateRealFieldFormat,
+              updateRealInsertFieldFormat
+            } = response.data.taskCommonConfig || {};
+            let dataUniqueFields =
+            response.data.taskCommonConfig.dataUniqueFields &&
+            response.data.taskCommonConfig.dataUniqueFields.split(',') ||
+            [];
+            this.taskCommonConfig = {
+              updateRealFieldFormat,
+              updateRealInsertFieldFormat,
+              knowledgeId,
+              businessField,
+              businessFieldFormat,
+              businessFieldWeight,
+              etlId,
+              etlName,
+              primaryKeyUnique,
+              primaryKeyUniqueWeight,
+              dataUniqueWeight,
+              dataUniqueFields,
+              updateRealField,
+              updateRealInsertField,
+              updateRealWeight,
+              updateRealTimes: arr
+            };
+
+            // 调度配置
+            let { scheduleType, time, interval, unit } =
+            response.data.taskTrigger || {};
+            let {
+              detectType,
+              incPartitionFieldName,
+              periodPartitionFieldName,
+              timeRange
+            } = response.data.detectScale || {};
+            let { type, recordsNum, percent } = response.data.detectNum || {};
+            this.taskTrigger = {
+              scheduleType,
+              time,
+              interval,
+              unit,
+              detectType,
+              incPartitionFieldName,
+              periodPartitionFieldName,
+              timeRange,
+              type,
+              recordsNum,
+              percent
+            };
+
+            // 告警设置
+            let {
+              passScore,
+              threshold,
+              alarmPushConfig,
+              alarmId,
+              taskId,
+              qualityScore
+            } = response.data.alarmConfig || {};
+
+            this.alarmConfig = {
+              passScore,
+              threshold,
+              alarmPushConfig,
+              alarmId,
+              taskId,
+              qualityScore: qualityScore || {
+                excellentLow: '', //良好
+                normalLow: '', //一般--">="
+                normalUp: '', //一般--"<"
+                passScoreLow: '', //合格--">="
+                passScoreUp: '', //合格--"<"
+                failScore: '' //不合格
               }
-              Object.assign(this.configData, configObj)
-              this.dataCenterList.push(this.configData.dataCenter)
-              this.dataResourceList.push(this.configData.dataSource)
-              this.projectList.push(this.configData.projectInfo)
-              this.tableNameList.push(this.configData.tableInfo)
-
-              // 检测指标
-              let {
-                knowledgeId,
-                businessField,
-                businessFieldFormat,
-                businessFieldWeight,
-                etlId,
-                etlName,
-                primaryKeyUnique,
-                primaryKeyUniqueWeight,
-                dataUniqueWeight,
-                updateRealField,
-                updateRealInsertField,
-                updateRealWeight,
-                updateRealFieldFormat,
-                updateRealInsertFieldFormat,
-              } = response.data.taskCommonConfig || {}
-              let dataUniqueFields =
-                (response.data.taskCommonConfig.dataUniqueFields &&
-                  response.data.taskCommonConfig.dataUniqueFields.split(',')) ||
-                []
-              this.taskCommonConfig = {
-                updateRealFieldFormat,
-                updateRealInsertFieldFormat,
-                knowledgeId,
-                businessField,
-                businessFieldFormat,
-                businessFieldWeight,
-                etlId,
-                etlName,
-                primaryKeyUnique,
-                primaryKeyUniqueWeight,
-                dataUniqueWeight,
-                dataUniqueFields,
-                updateRealField,
-                updateRealInsertField,
-                updateRealWeight,
-                updateRealTimes: arr,
+            };
+            // el-input-number置空
+            let thresholdKey = Object.keys(this.alarmConfig.threshold);
+            thresholdKey.forEach((itemKey) => {
+              if (this.alarmConfig.threshold[itemKey] == null) {
+                this.alarmConfig.threshold[itemKey] = undefined;
               }
-
-              // 调度配置
-              let { scheduleType, time, interval, unit } =
-                response.data.taskTrigger || {}
-              let {
-                detectType,
-                incPartitionFieldName,
-                periodPartitionFieldName,
-                timeRange,
-              } = response.data.detectScale || {}
-              let { type, recordsNum, percent } = response.data.detectNum || {}
-              this.taskTrigger = {
-                scheduleType,
-                time,
-                interval,
-                unit,
-                detectType,
-                incPartitionFieldName,
-                periodPartitionFieldName,
-                timeRange,
-                type,
-                recordsNum,
-                percent,
-              }
-
-              // 告警设置
-              let {
-                passScore,
-                threshold,
-                alarmPushConfig,
-                alarmId,
-                taskId,
-                qualityScore,
-              } = response.data.alarmConfig || {}
-
-              this.alarmConfig = {
-                passScore,
-                threshold,
-                alarmPushConfig,
-                alarmId,
-                taskId,
-                qualityScore: qualityScore || {
-                  excellentLow: '', //良好
-                  normalLow: '', //一般--">="
-                  normalUp: '', //一般--"<"
-                  passScoreLow: '', //合格--">="
-                  passScoreUp: '', //合格--"<"
-                  failScore: '', //不合格
-                },
-              }
-              // el-input-number置空
-              let thresholdKey = Object.keys(this.alarmConfig.threshold)
-              thresholdKey.forEach((itemKey) => {
-                if (this.alarmConfig.threshold[itemKey] == null) {
-                  this.alarmConfig.threshold[itemKey] = undefined
-                }
-              })
-              if (this.alarmConfig.passScore == null) {
-                this.alarmConfig.passScore = undefined
-              }
-
-              // 字段级指标信息表格数据
-              this.fieldConfigList =
-                response.data.taskCommonConfig.fieldConfigList || []
-              this.fieldConfigListFilter = this.fieldConfigList
-              this.fieldTableData = this.fieldConfigListFilter.slice(
-                (this.page.currentpage - 1) * this.page.pagesize,
-                this.page.currentpage * this.page.pagesize
-              )
-              this.page.total = this.fieldConfigListFilter.length
-              this.partitionFieldList = this.fieldConfigList.filter(
-                (item) => item.isPartitionField
-              )
-
-              this.$nextTick(() => {
-                this.$refs.targetForm && this.$refs.targetForm.clearValidate()
-                this.$refs.triggerForm && this.$refs.triggerForm.clearValidate()
-                this.loading = false
-              })
+            });
+            if (this.alarmConfig.passScore == null) {
+              this.alarmConfig.passScore = undefined;
             }
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+
+            // 字段级指标信息表格数据
+            this.fieldConfigList =
+            response.data.taskCommonConfig.fieldConfigList || [];
+            this.fieldConfigListFilter = this.fieldConfigList;
+            this.fieldTableData = this.fieldConfigListFilter.slice(
+              (this.page.currentpage - 1) * this.page.pagesize,
+              this.page.currentpage * this.page.pagesize
+            );
+            this.page.total = this.fieldConfigListFilter.length;
+            this.partitionFieldList = this.fieldConfigList.filter(
+              (item) => item.isPartitionField
+            );
+
+            this.$nextTick(() => {
+              this.$refs.targetForm && this.$refs.targetForm.clearValidate();
+              this.$refs.triggerForm && this.$refs.triggerForm.clearValidate();
+              this.loading = false;
+            });
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 告警设置新增时默认回填 公共配置
     getDefaultAlarmConfig() {
-      this.loading = true
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getDefaultAlarmConfig()
-          .then((response) => {
-            if (response.data) {
-              let {
-                passScore,
-                threshold,
-                alarmPushConfig,
-                alarmId,
-                taskId,
-                qualityScore,
-              } = response.data || {}
+        getDefaultAlarmConfig().
+        then((response) => {
+          if (response.data) {
+            let {
+              passScore,
+              threshold,
+              alarmPushConfig,
+              alarmId,
+              taskId,
+              qualityScore
+            } = response.data || {};
 
-              this.alarmConfig = {
-                passScore,
-                threshold,
-                alarmPushConfig,
-                alarmId,
-                taskId,
-                qualityScore: qualityScore || {
-                  excellentLow: '', //良好
-                  normalLow: '', //一般--">="
-                  normalUp: '', //一般--"<"
-                  passScoreLow: '', //合格--">="
-                  passScoreUp: '', //合格--"<"
-                  failScore: '', //不合格
-                },
+            this.alarmConfig = {
+              passScore,
+              threshold,
+              alarmPushConfig,
+              alarmId,
+              taskId,
+              qualityScore: qualityScore || {
+                excellentLow: '', //良好
+                normalLow: '', //一般--">="
+                normalUp: '', //一般--"<"
+                passScoreLow: '', //合格--">="
+                passScoreUp: '', //合格--"<"
+                failScore: '' //不合格
               }
+            };
 
-              // el-input-number置空
-              let thresholdKey = Object.keys(this.alarmConfig.threshold)
-              thresholdKey.forEach((itemKey) => {
-                if (this.alarmConfig.threshold[itemKey] == null) {
-                  this.alarmConfig.threshold[itemKey] = undefined
-                }
-              })
-              if (this.alarmConfig.passScore == null) {
-                this.alarmConfig.passScore = undefined
+            // el-input-number置空
+            let thresholdKey = Object.keys(this.alarmConfig.threshold);
+            thresholdKey.forEach((itemKey) => {
+              if (this.alarmConfig.threshold[itemKey] == null) {
+                this.alarmConfig.threshold[itemKey] = undefined;
               }
+            });
+            if (this.alarmConfig.passScore == null) {
+              this.alarmConfig.passScore = undefined;
             }
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          }
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 前端分页
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
       this.fieldTableData = this.fieldConfigListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
       this.fieldTableData = this.fieldConfigListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     // 搜索
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.fieldConfigListFilter = this.fieldConfigList
-        this.resetTable(this.fieldConfigListFilter)
+        this.fieldConfigListFilter = this.fieldConfigList;
+        this.resetTable(this.fieldConfigListFilter);
       } else {
         this.fieldConfigListFilter = this.fieldConfigList.filter((item) => {
           if (
-            (item.fieldNameCh && item.fieldNameCh.indexOf(val) > -1) ||
-            (item.fieldNameEn && item.fieldNameEn.indexOf(val) > -1) ||
-            (item.sameName && item.sameName.indexOf(val) > -1)
-          ) {
-            return item
+          item.fieldNameCh && item.fieldNameCh.indexOf(val) > -1 ||
+          item.fieldNameEn && item.fieldNameEn.indexOf(val) > -1 ||
+          item.sameName && item.sameName.indexOf(val) > -1)
+          {
+            return item;
           }
-        })
-        this.resetTable(this.fieldConfigListFilter)
+        });
+        this.resetTable(this.fieldConfigListFilter);
       }
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.page.currentpage = 1
+      this.page.currentpage = 1;
       this.fieldTableData = array.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
-      this.page.total = array.length
+      );
+      this.page.total = array.length;
     },
     // 指标选择后，回填规则、权重
     quotaChange(val, row, quotaItem, quotaIndex) {
-      let quotaObj = {}
+      let quotaObj = {};
       if (!!val) {
-        quotaObj = this.quotaList.filter((item) => item.name === val)[0] || {}
-        Object.assign(row.quotas[quotaIndex], quotaObj)
+        quotaObj = this.quotaList.filter((item) => item.name === val)[0] || {};
+        Object.assign(row.quotas[quotaIndex], quotaObj);
       } else {
         Object.assign(row.quotas[quotaIndex], {
           firstClassification: null,
@@ -1682,108 +1682,108 @@ export default {
           sameId: null,
           sameName: null,
           secondClassification: null,
-          secondClassificationCh: null,
-        })
+          secondClassificationCh: null
+        });
       }
     },
     // 规则描述选择后，回填codeId 、codetext
     codeTableChange(val, row, quotaItem, quotaIndex) {
-      let ruleObj = {}
+      let ruleObj = {};
       if (!!val) {
         ruleObj =
-          this.ruleList.filter(
-            (item) =>
-              (item.codetext
-                ? `${item.codeId}(${item.codetext})`
-                : item.codeId) === val
-          )[0] || {}
+        this.ruleList.filter(
+          (item) =>
+          (item.codetext ?
+          `${item.codeId}(${item.codetext})` :
+          item.codeId) === val
+        )[0] || {};
       }
-      row.quotas[quotaIndex].codeId = ruleObj.codeId || null
-      row.quotas[quotaIndex].codetext = ruleObj.codetext || null
+      row.quotas[quotaIndex].codeId = ruleObj.codeId || null;
+      row.quotas[quotaIndex].codetext = ruleObj.codetext || null;
     },
     handleView(row) {
-      this.dialogVisible = true
-      let { ruleName, memo } = row
-      let { logicalOperator, ruleItems } = row.rule || {}
-      this.ruleData = { ruleName, memo, logicalOperator, ruleItems }
+      this.dialogVisible = true;
+      let { ruleName, memo } = row;
+      let { logicalOperator, ruleItems } = row.rule || {};
+      this.ruleData = { ruleName, memo, logicalOperator, ruleItems };
     },
     handleAdd(row) {
       row.quotas.push({
         name: '',
         quotaId: '',
         ruleContent: '',
-        weight: '',
-      })
+        weight: ''
+      });
     },
     handleDeleteRow(row, index) {
-      row.quotas.splice(index, 1)
+      row.quotas.splice(index, 1);
     },
     // 接入及时性指标 业务时间字段change
     businessFieldChange(val) {
       if (!val) {
-        this.taskCommonConfig.businessFieldFormat = ''
-        this.taskCommonConfig.businessFieldWeight = ''
-        return
+        this.taskCommonConfig.businessFieldFormat = '';
+        this.taskCommonConfig.businessFieldWeight = '';
+        return;
       }
       if (!this.taskCommonConfig.businessFieldFormat) {
-        this.taskCommonConfig.businessFieldFormat = 'yyyy-MM-dd HH:mm:ss'
+        this.taskCommonConfig.businessFieldFormat = 'yyyy-MM-dd HH:mm:ss';
       }
       if (!this.taskCommonConfig.businessFieldWeight) {
         this.getDefaultWeightByField('INCEPT_REALTIME').then((res) => {
-          this.taskCommonConfig.businessFieldWeight = res
-        })
+          this.taskCommonConfig.businessFieldWeight = res;
+        });
       }
     },
     // 主键唯一性指标 数据集字段change
     primaryKeyUniqueChange(val) {
       if (!val) {
-        this.taskCommonConfig.primaryKeyUniqueWeight = ''
-        return
+        this.taskCommonConfig.primaryKeyUniqueWeight = '';
+        return;
       }
       if (!this.taskCommonConfig.primaryKeyUniqueWeight) {
         this.getDefaultWeightByField('PRIMARY_KEY_UNIQUENESS').then((res) => {
-          this.taskCommonConfig.primaryKeyUniqueWeight = res
-        })
+          this.taskCommonConfig.primaryKeyUniqueWeight = res;
+        });
       }
     },
     // 数据唯一性指标 数据集字段change
     dataUniqueFieldsChange(val) {
       if (!val || val.length == 0) {
-        this.taskCommonConfig.dataUniqueWeight = ''
-        return
+        this.taskCommonConfig.dataUniqueWeight = '';
+        return;
       }
       if (!this.taskCommonConfig.dataUniqueWeight) {
         this.getDefaultWeightByField('DATA_UNIQUENESS').then((res) => {
-          this.taskCommonConfig.dataUniqueWeight = res
-        })
+          this.taskCommonConfig.dataUniqueWeight = res;
+        });
       }
     },
     dataUniqueFieldsClear() {
-      this.taskCommonConfig.dataUniqueFields = []
-      this.taskCommonConfig.dataUniqueWeight = ''
+      this.taskCommonConfig.dataUniqueFields = [];
+      this.taskCommonConfig.dataUniqueWeight = '';
     },
     // 数据变更时间字段change
     updateRealFieldChange(val) {
       if (!val) {
-        this.taskCommonConfig.updateRealInsertField = ''
-        this.taskCommonConfig.updateRealWeight = ''
-        this.taskCommonConfig.updateRealFieldFormat = ''
+        this.taskCommonConfig.updateRealInsertField = '';
+        this.taskCommonConfig.updateRealWeight = '';
+        this.taskCommonConfig.updateRealFieldFormat = '';
 
-        return
+        return;
       }
       if (!this.taskCommonConfig.updateRealWeight) {
-        this.taskCommonConfig.updateRealWeight = 2
+        this.taskCommonConfig.updateRealWeight = 2;
       }
     },
     // 数据入库时间字段change
     updateRealInsertFieldChange(val) {
       if (!val) {
-        this.taskCommonConfig.updateRealWeight = ''
-        this.taskCommonConfig.updateRealInsertFieldFormat = ''
-        return
+        this.taskCommonConfig.updateRealWeight = '';
+        this.taskCommonConfig.updateRealInsertFieldFormat = '';
+        return;
       }
       if (!this.taskCommonConfig.updateRealWeight) {
-        this.taskCommonConfig.updateRealWeight = 2
+        this.taskCommonConfig.updateRealWeight = 2;
       }
     },
 
@@ -1794,51 +1794,51 @@ export default {
         this.$confirm('是否覆盖原有知识库?', '提示', {
           confirmButtonText: '确定',
           cancelButtonText: '取消',
-          type: 'warning',
-        })
-          .then(() => {
-            this.saveTemplate()
-          })
-          .catch(() => {})
+          type: 'warning'
+        }).
+        then(() => {
+          this.saveTemplate();
+        }).
+        catch(() => {});
       } else {
         //直接保存模板到知识库中
-        console.log('没有引用知识库，直接保存')
-        this.saveTemplate()
+        console.log('没有引用知识库，直接保存');
+        this.saveTemplate();
       }
     },
 
     saveTemplate() {
-      let params = {}
+      let params = {};
       // 检测目标
       Object.assign(params, this.configData, {
-        taskName: !this.configData.taskId
-          ? this.configData.taskName + '核检'
-          : this.configData.taskName,
-      })
+        taskName: !this.configData.taskId ?
+        this.configData.taskName + '核检' :
+        this.configData.taskName
+      });
       // 检测指标
       Object.assign(this.taskCommonConfig, {
-        fieldConfigList: this.fieldConfigList,
-      })
+        fieldConfigList: this.fieldConfigList
+      });
 
       Object.assign(params, {
-        taskCommonConfig: this.taskCommonConfig,
-      })
+        taskCommonConfig: this.taskCommonConfig
+      });
 
-      let dataUnique = this.taskCommonConfig.dataUniqueFields
+      let dataUnique = this.taskCommonConfig.dataUniqueFields;
       let dataUniqueFields =
-        this.taskCommonConfig.dataUniqueFields &&
-        this.taskCommonConfig.dataUniqueFields.length > 0
-          ? this.taskCommonConfig.dataUniqueFields.join(',')
-          : ''
-      params.taskCommonConfig.dataUniqueFields = dataUniqueFields
+      this.taskCommonConfig.dataUniqueFields &&
+      this.taskCommonConfig.dataUniqueFields.length > 0 ?
+      this.taskCommonConfig.dataUniqueFields.join(',') :
+      '';
+      params.taskCommonConfig.dataUniqueFields = dataUniqueFields;
 
       return new Promise((resolve, reject) => {
-        saveOrUpdateTemplate(params)
-          .then((response) => {
-            this.taskCommonConfig.dataUniqueFields = dataUnique
-          })
-          .catch((error) => {})
-      })
+        saveOrUpdateTemplate(params).
+        then((response) => {
+          this.taskCommonConfig.dataUniqueFields = dataUnique;
+        }).
+        catch((error) => {});
+      });
     },
 
     // 获取指标下拉数据
@@ -1850,43 +1850,43 @@ export default {
         sortName: 'update_time',
         sortOrder: 'desc',
         secondClassificationFilter:
-          'ATTRIBUTE_COMPLETENESS,FORMAT_VALIDITY,RANGE_VALIDITY,LOGICAL_VALIDITY,BUSINESS2',
+        'ATTRIBUTE_COMPLETENESS,FORMAT_VALIDITY,RANGE_VALIDITY,LOGICAL_VALIDITY,BUSINESS2',
         weightFilter: '',
         status: '',
-        ids: '',
-      }
+        ids: ''
+      };
       return new Promise((resolve, reject) => {
-        getListForConfiging(params)
-          .then((response) => {
-            this.quotaList = [...response.data.list]
+        getListForConfiging(params).
+        then((response) => {
+          this.quotaList = [...response.data.list];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 规则描述下拉
     getCodeTableList(query) {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
-        searchVal: query || '',
-      }
+        searchVal: query || ''
+      };
       return new Promise((resolve, reject) => {
-        getCodeTable(params)
-          .then((response) => {
-            this.ruleList = response.data || []
+        getCodeTable(params).
+        then((response) => {
+          this.ruleList = response.data || [];
 
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     // 知识库数据
     getKnowledgeList(query) {
@@ -1896,31 +1896,31 @@ export default {
         searchVal: query || '',
         sortName: 'update_time',
         sortOrder: 'desc',
-        ids: '',
-      }
-      knowledgeGetList(params)
-        .then((response) => {
-          this.knowledgeList = [...response.data.list]
-        })
-        .catch((error) => {
-          this.knowledgeList = []
-        })
+        ids: ''
+      };
+      knowledgeGetList(params).
+      then((response) => {
+        this.knowledgeList = [...response.data.list];
+      }).
+      catch((error) => {
+        this.knowledgeList = [];
+      });
     },
 
     // 获取权重
     quotaGetWeight() {
       return new Promise((resolve, reject) => {
-        quotaGetWeight()
-          .then((response) => {
-            this.weightList = response.data || []
+        quotaGetWeight().
+        then((response) => {
+          this.weightList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.weightList = []
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.weightList = [];
+          reject(error);
+        });
+      });
     },
 
     // 表级指标信息中，通过选择的指标字段获取权重
@@ -1934,383 +1934,383 @@ export default {
         secondClassificationFilter: secondClassificationFilter,
         weightFilter: '',
         status: '',
-        ids: '',
-      }
+        ids: ''
+      };
       return new Promise((resolve, reject) => {
-        quotaGetList(params)
-          .then((response) => {
-            resolve(
-              (response.data &&
-                response.data.list &&
-                response.data.list[0].weight) ||
-                5
-            )
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        quotaGetList(params).
+        then((response) => {
+          resolve(
+            response.data &&
+            response.data.list &&
+            response.data.list[0].weight ||
+            5
+          );
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     getDataCenter() {
-      this.loadingSelect = true
-      var params = {}
+      this.loadingSelect = true;
+      var params = {};
       if (this.configData.taskType == 'OFFLINE') {
-        params.resTypes = 'oracle,hive-huawei,odps'
+        params.resTypes = 'oracle,hive-huawei,odps';
       } else {
-        params.resTypes = 'ftp,kafka'
+        params.resTypes = 'ftp,kafka';
       }
-      taskGetDataCenter(params)
-        .then((response) => {
-          this.loadingSelect = false
-          this.dataCenterList = response.data || []
-        })
-        .catch((error) => {
-          this.loadingSelect = false
-          this.dataCenterList = []
-        })
+      taskGetDataCenter(params).
+      then((response) => {
+        this.loadingSelect = false;
+        this.dataCenterList = response.data || [];
+      }).
+      catch((error) => {
+        this.loadingSelect = false;
+        this.dataCenterList = [];
+      });
     },
     getDataResource(val) {
       if (!this.configData.dataCenter.centerId) {
-        this.$message.warning('请先选择数据中心!')
-        return
+        this.$message.warning('请先选择数据中心!');
+        return;
       }
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
         resTypes: '',
         dataCenterId:
-          (this.configData.dataCenter && this.configData.dataCenter.centerId) ||
-          '',
-      }
+        this.configData.dataCenter && this.configData.dataCenter.centerId ||
+        ''
+      };
       if (this.configData.taskType == 'OFFLINE') {
-        params.resTypes = 'oracle,hive-huawei,odps'
+        params.resTypes = 'oracle,hive-huawei,odps';
       } else {
-        params.resTypes = 'ftp,kafka'
+        params.resTypes = 'ftp,kafka';
       }
 
       return new Promise((resolve, reject) => {
-        taskGetDataResource(params)
-          .then((response) => {
-            this.loadingSelect = false
-            this.dataResourceList = response.data || []
+        taskGetDataResource(params).
+        then((response) => {
+          this.loadingSelect = false;
+          this.dataResourceList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     getProject(query) {
       if (!this.configData.dataSource.resId) {
-        this.$message.warning('请先选择数据仓库!')
-        return
+        this.$message.warning('请先选择数据仓库!');
+        return;
       }
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
         searchVal: query || '',
         resId:
-          (this.configData.dataSource && this.configData.dataSource.resId) ||
-          '',
-      }
+        this.configData.dataSource && this.configData.dataSource.resId ||
+        ''
+      };
       return new Promise((resolve, reject) => {
-        taskGetProject(params)
-          .then((response) => {
-            this.loadingSelect = false
-            this.projectList = response.data || []
+        taskGetProject(params).
+        then((response) => {
+          this.loadingSelect = false;
+          this.projectList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     getETLTaskInfo(query) {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
-        jobName: query || '',
-      }
+        jobName: query || ''
+      };
       return new Promise((resolve, reject) => {
-        getETLTaskInfoList(params)
-          .then((response) => {
-            this.loadingSelect = false
-            this.taskInfoList = response.data || []
+        getETLTaskInfoList(params).
+        then((response) => {
+          this.loadingSelect = false;
+          this.taskInfoList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     changeETLTask(val) {
       if (val) {
-        let data = this.taskInfoList.filter((item) => item.jobName == val)
-        this.taskCommonConfig.etlId = (data[0] && data[0].id) || ''
+        let data = this.taskInfoList.filter((item) => item.jobName == val);
+        this.taskCommonConfig.etlId = data[0] && data[0].id || '';
       } else {
-        this.taskCommonConfig.etlId = ''
+        this.taskCommonConfig.etlId = '';
       }
     },
     getTableName(query) {
       if (!this.configData.projectInfo.projectName) {
-        this.$message.warning('请先选择数据位置!')
-        return
+        this.$message.warning('请先选择数据位置!');
+        return;
       }
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
         searchVal: query || '',
         projectName:
-          (this.configData.projectInfo &&
-            this.configData.projectInfo.projectName) ||
-          '',
+        this.configData.projectInfo &&
+        this.configData.projectInfo.projectName ||
+        '',
         resId:
-          (this.configData.dataSource && this.configData.dataSource.resId) ||
-          '',
-      }
+        this.configData.dataSource && this.configData.dataSource.resId ||
+        ''
+      };
       return new Promise((resolve, reject) => {
-        taskGetTableName(params)
-          .then((response) => {
-            this.loadingSelect = false
-            this.tableNameList = response.data || []
+        taskGetTableName(params).
+        then((response) => {
+          this.loadingSelect = false;
+          this.tableNameList = response.data || [];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     getTableFields(val) {
-      this.loadingTab = true
+      this.loadingTab = true;
       this.configData.dataName =
-        this.configData.taskType == 'OFFLINE'
-          ? val.tableNameCN
-          : val.tableNameEN
+      this.configData.taskType == 'OFFLINE' ?
+      val.tableNameCN :
+      val.tableNameEN;
       let params = {
         resId:
-          (this.configData.dataSource && this.configData.dataSource.resId) ||
-          '',
+        this.configData.dataSource && this.configData.dataSource.resId ||
+        '',
         tableNameEn: val.tableNameEN || '',
         schema:
-          (this.configData.projectInfo &&
-            this.configData.projectInfo.projectName) ||
-          '',
-      }
+        this.configData.projectInfo &&
+        this.configData.projectInfo.projectName ||
+        ''
+      };
       return new Promise((resolve, reject) => {
-        taskGetTableFields(params)
-          .then((response) => {
-            this.loadingTab = false
-            // 字段级指标信息表格数据
-            this.fieldConfigList = response.data || []
-            this.fieldConfigListFilter = this.fieldConfigList
+        taskGetTableFields(params).
+        then((response) => {
+          this.loadingTab = false;
+          // 字段级指标信息表格数据
+          this.fieldConfigList = response.data || [];
+          this.fieldConfigListFilter = this.fieldConfigList;
+          this.fieldTableData = this.fieldConfigListFilter.slice(
+            (this.page.currentpage - 1) * this.page.pagesize,
+            this.page.currentpage * this.page.pagesize
+          );
+          this.page.total = this.fieldConfigListFilter.length;
+          this.partitionFieldList = this.fieldConfigList.filter(
+            (item) => item.isPartitionField
+          );
+
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingTab = false;
+          reject(error);
+        });
+      });
+    },
+    createSql() {
+      if (!this.configData.sqlCondition) return;
+      let fieldArr = this.fieldConfigList.map((item) => item.fieldNameEn);
+      let sqlCondition =
+      this.configData.sqlCondition.toLowerCase().indexOf('where') > -1 ?
+      this.configData.sqlCondition :
+      'where ' + this.configData.sqlCondition;
+      this.sqlData = `select ${fieldArr.join(',')} from ${
+      this.configData.projectInfo.projectName}.${
+      this.configData.tableInfo.tableNameEN} ${sqlCondition}`;
+    },
+    knowledgeChange(val) {
+      this.loadingTab = true;
+      let params = {
+        knowledgeId: this.taskCommonConfig.knowledgeId
+      };
+      return new Promise((resolve, reject) => {
+        knowledgeGetConfig(params).
+        then((response) => {
+          this.loadingTab = false;
+          if (response.data) {
+            // 合并检测指标
+            let {
+              dataSetNameCh,
+              dataSetNameEn,
+              dataSetCode,
+              businessField,
+              businessFieldFormat,
+              businessFieldWeight,
+              primaryKeyUnique,
+              primaryKeyUniqueWeight,
+              dataUniqueWeight,
+              updateRealInsertFieldFormat,
+              updateRealFieldFormat
+            } = response.data || {};
+            let dataUniqueFields =
+            response.data.dataUniqueFields &&
+            response.data.dataUniqueFields.split(',') ||
+            [];
+
+            this.taskCommonConfig.businessField =
+            this.taskCommonConfig.businessField || businessField;
+            this.taskCommonConfig.businessFieldFormat =
+            this.taskCommonConfig.businessFieldFormat || businessFieldFormat;
+            if (this.taskCommonConfig.businessFieldWeight != '') {
+              this.taskCommonConfig.businessFieldWeight = businessFieldWeight;
+            }
+
+            this.taskCommonConfig.primaryKeyUnique =
+            this.taskCommonConfig.primaryKeyUnique || primaryKeyUnique;
+            this.taskCommonConfig.primaryKeyUniqueWeight =
+            this.taskCommonConfig.primaryKeyUniqueWeight ||
+            primaryKeyUniqueWeight;
+            if (
+            !this.taskCommonConfig.dataUniqueFields ||
+            this.taskCommonConfig.dataUniqueFields.length == 0)
+            {
+              this.taskCommonConfig.dataUniqueFields = dataUniqueFields;
+            }
+            if (this.taskCommonConfig.dataUniqueWeight != '') {
+              this.taskCommonConfig.dataUniqueWeight = dataUniqueWeight;
+            }
+            this.taskCommonConfig.updateRealInsertFieldFormat =
+            updateRealInsertFieldFormat;
+            this.taskCommonConfig.updateRealFieldFormat =
+            updateRealFieldFormat;
+
+            // 合并字段级指标信息表格数据
+            let data = response.data.fieldConfigList || [];
+            this.fieldConfigList.forEach((item) => {
+              let indexItem = data.filter(
+                (newItem) =>
+                newItem.fieldNameEn.toLowerCase() ==
+                item.fieldNameEn.toLowerCase()
+              )[0];
+              if (!indexItem) return;
+              // 中文字段名
+              if (!item.fieldNameCh) {
+                item.fieldNameCh = indexItem.fieldNameCh;
+              }
+              // 字段语义
+              if (!item.sameName) {
+                item.sameName = indexItem.sameName;
+                item.sameId = indexItem.sameId;
+              }
+              // fieldCode
+              if (!item.fieldCode) {
+                item.fieldCode = indexItem.fieldCode;
+              }
+              // 指标、规则描述、权重
+              let quotasArr = indexItem.quotas.filter((quotasIndexItem) => {
+                if (
+                !!quotasIndexItem.name &&
+                !item.quotas.some(
+                  (quotasItem) => quotasItem.name == quotasIndexItem.name
+                ))
+                {
+                  return item;
+                }
+              });
+              if (quotasArr.length > 0) {
+                item.quotas = quotasArr.concat(item.quotas);
+              }
+            });
+            this.fieldConfigListFilter = this.fieldConfigList;
             this.fieldTableData = this.fieldConfigListFilter.slice(
               (this.page.currentpage - 1) * this.page.pagesize,
               this.page.currentpage * this.page.pagesize
-            )
-            this.page.total = this.fieldConfigListFilter.length
+            );
+            this.page.total = this.fieldConfigListFilter.length;
             this.partitionFieldList = this.fieldConfigList.filter(
               (item) => item.isPartitionField
-            )
-
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingTab = false
-            reject(error)
-          })
-      })
-    },
-    createSql() {
-      if (!this.configData.sqlCondition) return
-      let fieldArr = this.fieldConfigList.map((item) => item.fieldNameEn)
-      let sqlCondition =
-        this.configData.sqlCondition.toLowerCase().indexOf('where') > -1
-          ? this.configData.sqlCondition
-          : 'where ' + this.configData.sqlCondition
-      this.sqlData = `select ${fieldArr.join(',')} from ${
-        this.configData.projectInfo.projectName
-      }.${this.configData.tableInfo.tableNameEN} ${sqlCondition}`
-    },
-    knowledgeChange(val) {
-      this.loadingTab = true
-      let params = {
-        knowledgeId: this.taskCommonConfig.knowledgeId,
-      }
-      return new Promise((resolve, reject) => {
-        knowledgeGetConfig(params)
-          .then((response) => {
-            this.loadingTab = false
-            if (response.data) {
-              // 合并检测指标
-              let {
-                dataSetNameCh,
-                dataSetNameEn,
-                dataSetCode,
-                businessField,
-                businessFieldFormat,
-                businessFieldWeight,
-                primaryKeyUnique,
-                primaryKeyUniqueWeight,
-                dataUniqueWeight,
-                updateRealInsertFieldFormat,
-                updateRealFieldFormat,
-              } = response.data || {}
-              let dataUniqueFields =
-                (response.data.dataUniqueFields &&
-                  response.data.dataUniqueFields.split(',')) ||
-                []
-
-              this.taskCommonConfig.businessField =
-                this.taskCommonConfig.businessField || businessField
-              this.taskCommonConfig.businessFieldFormat =
-                this.taskCommonConfig.businessFieldFormat || businessFieldFormat
-              if (this.taskCommonConfig.businessFieldWeight != '') {
-                this.taskCommonConfig.businessFieldWeight = businessFieldWeight
-              }
-
-              this.taskCommonConfig.primaryKeyUnique =
-                this.taskCommonConfig.primaryKeyUnique || primaryKeyUnique
-              this.taskCommonConfig.primaryKeyUniqueWeight =
-                this.taskCommonConfig.primaryKeyUniqueWeight ||
-                primaryKeyUniqueWeight
-              if (
-                !this.taskCommonConfig.dataUniqueFields ||
-                this.taskCommonConfig.dataUniqueFields.length == 0
-              ) {
-                this.taskCommonConfig.dataUniqueFields = dataUniqueFields
-              }
-              if (this.taskCommonConfig.dataUniqueWeight != '') {
-                this.taskCommonConfig.dataUniqueWeight = dataUniqueWeight
-              }
-              this.taskCommonConfig.updateRealInsertFieldFormat =
-                updateRealInsertFieldFormat
-              this.taskCommonConfig.updateRealFieldFormat =
-                updateRealFieldFormat
-
-              // 合并字段级指标信息表格数据
-              let data = response.data.fieldConfigList || []
-              this.fieldConfigList.forEach((item) => {
-                let indexItem = data.filter(
-                  (newItem) =>
-                    newItem.fieldNameEn.toLowerCase() ==
-                    item.fieldNameEn.toLowerCase()
-                )[0]
-                if (!indexItem) return
-                // 中文字段名
-                if (!item.fieldNameCh) {
-                  item.fieldNameCh = indexItem.fieldNameCh
-                }
-                // 字段语义
-                if (!item.sameName) {
-                  item.sameName = indexItem.sameName
-                  item.sameId = indexItem.sameId
-                }
-                // fieldCode
-                if (!item.fieldCode) {
-                  item.fieldCode = indexItem.fieldCode
-                }
-                // 指标、规则描述、权重
-                let quotasArr = indexItem.quotas.filter((quotasIndexItem) => {
-                  if (
-                    !!quotasIndexItem.name &&
-                    !item.quotas.some(
-                      (quotasItem) => quotasItem.name == quotasIndexItem.name
-                    )
-                  ) {
-                    return item
-                  }
-                })
-                if (quotasArr.length > 0) {
-                  item.quotas = quotasArr.concat(item.quotas)
-                }
-              })
-              this.fieldConfigListFilter = this.fieldConfigList
-              this.fieldTableData = this.fieldConfigListFilter.slice(
-                (this.page.currentpage - 1) * this.page.pagesize,
-                this.page.currentpage * this.page.pagesize
-              )
-              this.page.total = this.fieldConfigListFilter.length
-              this.partitionFieldList = this.fieldConfigList.filter(
-                (item) => item.isPartitionField
-              )
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingTab = false
-            reject(error)
-          })
-      })
+            );
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingTab = false;
+          reject(error);
+        });
+      });
     },
 
     saveConfig() {
-      let flag = true
+      let flag = true;
       this.$refs.targetForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return
+      });
+      if (!flag) return;
 
-      let triggerFlag = true
+      let triggerFlag = true;
       if (this.configData.taskType == 'OFFLINE') {
         this.$refs.triggerForm.validate((valid) => {
           if (valid) {
-            triggerFlag = true
+            triggerFlag = true;
           } else {
-            triggerFlag = false
-            this.activeName = '1'
-            console.log('error submit!!')
-            return false
+            triggerFlag = false;
+            this.activeName = '1';
+            console.log('error submit!!');
+            return false;
           }
-        })
+        });
       }
-      if (!triggerFlag) return
+      if (!triggerFlag) return;
 
-      this.loading = true
-      let params = {}
+      this.loading = true;
+      let params = {};
 
       // 检测目标
       Object.assign(params, this.configData, {
-        taskName: !this.configData.taskId
-          ? this.configData.taskName + '核检'
-          : this.configData.taskName,
-      })
+        taskName: !this.configData.taskId ?
+        this.configData.taskName + '核检' :
+        this.configData.taskName
+      });
       // 检测指标
       Object.assign(this.taskCommonConfig, {
-        fieldConfigList: cloneDeep(this.fieldConfigList),
-      })
+        fieldConfigList: cloneDeep(this.fieldConfigList)
+      });
       Object.assign(params, {
-        taskCommonConfig: cloneDeep(this.taskCommonConfig),
-      })
+        taskCommonConfig: cloneDeep(this.taskCommonConfig)
+      });
       let dataUniqueFields =
-        this.taskCommonConfig.dataUniqueFields &&
-        this.taskCommonConfig.dataUniqueFields.length > 0
-          ? this.taskCommonConfig.dataUniqueFields.join(',')
-          : ''
-      params.taskCommonConfig.dataUniqueFields = dataUniqueFields
+      this.taskCommonConfig.dataUniqueFields &&
+      this.taskCommonConfig.dataUniqueFields.length > 0 ?
+      this.taskCommonConfig.dataUniqueFields.join(',') :
+      '';
+      params.taskCommonConfig.dataUniqueFields = dataUniqueFields;
 
-      const { updateRealTimes } = this.taskCommonConfig
+      const { updateRealTimes } = this.taskCommonConfig;
       const updateArr = updateRealTimes.map((item) => {
-        const { id, ...resetParmas } = item
-        return resetParmas
-      })
+        const { id, ...resetParmas } = item;
+        return resetParmas;
+      });
 
-      params.taskCommonConfig.updateRealTimes = JSON.stringify(updateArr)
+      params.taskCommonConfig.updateRealTimes = JSON.stringify(updateArr);
 
       // 告警设置
       Object.assign(params, {
-        alarmConfig: this.alarmConfig,
-      })
+        alarmConfig: this.alarmConfig
+      });
       // 调度配置
       let {
         scheduleType,
@@ -2323,69 +2323,69 @@ export default {
         timeRange,
         type,
         recordsNum,
-        percent,
-      } = this.taskTrigger
-      let taskTrigger = { scheduleType, time, interval, unit }
+        percent
+      } = this.taskTrigger;
+      let taskTrigger = { scheduleType, time, interval, unit };
       let detectScale = {
         detectType,
         incPartitionFieldName,
         periodPartitionFieldName,
-        timeRange,
-      }
-      let detectNum = { type, recordsNum, percent }
+        timeRange
+      };
+      let detectNum = { type, recordsNum, percent };
       Object.assign(params, {
         taskTrigger: taskTrigger,
         detectScale: detectScale,
-        detectNum: detectNum,
-      })
+        detectNum: detectNum
+      });
 
       return new Promise((resolve, reject) => {
-        taskSaveOrUpdate(params)
-          .then((response) => {
-            this.loading = false
-            this.$message.success('保存成功')
-            // 关闭页面，返回任务列表
-            setTimeout(() => {
-              this.$bus.emit('closeSelectedTag', this.$route)
-              this.$router.push({
-                name: 'task',
-                query: {
-                  addTask: uuidv1(),
-                },
-              })
-            }, 100)
+        taskSaveOrUpdate(params).
+        then((response) => {
+          this.loading = false;
+          this.$message.success('保存成功');
+          // 关闭页面，返回任务列表
+          setTimeout(() => {
+            this.$bus.emit('closeSelectedTag', this.$route);
+            this.$router.push({
+              name: 'task',
+              query: {
+                addTask: uuidv1()
+              }
+            });
+          }, 100);
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     handleFocusOn() {
-      this.loading = true
-      let ids = this.configData.taskId
-      let formData = new FormData()
-      formData.append('ids', ids)
+      this.loading = true;
+      let ids = this.configData.taskId;
+      let formData = new FormData();
+      formData.append('ids', ids);
       return new Promise((resolve, reject) => {
-        taskFocusOn(formData)
-          .then((response) => {
-            this.loading = false
-            if (this.configData.focusOn == 0) {
-              this.$message.success('重点关注成功')
-              this.configData.focusOn = 1
-            } else {
-              this.$message.success('取消重点关注成功')
-              this.configData.focusOn = 0
-            }
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        taskFocusOn(formData).
+        then((response) => {
+          this.loading = false;
+          if (this.configData.focusOn == 0) {
+            this.$message.success('重点关注成功');
+            this.configData.focusOn = 1;
+          } else {
+            this.$message.success('取消重点关注成功');
+            this.configData.focusOn = 0;
+          }
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     // 取消（关闭此tab页）
@@ -2393,18 +2393,17 @@ export default {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
-    },
-  },
-}
-</script>
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

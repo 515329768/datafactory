@@ -400,11 +400,11 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
-import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
+import uuidv1 from 'uuid/v1';
+
+
 import {
   searchGroupName,
   deleteOnePublicDataGroup,
@@ -413,10 +413,10 @@ import {
   searchFieldChineseList,
   addOrUpdateOnePublicData,
   importPublicDataFieldExcel,
-  downloadPublicDataExcel,
-} from '@/api/dataStandardManager/dataSetManagement'
-import { formatDate } from '@/utils/index'
-import { debounce } from 'throttle-debounce'
+  downloadPublicDataExcel } from
+'@/api/dataStandardManager/dataSetManagement';
+import { formatDate } from '@/utils/index';
+import { debounce } from 'throttle-debounce';
 
 export default {
   data() {
@@ -433,7 +433,7 @@ export default {
         groupName: '',
         creator: '',
         createTime: '',
-        memo: '',
+        memo: ''
       },
       currentInputVal: '',
       multipleSelection: [],
@@ -446,191 +446,191 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       importDialogVisible: false,
       importRadio: 0,
       fileName: '',
       fileList: [],
       formDataValue: null,
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'publicDataManage',
-  components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
-  },
+
+
+
+
   created() {
-    this.searchDeterminerNameList()
-    this.getGroupList()
+    this.searchDeterminerNameList();
+    this.getGroupList();
   },
   computed: {
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据定义'] || []
+      return this.$store.state.permission.operateAuth['数据定义'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   methods: {
     getImageUrl,
     headerDragend() {
       if (this.$refs.multipleTable && this.$refs.multipleTable.doLayout) {
         this.$nextTick(() => {
-          this.$refs.multipleTable.doLayout()
-        })
+          this.$refs.multipleTable.doLayout();
+        });
       }
     },
 
     searchGroup() {
       this.searchGroupList = this.groupList.filter((item) => {
         if (item.label && item.label.indexOf(this.searchInput) > -1) {
-          return item
+          return item;
         }
-      })
+      });
     },
     // 获取分组列表
     getGroupList() {
-      this.loadingBar = true
+      this.loadingBar = true;
       return new Promise((resolve, reject) => {
-        searchGroupName()
-          .then((response) => {
-            this.groupList = [...response.data]
-            this.searchGroupList = [...response.data]
-            if (this.searchGroupList.length > 0) {
-              this.getPublicData(this.searchGroupList[0])
-            }
-            this.loadingBar = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingBar = false
-            reject(error)
-          })
-      })
+        searchGroupName().
+        then((response) => {
+          this.groupList = [...response.data];
+          this.searchGroupList = [...response.data];
+          if (this.searchGroupList.length > 0) {
+            this.getPublicData(this.searchGroupList[0]);
+          }
+          this.loadingBar = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingBar = false;
+          reject(error);
+        });
+      });
     },
 
     // 获取数据项信息
     getPublicData: debounce(200, false, function (item) {
-      this.searchGroupTemp = item
-      this.loading = true
-      this.currentGroup = item.value
+      this.searchGroupTemp = item;
+      this.loading = true;
+      this.currentGroup = item.value;
 
       let params = {
-        groupName: item.label,
-      }
-      searchPublicDataByGroupName(params)
-        .then((response) => {
-          let { groupName, creator, createTime, memo } = response.data || {}
-          this.formData = { groupName, creator, createTime, memo }
+        groupName: item.label
+      };
+      searchPublicDataByGroupName(params).
+      then((response) => {
+        let { groupName, creator, createTime, memo } = response.data || {};
+        this.formData = { groupName, creator, createTime, memo };
 
-          const arr = response.data.publicDataFieldList || []
-          // 数据项信息表格数据
-          this.publicDataFieldList = arr
-          this.publicDataFieldListFilter = arr
-          this.resetTable(arr)
-          this.loading = false
-        })
-        .catch(() => {
-          this.loading = false
-        })
+        const arr = response.data.publicDataFieldList || [];
+        // 数据项信息表格数据
+        this.publicDataFieldList = arr;
+        this.publicDataFieldListFilter = arr;
+        this.resetTable(arr);
+        this.loading = false;
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     }),
     /**
      * 数据项中文名select绑定的是唯一值fieldId
      * 获取数据项信息表格中当前页的数据项中文名数据作为数据项中文名的下拉数据，用于回显出数据项中文名fieldChineseName
      */
     getChineseList() {
-      this.chineseList = []
-      const map = new Map()
+      this.chineseList = [];
+      const map = new Map();
 
       this.publicTableData.forEach((item) => {
-        const fieldId = item.fieldId
-        if (!fieldId) return
+        const fieldId = item.fieldId;
+        if (!fieldId) return;
         if (map.get(fieldId)) {
-          map.set(fieldId, true)
+          map.set(fieldId, true);
           this.chineseList.push({
             value: item.fieldId,
             label: item.fieldChineseName,
-            memo: item.fieldName,
-          })
+            memo: item.fieldName
+          });
         }
-      })
+      });
 
-      this.loading = false
+      this.loading = false;
     },
     // 前端分页
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
 
-      const start = (this.page.currentpage - 1) * this.page.pagesize
-      const end = this.page.currentpage * this.page.pagesize
-      console.log(new Date().getTime(), 'start')
-      const data = this.publicDataFieldListFilter.slice(start, end)
-      this.publicTableData = data
-      console.log(new Date().getTime(), 'end')
+      const start = (this.page.currentpage - 1) * this.page.pagesize;
+      const end = this.page.currentpage * this.page.pagesize;
+      console.log(new Date().getTime(), 'start');
+      const data = this.publicDataFieldListFilter.slice(start, end);
+      this.publicTableData = data;
+      console.log(new Date().getTime(), 'end');
 
-      this.getChineseList()
+      this.getChineseList();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
 
       this.publicTableData = this.publicDataFieldListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
 
-      this.getChineseList()
+      this.getChineseList();
     },
     // 多选
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     // 搜索
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.publicDataFieldListFilter = this.publicDataFieldList
-        this.resetTable(this.publicDataFieldListFilter)
-        return
+        this.publicDataFieldListFilter = this.publicDataFieldList;
+        this.resetTable(this.publicDataFieldListFilter);
+        return;
       }
       this.publicDataFieldListFilter = this.publicDataFieldList.filter(
         (item) => {
           if (
-            (item.fieldChineseName &&
-              item.fieldChineseName.indexOf(val) > -1) ||
-            (item.fieldId && item.fieldId.indexOf(val) > -1) ||
-            (item.fieldName && item.fieldName.indexOf(val) > -1)
-          ) {
-            return item
+          item.fieldChineseName &&
+          item.fieldChineseName.indexOf(val) > -1 ||
+          item.fieldId && item.fieldId.indexOf(val) > -1 ||
+          item.fieldName && item.fieldName.indexOf(val) > -1)
+          {
+            return item;
           }
         }
-      )
-      this.resetTable(this.publicDataFieldListFilter)
+      );
+      this.resetTable(this.publicDataFieldListFilter);
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.page.currentpage = 1
-      this.page.total = array.length
-      this.publicTableData = array.slice(0, this.page.pagesize)
-      this.getChineseList()
+      this.page.currentpage = 1;
+      this.page.total = array.length;
+      this.publicTableData = array.slice(0, this.page.pagesize);
+      this.getChineseList();
     },
     // 新增分组
     addGroup() {
       if (this.disabledAdd) {
-        return
+        return;
       }
-      this.currentGroup = 'add'
-      this.clearGroup()
+      this.currentGroup = 'add';
+      this.clearGroup();
     },
     // 置空当前分组信息配置
     clearGroup() {
@@ -638,107 +638,107 @@ export default {
         groupName: '',
         creator: this.getUserName(),
         createTime: formatDate(new Date(), 'yyyy-MM-dd HH:mm:ss'),
-        memo: '',
-      })
-      this.publicDataFieldList = []
-      this.publicDataFieldListFilter = this.publicDataFieldList
-      this.publicTableData = this.publicDataFieldListFilter
+        memo: ''
+      });
+      this.publicDataFieldList = [];
+      this.publicDataFieldListFilter = this.publicDataFieldList;
+      this.publicTableData = this.publicDataFieldListFilter;
     },
     // 删除分组
     deleteGroup(item) {
       if (this.disabledDel) {
-        return
+        return;
       }
       this.$confirm('是否删除当前分组信息?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.deleteOnePublicDataGroup(item)
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.deleteOnePublicDataGroup(item);
+      }).
+      catch(() => {});
     },
     deleteOnePublicDataGroup(item) {
-      this.loading = true
+      this.loading = true;
       let params = {
         id: item.value,
-        groupName: item.label,
-      }
+        groupName: item.label
+      };
       return new Promise((resolve, reject) => {
-        deleteOnePublicDataGroup(params)
-          .then((response) => {
-            this.searchGroupList = this.searchGroupList.filter(
-              (listItem) => listItem.value != item.value
-            )
-            this.groupList = this.groupList.filter(
-              (listItem) => listItem.value != item.value
-            )
-            if (item.value == this.currentGroup) {
-              this.currentGroup = ''
-            }
+        deleteOnePublicDataGroup(params).
+        then((response) => {
+          this.searchGroupList = this.searchGroupList.filter(
+            (listItem) => listItem.value != item.value
+          );
+          this.groupList = this.groupList.filter(
+            (listItem) => listItem.value != item.value
+          );
+          if (item.value == this.currentGroup) {
+            this.currentGroup = '';
+          }
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     determinerIdChange(val, row) {
       if (val) {
-        let arr = this.determineList.filter((item) => item.value == val)[0]
-        row.determinerName = arr.label
+        let arr = this.determineList.filter((item) => item.value == val)[0];
+        row.determinerName = arr.label;
       } else {
-        row.determinerName = ''
+        row.determinerName = '';
       }
-      row.determinerEdit = false
+      row.determinerEdit = false;
     },
     fieldChineseNameChange(val, row) {
       if (val) {
-        let arr = this.chineseList.filter((item) => item.value == val)[0]
-        row.fieldChineseName = arr.label
-        row.fieldId = arr.value
-        row.fieldName = arr.memo
+        let arr = this.chineseList.filter((item) => item.value == val)[0];
+        row.fieldChineseName = arr.label;
+        row.fieldId = arr.value;
+        row.fieldName = arr.memo;
       } else {
-        row.fieldChineseName = ''
-        row.fieldId = ''
-        row.fieldName = ''
+        row.fieldChineseName = '';
+        row.fieldId = '';
+        row.fieldName = '';
       }
-      row.fieldEdit = false
+      row.fieldEdit = false;
     },
 
     visibleChange(scope, type, isShow) {
       if (!isShow) {
-        scope.row[type] = false
-        this.$forceUpdate()
+        scope.row[type] = false;
+        this.$forceUpdate();
       }
     },
 
     spanClick(scope, type) {
-      scope.row[type] = true
-      this.publicTableData.splice(scope.$index, 1, scope.row)
+      scope.row[type] = true;
+      this.publicTableData.splice(scope.$index, 1, scope.row);
       this.$nextTick(() => {
-        const refName = type + '' + scope.$index
-        this.$refs[refName] && this.$refs[refName].focus()
-      })
+        const refName = type + '' + scope.$index;
+        this.$refs[refName] && this.$refs[refName].focus();
+      });
     },
 
     disabledChineseName(row) {
       if (
-        this.publicDataFieldList.filter((item) => item.fieldId == row.value)
-          .length > 0
-      ) {
-        return true
+      this.publicDataFieldList.filter((item) => item.fieldId == row.value).
+      length > 0)
+      {
+        return true;
       } else {
-        return false
+        return false;
       }
     },
     handleAdd() {
       if (this.disabledAdd) {
-        return
+        return;
       }
       let obj = {
         id: uuidv1(),
@@ -753,199 +753,199 @@ export default {
         memo: '',
         headMemo: '',
         determinerEdit: false,
-        fieldEdit: false,
-      }
+        fieldEdit: false
+      };
 
-      this.publicDataFieldListFilter.push(obj)
+      this.publicDataFieldListFilter.push(obj);
 
       this.publicTableData = this.publicDataFieldListFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
-      this.page.total = this.publicDataFieldListFilter.length
+      );
+      this.page.total = this.publicDataFieldListFilter.length;
     },
     // 删除
     beforeDelete() {
       if (this.disabledDel) {
-        return
+        return;
       }
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'warning'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     handleDeleteAll() {
       this.publicDataFieldList = this.publicDataFieldList.filter((item) => {
         return this.multipleSelection.every((n) => {
-          return n.id != item.id
-        })
-      })
-      this.searchHandle(this.currentInputVal)
+          return n.id != item.id;
+        });
+      });
+      this.searchHandle(this.currentInputVal);
     },
     // 导入确定
     uploadFile() {
       if (this.fileName == '') {
-        this.$message.warning('请选择要上传的文件')
-        return
+        this.$message.warning('请选择要上传的文件');
+        return;
       }
-      importPublicDataFieldExcel(this.formDataValue)
-        .then((response) => {
-          this.fileList = response.data || []
-          if (this.importRadio == 0) {
-            this.publicDataFieldList = this.publicDataFieldList.concat(
-              this.fileList
-            )
-          } else {
-            this.publicDataFieldList = this.$deepcopy(this.fileList)
-          }
-          this.publicDataFieldListFilter = this.publicDataFieldList
-          this.resetTable(this.publicDataFieldListFilter)
-          this.cancelImportDialog()
-          this.$message.success('导入成功!')
-        })
-        .catch((error) => {})
+      importPublicDataFieldExcel(this.formDataValue).
+      then((response) => {
+        this.fileList = response.data || [];
+        if (this.importRadio == 0) {
+          this.publicDataFieldList = this.publicDataFieldList.concat(
+            this.fileList
+          );
+        } else {
+          this.publicDataFieldList = this.$deepcopy(this.fileList);
+        }
+        this.publicDataFieldListFilter = this.publicDataFieldList;
+        this.resetTable(this.publicDataFieldListFilter);
+        this.cancelImportDialog();
+        this.$message.success('导入成功!');
+      }).
+      catch((error) => {});
     },
     // 取消
     cancelImportDialog() {
-      this.importDialogVisible = false
-      this.fileName = ''
-      this.fileList = []
-      this.formDataValue = null
-      this.importRadio = 0
+      this.importDialogVisible = false;
+      this.fileName = '';
+      this.fileList = [];
+      this.formDataValue = null;
+      this.importRadio = 0;
     },
     // 导入
     httpUpload(file) {
-      let formData = new FormData()
-      formData.append('file', file.file)
-      formData.append('id', this.currentGroup)
-      this.formDataValue = formData
-      this.fileName = file.file.name
+      let formData = new FormData();
+      formData.append('file', file.file);
+      formData.append('id', this.currentGroup);
+      this.formDataValue = formData;
+      this.fileName = file.file.name;
     },
     // 导出
     downloadPublicDataExcel() {
       let data =
-        this.multipleSelection.length > 0
-          ? this.multipleSelection
-          : this.publicDataFieldListFilter
+      this.multipleSelection.length > 0 ?
+      this.multipleSelection :
+      this.publicDataFieldListFilter;
       return new Promise((resolve, reject) => {
-        downloadPublicDataExcel(data)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName = '数据项信息.xls'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadPublicDataExcel(data).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName = '数据项信息.xls';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     searchFieldChineseList(query) {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       let params = {
-        searchName: query,
-      }
+        searchName: query
+      };
       return new Promise((resolve, reject) => {
-        searchFieldChineseList(params)
-          .then((response) => {
-            this.loadingSelect = false
-            this.chineseList = [...response.data]
+        searchFieldChineseList(params).
+        then((response) => {
+          this.loadingSelect = false;
+          this.chineseList = [...response.data];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     searchDeterminerNameList() {
       let params = {
-        searchName: '',
-      }
+        searchName: ''
+      };
       return new Promise((resolve, reject) => {
-        searchDeterminerNameList(params)
-          .then((response) => {
-            this.determineList = [...response.data]
+        searchDeterminerNameList(params).
+        then((response) => {
+          this.determineList = [...response.data];
 
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     addOrUpdateOnePublicData() {
       if (this.disabledEdit && this.currentGroup) {
-        return
+        return;
       }
       if (this.disabledAdd && this.currentGroup == 'add') {
-        return
+        return;
       }
 
-      let flag = true
+      let flag = true;
       this.$refs.groupForm.validate((valid) => {
         if (valid) {
-          flag = true
+          flag = true;
         } else {
-          flag = false
-          console.log('error submit!!')
-          return false
+          flag = false;
+          console.log('error submit!!');
+          return false;
         }
-      })
-      if (!flag) return
+      });
+      if (!flag) return;
       let publicArr = this.publicDataFieldList.filter(
         (item) => item.fieldChineseName
-      )
+      );
       if (publicArr.length == 0) {
-        this.$message.warning('请最少添加一行数据项信息!')
-        return
+        this.$message.warning('请最少添加一行数据项信息!');
+        return;
       }
 
-      this.loading = true
+      this.loading = true;
       let params = {
         id: this.currentGroup == 'add' ? '' : this.currentGroup,
         groupName: this.formData.groupName,
         creator: this.formData.creator,
         memo: this.formData.memo,
-        publicDataFieldList: publicArr,
-      }
+        publicDataFieldList: publicArr
+      };
       return new Promise((resolve, reject) => {
-        addOrUpdateOnePublicData(params)
-          .then((response) => {
-            this.$message.success('保存成功')
-            if (this.currentGroup == 'add') {
-              this.getGroupList()
-              this.clearGroup()
-            }
-            this.getPublicData(this.searchGroupTemp)
+        addOrUpdateOnePublicData(params).
+        then((response) => {
+          this.$message.success('保存成功');
+          if (this.currentGroup == 'add') {
+            this.getGroupList();
+            this.clearGroup();
+          }
+          this.getPublicData(this.searchGroupTemp);
 
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     /**
@@ -953,13 +953,13 @@ export default {
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
+      return userName;
     },
 
     // 取消（关闭此tab页）
@@ -967,18 +967,17 @@ export default {
       this.$confirm('取消会放弃已编辑内容, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          setTimeout(() => {
-            this.$bus.emit('closeSelectedTag', this.$route)
-          }, 100)
-        })
-        .catch(() => {})
-    },
-  },
-}
-</script>
+        type: 'warning'
+      }).
+      then(() => {
+        setTimeout(() => {
+          this.$bus.emit('closeSelectedTag', this.$route);
+        }, 100);
+      }).
+      catch(() => {});
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .public-data-manage {

@@ -197,86 +197,86 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
+import { getImageUrl } from '@/utils/images';
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+
+import SimpleButton from '@/components/df-commons/df-button';
 import {
   ATTRIBUTE_COMPLETENESS,
   FORMAT_VALIDITY,
   LOGICAL_VALIDITY,
   RANGE_VALIDITY,
-  BUSINESS_RATIONALITY,
-} from './config'
+  BUSINESS_RATIONALITY } from
+'./config';
 
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
-    ElIconQuestion,
+    ElIconQuestion
   },
   name: 'classificationTable',
   props: {
     type: {
-      type: String,
+      type: String
     },
     fieldReports: {
       type: Array,
-      default: [],
+      default: []
     },
     isExport: {
       type: Boolean,
-      default: false,
-    },
+      default: false
+    }
   },
   computed: {
     subTitle() {
-      let title = ''
+      let title = '';
       switch (this.type) {
         case 'ATTRIBUTE_COMPLETENESS':
-          title = '属性完整性'
-          break
+          title = '属性完整性';
+          break;
         case 'FORMAT_VALIDITY':
-          title = '格式有效性'
-          break
+          title = '格式有效性';
+          break;
         case 'LOGICAL_VALIDITY':
-          title = '逻辑合理性'
-          break
+          title = '逻辑合理性';
+          break;
         case 'RANGE_VALIDITY':
-          title = '值域有效性'
-          break
+          title = '值域有效性';
+          break;
         case 'BUSINESS_RATIONALITY':
-          title = '业务合理性'
+          title = '业务合理性';
         default:
-          break
+          break;
       }
-      return title
+      return title;
     },
     dialogTitle() {
-      return this.subTitle + '指标信息表'
+      return this.subTitle + '指标信息表';
     },
     dialogData() {
-      let arr = []
+      let arr = [];
       switch (this.type) {
         case 'ATTRIBUTE_COMPLETENESS':
-          arr = ATTRIBUTE_COMPLETENESS
-          break
+          arr = ATTRIBUTE_COMPLETENESS;
+          break;
         case 'FORMAT_VALIDITY':
-          arr = FORMAT_VALIDITY
-          break
+          arr = FORMAT_VALIDITY;
+          break;
         case 'LOGICAL_VALIDITY':
-          arr = LOGICAL_VALIDITY
-          break
+          arr = LOGICAL_VALIDITY;
+          break;
         case 'RANGE_VALIDITY':
-          arr = RANGE_VALIDITY
-          break
+          arr = RANGE_VALIDITY;
+          break;
         case 'BUSINESS_RATIONALITY':
-          arr = BUSINESS_RATIONALITY
+          arr = BUSINESS_RATIONALITY;
         default:
-          break
+          break;
       }
-      return arr
-    },
+      return arr;
+    }
   },
   data() {
     return {
@@ -287,73 +287,72 @@ export default {
         currentpage: 1,
         pagesize: 10,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
-      visible: false,
-    }
+      visible: false
+    };
   },
   watch: {
     fieldReports: {
       handler(val) {
-        this.fieldReportsFilter = val
-        this.resetTable(this.fieldReportsFilter)
+        this.fieldReportsFilter = val;
+        this.resetTable(this.fieldReportsFilter);
       },
       immediate: true,
-      deep: true,
-    },
+      deep: true
+    }
   },
   methods: {
     getImageUrl,
     showDialog() {
-      this.visible = true
+      this.visible = true;
     },
     searchHandle(val) {
-      this.currentInputVal = val
+      this.currentInputVal = val;
       if (!val) {
-        this.fieldReportsFilter = this.fieldReports
-        this.resetTable(this.fieldReportsFilter)
+        this.fieldReportsFilter = this.fieldReports;
+        this.resetTable(this.fieldReportsFilter);
       } else {
         this.fieldReportsFilter = this.fieldReports.filter((item) => {
           if (
-            (item.quotaName && item.quotaName.indexOf(val) > -1) ||
-            (item.fieldNameCh && item.fieldNameCh.indexOf(val) > -1) ||
-            (item.fieldNameEn && item.fieldNameEn.indexOf(val) > -1)
-          ) {
-            return item
+          item.quotaName && item.quotaName.indexOf(val) > -1 ||
+          item.fieldNameCh && item.fieldNameCh.indexOf(val) > -1 ||
+          item.fieldNameEn && item.fieldNameEn.indexOf(val) > -1)
+          {
+            return item;
           }
-        })
-        this.resetTable(this.fieldReportsFilter)
+        });
+        this.resetTable(this.fieldReportsFilter);
       }
     },
     // 搜索后重置表格数据
     resetTable(array) {
-      this.page.currentpage = 1
+      this.page.currentpage = 1;
       this.fieldTableData = array.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
-      this.page.total = array.length
+      );
+      this.page.total = array.length;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
+      this.page.currentpage = val;
       this.fieldTableData = this.fieldReportsFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
+      this.page.pagesize = val;
       this.fieldTableData = this.fieldReportsFilter.slice(
         (this.page.currentpage - 1) * this.page.pagesize,
         this.page.currentpage * this.page.pagesize
-      )
+      );
     },
     handleDetail(row) {
-      this.$emit('getFieldPassRatio', row, this.type)
-    },
-  },
-}
-</script>
+      this.$emit('getFieldPassRatio', row, this.type);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .classification-table {

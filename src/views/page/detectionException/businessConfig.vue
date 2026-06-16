@@ -176,11 +176,11 @@
 </template>
 
 <script>
-import { Edit as ElIconEdit, Delete as ElIconDelete } from '@element-plus/icons'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
-import { ElMessage as Message } from 'element-plus'
-import SimpleButton from '@/components/df-commons/df-button'
+import { Edit as ElIconEdit, Delete as ElIconDelete } from '@element-plus/icons';
+
+import { parseTime } from '@/utils/index';
+import { ElMessage as Message } from 'element-plus';
+
 import {
   exceptionTrackInfoList,
   getTrackInfo,
@@ -188,15 +188,15 @@ import {
   deleteBusinessQuestion,
   saveOrUpdateBusinessQuestion,
   findBusinessQuestionList,
-  suggestionBusinessQuestionName,
-} from '../../../api/exceptionTrackProcess'
+  suggestionBusinessQuestionName } from
+'../../../api/exceptionTrackProcess';
 
 export default {
   components: {
-    'simple-search': SimpleSearch,
-    'simple-button': SimpleButton,
+
+
     ElIconEdit,
-    ElIconDelete,
+    ElIconDelete
   },
   name: 'exceptionTrack',
   data() {
@@ -208,7 +208,7 @@ export default {
         name: '',
         relateDataName: '',
         caseSummary: '',
-        handleTarget: '',
+        handleTarget: ''
       },
       businessQuestionDialogVisible: false,
       onlineTableLoading: false,
@@ -222,7 +222,7 @@ export default {
       currentInputVal: '',
       sortTableDict: {
         column: '',
-        order: '',
+        order: ''
       },
       onlineDataList: [],
       statusDialogVisible: false,
@@ -232,231 +232,231 @@ export default {
       statusId: '',
       formLabelWidth: '100px',
       exportForm: {
-        fileType: '.xls',
+        fileType: '.xls'
       },
       exportParams: {},
       auditForm: {
         personInfo: '',
         time: '',
-        reason: '',
+        reason: ''
       },
       fixed: false,
       businessQuestionFormRules: {
         name: [
-          { required: true, message: '请输入业务问题名称', trigger: 'change' },
-        ],
+        { required: true, message: '请输入业务问题名称', trigger: 'change' }],
+
         relateDataName: [
-          { required: true, message: '请输入关联数据名称', trigger: 'change' },
-        ],
-      },
-    }
+        { required: true, message: '请输入关联数据名称', trigger: 'change' }]
+
+      }
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 40 + 'px'
+      return window.innerHeight - 40 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 122 + 'px'
-    },
+      return window.innerHeight - 122 + 'px';
+    }
   },
   mounted() {
     //this.init();
-    this.getBusinessQuestionList()
+    this.getBusinessQuestionList();
   },
   methods: {
     handleOneRowDelete(rowData) {
-      let _this = this
+      let _this = this;
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          deleteBusinessQuestion({ ids: rowData.id })
-            .then((response) => {
-              _this.sendMessage(response.message, 'success')
-              _this.getBusinessQuestionList()
-            })
-            .catch(() => {
-              _this.loading = false
-            })
-        })
-        .catch(() => {
-          _this.sendMessage('删除取消!', 'info')
-        })
+        type: 'error'
+      }).
+      then(() => {
+        deleteBusinessQuestion({ ids: rowData.id }).
+        then((response) => {
+          _this.sendMessage(response.message, 'success');
+          _this.getBusinessQuestionList();
+        }).
+        catch(() => {
+          _this.loading = false;
+        });
+      }).
+      catch(() => {
+        _this.sendMessage('删除取消!', 'info');
+      });
     },
     handleOneRowEdit(rowData) {
-      this.businessQuestionDialogVisible = true
-      this.title = '修改'
-      this.operateType = 'modify'
-      this.businessQuestionForm = rowData
+      this.businessQuestionDialogVisible = true;
+      this.title = '修改';
+      this.operateType = 'modify';
+      this.businessQuestionForm = rowData;
     },
     beforeDelete(callBack) {
       if (this.businessQuestionSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        callBack(false)
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        callBack(false);
+        return;
       }
-      callBack(true)
+      callBack(true);
     },
     getBusinessQuestionList() {
-      var _this = this
+      var _this = this;
       let param = {
         currentPage: _this.currentPage, //当前页
         pageSize: _this.pageSize, //每页的大小
         searchValue: _this.currentInputVal ? _this.currentInputVal : '', //数据名称
         sortName: _this.sortTableDict.column, //排序字段
-        sortOrder: _this.sortTableDict.order, //正倒序
-      }
-      _this.onlineTableLoading = true
-      findBusinessQuestionList(param)
-        .then((response) => {
-          _this.onlineDataList = response.data.list
-          _this.totalCount = response.data.total
+        sortOrder: _this.sortTableDict.order //正倒序
+      };
+      _this.onlineTableLoading = true;
+      findBusinessQuestionList(param).
+      then((response) => {
+        _this.onlineDataList = response.data.list;
+        _this.totalCount = response.data.total;
 
-          _this.onlineTableLoading = false
-        })
-        .catch(() => {
-          _this.onlineTableLoading = false
-        })
+        _this.onlineTableLoading = false;
+      }).
+      catch(() => {
+        _this.onlineTableLoading = false;
+      });
     },
     closeDialog() {
-      this.businessQuestionDialogVisible = false
-      this.$refs.businessQuestionForm.resetFields()
+      this.businessQuestionDialogVisible = false;
+      this.$refs.businessQuestionForm.resetFields();
       //重新获取列表
-      this.getBusinessQuestionList()
-      this.title = ''
+      this.getBusinessQuestionList();
+      this.title = '';
     },
     handleSelectionChange(val) {
-      this.businessQuestionSelection = val
+      this.businessQuestionSelection = val;
     },
     openBusinessQuestionDialog() {
       //新增数据
-      this.businessQuestionDialogVisible = true
-      this.title = '新增'
-      this.operateType = 'add'
+      this.businessQuestionDialogVisible = true;
+      this.title = '新增';
+      this.operateType = 'add';
       this.businessQuestionForm = {
         name: '',
         relateDataName: '',
         caseSummary: '',
-        handleTarget: '',
-      }
+        handleTarget: ''
+      };
     },
     submit(formName) {
       let params = {
           ...this.businessQuestionForm,
-          type: this.operateType,
+          type: this.operateType
         },
-        _this = this
-      saveOrUpdateBusinessQuestion(params)
-        .then((response) => {
-          _this.sendMessage(response.message, 'success')
-          _this.closeDialog()
-          _this.getBusinessQuestionList()
-          _this.loading = false
-        })
-        .catch((error) => {
-          _this.loading = false
-        })
+        _this = this;
+      saveOrUpdateBusinessQuestion(params).
+      then((response) => {
+        _this.sendMessage(response.message, 'success');
+        _this.closeDialog();
+        _this.getBusinessQuestionList();
+        _this.loading = false;
+      }).
+      catch((error) => {
+        _this.loading = false;
+      });
     },
 
     deleteBusinessQuestion() {
       //批量删除数据
-      let _this = this
-      _this.deleteVis = false
-      let ids = _this.businessQuestionSelection.map((item) => item.id).join(',')
-      deleteBusinessQuestion({ ids: ids })
-        .then((response) => {
-          _this.sendMessage(response.message, 'success')
-          _this.getBusinessQuestionList()
-          _this.loading = false
-        })
-        .catch(() => {
-          _this.loading = false
-        })
+      let _this = this;
+      _this.deleteVis = false;
+      let ids = _this.businessQuestionSelection.map((item) => item.id).join(',');
+      deleteBusinessQuestion({ ids: ids }).
+      then((response) => {
+        _this.sendMessage(response.message, 'success');
+        _this.getBusinessQuestionList();
+        _this.loading = false;
+      }).
+      catch(() => {
+        _this.loading = false;
+      });
     },
     async init() {
-      this.initDatePicker()
+      this.initDatePicker();
     },
     // 初始化日期
     initDatePicker() {
-      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
-      this.auditForm.time = timeToday
+      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}');
+      this.auditForm.time = timeToday;
     },
     sortChangeTable(data) {
-      console.log(data)
+      console.log(data);
       // 点击的排序的字段
-      let column = data.prop
+      let column = data.prop;
       if (column == 'lastDetectTimeStr') {
-        column = 'lastDetectTime'
+        column = 'lastDetectTime';
       }
-      let order = data.order
-      this.sortTableDict.column = column
+      let order = data.order;
+      this.sortTableDict.column = column;
       if (order === 'ascending') {
-        this.sortTableDict.order = 'asc'
+        this.sortTableDict.order = 'asc';
       } else if (order === 'descending') {
-        this.sortTableDict.order = 'desc'
+        this.sortTableDict.order = 'desc';
       } else {
-        this.sortTableDict.column = ''
-        this.sortTableDict.order = ''
+        this.sortTableDict.column = '';
+        this.sortTableDict.order = '';
       }
       //重新获取表格中的数据
       //this.getDetectionExceptionInfoList();
-      this.getBusinessQuestionList()
+      this.getBusinessQuestionList();
     },
     //将数据转换成字符串，中间用逗号隔开
     transformArrayToStr(array) {
-      let result = ''
+      let result = '';
       if (array === undefined || array.length === 0) {
-        return result
+        return result;
       }
       array.forEach((element) => {
-        result += element + ','
-      })
-      return result.substring(0, result.length - 1)
+        result += element + ',';
+      });
+      return result.substring(0, result.length - 1);
     },
     filterStatus(value, row) {
-      return true
+      return true;
     },
     dataNameSuggestions(queryString, cb) {
       let params = {
         currentValue: queryString,
-        limit: '100',
-      }
-      suggestionBusinessQuestionName(params)
-        .then((response) => {
-          cb(response.data)
-        })
-        .catch(() => {
-          cb([])
-        })
+        limit: '100'
+      };
+      suggestionBusinessQuestionName(params).
+      then((response) => {
+        cb(response.data);
+      }).
+      catch(() => {
+        cb([]);
+      });
     },
     search(value) {
-      console.log('searchValue:', value)
-      this.currentInputVal = value
-      this.currentPage = 1 //当前页
-      this.getBusinessQuestionList()
+      console.log('searchValue:', value);
+      this.currentInputVal = value;
+      this.currentPage = 1; //当前页
+      this.getBusinessQuestionList();
     },
     // 改变页面数量处理
     handleOnlineSizeChange(val) {
-      this.pageSize = val
-      this.getBusinessQuestionList()
+      this.pageSize = val;
+      this.getBusinessQuestionList();
     },
     // 翻页处理
     handleOnlineCurrentChange(val) {
-      this.currentPage = val
-      this.getBusinessQuestionList()
+      this.currentPage = val;
+      this.getBusinessQuestionList();
     },
     // 提示信息
     sendMessage(messageText, type) {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
+        duration: 2 * 1000
+      });
     },
     getDetectionExceptionInfoList() {
-      var _this = this
+      var _this = this;
       let param = {
         currentPage: _this.currentPage, //当前页
         pageSize: _this.pageSize, //每页的大小
@@ -465,23 +465,22 @@ export default {
         auditStatus: _this.dataTrackStatus, //审核状态
         searchValue: _this.currentInputVal ? _this.currentInputVal : '', //数据名称
         sortName: _this.sortTableDict.column, //排序字段
-        sortOrder: _this.sortTableDict.order, //正倒序
-      }
-      _this.onlineTableLoading = true
-      exceptionTrackInfoList(param)
-        .then((response) => {
-          _this.onlineDataList = response.data.list
-          _this.totalCount = response.data.total
+        sortOrder: _this.sortTableDict.order //正倒序
+      };
+      _this.onlineTableLoading = true;
+      exceptionTrackInfoList(param).
+      then((response) => {
+        _this.onlineDataList = response.data.list;
+        _this.totalCount = response.data.total;
 
-          _this.onlineTableLoading = false
-        })
-        .catch((error) => {
-          _this.onlineTableLoading = false
-        })
-    },
-  },
-}
-</script>
+        _this.onlineTableLoading = false;
+      }).
+      catch((error) => {
+        _this.onlineTableLoading = false;
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

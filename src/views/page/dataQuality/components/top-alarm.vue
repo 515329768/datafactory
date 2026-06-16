@@ -42,168 +42,167 @@
 </template>
 
 <script>
-import { getAlarmTop } from '@/api/qualityHome'
-import commonChart from '@/components/df-common-chart/index.vue'
-import echarts from 'echarts'
+import { getAlarmTop } from '@/api/qualityHome';
+
+import echarts from 'echarts';
 
 export default {
   props: {},
-  components: {
-    commonChart,
-  },
+
+
+
   data() {
     return {
       loading: false,
       dayOptions: [
-        {
-          label: '7天',
-          value: 7,
-        },
-        {
-          label: '15天',
-          value: 15,
-        },
-      ],
+      {
+        label: '7天',
+        value: 7
+      },
+      {
+        label: '15天',
+        value: 15
+      }],
+
       arr: [],
       dateArr: [],
       dayNum: 7,
       curTab: 'SJZJ',
       tabOptions: [
-        {
-          label: '质量核检数据',
-          value: 'SJZJ',
-        },
-        {
-          label: '工作流核检数据',
-          value: 'GZL',
-        },
-        {
-          label: '上报核检数据',
-          value: 'SBXT',
-        },
-      ],
-    }
+      {
+        label: '质量核检数据',
+        value: 'SJZJ'
+      },
+      {
+        label: '工作流核检数据',
+        value: 'GZL'
+      },
+      {
+        label: '上报核检数据',
+        value: 'SBXT'
+      }]
+
+    };
   },
   created() {
-    this.getAlarmTopFn()
+    this.getAlarmTopFn();
   },
   computed: {
     options() {
       return {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           left: '3%',
           right: '3%',
           bottom: '3%',
-          containLabel: true,
+          containLabel: true
         },
         calculable: true,
         xAxis: {
           type: 'value',
           splitLine: {
             lineStyle: {
-              type: 'dashes',
-            },
+              type: 'dashes'
+            }
           },
           axisLine: {
             lineStyle: {
-              color: '#eeeff0',
-            },
+              color: '#eeeff0'
+            }
           },
           axisLabel: {
-            color: '#666',
-          },
+            color: '#666'
+          }
         },
         series: [
-          {
-            name: '告警数',
-            type: 'bar',
-            barGap: 0,
-            emphasis: {
-              focus: 'series',
-            },
-            data: this.arr,
-            smooth: true,
-            showSymbol: false,
-            barWidth: '8px',
-            itemStyle: {
-              color: function (params) {
-                let colors = ['#aeebf5', '#07c3de']
-
-                if (params.dataIndex === 0) {
-                  colors = ['#ffdada', '#eb5958']
-                } else if (params.dataIndex === 1) {
-                  colors = ['#fff3e6', '#f08922']
-                } else if (params.dataIndex === 2) {
-                  colors = ['#cbdcff', '#3e7efb']
-                } else {
-                  colors = ['#aeebf5', '#07c3de']
-                }
-                return new echarts.graphic.LinearGradient(0, 0, 1, 0, [
-                  {
-                    offset: 0,
-                    color: colors[0],
-                  },
-                  {
-                    offset: 1,
-                    color: colors[1],
-                  },
-                ])
-              },
-            },
+        {
+          name: '告警数',
+          type: 'bar',
+          barGap: 0,
+          emphasis: {
+            focus: 'series'
           },
-        ],
+          data: this.arr,
+          smooth: true,
+          showSymbol: false,
+          barWidth: '8px',
+          itemStyle: {
+            color: function (params) {
+              let colors = ['#aeebf5', '#07c3de'];
+
+              if (params.dataIndex === 0) {
+                colors = ['#ffdada', '#eb5958'];
+              } else if (params.dataIndex === 1) {
+                colors = ['#fff3e6', '#f08922'];
+              } else if (params.dataIndex === 2) {
+                colors = ['#cbdcff', '#3e7efb'];
+              } else {
+                colors = ['#aeebf5', '#07c3de'];
+              }
+              return new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+              {
+                offset: 0,
+                color: colors[0]
+              },
+              {
+                offset: 1,
+                color: colors[1]
+              }]
+              );
+            }
+          }
+        }],
+
         yAxis: {
           type: 'category',
           boundaryGap: true,
           data: this.dateArr,
           axisLine: {
             lineStyle: {
-              color: '#eeeff0',
-            },
+              color: '#eeeff0'
+            }
           },
           axisLabel: {
-            color: '#666',
-          },
+            color: '#666'
+          }
         },
-        dataZoom: [{ type: 'inside' }],
-      }
-    },
+        dataZoom: [{ type: 'inside' }]
+      };
+    }
   },
 
   methods: {
     getAlarmTopFn() {
-      this.loading = true
-      getAlarmTop({ type: this.curTab, dayNum: this.dayNum })
-        .then((res) => {
-          const crr = res.data || []
+      this.loading = true;
+      getAlarmTop({ type: this.curTab, dayNum: this.dayNum }).
+      then((res) => {
+        const crr = res.data || [];
 
-          this.dateArr = crr.map((item) => item.key)
-          this.arr = crr.map((item) => parseInt(item.value) || 0)
-        })
-        .catch()
-        .finally(() => {
-          this.loading = false
-        })
+        this.dateArr = crr.map((item) => item.key);
+        this.arr = crr.map((item) => parseInt(item.value) || 0);
+      }).
+      catch().
+      finally(() => {
+        this.loading = false;
+      });
     },
     handleClick(tab) {
-      this.curTab = tab.name
+      this.curTab = tab.name;
       this.$nextTick(() => {
-        this.getAlarmTopFn()
-      })
+        this.getAlarmTopFn();
+      });
     },
     selectChange(value) {
-      this.dayNum = value
+      this.dayNum = value;
       this.$nextTick(() => {
-        this.getAlarmTopFn()
-      })
-    },
+        this.getAlarmTopFn();
+      });
+    }
   },
-  unmounted() {},
-}
-</script>
+  unmounted() {}
+};</script>
 
 <style lang="scss" scoped>
 .title-wrap {

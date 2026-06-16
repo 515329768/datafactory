@@ -58,25 +58,25 @@
 </template>
 
 <script>
-import { DfSubTitle } from '@/components/df-sub-title'
-import { getAnalyseMessage } from '@/api/dataJob/dataReconciliation'
-import { pageSizes } from '@/utils'
+
+import { getAnalyseMessage } from '@/api/dataJob/dataReconciliation';
+import { pageSizes } from '@/utils';
 
 export default {
   name: 'ConfimSetting',
   props: {
     num: {
       type: Number,
-      default: 0,
+      default: 0
     },
     dataProps: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
-  components: {
-    DfSubTitle,
-  },
+
+
+
   computed: {},
   data() {
     return {
@@ -87,28 +87,28 @@ export default {
       loading: false,
       allData: [],
       tableData: [],
-      maxHeight: 280,
-    }
+      maxHeight: 280
+    };
   },
   created() {
-    this.getAnalyseMessageFn()
+    this.getAnalyseMessageFn();
   },
   methods: {
     getAnalyseMessageFn() {
-      this.loading = true
-      getAnalyseMessage({})
-        .then((res) => {
-          this.allData = (res && res.data) || []
-          this.$nextTick(() => {
-            this.getTabelData2()
-          })
-        })
-        .catch(() => {
-          this.allData = []
-        })
-        .finally(() => {
-          this.loading = false
-        })
+      this.loading = true;
+      getAnalyseMessage({}).
+      then((res) => {
+        this.allData = res && res.data || [];
+        this.$nextTick(() => {
+          this.getTabelData2();
+        });
+      }).
+      catch(() => {
+        this.allData = [];
+      }).
+      finally(() => {
+        this.loading = false;
+      });
     },
 
     //获取表格数据，自行分页(slice)
@@ -117,32 +117,31 @@ export default {
       this.tableData = this.allData.slice(
         (this.page - 1) * this.size,
         this.page * this.size
-      )
-      this.total = this.allData.length
+      );
+      this.total = this.allData.length;
     },
 
     //获取表格数据，自行分页（splice）
     getTabelData2() {
-      let data = JSON.parse(JSON.stringify(this.allData))
-      this.tableData = data.splice((this.page - 1) * this.size, this.size)
-      this.total = this.allData.length
+      let data = JSON.parse(JSON.stringify(this.allData));
+      this.tableData = data.splice((this.page - 1) * this.size, this.size);
+      this.total = this.allData.length;
     },
     //page改变时的回调函数，参数为当前页码
     currentChange(val) {
-      console.log('翻页，当前为第几页', val)
-      this.page = val
-      this.getTabelData2()
+      console.log('翻页，当前为第几页', val);
+      this.page = val;
+      this.getTabelData2();
     },
     //size改变时回调的函数，参数为当前的size
     sizeChange(val) {
-      console.log('改变每页多少条，当前一页多少条数据', val)
-      this.size = val
-      this.page = 1
-      this.getTabelData2()
-    },
-  },
-}
-</script>
+      console.log('改变每页多少条，当前一页多少条数据', val);
+      this.size = val;
+      this.page = 1;
+      this.getTabelData2();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .mb-20 {

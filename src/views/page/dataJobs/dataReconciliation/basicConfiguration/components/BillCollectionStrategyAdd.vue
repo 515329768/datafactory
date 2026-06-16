@@ -122,42 +122,42 @@
 </template>
 
 <script>
-import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import commonMessage from '@/mixins/common-message'
+import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation';
+
+import commonMessage from '@/mixins/common-message';
 import {
   getSchema,
   getDataCenter,
-  getRes,
-} from '@/api/dataJob/dataReconciliation'
+  getRes } from
+'@/api/dataJob/dataReconciliation';
 
 export default {
   name: 'BillCollectionStrategyAdd',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     selectionData: {
       type: Array,
-      default: () => [],
-    },
+      default: () => []
+    }
   },
-  components: {
-    DfBaseDialog,
-  },
+
+
+
   mixins: [commonMessage],
   computed: {},
   watch: {
     visible(val) {
       if (val) {
-        this._getDataCenter()
+        this._getDataCenter();
       }
-    },
+    }
   },
   data() {
     return {
@@ -169,104 +169,104 @@ export default {
         status: 'enable',
         resCenterId: '',
         resId: '',
-        location: [],
+        location: []
       },
       resCenterOptions: [],
       resIdOptions: [],
       schemaOptions: [],
       rules: {
         resType: [
-          {
-            required: true,
-            message: '请选择采集类型',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择采集类型',
+          trigger: 'blur'
+        }],
+
         billType: [
-          {
-            required: true,
-            message: '请选择账单类型',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择账单类型',
+          trigger: 'blur'
+        }],
+
         status: [
-          {
-            required: true,
-            message: '请选择启用状态',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择启用状态',
+          trigger: 'blur'
+        }],
+
         resCenterId: [
-          {
-            required: true,
-            message: '请输入账单流水合并策略',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请输入账单流水合并策略',
+          trigger: 'blur'
+        }],
+
         resId: [
-          {
-            required: true,
-            message: '请选择数据仓库',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择数据仓库',
+          trigger: 'blur'
+        }],
+
         location: [
-          {
-            required: true,
-            message: '请选择账单位置',
-            trigger: 'blur',
-          },
-        ],
+        {
+          required: true,
+          message: '请选择账单位置',
+          trigger: 'blur'
+        }]
+
       },
       resIdLoading: false,
-      locationLoading: false,
-    }
+      locationLoading: false
+    };
   },
   methods: {
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     changeResType(val) {
-      this.form.resCenter = ''
-      this.form.resCenterId = ''
-      this.form.resId = ''
-      this.form.resName = ''
-      this.form.location = []
-      this._getDataCenter(val)
+      this.form.resCenter = '';
+      this.form.resCenterId = '';
+      this.form.resId = '';
+      this.form.resName = '';
+      this.form.location = [];
+      this._getDataCenter(val);
     },
     changResId(val) {
-      this.form.location = []
-      const item = this.resIdOptions.find((item) => item.resId === val)
+      this.form.location = [];
+      const item = this.resIdOptions.find((item) => item.resId === val);
       if (item) {
-        this.form.resName = item.resName
+        this.form.resName = item.resName;
       }
-      this._getSchema(val)
+      this._getSchema(val);
     },
     resIdRemoteMethod(query) {
-      this._getRes(query)
+      this._getRes(query);
     },
     locationRemoteMethod(query) {
-      this._getSchema(this.form.resId, query)
+      this._getSchema(this.form.resId, query);
     },
     changeResCenterId(val) {
-      const item = this.resCenterOptions.find((item) => item.centerId === val)
+      const item = this.resCenterOptions.find((item) => item.centerId === val);
       if (item) {
-        this.form.resCenter = item.centerName
+        this.form.resCenter = item.centerName;
       }
-      this.form.resId = ''
-      this.form.resName = ''
-      this.form.location = []
-      this._getRes('')
+      this.form.resId = '';
+      this.form.resName = '';
+      this.form.location = [];
+      this._getRes('');
     },
     handleSubmit() {
       this.$refs['form'].validate((valid) => {
         if (valid) {
-          this.form.location = this.form.location.join(',')
-          this.$emit('updateValue', this.form, 'add')
+          this.form.location = this.form.location.join(',');
+          this.$emit('updateValue', this.form, 'add');
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     /**
      * @description 获取数据中心
@@ -275,10 +275,10 @@ export default {
     async _getDataCenter(resType) {
       try {
         const params = {
-          resType: resType || 'kafka',
-        }
-        const res = await getDataCenter(params)
-        this.resCenterOptions = res.data || []
+          resType: resType || 'kafka'
+        };
+        const res = await getDataCenter(params);
+        this.resCenterOptions = res.data || [];
       } catch (error) {}
     },
     /**
@@ -290,37 +290,36 @@ export default {
         const params = {
           searchVal: searchVal || '',
           resCenterId: this.form.resCenterId,
-          resType: this.form.resType,
-        }
-        this.resIdLoading = true
-        const res = await getRes(params)
-        this.resIdOptions = res.data || []
+          resType: this.form.resType
+        };
+        this.resIdLoading = true;
+        const res = await getRes(params);
+        this.resIdOptions = res.data || [];
       } catch (error) {}
-      this.resIdLoading = false
+      this.resIdLoading = false;
     },
     async _getSchema(resId, searchVal) {
       try {
         const params = {
           searchVal: searchVal || '',
-          resId: resId || this.form.resId,
-        }
-        this.locationLoading = true
-        const res = await getSchema(params)
-        const data = res.data || []
-        const arr = []
+          resId: resId || this.form.resId
+        };
+        this.locationLoading = true;
+        const res = await getSchema(params);
+        const data = res.data || [];
+        const arr = [];
         data.forEach((item) => {
           arr.push({
             label: item,
-            value: item,
-          })
-        })
-        this.schemaOptions = arr
+            value: item
+          });
+        });
+        this.schemaOptions = arr;
       } catch (error) {}
-      this.locationLoading = false
-    },
-  },
-}
-</script>
+      this.locationLoading = false;
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .w-599 {

@@ -42,44 +42,44 @@
 </template>
 
 <script>
-import { DataForm, BillingDetailDialog } from './components/index'
-import { DfTableMain } from '@/components/df-table-main'
-import { DfTableDialog } from '@/components/df-table-dialog'
-import { AcceptorTableColumns, ProviderTableColumns } from './config'
+import { DataForm, BillingDetailDialog } from './components/index';
+
+
+import { AcceptorTableColumns, ProviderTableColumns } from './config';
 import {
   getAcceptorBillList,
   getProviderBillList,
   getAccessBillById,
-  getProviderBillById,
-} from '@/api/dataJob/dataReconciliation'
-import { objClearEmptyData, objectFreeze } from '@/utils/index'
-import { formatDateDayjs } from '@/utils/dayjs'
-import commonMessage from '@/mixins/common-message'
+  getProviderBillById } from
+'@/api/dataJob/dataReconciliation';
+import { objClearEmptyData, objectFreeze } from '@/utils/index';
+import { formatDateDayjs } from '@/utils/dayjs';
+import commonMessage from '@/mixins/common-message';
 
 export default {
   name: 'billingManagement',
   components: {
-    DfTableMain,
+
     DataForm,
-    DfTableDialog,
-    BillingDetailDialog,
+
+    BillingDetailDialog
   },
   mixins: [commonMessage],
   computed: {
     // 对账单类型：是否是数据接入方对账单
     isAcceptor() {
-      return this.form.billType === '2'
+      return this.form.billType === '2';
     },
     // 默认排序字段
     defaultSortName() {
       //return this.isAcceptor ? 'acceptTime' : 'sendTime';
-      return 'sendTime'
-    },
+      return 'sendTime';
+    }
   },
   data() {
     return {
       form: {
-        billType: '4',
+        billType: '4'
       }, // 接收表单搜索的条件
       sort: {}, // 接收表格排序字段
       filter: {}, // 接收表格筛选条件
@@ -87,7 +87,7 @@ export default {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 40],
-        total: 0,
+        total: 0
       }, // 页脚数据
       tableData: [], // 表格数据
       tableColumns: [], // 表格配置数据
@@ -102,15 +102,15 @@ export default {
       detailDialogConfig: {
         title: '对账单详情',
         subTtile: '数据提供方对账单详情',
-        width: '800px',
+        width: '800px'
       },
       detailData: {},
-      clearAll: true,
-    }
+      clearAll: true
+    };
   },
   created() {
-    this.initTableColumns(this.form)
-    this._getData()
+    this.initTableColumns(this.form);
+    this._getData();
   },
   methods: {
     /**
@@ -119,59 +119,59 @@ export default {
      */
     getTableColumns(data) {
       const cTableColumns =
-        data.billType === '2' ? AcceptorTableColumns : ProviderTableColumns
-      this.cTableColumns = objectFreeze(cTableColumns)
-      return this.cTableColumns
+      data.billType === '2' ? AcceptorTableColumns : ProviderTableColumns;
+      this.cTableColumns = objectFreeze(cTableColumns);
+      return this.cTableColumns;
     },
     /**
      * @description 获取表单的数据
      * @param {Object} data 表单值
      */
     updateValueByForm(data, type) {
-      this.initTableColumns(data)
+      this.initTableColumns(data);
       if (type === 'reset') {
-        this.sort = {}
-        this.filter = {}
-        this.clearAll = true
+        this.sort = {};
+        this.filter = {};
+        this.clearAll = true;
       }
-      this.form = data
-      this.pageConfig.pageNo = 1
-      this._getData()
+      this.form = data;
+      this.pageConfig.pageNo = 1;
+      this._getData();
     },
     /**
      * @description 显示表格过滤字段弹窗
      */
     filterTableByForm() {
-      this.tableColumnsDialogVisible = true
+      this.tableColumnsDialogVisible = true;
     },
     /**
      * @description 初始化table表格字段
      */
     initTableColumns(data) {
-      if (!data) data = this.form
+      if (!data) data = this.form;
       //const localColumns = window.localStorage.getItem("BillingManagementTableColumns1");
-      const localColumns = ''
-      let filterColumns = this.getTableColumns(data)
+      const localColumns = '';
+      let filterColumns = this.getTableColumns(data);
       if (localColumns) {
-        const columns = JSON.parse(localColumns)
-        const arr = []
+        const columns = JSON.parse(localColumns);
+        const arr = [];
         columns.forEach((item) => {
           if (item.checked || item.disabled) {
-            const obj = this.cTableColumns.find((t) => t.prop === item.prop)
-            arr.push(obj)
+            const obj = this.cTableColumns.find((t) => t.prop === item.prop);
+            arr.push(obj);
           }
-        })
-        filterColumns = arr
+        });
+        filterColumns = arr;
       }
-      this.tableColumns = filterColumns
-      this.isTableRender = true
-      this.filterTableFlag = filterColumns.length === this.cTableColumns.length
+      this.tableColumns = filterColumns;
+      this.isTableRender = true;
+      this.filterTableFlag = filterColumns.length === this.cTableColumns.length;
     },
     /**
      * @description 关闭弹窗
      */
     handleCloseDetailDialog() {
-      this.detailDialogVisible = false
+      this.detailDialogVisible = false;
     },
     /**
      * @description 点击设置详情弹窗，并请求对应的接口获取数据
@@ -179,48 +179,48 @@ export default {
      * @param {Object} column 表格配置数据
      */
     async handleRowItemClick({ row, column }) {
-      this.detailData = {}
-      if (!row[column.prop] || row[column.prop] === '-') return
+      this.detailData = {};
+      if (!row[column.prop] || row[column.prop] === '-') return;
       const detailTypeMap = {
         providerBillNo: 'provider', // 数据提供方对账单编号
         lastFailBillNo: 'provider', // 上次失败对账单编号
-        acceptorBillNo: 'acceptor', // 数据接入方对账单编号
-      }
-      let detailType = detailTypeMap[column.prop] //'provider';
+        acceptorBillNo: 'acceptor' // 数据接入方对账单编号
+      };
+      let detailType = detailTypeMap[column.prop]; //'provider';
       // 失败处理
       if (this.isAcceptor && column.prop === 'lastFailBillNo') {
-        detailType = 'acceptor'
+        detailType = 'acceptor';
       }
       const fn =
-        detailType === 'acceptor' ? getAccessBillById : getProviderBillById
+      detailType === 'acceptor' ? getAccessBillById : getProviderBillById;
       this.detailDialogConfig = {
         ...this.detailDialogConfig,
         subTitle: column.label,
-        type: detailType,
-      }
-      const res = await fn({ zdbh: row[column.prop] })
-      if (res.success && res.data) this.detailData = res.data
-      this.detailDialogVisible = true
+        type: detailType
+      };
+      const res = await fn({ zdbh: row[column.prop] });
+      if (res.success && res.data) this.detailData = res.data;
+      this.detailDialogVisible = true;
     },
     /**
      * @description 获取数据
      * @param {Array} columns 表格配置数据
      */
     setTableColumns(columns) {
-      this.isTableRender = false
-      const filterColumns = []
+      this.isTableRender = false;
+      const filterColumns = [];
       columns.forEach((item) => {
         if (item.checked || item.disabled) {
-          const obj = this.cTableColumns.find((t) => t.prop === item.prop)
-          filterColumns.push(obj)
+          const obj = this.cTableColumns.find((t) => t.prop === item.prop);
+          filterColumns.push(obj);
         }
-      })
-      this.tableColumns = objectFreeze(filterColumns)
-      this.filterTableFlag = this.cTableColumns.length === filterColumns.length
-      this.tableTimer && clearTimeout(this.tableTimer)
+      });
+      this.tableColumns = objectFreeze(filterColumns);
+      this.filterTableFlag = this.cTableColumns.length === filterColumns.length;
+      this.tableTimer && clearTimeout(this.tableTimer);
       this.tableTimer = setTimeout(() => {
-        this.isTableRender = true
-      }, 200)
+        this.isTableRender = true;
+      }, 200);
     },
     /**
      * @description 表格筛选 过滤字段
@@ -228,16 +228,16 @@ export default {
      */
     filterChange(filters) {
       if (filters) {
-        const key = Object.keys(filters)[0]
+        const key = Object.keys(filters)[0];
         const value =
-          filters[key] && filters[key].length ? filters[key].join(',') : ''
-        let data = { [key]: value }
+        filters[key] && filters[key].length ? filters[key].join(',') : '';
+        let data = { [key]: value };
         this.filter = {
           ...this.filter,
-          ...data,
-        }
-        this.pageConfig.pageNo = 1
-        this._getData()
+          ...data
+        };
+        this.pageConfig.pageNo = 1;
+        this._getData();
       }
     },
     /**
@@ -246,14 +246,14 @@ export default {
      */
     sortChange(sort) {
       if (sort) {
-        const sortOrder = sort.order === 'ascending' ? 'asc' : 'desc'
-        let sortName = !sort.order ? this.defaultSortName : sort.prop
-        if (sortName === 'sendTimeStr') sortName = 'sendTime'
-        if (sortName === 'checkTimeStr') sortName = 'checkTime'
-        const data = { sortName, sortOrder }
-        this.sort = data
-        this.pageConfig.pageNo = 1
-        this._getData()
+        const sortOrder = sort.order === 'ascending' ? 'asc' : 'desc';
+        let sortName = !sort.order ? this.defaultSortName : sort.prop;
+        if (sortName === 'sendTimeStr') sortName = 'sendTime';
+        if (sortName === 'checkTimeStr') sortName = 'checkTime';
+        const data = { sortName, sortOrder };
+        this.sort = data;
+        this.pageConfig.pageNo = 1;
+        this._getData();
       }
     },
     /**
@@ -261,37 +261,37 @@ export default {
      * @param {Object} size
      */
     sizeChange(size) {
-      this.pageConfig.limit = size
-      this._getData()
+      this.pageConfig.limit = size;
+      this._getData();
     },
     /**
      * @description 分页改变
      * @param {Number} page
      */
     pageChange(page) {
-      this.pageConfig.pageNo = page
-      this._getData()
+      this.pageConfig.pageNo = page;
+      this._getData();
     },
     /**
      * @description 合并请求参数
      */
     getParams() {
-      const { limit: pageSize, pageNo: currentPage } = this.pageConfig
-      const form = objClearEmptyData(this.form)
-      const filter = objClearEmptyData(this.filter, true)
+      const { limit: pageSize, pageNo: currentPage } = this.pageConfig;
+      const form = objClearEmptyData(this.form);
+      const filter = objClearEmptyData(this.filter, true);
       const mergeData = {
         ...this.sort,
         ...filter,
         ...form,
         pageSize,
-        currentPage,
-      }
-      return mergeData
+        currentPage
+      };
+      return mergeData;
     },
 
     async _getData() {
-      this.loading = true
-      const params = this.getParams()
+      this.loading = true;
+      const params = this.getParams();
       const mergeParams = {
         accType: 'jrsdz',
         checkMethod: 'dsdz',
@@ -303,33 +303,32 @@ export default {
         sortOrder: 'desc', // 排序方式:desc/asc
         currentPage: 1, // 当前页
         pageSize: 10, // 页大小
-        ...params,
-      }
-      let fn = getProviderBillList
+        ...params
+      };
+      let fn = getProviderBillList;
       if (mergeParams.billType === '2') {
-        fn = getAcceptorBillList
-        delete mergeParams.dzzdhj
+        fn = getAcceptorBillList;
+        delete mergeParams.dzzdhj;
       }
-      delete mergeParams.billType
+      delete mergeParams.billType;
       try {
-        const res = await fn(mergeParams)
+        const res = await fn(mergeParams);
         if (res && res.data) {
-          const { list, total } = res.data
-          this.tableData = list || []
+          const { list, total } = res.data;
+          this.tableData = list || [];
           //this.tableData = [{providerBillNo: 1}]
-          this.pageConfig.total = total
+          this.pageConfig.total = total;
         } else {
-          this.tableData = []
+          this.tableData = [];
         }
       } catch (error) {}
       setTimeout(() => {
-        this.loading = false
-        this.clearAll = false
-      }, 100)
-    },
-  },
-}
-</script>
+        this.loading = false;
+        this.clearAll = false;
+      }, 100);
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/main-content.scss';

@@ -219,8 +219,8 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import SimpleButton from '@/components/df-commons/df-button'
+import { getImageUrl } from '@/utils/images';
+
 import {
   getGeneralSetting,
   saveOrUpdateGeneralSetting,
@@ -228,16 +228,16 @@ import {
   getDataCenter,
   getDataResourceByDataCenterIdAndType,
   getDataResourceById,
-  getProjects,
-} from '@/api/resourceManage/generalManage'
-import { type } from 'os'
+  getProjects } from
+'@/api/resourceManage/generalManage';
+import { type } from 'os';
 export default {
   name: 'dataPiledMonitor',
-  components: {
-    'simple-button': SimpleButton,
-  },
+
+
+
   created() {
-    this.getSetting()
+    this.getSetting();
   },
   data() {
     return {
@@ -264,82 +264,82 @@ export default {
         yanzhong: '', // 严重
         isEnable: true, // 启用状态
         remark: '', // 备注
-        connectInfo: '', // 数据源信息
+        connectInfo: '' // 数据源信息
       },
       rules: {
         dataName: {
           required: true,
           message: '请输入数据名称！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         dataCenterID: {
           required: true,
           message: '请选择数据中心！',
-          trigger: 'change',
+          trigger: 'change'
         },
         dataWarehouseID: {
           required: true,
           message: '请选择数据仓库！',
-          trigger: 'change',
+          trigger: 'change'
         },
         consumTopic: {
           required: true,
           message: '请选择消费主题！',
-          trigger: 'change',
+          trigger: 'change'
         },
         consumGroup: {
           required: true,
           message: '请输入消费组名！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         isEnable: {
           required: true,
           message: '启用状态必选！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         yiban: {
           required: true,
           message: '请输入一般阈值(数字)！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         jinggao: {
           required: true,
           message: '请输入警告阈值(数字)！',
-          trigger: 'blur',
+          trigger: 'blur'
         },
         yanzhong: {
           required: true,
           message: '请输入严重阈值(数字)！',
-          trigger: 'blur',
-        },
-      },
-    }
+          trigger: 'blur'
+        }
+      }
+    };
   },
   methods: {
     getImageUrl,
     getSetting() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        parentId: 'dataPiled',
-      }
+        parentId: 'dataPiled'
+      };
       return new Promise((resolve, reject) => {
-        getGeneralSetting(params)
-          .then((response) => {
-            this.loading = false
-            const { data } = response
-            this.dataSoruce = data
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-            $message({
-              type: 'faile',
-            })
-          })
-      })
+        getGeneralSetting(params).
+        then((response) => {
+          this.loading = false;
+          const { data } = response;
+          this.dataSoruce = data;
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+          $message({
+            type: 'faile'
+          });
+        });
+      });
     },
     initForm() {
-      this.$refs.form && this.$refs.form.clearValidate()
+      this.$refs.form && this.$refs.form.clearValidate();
       this.form = {
         dataName: '',
         dataCenter: '',
@@ -354,195 +354,194 @@ export default {
         yanzhong: '',
         isEnable: true,
         remark: '',
-        connectInfo: '',
-      }
+        connectInfo: ''
+      };
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     add() {
-      this.initForm()
-      this.dialogFormVisible = true
+      this.initForm();
+      this.dialogFormVisible = true;
     },
     edit() {
-      this.initForm()
+      this.initForm();
       if (this.multipleSelection.length !== 1) {
-        this.$message.warning('请选择且只选择一条数据进行操作')
+        this.$message.warning('请选择且只选择一条数据进行操作');
       } else {
-        this.dialogFormVisible = true
-        this.isEdit = true
-        let row = this.multipleSelection[0]
-        let isEnable = JSON.parse(row.isEnable)
+        this.dialogFormVisible = true;
+        this.isEdit = true;
+        let row = this.multipleSelection[0];
+        let isEnable = JSON.parse(row.isEnable);
         this.form = {
           ...this.multipleSelection[0],
-          isEnable: isEnable,
-        }
-        this.getDataCenter()
-        this.getDataResource()
+          isEnable: isEnable
+        };
+        this.getDataCenter();
+        this.getDataResource();
       }
     },
     beforeDelete(callBack) {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        callBack(false)
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        callBack(false);
+        return;
       }
-      callBack(true)
+      callBack(true);
     },
     del() {
-      this.loading = true
-      let ids = this.multipleSelection.map((item) => item.id).join(',')
+      this.loading = true;
+      let ids = this.multipleSelection.map((item) => item.id).join(',');
       let params = {
         parentId: 'dataPiled',
-        id: ids,
-      }
+        id: ids
+      };
       return new Promise((resolve, reject) => {
-        delPushSetting(params)
-          .then(() => {
-            this.loading = false
-            this.$message.success('删除成功')
-            this.getSetting()
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        delPushSetting(params).
+        then(() => {
+          this.loading = false;
+          this.$message.success('删除成功');
+          this.getSetting();
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     handleOk(boolean, obj) {
       this.$refs.form.validate((valid) => {
-        console.log(valid)
+        console.log(valid);
         if (valid) {
-          this.handleSubmit()
+          this.handleSubmit();
         } else {
-          return false
+          return false;
         }
-      })
+      });
     },
     handleSubmit() {
-      this.loadingOK = true
+      this.loadingOK = true;
       let params = {
         parentId: 'dataPiled',
         name: this.form.dataName,
         treeType: '3',
-        isActive: '1',
-      }
-      let thresholdValueAlarmPush = this.form
-      console.log(thresholdValueAlarmPush)
-      thresholdValueAlarmPush.isEnable = JSON.parse(this.form.isEnable)
-      params.dataPiledSetting = thresholdValueAlarmPush
+        isActive: '1'
+      };
+      let thresholdValueAlarmPush = this.form;
+      console.log(thresholdValueAlarmPush);
+      thresholdValueAlarmPush.isEnable = JSON.parse(this.form.isEnable);
+      params.dataPiledSetting = thresholdValueAlarmPush;
       return new Promise((resolve, reject) => {
-        saveOrUpdateGeneralSetting(params)
-          .then(() => {
-            this.loadingOK = false
-            this.$message.success('添加成功')
-            this.getSetting()
-            this.dialogFormVisible = false
-          })
-          .catch((error) => {
-            this.loadingOK = false
-            this.dialogFormVisible = false
-            reject(error)
-          })
-      })
+        saveOrUpdateGeneralSetting(params).
+        then(() => {
+          this.loadingOK = false;
+          this.$message.success('添加成功');
+          this.getSetting();
+          this.dialogFormVisible = false;
+        }).
+        catch((error) => {
+          this.loadingOK = false;
+          this.dialogFormVisible = false;
+          reject(error);
+        });
+      });
     },
     // 数据中心下拉数据
     getDataCenter() {
-      this.loadingSelect = true
+      this.loadingSelect = true;
       return new Promise((resolve, reject) => {
-        getDataCenter()
-          .then((response) => {
-            this.dataCenterList = [...response.data]
+        getDataCenter().
+        then((response) => {
+          this.dataCenterList = [...response.data];
 
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     // 数据中心change
     dataCenterChange(val) {
-      console.log(val)
+      console.log(val);
       let dataCenterName = this.dataCenterList.find(
         (item) => item.value == val
-      ).label
-      this.form.dataCenterName = dataCenterName
+      ).label;
+      this.form.dataCenterName = dataCenterName;
     },
     // 获取数据源名称下拉
     getDataResource() {
-      if (!this.form.dataCenterID) return
-      this.loadingSelect = true
+      if (!this.form.dataCenterID) return;
+      this.loadingSelect = true;
       let params = {
         centerId: this.form.dataCenterID,
-        resType: 'kafka',
-      }
+        resType: 'kafka'
+      };
       return new Promise((resolve, reject) => {
-        getDataResourceByDataCenterIdAndType(params)
-          .then((response) => {
-            this.dataResourceNameList = [...response.data]
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+        getDataResourceByDataCenterIdAndType(params).
+        then((response) => {
+          this.dataResourceNameList = [...response.data];
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     // 数据源名称change
     dataResourceChange(val) {
-      console.log(val)
+      console.log(val);
       let dataSourceName = this.dataResourceNameList.find(
         (item) => item.value == val
-      ).label
-      this.form.dataWarehouseName = dataSourceName
-      this.getDataResourceById(val)
+      ).label;
+      this.form.dataWarehouseName = dataSourceName;
+      this.getDataResourceById(val);
     },
     getDataResourceById(resId) {
-      if (!resId) return
-      this.loadingSelect = true
+      if (!resId) return;
+      this.loadingSelect = true;
       let params = {
-        resId: resId,
-      }
+        resId: resId
+      };
       return new Promise((resolve, reject) => {
-        getDataResourceById(params)
-          .then((response) => {
-            this.form.connectInfo = response.data.connectInfo
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
+        getDataResourceById(params).
+        then((response) => {
+          this.form.connectInfo = response.data.connectInfo;
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
     },
     // 项目信息下拉(主题列表)
     getProjects() {
-      if (!this.form.dataWarehouseID) return
-      this.loadingSelect = true
+      if (!this.form.dataWarehouseID) return;
+      this.loadingSelect = true;
       let params = {
-        resId: this.form.dataWarehouseID,
-      }
+        resId: this.form.dataWarehouseID
+      };
       return new Promise((resolve, reject) => {
-        getProjects(params)
-          .then((response) => {
-            this.projectList = [...response.data]
-            this.loadingSelect = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loadingSelect = false
-            reject(error)
-          })
-      })
-    },
-  },
-}
-</script>
+        getProjects(params).
+        then((response) => {
+          this.projectList = [...response.data];
+          this.loadingSelect = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loadingSelect = false;
+          reject(error);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .tab-content {

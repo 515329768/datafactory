@@ -154,13 +154,13 @@ import {
   Delete as ElIconDelete,
   Edit as ElIconEdit,
   QuestionFilled as ElIconQuestion,
-  Warning as ElIconWarning,
-} from '@element-plus/icons'
-import { QuillEditor } from '@vueup/vue-quill'
-import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
-import { ElMessage as Message } from 'element-plus'
+  Warning as ElIconWarning } from
+'@element-plus/icons';
+import { QuillEditor } from '@vueup/vue-quill';
+import '@vueup/vue-quill/dist/vue-quill.snow.css';
+
+import BaseUrl from '@/utils/baseUrl';
+import { ElMessage as Message } from 'element-plus';
 import {
   createInstructionsTreeNodes,
   getEditerContentFromNode,
@@ -168,29 +168,29 @@ import {
   addInstructionsName,
   deleteInstructions,
   updateInstructionsName,
-  exportEditerContent,
-} from '../../../api/introduction'
+  exportEditerContent } from
+'../../../api/introduction';
 export default {
   components: {
     QuillEditor,
-    'simple-button': SimpleButton,
+
     ElIconPlus,
     ElIconDelete,
     ElIconEdit,
     ElIconQuestion,
-    ElIconWarning,
+    ElIconWarning
   },
   name: 'Setting',
   data() {
     return {
       content: '',
       editorOption: {
+
         // some quill options
-      },
-      treeList: [],
+      }, treeList: [],
       defaultProps: {
         children: 'nodes',
-        label: 'text',
+        label: 'text'
       },
       importAction: BaseUrl.importEditorUrl,
       treeName: '',
@@ -199,10 +199,10 @@ export default {
       addDialogVisible: false,
       formLabelWidth: '80px',
       addForm: {
-        name: '',
+        name: ''
       },
       addRules: {
-        name: [{ required: true, message: '请输入栏目名称', trigger: 'blur' }],
+        name: [{ required: true, message: '请输入栏目名称', trigger: 'blur' }]
       },
       parentId: '',
       addFlag: false,
@@ -212,7 +212,7 @@ export default {
       // 修改节点相关
       updateDialogVisible: false,
       updateForm: {
-        name: '',
+        name: ''
       },
       updateFlag: false,
       updateOldId: '',
@@ -220,309 +220,309 @@ export default {
       currentKey: '',
       currentAddId: '',
       isUpload: false,
-      isDisabled: false,
-    }
+      isDisabled: false
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 280 + 'px'
+      return window.innerHeight - 280 + 'px';
     },
     tableHeight: function () {
-      return window.innerHeight - 220 + 'px'
+      return window.innerHeight - 220 + 'px';
     },
     editor() {
-      const editor = this.$refs.myQuillEditor
-      return editor ? editor.getQuill() : null
-    },
+      const editor = this.$refs.myQuillEditor;
+      return editor ? editor.getQuill() : null;
+    }
   },
   methods: {
     onEditorBlur(quill) {
     },
     initButton() {
       if (this.currentKey == '') {
-        this.isUpload = true
-        this.isDisabled = true
+        this.isUpload = true;
+        this.isDisabled = true;
       } else {
-        console.log(this.currentKey)
-        this.isUpload = false
-        this.isDisabled = false
+        console.log(this.currentKey);
+        this.isUpload = false;
+        this.isDisabled = false;
       }
     },
     fileDocUploadSuccess(val) {
-      this.content = val.data
-      this.saveEditerContent()
+      this.content = val.data;
+      this.saveEditerContent();
     },
     onEditorFocus(quill) {
       if (this.currentKey == '') {
-        this.isDisabled = true
-        quill.enable(false)
+        this.isDisabled = true;
+        quill.enable(false);
         this.$message({
           type: 'warning',
-          message: '请选择左侧对应要编辑内容的栏目!',
-        })
+          message: '请选择左侧对应要编辑内容的栏目!'
+        });
       } else {
-        quill.enable(true)
-        this.isDisabled = false
+        quill.enable(true);
+        this.isDisabled = false;
       }
     },
     onEditorChange(content) {
-      this.content = content
+      this.content = content;
     },
     // 修改节点
     updateNode(node, data) {
-      this.expandedNodes = [data.id]
-      this.currentAddId = data.id
-      this.updateDialogVisible = true
-      this.updateForm.name = data.text
-      this.updateOldId = data.id
+      this.expandedNodes = [data.id];
+      this.currentAddId = data.id;
+      this.updateDialogVisible = true;
+      this.updateForm.name = data.text;
+      this.updateOldId = data.id;
     },
     cancelUpdateDialog(formName) {
-      this.updateDialogVisible = false
-      this.$refs[formName].resetFields()
+      this.updateDialogVisible = false;
+      this.$refs[formName].resetFields();
     },
     submitUpdateDialog(formName) {
       if (this.updateFlag == false) {
-        this.updateFlag = true
+        this.updateFlag = true;
         this.$refs[formName].validate((valid) => {
           if (valid) {
             let param = {
               newNodeName: this.$refs[formName].model.name,
-              id: this.updateOldId,
-            }
+              id: this.updateOldId
+            };
             return new Promise((resolve, reject) => {
-              updateInstructionsName(param)
-                .then((response) => {
-                  this.$message({
-                    type: 'success',
-                    message: '修改成功!',
-                  })
-                  this.updateDialogVisible = false
-                  this.updateFlag = false
-                  this.$refs['updateRuleForm'].resetFields()
-                  this.createInstructionsTreeNodes()
-                })
-                .catch((error) => {
-                  this.updateFlag = false
-                  reject(error)
-                })
-            })
+              updateInstructionsName(param).
+              then((response) => {
+                this.$message({
+                  type: 'success',
+                  message: '修改成功!'
+                });
+                this.updateDialogVisible = false;
+                this.updateFlag = false;
+                this.$refs['updateRuleForm'].resetFields();
+                this.createInstructionsTreeNodes();
+              }).
+              catch((error) => {
+                this.updateFlag = false;
+                reject(error);
+              });
+            });
           } else {
-            return false
+            return false;
           }
-        })
+        });
       }
     },
     // 删除节点
     deleteNode(node, data) {
-      console.log(node)
+      console.log(node);
       if (node.previousSibling == null) {
         if (node.parent !== null) {
-          this.expandedNodes = [node.parent.data.id]
+          this.expandedNodes = [node.parent.data.id];
         }
       } else {
-        this.expandedNodes = [node.previousSibling.data.id]
+        this.expandedNodes = [node.previousSibling.data.id];
       }
-      this.deleteTreeId = data.id
+      this.deleteTreeId = data.id;
       this.$confirm('此操作将永久删除栏目及栏目下所有文件, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.submitDeleteDialog()
-        })
-        .catch(() => {
-          this.$message({
-            type: 'info',
-            message: '已取消删除',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.submitDeleteDialog();
+      }).
+      catch(() => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
       //  this.deleteDialogVisible = true;
     },
     submitDeleteDialog() {
       let param = {
-        id: this.deleteTreeId,
-      }
+        id: this.deleteTreeId
+      };
       return new Promise((resolve, reject) => {
-        deleteInstructions(param)
-          .then((response) => {
-            this.$message({
-              type: 'success',
-              message: '删除成功!',
-            })
-            this.createInstructionsTreeNodes()
-            this.currentKey = ''
-            this.isDisabled = true
-            this.content = ''
-            this.isUpload = true
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        deleteInstructions(param).
+        then((response) => {
+          this.$message({
+            type: 'success',
+            message: '删除成功!'
+          });
+          this.createInstructionsTreeNodes();
+          this.currentKey = '';
+          this.isDisabled = true;
+          this.content = '';
+          this.isUpload = true;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     // 增加节点
     append(node, data) {
-      this.expandedNodes = [data.id]
-      this.parentId = data.id
-      this.addDialogVisible = true
+      this.expandedNodes = [data.id];
+      this.parentId = data.id;
+      this.addDialogVisible = true;
     },
     cancelAddDialog(formName) {
-      this.addDialogVisible = false
-      this.$refs[formName].resetFields()
+      this.addDialogVisible = false;
+      this.$refs[formName].resetFields();
     },
     submitAddDialog(formName) {
       if (this.addFlag == false) {
-        this.addFlag = true
+        this.addFlag = true;
         this.$refs[formName].validate((valid) => {
           if (valid) {
             let param = {
               newTreeNode: this.$refs[formName].model.name,
-              parentId: this.parentId,
-            }
+              parentId: this.parentId
+            };
             return new Promise((resolve, reject) => {
-              addInstructionsName(param)
-                .then((response) => {
-                  this.$message({
-                    type: 'success',
-                    message: '新增成功!',
-                  })
-                  this.currentAddId = response.data
-                  this.addDialogVisible = false
-                  this.addFlag = false
-                  this.$refs['addRuleForm'].resetFields()
-                  this.createInstructionsTreeNodes()
-                })
-                .catch((error) => {
-                  this.addFlag = false
-                  reject(error)
-                })
-            })
+              addInstructionsName(param).
+              then((response) => {
+                this.$message({
+                  type: 'success',
+                  message: '新增成功!'
+                });
+                this.currentAddId = response.data;
+                this.addDialogVisible = false;
+                this.addFlag = false;
+                this.$refs['addRuleForm'].resetFields();
+                this.createInstructionsTreeNodes();
+              }).
+              catch((error) => {
+                this.addFlag = false;
+                reject(error);
+              });
+            });
           } else {
-            return false
+            return false;
           }
-        })
+        });
       }
     },
     handleNodeClick(data, node) {
-      this.currentKey = this.$refs.tree.getCurrentKey()
-      console.log('getCurrentKey=' + this.currentKey)
-      this.isDisabled = false
-      this.isUpload = false
-      this.treeId = data.id
-      this.treeName = data.text
-      this.getEditerContentFromNode()
+      this.currentKey = this.$refs.tree.getCurrentKey();
+      console.log('getCurrentKey=' + this.currentKey);
+      this.isDisabled = false;
+      this.isUpload = false;
+      this.treeId = data.id;
+      this.treeName = data.text;
+      this.getEditerContentFromNode();
     },
     // 保存
     saveEditerContent() {
-      console.log(this.content)
+      console.log(this.content);
       if (this.currentKey == '') {
-        this.isDisabled = true
+        this.isDisabled = true;
       } else {
-        this.updateInstructionsContent()
-        this.isDisabled = false
+        this.updateInstructionsContent();
+        this.isDisabled = false;
       }
     },
     // 导出
     exportEditerContent() {
       if (this.currentKey == '') {
-        this.isDisabled = true
+        this.isDisabled = true;
       } else {
-        let _this = this
+        let _this = this;
         if (
-          _this.content == '' ||
-          _this.content == null ||
-          _this.content == undefined
-        ) {
+        _this.content == '' ||
+        _this.content == null ||
+        _this.content == undefined)
+        {
           this.$message({
             type: 'error',
-            message: '导出内容不能为空！',
-          })
-          return false
+            message: '导出内容不能为空！'
+          });
+          return false;
         }
-        this.isDisabled = false
+        this.isDisabled = false;
         _this.exportParams = {
           content: _this.content, //内容
-          treeName: _this.treeName,
-        }
+          treeName: _this.treeName
+        };
         if (_this.treeName == '') {
-          _this.exportParams.treeName = '帮助'
+          _this.exportParams.treeName = '帮助';
         }
-        _this.exportParams.fileType = '.html'
+        _this.exportParams.fileType = '.html';
         return new Promise((resolve, reject) => {
-          exportEditerContent(_this.exportParams)
-            .then((response) => {
-              resolve(response)
-              const blob = new Blob([response], {
-                type: 'application/binary;charset=utf-8',
-              })
-              let fileName
-              fileName = this.treeName + '.html'
-              const elink = document.createElement('a')
-              elink.download = fileName
-              elink.style.display = 'none'
-              elink.href = URL.createObjectURL(blob)
-              document.body.appendChild(elink)
-              elink.click()
-              URL.revokeObjectURL(elink.href)
-              document.body.removeChild(elink)
-            })
-            .catch((error) => {
-              reject(error)
-            })
-        })
+          exportEditerContent(_this.exportParams).
+          then((response) => {
+            resolve(response);
+            const blob = new Blob([response], {
+              type: 'application/binary;charset=utf-8'
+            });
+            let fileName;
+            fileName = this.treeName + '.html';
+            const elink = document.createElement('a');
+            elink.download = fileName;
+            elink.style.display = 'none';
+            elink.href = URL.createObjectURL(blob);
+            document.body.appendChild(elink);
+            elink.click();
+            URL.revokeObjectURL(elink.href);
+            document.body.removeChild(elink);
+          }).
+          catch((error) => {
+            reject(error);
+          });
+        });
       }
     },
 
     // 获取左侧目录
     createInstructionsTreeNodes() {
       return new Promise((resolve, reject) => {
-        createInstructionsTreeNodes()
-          .then((response) => {
-            resolve(response)
-            this.treeList = [response]
-            if (this.currentAddId !== '') {
-              this.$nextTick(function () {
-                this.$refs.tree.setCurrentKey(this.currentAddId)
-                this.treeId = this.currentAddId
-                this.getEditerContentFromNode()
-              })
-            }
-          })
-          .catch((error) => {
-            reject(error)
-            this.treeList = []
-          })
-      })
+        createInstructionsTreeNodes().
+        then((response) => {
+          resolve(response);
+          this.treeList = [response];
+          if (this.currentAddId !== '') {
+            this.$nextTick(function () {
+              this.$refs.tree.setCurrentKey(this.currentAddId);
+              this.treeId = this.currentAddId;
+              this.getEditerContentFromNode();
+            });
+          }
+        }).
+        catch((error) => {
+          reject(error);
+          this.treeList = [];
+        });
+      });
     },
     // 点击获取editer内容
     getEditerContentFromNode() {
       let param = {
-        id: this.treeId,
-      }
-      getEditerContentFromNode(param)
-        .then((response) => {
-          this.content = response.html
-        })
-        .catch((error) => {})
+        id: this.treeId
+      };
+      getEditerContentFromNode(param).
+      then((response) => {
+        this.content = response.html;
+      }).
+      catch((error) => {});
     },
     // 保存接口
     updateInstructionsContent() {
       let param = {
         id: this.treeId,
-        content: this.content,
-      }
+        content: this.content
+      };
       return new Promise((resolve, reject) => {
-        updateInstructionsContent(param)
-          .then((response) => {
-            if (response) {
-              this.sendMessage('内容保存成功', 'success')
-            }
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        updateInstructionsContent(param).
+        then((response) => {
+          if (response) {
+            this.sendMessage('内容保存成功', 'success');
+          }
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
 
     // 提示信息
@@ -530,17 +530,16 @@ export default {
       return Message({
         message: messageText,
         type: type,
-        duration: 2 * 1000,
-      })
-    },
+        duration: 2 * 1000
+      });
+    }
   },
   mounted() {
-    this.createInstructionsTreeNodes()
-    this.initButton()
-    console.log('this is current quill instance object', this.editor)
-  },
-}
-</script>
+    this.createInstructionsTreeNodes();
+    this.initButton();
+    console.log('this is current quill instance object', this.editor);
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

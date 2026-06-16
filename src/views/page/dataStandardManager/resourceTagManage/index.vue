@@ -196,8 +196,8 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
 import {
   getLabelTreeData,
   getLabelManageData,
@@ -209,116 +209,116 @@ import {
   downloadTemplateExcel,
   addUpdateLabelManageData,
   getLabelCodeByLevel,
-  checkLabelCodeIsExist,
-} from '@/api/resourceTagManage'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
-import BaseUrl from '@/utils/baseUrl'
+  checkLabelCodeIsExist } from
+'@/api/resourceTagManage';
+
+
+
+import { parseTime } from '@/utils/index';
+import BaseUrl from '@/utils/baseUrl';
 
 export default {
   data() {
     var checkLabelCode = (rule, value, callback) => {
       if (
-        this.dialogForm.labelLevel == null ||
-        this.dialogForm.labelLevel == ''
-      ) {
-        callback(new Error('请先选择标签类型'))
+      this.dialogForm.labelLevel == null ||
+      this.dialogForm.labelLevel == '')
+      {
+        callback(new Error('请先选择标签类型'));
       }
       if (!value) {
-        callback(new Error('请输入标签代码值'))
+        callback(new Error('请输入标签代码值'));
       } else {
-        let patrn = /^[0-9]\d*$/
-        let vlueLengthIs4 = patrn.test(value) && value.length == 4
+        let patrn = /^[0-9]\d*$/;
+        let vlueLengthIs4 = patrn.test(value) && value.length == 4;
         // 标签代码值第一位与标签类型代码相等
-        let flag = value.slice(0, 1) == this.dialogForm.labelLevel
+        let flag = value.slice(0, 1) == this.dialogForm.labelLevel;
         if (!(flag && vlueLengthIs4)) {
-          callback(new Error('请输入4位数字，且第一位和标签类型匹配'))
+          callback(new Error('请输入4位数字，且第一位和标签类型匹配'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     var checkLabelName = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请输入标签名称'))
+        callback(new Error('请输入标签名称'));
       } else {
-        let patrn = /[`~!@#$%^&*()_+<>?:"{}|,.\\\-\=\/;'[\]]/im
+        let patrn = /[`~!@#$%^&*()_+<>?:"{}|,.\\\-\=\/;'[\]]/im;
         if (patrn.test(value)) {
-          callback(new Error('您输入的标签名称含有非法字符'))
+          callback(new Error('您输入的标签名称含有非法字符'));
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     return {
       uploadAction: BaseUrl.importLabelsTableExcelUrl,
       filterText: '',
       treeData: [],
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       resourceTagTableList: [],
       columns: [
-        {
-          show: true,
-          prop: 'labelName',
-          label: '标签名称',
-          sortable: 'custom',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'labelLevelStr',
-          label: '标签类型',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'labelLevelStr',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'labelCode',
-          label: '标签代码',
-          sortable: 'custom',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'classIdStr',
-          label: '常用组织分类',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'classIdStr',
-          minWidth: '150',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'labelDescribe',
-          label: '标签说明',
-          minWidth: '200',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'tableCount',
-          label: '关联数据',
-          sortable: 'custom',
-          minWidth: '120',
-          align: 'left',
-        },
-      ],
+      {
+        show: true,
+        prop: 'labelName',
+        label: '标签名称',
+        sortable: 'custom',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'labelLevelStr',
+        label: '标签类型',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'labelLevelStr',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'labelCode',
+        label: '标签代码',
+        sortable: 'custom',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'classIdStr',
+        label: '常用组织分类',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'classIdStr',
+        minWidth: '150',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'labelDescribe',
+        label: '标签说明',
+        minWidth: '200',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'tableCount',
+        label: '关联数据',
+        sortable: 'custom',
+        minWidth: '120',
+        align: 'left'
+      }],
+
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       loading: false,
       dialogTitle: '新增',
@@ -332,21 +332,21 @@ export default {
         classId: '', // 常用组织分类
         author: '', //修订人
         modDateStr: '', // 修订时间
-        labelDescribe: '', //标签说明
+        labelDescribe: '' //标签说明
       },
       dialogRules: {
         labelLevel: [
-          { required: true, message: '请选择标签类型', trigger: 'change' },
-        ],
+        { required: true, message: '请选择标签类型', trigger: 'change' }],
+
         labelName: [
-          { required: true, validator: checkLabelName, trigger: 'blur' },
-        ],
+        { required: true, validator: checkLabelName, trigger: 'blur' }],
+
         labelCode: [
-          { required: true, validator: checkLabelCode, trigger: 'blur' },
-        ],
+        { required: true, validator: checkLabelCode, trigger: 'blur' }],
+
         classId: [
-          { required: true, message: '请选择常用组织分类', trigger: 'change' },
-        ],
+        { required: true, message: '请选择常用组织分类', trigger: 'change' }]
+
       },
       treeId: '',
       searchName: '',
@@ -358,31 +358,31 @@ export default {
       labelCodeDisabled: false,
       authorDisabled: false,
       handleType: 'add',
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'resourceTagManage',
-  components: {
-    SimpleButton,
-    baseTable,
-    SimpleSearch,
-  },
+
+
+
+
+
   mounted() {
-    this.getLabelTypeList()
-    this.getClassidTypeList()
-    this.getLabelTreeData()
-    this.getLabelManageData()
+    this.getLabelTypeList();
+    this.getClassidTypeList();
+    this.getLabelTreeData();
+    this.getLabelManageData();
   },
   methods: {
     getImageUrl,
     /** 获取标签代码值 */
     getLabelCodeByLevelChange(val) {
       let params = {
-        level: val,
-      }
+        level: val
+      };
       getLabelCodeByLevel(params).then((response) => {
-        this.dialogForm.labelCode = response.data
-      })
+        this.dialogForm.labelCode = response.data;
+      });
     },
     /** 获取列表 */
     getLabelManageData() {
@@ -392,112 +392,112 @@ export default {
         sortOrder: this.sortOrder,
         sort: this.sort,
         labelLevelStrFilter: this.labelLevelStrFilter,
-        classIdStrFilter: this.classIdStrFilter,
-      }
-      this.loading = true
+        classIdStrFilter: this.classIdStrFilter
+      };
+      this.loading = true;
       getLabelManageData(params).then((response) => {
-        this.loading = false
-        this.resourceTagTableList = response.data.tableList
-        this.pager.total = response.data.tableList.length
+        this.loading = false;
+        this.resourceTagTableList = response.data.tableList;
+        this.pager.total = response.data.tableList.length;
         this.columns.forEach((element) => {
           if (element.columnKey == 'labelLevelStr') {
-            element.filters = response.data.labelLevelFilter
+            element.filters = response.data.labelLevelFilter;
           } else if (element.columnKey == 'classIdStr') {
-            element.filters = response.data.classIdsFilter
+            element.filters = response.data.classIdsFilter;
           }
-        })
-      })
+        });
+      });
     },
     /** 表格过滤 */
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 标签类型
       if (row === 'labelLevelStr') {
-        this.labelLevelStrFilter = filters.labelLevelStr
+        this.labelLevelStrFilter = filters.labelLevelStr;
       } else if (row === 'classIdStr') {
         // 常用组织分类
-        this.classIdStrFilter = filters.classIdStr
+        this.classIdStrFilter = filters.classIdStr;
       }
-      this.getLabelManageData()
+      this.getLabelManageData();
     },
     /** 表格排序 */
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sort = column
-      this.sortOrder = order
-      this.getLabelManageData()
+      let column = data.prop;
+      let order = data.order;
+      this.sort = column;
+      this.sortOrder = order;
+      this.getLabelManageData();
     },
     /** 获取标签类型下拉菜单 */
     getLabelTypeList() {
       getLabelTypeList().then((response) => {
-        this.labelLevelOptions = response.data || []
-      })
+        this.labelLevelOptions = response.data || [];
+      });
     },
     /** 获取常用组织分类下拉菜单 */
     getClassidTypeList() {
       getClassidTypeList().then((response) => {
-        this.classIdOptions = response.data || []
-      })
+        this.classIdOptions = response.data || [];
+      });
     },
     /** 获取左侧树  */
     getLabelTreeData() {
       getLabelTreeData().then((response) => {
-        this.treeData = response.data || []
-      })
+        this.treeData = response.data || [];
+      });
     },
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     searchVal() {
-      this.$refs.nodeTree.filter(this.filterText)
+      this.$refs.nodeTree.filter(this.filterText);
     },
     handleNodeClick(data) {
-      console.log(data)
-      this.pager.pageNo = 1
-      this.clearAllFliter()
-      this.treeId = data.id
-      this.getLabelManageData()
+      console.log(data);
+      this.pager.pageNo = 1;
+      this.clearAllFliter();
+      this.treeId = data.id;
+      this.getLabelManageData();
     },
     clearAllFliter() {
-      this.searchName = ''
-      this.sortOrder = 'desc'
-      this.sort = ''
-      this.labelLevelStrFilter = []
-      this.classIdStrFilter = []
-      this.$refs.simpleSearch.clearInputVal()
-      this.$refs.myTable.clearAllCondition()
+      this.searchName = '';
+      this.sortOrder = 'desc';
+      this.sort = '';
+      this.labelLevelStrFilter = [];
+      this.classIdStrFilter = [];
+      this.$refs.simpleSearch.clearInputVal();
+      this.$refs.myTable.clearAllCondition();
     },
     /** 新增 */
     addResourceTag() {
-      this.handleType = 'add'
-      this.dialogVisible = true
-      this.dialogTitle = '新增'
-      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
-      this.dialogForm.modDateStr = timeToday
-      this.dialogForm.author = sessionStorage.getItem('userName') || ''
+      this.handleType = 'add';
+      this.dialogVisible = true;
+      this.dialogTitle = '新增';
+      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}');
+      this.dialogForm.modDateStr = timeToday;
+      this.dialogForm.author = sessionStorage.getItem('userName') || '';
     },
     /** 导入成功 */
     fileUploadSuccess(respones) {
-      this.loading = true
-      let status = respones.status
+      this.loading = true;
+      let status = respones.status;
       if (status === 1) {
-        let param = respones.data
+        let param = respones.data;
         // this.$message.info("文件导入成功，有"+ param.length+ "条数据导入失败")
-        this.getLabelTreeData()
-        this.clearAllFliter()
-        this.treeId = ''
-        this.getLabelManageData()
-        this.$message.info(param)
+        this.getLabelTreeData();
+        this.clearAllFliter();
+        this.treeId = '';
+        this.getLabelManageData();
+        this.$message.info(param);
         // if(param.length>0){
         //     return new Promise((resolve, reject) => {
         //     exportLabelsErrorMessage(
@@ -524,157 +524,157 @@ export default {
         //    this.loading = false;
         // }
       } else {
-        this.$message.error(respones.message)
-        this.loading = false
+        this.$message.error(respones.message);
+        this.loading = false;
       }
     },
     templateDownload() {
       return new Promise((resolve, reject) => {
-        downloadTemplateExcel()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '数据资源标签管理信息模板.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadTemplateExcel().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '数据资源标签管理信息模板.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 导出 */
     downloadLabelsTableExcel() {
       return new Promise((resolve, reject) => {
-        downloadLabelsTableExcel(this.resourceTagTableList)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '数据资源标签管理信息.xlsx'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadLabelsTableExcel(this.resourceTagTableList).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '数据资源标签管理信息.xlsx';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     openExport() {
       this.$confirm('确定要导出吗？', '提示', {
         confirmButtonText: '导出',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.downloadLabelsTableExcel()
-        })
-        .catch((action) => {
-          this.$message({
-            type: 'info',
-            message: '已取消导出',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.downloadLabelsTableExcel();
+      }).
+      catch((action) => {
+        this.$message({
+          type: 'info',
+          message: '已取消导出'
+        });
+      });
     },
     /** 搜索输入建议 */
     resourceNameSuggestions(queryString, cb) {
-      let resultList = []
+      let resultList = [];
       if (queryString == '' || this.resourceTagTableList.length == 0) {
-        cb(resultList)
+        cb(resultList);
       }
       this.resourceTagTableList.forEach((item, i) => {
         if (item.labelName.indexOf(queryString) != -1) {
           var temp = {
             key: item.labelName,
-            value: item.labelName,
-          }
-          resultList.push(temp)
+            value: item.labelName
+          };
+          resultList.push(temp);
         }
-      })
-      cb(resultList)
+      });
+      cb(resultList);
     },
     /** 搜索 */
     search(val) {
-      this.searchName = val
-      this.getLabelManageData()
+      this.searchName = val;
+      this.getLabelManageData();
     },
     /** 编辑 */
     handleOneRowEdit(row) {
-      this.dialogVisible = true
-      this.dialogTitle = '编辑'
-      this.handleType = 'update'
-      this.labelLevelDisabled = true
-      this.labelCodeDisabled = true
-      this.authorDisabled = true
+      this.dialogVisible = true;
+      this.dialogTitle = '编辑';
+      this.handleType = 'update';
+      this.labelLevelDisabled = true;
+      this.labelCodeDisabled = true;
+      this.authorDisabled = true;
       this.$nextTick(() => {
-        this.dialogForm = { ...row }
-      })
+        this.dialogForm = { ...row };
+      });
     },
     delLabelById(id, labelCode) {
       let params = {
         id: id,
-        labelCode: labelCode,
-      }
+        labelCode: labelCode
+      };
       delLabelById(params).then((response) => {
-        this.$message.success(response.data)
-        this.getLabelManageData()
-      })
+        this.$message.success(response.data);
+        this.getLabelManageData();
+      });
     },
     /** 删除 */
     handleOneRowDelete(row) {
       this.$confirm('确定要删除此条记录吗？', '删除', {
         confirmButtonText: '确 定',
         cancelButtonText: '取 消',
-        type: 'error',
-      })
-        .then(() => {
-          this.delLabelById(row.id, row.labelCode)
-        })
-        .catch((action) => {
-          this.$message({
-            type: 'info',
-            message: '已取消删除',
-          })
-        })
+        type: 'error'
+      }).
+      then(() => {
+        this.delLabelById(row.id, row.labelCode);
+      }).
+      catch((action) => {
+        this.$message({
+          type: 'info',
+          message: '已取消删除'
+        });
+      });
     },
     /** 关闭弹窗 */
     closeDialogVisible() {
-      this.dialogVisible = false
-      this.labelLevelDisabled = false
-      this.labelCodeDisabled = false
-      this.authorDisabled = false
-      this.$refs.dialogForm.resetFields()
+      this.dialogVisible = false;
+      this.labelLevelDisabled = false;
+      this.labelCodeDisabled = false;
+      this.authorDisabled = false;
+      this.$refs.dialogForm.resetFields();
     },
     /** 保存 */
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.addUpdateLabelManageData()
+          this.addUpdateLabelManageData();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     addUpdateLabelManageData() {
-      let params = {}
+      let params = {};
       if (this.handleType == 'add') {
         params = {
           labelLevel: this.dialogForm.labelLevel, // 标签类型
@@ -683,66 +683,65 @@ export default {
           classId: this.dialogForm.classId, // 常用组织分类
           author: this.dialogForm.author, //修订人
           labelDescribe: this.dialogForm.labelDescribe, //标签说明
-          addUpdateTag: this.handleType, // 更新标志
-        }
+          addUpdateTag: this.handleType // 更新标志
+        };
         let checkParam = {
           labelLevel: this.dialogForm.labelLevel, // 标签类型
-          labelCode: this.dialogForm.labelCode, // 标签代码
-        }
+          labelCode: this.dialogForm.labelCode // 标签代码
+        };
         return new Promise((resolve, reject) => {
           checkLabelCodeIsExist(checkParam).then((response) => {
             if (response.data == true) {
               return new Promise((res, rej) => {
                 addUpdateLabelManageData(params).then((responsen) => {
                   if (responsen.status === 1) {
-                    this.$message.success(responsen.data)
-                    this.closeDialogVisible()
-                    this.getLabelManageData()
+                    this.$message.success(responsen.data);
+                    this.closeDialogVisible();
+                    this.getLabelManageData();
                   } else {
-                    this.$message.error(responsen.message)
+                    this.$message.error(responsen.message);
                   }
-                })
-              })
+                });
+              });
             } else {
               this.$message.error(
                 '该标签代码值在当前类型下已存在，请更换标签代码值或标签类型'
-              )
+              );
             }
-          })
-        })
+          });
+        });
       } else {
-        params = { ...this.dialogForm }
-        params.addUpdateTag = 'update'
+        params = { ...this.dialogForm };
+        params.addUpdateTag = 'update';
         addUpdateLabelManageData(params).then((response) => {
-          this.$message.success(response.data)
-          this.closeDialogVisible()
-          this.getLabelManageData()
-        })
+          this.$message.success(response.data);
+          this.closeDialogVisible();
+          this.getLabelManageData();
+        });
       }
-    },
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 255
+      return window.innerHeight - 255;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
-  },
-}
-</script>
+      return !this.operateAuth.includes('查询');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

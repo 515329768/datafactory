@@ -259,26 +259,26 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { getRealTimeHistoryPassRatio } from '@/api/dataQuality/qualityManage'
-import commonChart from '@/components/df-common-chart/index.vue'
-import { RECEIVE_ARR, RECORD_ARR } from './config'
+import { getImageUrl } from '@/utils/images';
+import { getRealTimeHistoryPassRatio } from '@/api/dataQuality/qualityManage';
+
+import { RECEIVE_ARR, RECORD_ARR } from './config';
 
 export default {
   name: 'RealTimePassRatio',
-  components: { commonChart },
+
   props: {
     reportId: {
-      type: String,
+      type: String
     },
     isExport: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dataRecordComplete: {
       type: Array,
-      default: [],
-    },
+      default: []
+    }
   },
   data() {
     return {
@@ -290,73 +290,73 @@ export default {
       recordVisible: false,
       recordData: RECORD_ARR,
       receiverData: RECEIVE_ARR,
-      receiverVisible: false,
-    }
+      receiverVisible: false
+    };
   },
   watch: {
     reportId(val) {
       if (!!val) {
-        this.getRealTimeHistoryPassRatio(val)
+        this.getRealTimeHistoryPassRatio(val);
       } else {
-        this.optionData = {}
-        this.tableData = []
+        this.optionData = {};
+        this.tableData = [];
       }
-    },
+    }
   },
   mounted() {},
   methods: {
     getImageUrl,
     showRecordDialog() {
-      this.recordVisible = true
+      this.recordVisible = true;
     },
     receiverDialogFn() {
-      this.receiverVisible = true
+      this.receiverVisible = true;
     },
     handleClick(param) {
       this.tableData =
-        (this.passRatioData[param.name] &&
-          this.passRatioData[param.name].table) ||
-        []
+      this.passRatioData[param.name] &&
+      this.passRatioData[param.name].table ||
+      [];
     },
     /**
      * 调用后台方法获取数据
      */
     getRealTimeHistoryPassRatio(val) {
-      this.passRatioData = {}
-      this.tableData = []
+      this.passRatioData = {};
+      this.tableData = [];
       let params = {
-        reportId: val,
-      }
+        reportId: val
+      };
       return new Promise((resolve, reject) => {
-        getRealTimeHistoryPassRatio(params)
-          .then((response) => {
-            let obj = response.data || {}
-            this.passRatioData = Object.assign({}, obj)
+        getRealTimeHistoryPassRatio(params).
+        then((response) => {
+          let obj = response.data || {};
+          this.passRatioData = Object.assign({}, obj);
 
-            let xAxisData = Object.keys(obj)
-            let valueArr = Object.values(obj)
+          let xAxisData = Object.keys(obj);
+          let valueArr = Object.values(obj);
 
-            let superHigDelay = valueArr.map((item) => item.superHigDelay)
-            let higDelay = valueArr.map((item) => item.higDelay)
-            let midDelay = valueArr.map((item) => item.midDelay)
-            let lowerDelay = valueArr.map((item) => item.lowerDelay)
-            let option = {
-              xAxisData,
-              superHigDelay,
-              higDelay,
-              midDelay,
-              lowerDelay,
-            }
-            this.getOption(option)
+          let superHigDelay = valueArr.map((item) => item.superHigDelay);
+          let higDelay = valueArr.map((item) => item.higDelay);
+          let midDelay = valueArr.map((item) => item.midDelay);
+          let lowerDelay = valueArr.map((item) => item.lowerDelay);
+          let option = {
+            xAxisData,
+            superHigDelay,
+            higDelay,
+            midDelay,
+            lowerDelay
+          };
+          this.getOption(option);
 
-            this.isLoading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.isLoading = false
-            reject(error)
-          })
-      })
+          this.isLoading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.isLoading = false;
+          reject(error);
+        });
+      });
     },
 
     /**
@@ -365,125 +365,124 @@ export default {
     getOption(params) {
       this.optionData = {
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         legend: {
-          right: '5%',
+          right: '5%'
         },
         grid: {
           left: '5%',
           right: '5%',
           bottom: '10%',
           top: '12%',
-          containLabel: true,
+          containLabel: true
         },
         xAxis: {
           type: 'category',
           data: params.xAxisData,
           axisLabel: {
             textStyle: {
-              color: '#666666',
+              color: '#666666'
             },
-            interval: 0,
+            interval: 0
           },
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
+            show: false
           },
           axisPointer: {
-            type: 'shadow',
-          },
+            type: 'shadow'
+          }
         },
         yAxis: {
           type: 'value',
           axisTick: {
-            show: false,
+            show: false
           },
           axisLine: {
-            show: false,
+            show: false
           },
           axisLabel: {
             color: '#666666',
-            formatter: '{value} %',
-          },
+            formatter: '{value} %'
+          }
         },
         series: [
-          {
-            name: '>=120分钟',
-            type: 'bar',
-            stack: 'total',
-            data: params.higDelay,
-            barWidth: '30%',
-            label: {
-              show: true,
-              color: '#ffffff',
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: '#00c2de',
-              },
-            },
+        {
+          name: '>=120分钟',
+          type: 'bar',
+          stack: 'total',
+          data: params.higDelay,
+          barWidth: '30%',
+          label: {
+            show: true,
+            color: '#ffffff',
+            formatter: '{c} %'
           },
-          {
-            name: '>=60分钟，<120分钟',
-            type: 'bar',
-            stack: 'total',
-            data: params.midDelay,
-            barWidth: '30%',
-            label: {
-              show: true,
-              color: '#ffffff',
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: '#3597fb',
-              },
-            },
+          itemStyle: {
+            normal: {
+              color: '#00c2de'
+            }
+          }
+        },
+        {
+          name: '>=60分钟，<120分钟',
+          type: 'bar',
+          stack: 'total',
+          data: params.midDelay,
+          barWidth: '30%',
+          label: {
+            show: true,
+            color: '#ffffff',
+            formatter: '{c} %'
           },
-          {
-            name: '>=30分钟，<60分钟',
-            type: 'bar',
-            stack: 'total',
-            data: params.lowerDelay,
-            barWidth: '30%',
-            label: {
-              show: true,
-              color: '#ffffff',
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: '#3578fb',
-              },
-            },
+          itemStyle: {
+            normal: {
+              color: '#3597fb'
+            }
+          }
+        },
+        {
+          name: '>=30分钟，<60分钟',
+          type: 'bar',
+          stack: 'total',
+          data: params.lowerDelay,
+          barWidth: '30%',
+          label: {
+            show: true,
+            color: '#ffffff',
+            formatter: '{c} %'
           },
-          {
-            name: '<30分钟',
-            type: 'bar',
-            stack: 'total',
-            data: params.superHigDelay,
-            barWidth: '30%',
-            label: {
-              show: true,
-              color: '#ffffff',
-              formatter: '{c} %',
-            },
-            itemStyle: {
-              normal: {
-                color: '#0059de',
-              },
-            },
+          itemStyle: {
+            normal: {
+              color: '#3578fb'
+            }
+          }
+        },
+        {
+          name: '<30分钟',
+          type: 'bar',
+          stack: 'total',
+          data: params.superHigDelay,
+          barWidth: '30%',
+          label: {
+            show: true,
+            color: '#ffffff',
+            formatter: '{c} %'
           },
-        ],
-      }
-    },
-  },
-}
-</script>
+          itemStyle: {
+            normal: {
+              color: '#0059de'
+            }
+          }
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" rel="stylesheet/scss" scoped>
 @import 'src/styles/index.scss';

@@ -375,27 +375,27 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { ArrowDown as ElIconArrowDown } from '@element-plus/icons'
-import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/df-commons/df-search'
-import SimpleButton from '@/components/df-commons/df-button'
-import BaseUrl from '@/utils/baseUrl'
-import { timeStampToTime } from '@/utils/index'
+import { getImageUrl } from '@/utils/images';
+import { ArrowDown as ElIconArrowDown } from '@element-plus/icons';
+import isEqual from 'lodash/isEqual';
+
+import SimpleButton from '@/components/df-commons/df-button';
+import BaseUrl from '@/utils/baseUrl';
+import { timeStampToTime } from '@/utils/index';
 import {
   getDGFData,
   alarmcenterGetSelectList,
   deleteDFGData,
   saveDGFData,
   updateConclusion,
-  exportDFGData,
-} from '@/api/dataUpdate/dataUpdate'
-import { setTimeout } from 'timers'
+  exportDFGData } from
+'@/api/dataUpdate/dataUpdate';
+import { setTimeout } from 'timers';
 export default {
   components: {
-    'simple-search': SimpleSearch,
+
     'simple-button': SimpleButton,
-    ElIconArrowDown,
+    ElIconArrowDown
   },
   name: 'knowledgeBase',
   data() {
@@ -415,7 +415,7 @@ export default {
         currentpage: 1,
         pagesize: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       trackingVisible: false,
       configData: {
@@ -430,72 +430,72 @@ export default {
         managerTime: '', // 治理时间
         sponsor: '', // 发起人员
         sponsorTime: '', // 发起时间
-        reviewerTime: '', // 审核时间
+        reviewerTime: '' // 审核时间
       },
       linkSelect: [],
       managerSelect: [],
       activeStep: 1,
       reviewVisible: false,
       reviewObj: {
-        conclusion: '',
+        conclusion: ''
       },
       conclusionList: '',
 
       // 首次打开页面
       loadFlag: true,
       // 页面中携带的参数信息
-      queryValue: {},
-    }
+      queryValue: {}
+    };
   },
   computed: {
     scrollerHeight: function () {
-      return window.innerHeight - 300
+      return window.innerHeight - 300;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据治理跟踪'] || []
+      return this.$store.state.permission.operateAuth['数据治理跟踪'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
+      return !this.operateAuth.includes('查询');
+    }
   },
   created() {
-    this.alarmcenterGetSelectList()
-    this.getDGFData()
-    this.jumpPage()
-    this.queryValue = Object.assign({}, this.$route.query)
-    this.loadFlag = false
+    this.alarmcenterGetSelectList();
+    this.getDGFData();
+    this.jumpPage();
+    this.queryValue = Object.assign({}, this.$route.query);
+    this.loadFlag = false;
   },
   activated() {
     if (this.loadFlag && !isEqual(this.queryValue, this.$route.query)) {
       // 先清空之前的数据 避免影响新增功能
       Object.assign(this.$data, this.$options.data.call(this), {
         loadFlag: this.loadFlag,
-        queryValue: this.queryValue,
-      })
-      this.clearSearchHandle()
-      this.alarmcenterGetSelectList()
-      this.getDGFData()
-      this.jumpPage()
+        queryValue: this.queryValue
+      });
+      this.clearSearchHandle();
+      this.alarmcenterGetSelectList();
+      this.getDGFData();
+      this.jumpPage();
     }
   },
   deactivated() {
-    this.loadFlag = true
+    this.loadFlag = true;
   },
   methods: {
     getImageUrl,
     jumpPage() {
       // 从告警中心跳转进来直接新增
       if (this.$route.query.jumpUrl == 'alarmCenter') {
-        let row = this.$route.query.row
+        let row = this.$route.query.row;
         Object.assign(this.configData, {
           link: row.alarmmodule,
           dataName: row.tableNameCh,
@@ -504,23 +504,23 @@ export default {
           message: row.alarmcontent,
           status: '跟踪中',
           sponsor: this.getUserName(),
-          sponsorTime: timeStampToTime(new Date()),
-        })
-        this.activeStep = 1
-        this.trackingVisible = true
+          sponsorTime: timeStampToTime(new Date())
+        });
+        this.activeStep = 1;
+        this.trackingVisible = true;
       }
     },
     searchHandle(val) {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.currentInputVal = val
-      this.page.currentpage = 1
-      this.getDGFData()
+      this.currentInputVal = val;
+      this.page.currentpage = 1;
+      this.getDGFData();
     },
     clearSearchHandle() {
-      this.currentInputVal = ''
-      this.$refs.simpleSearch.clearInputVal()
+      this.currentInputVal = '';
+      this.$refs.simpleSearch.clearInputVal();
     },
     getDGFData() {
       let params = {
@@ -529,56 +529,56 @@ export default {
         searchName: this.currentInputVal,
         linkFilter: this.linkFilter.join(','),
         sponsorFilter: this.sponsorFilter.join(','),
-        managerFilter: this.managerFilter.join(','),
-      }
-      this.loading = true
+        managerFilter: this.managerFilter.join(',')
+      };
+      this.loading = true;
       return new Promise((resolve, reject) => {
-        getDGFData(params)
-          .then((response) => {
-            if (response.status === 1 && response.data) {
-              this.tableData = [...response.data.rows]
-              this.linkFilterList = [...response.data.linkFilterList]
-              this.managerFilterList = [...response.data.managerFilterList]
-              this.sponsorFilterList = [...response.data.sponsorFilterList]
-              this.page.total = response.data.total
-            } else {
-              this.$message.error(response.message)
-            }
-            this.loading = false
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        getDGFData(params).
+        then((response) => {
+          if (response.status === 1 && response.data) {
+            this.tableData = [...response.data.rows];
+            this.linkFilterList = [...response.data.linkFilterList];
+            this.managerFilterList = [...response.data.managerFilterList];
+            this.sponsorFilterList = [...response.data.sponsorFilterList];
+            this.page.total = response.data.total;
+          } else {
+            this.$message.error(response.message);
+          }
+          this.loading = false;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       if (row === 'link') {
-        this.linkFilter = filters.link
+        this.linkFilter = filters.link;
       } else if (row === 'sponsor') {
-        this.sponsorFilter = filters.sponsor
+        this.sponsorFilter = filters.sponsor;
       } else if (row == 'manager') {
-        this.managerFilter = filters.manager
+        this.managerFilter = filters.manager;
       }
-      this.page.currentpage = 1
-      this.getDGFData()
+      this.page.currentpage = 1;
+      this.getDGFData();
     },
     handleSelectionChange(val) {
-      this.multipleSelection = val
+      this.multipleSelection = val;
     },
     handleCurrentChange(val) {
-      this.page.currentpage = val
-      this.getDGFData()
+      this.page.currentpage = val;
+      this.getDGFData();
     },
     handleSizeChange(val) {
-      this.page.pagesize = val
-      this.getDGFData()
+      this.page.pagesize = val;
+      this.getDGFData();
     },
 
     // 新增
@@ -586,67 +586,67 @@ export default {
       Object.assign(this.configData, {
         status: '跟踪中',
         sponsor: this.getUserName(),
-        sponsorTime: timeStampToTime(new Date()),
-      })
-      this.activeStep = 1
-      this.trackingVisible = true
+        sponsorTime: timeStampToTime(new Date())
+      });
+      this.activeStep = 1;
+      this.trackingVisible = true;
     },
     // 编辑
     handleView(row) {
       if (this.disabledEdit) {
-        return
+        return;
       }
-      Object.assign(this.configData, row)
-      let conclusion = JSON.parse(row.conclusion)
-      this.conclusionList = (conclusion && conclusion.data) || []
+      Object.assign(this.configData, row);
+      let conclusion = JSON.parse(row.conclusion);
+      this.conclusionList = conclusion && conclusion.data || [];
       if (row.id == '') {
-        this.activeStep = 1
+        this.activeStep = 1;
       } else {
         this.activeStep =
-          row.status === '跟踪中' ? 2 : row.status === '审核中' ? 3 : 4
+        row.status === '跟踪中' ? 2 : row.status === '审核中' ? 3 : 4;
       }
-      this.trackingVisible = true
+      this.trackingVisible = true;
     },
 
     trackConfirm() {
       if (!this.configData.id) {
         this.$refs.trackingForm.validate((valid) => {
           if (valid) {
-            this.saveDGFData()
+            this.saveDGFData();
           } else {
-            console.log('error submit!!')
-            return false
+            console.log('error submit!!');
+            return false;
           }
-        })
+        });
       } else {
-        this.saveDGFData()
+        this.saveDGFData();
       }
     },
     saveDGFData() {
-      this.loading = true
-      let params = this.configData
+      this.loading = true;
+      let params = this.configData;
       return new Promise((resolve, reject) => {
-        saveDGFData(params)
-          .then((response) => {
-            this.loading = false
-            if (response.status === 1) {
-              this.closeTrack()
-              this.$message.success(response.message)
-              this.getDGFData()
-            } else {
-              this.$message.error(response.message)
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        saveDGFData(params).
+        then((response) => {
+          this.loading = false;
+          if (response.status === 1) {
+            this.closeTrack();
+            this.$message.success(response.message);
+            this.getDGFData();
+          } else {
+            this.$message.error(response.message);
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
 
     closeTrack() {
-      this.conclusionList = []
+      this.conclusionList = [];
       this.configData = {
         id: '',
         link: '',
@@ -659,69 +659,69 @@ export default {
         managerTime: '',
         sponsor: '',
         sponsorTime: '',
-        reviewerTime: '',
-      }
-      this.$refs.trackingForm.resetFields()
-      this.trackingVisible = false
+        reviewerTime: ''
+      };
+      this.$refs.trackingForm.resetFields();
+      this.trackingVisible = false;
     },
 
     // 治理、审核
     handleReview() {
-      this.reviewVisible = true
+      this.reviewVisible = true;
     },
     updateConclusion(pass) {
       this.$refs.reviewForm.validate((valid) => {
         if (valid) {
-          let status = ''
+          let status = '';
           if (this.activeStep == 2) {
-            status = pass == '通过' ? '审核中' : '跟踪中'
+            status = pass == '通过' ? '审核中' : '跟踪中';
           } else if (this.activeStep == 3) {
-            status = pass == '通过' ? '治理完成' : '跟踪中'
+            status = pass == '通过' ? '治理完成' : '跟踪中';
           } else {
-            status = pass == '通过' ? '治理完成' : '审核中'
+            status = pass == '通过' ? '治理完成' : '审核中';
           }
           let params = {
             id: this.configData.id,
             title: this.activeStep == 2 ? '治理操作' : '审核操作',
             pass: pass,
             conclusion: this.reviewObj.conclusion,
-            status: status,
-          }
-          this.loading = true
+            status: status
+          };
+          this.loading = true;
           return new Promise((resolve, reject) => {
-            updateConclusion(params)
-              .then((response) => {
-                if (response.status === 1 && response.data) {
-                  this.conclusionList = response.data.data
-                  this.reviewClose()
-                  this.getDGFData()
-                  if (pass == '通过') {
-                    this.activeStep++
-                  }
-                  if (pass == '不通过' && status == '跟踪中') {
-                    this.activeStep = 2
-                  }
-                } else {
-                  this.$message.error(response.message)
+            updateConclusion(params).
+            then((response) => {
+              if (response.status === 1 && response.data) {
+                this.conclusionList = response.data.data;
+                this.reviewClose();
+                this.getDGFData();
+                if (pass == '通过') {
+                  this.activeStep++;
                 }
-                this.loading = false
-                resolve(response)
-              })
-              .catch((error) => {
-                this.loading = false
-                reject(error)
-              })
-          })
+                if (pass == '不通过' && status == '跟踪中') {
+                  this.activeStep = 2;
+                }
+              } else {
+                this.$message.error(response.message);
+              }
+              this.loading = false;
+              resolve(response);
+            }).
+            catch((error) => {
+              this.loading = false;
+              reject(error);
+            });
+          });
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     reviewClose() {
-      this.reviewObj.conclusion = ''
-      this.$refs.reviewForm.resetFields()
-      this.reviewVisible = false
+      this.reviewObj.conclusion = '';
+      this.$refs.reviewForm.resetFields();
+      this.reviewVisible = false;
     },
 
     /**
@@ -729,105 +729,104 @@ export default {
      * @returns {string}
      */
     getUserName() {
-      var userName
+      var userName;
       try {
-        userName = sessionStorage.getItem('userName')
+        userName = sessionStorage.getItem('userName');
       } catch (e) {
-        userName = ''
+        userName = '';
       }
-      return userName
+      return userName;
     },
 
     // 治理模块下拉数据
     alarmcenterGetSelectList() {
       return new Promise((resolve, reject) => {
-        alarmcenterGetSelectList()
-          .then((response) => {
-            if (response.status === 1) {
-              this.linkSelect = [...response.data.linkSelect]
-              this.managerSelect = [...response.data.managerSelect]
-            } else {
-              this.$message.error(response.message)
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        alarmcenterGetSelectList().
+        then((response) => {
+          if (response.status === 1) {
+            this.linkSelect = [...response.data.linkSelect];
+            this.managerSelect = [...response.data.managerSelect];
+          } else {
+            this.$message.error(response.message);
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     beforeDelete() {
       if (this.multipleSelection.length <= 0) {
-        this.$message.warning('请至少选择一条数据进行操作')
-        return
+        this.$message.warning('请至少选择一条数据进行操作');
+        return;
       }
       this.$confirm('是否删除当前选中的记录?', '删除', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
-        type: 'error',
-      })
-        .then(() => {
-          this.handleDeleteAll()
-        })
-        .catch(() => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.handleDeleteAll();
+      }).
+      catch(() => {});
     },
     // 删除
     handleDeleteAll() {
-      this.loading = true
+      this.loading = true;
       let params = {
-        ids: this.multipleSelection.map((item) => item.id).join(','),
-      }
+        ids: this.multipleSelection.map((item) => item.id).join(',')
+      };
       return new Promise((resolve, reject) => {
-        deleteDFGData(params)
-          .then((response) => {
-            this.loading = false
-            if (response.status === 1) {
-              this.$message.success('删除成功')
-              this.getDGFData()
-            } else {
-              this.$message.error(response.message)
-            }
-            resolve(response)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
+        deleteDFGData(params).
+        then((response) => {
+          this.loading = false;
+          if (response.status === 1) {
+            this.$message.success('删除成功');
+            this.getDGFData();
+          } else {
+            this.$message.error(response.message);
+          }
+          resolve(response);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
     },
     // 导出
     handleExport(val) {
       let params = {
         ids: this.multipleSelection.map((item) => item.id).join(','),
-        type: val,
-      }
+        type: val
+      };
       return new Promise((resolve, reject) => {
-        exportDFGData(params)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let type = val == 1 ? 'xlsx' : val == 2 ? 'csv' : 'docx'
-            let fileName = `数据治理跟踪.${type}`
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            this.loading = false
-            reject(error)
-          })
-      })
-    },
-  },
-}
-</script>
+        exportDFGData(params).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let type = val == 1 ? 'xlsx' : val == 2 ? 'csv' : 'docx';
+          let fileName = `数据治理跟踪.${type}`;
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          this.loading = false;
+          reject(error);
+        });
+      });
+    }
+  }
+};</script>
 
 <style lang="scss">
 @import 'src/styles/index';

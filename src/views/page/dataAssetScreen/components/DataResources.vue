@@ -11,55 +11,55 @@
 </template>
 
 <script>
-import SubTitle from './SubTitle'
-import CommonChart from '@/components/df-common-chart/index.vue'
+import SubTitle from './SubTitle';
+
 export default {
   name: 'DataResources',
   components: {
-    SubTitle,
-    CommonChart,
+    SubTitle
+
   },
   props: {
     data: {
       type: Array,
       default: () => {
-        return []
-      },
-    },
+        return [];
+      }
+    }
   },
   watch: {
     data: {
       handler(newValue) {
-        this.option = this.getOption(newValue)
+        this.option = this.getOption(newValue);
       },
-      deep: true,
-    },
+      deep: true
+    }
   },
   data() {
     return {
-      option: {},
-    }
+      option: {}
+    };
   },
   mounted() {
+
     //this.option = this.getOption();
-  },
-  methods: {
+  }, methods: {
     /**
      * @description: 设置图表的option
      * @param {Object} list 接口返回的数据 focusOnReportCount关注的数量  normalReportCount没有关注的数量
      */
     getOption(list = []) {
-      const pieData = []
-      let total = 0
+      const pieData = [];
+      let total = 0;
       list.forEach((item) => {
-        let dataCount = 0
-        if (item.dataCount) dataCount = Number(item.dataCount)
-        total += dataCount
+        let dataCount = 0;
+        if (item.dataCount) dataCount = Number(item.dataCount);
+        total += dataCount;
         pieData.push({
           name: item.dataName,
-          value: dataCount,
-        })
-      })
+          value: dataCount
+        });
+      });
       return {
         title: {
           text: total,
@@ -68,8 +68,8 @@ export default {
           textStyle: {
             color: '#fff',
             fontSize: '16px',
-            fontWeight: 'normal',
-          },
+            fontWeight: 'normal'
+          }
         },
         legend: {
           show: false,
@@ -78,107 +78,107 @@ export default {
           itemWidht: 10,
           itemHeight: 16,
           itemGap: 20,
-          right: '6%',
+          right: '6%'
         },
         color: [
-          '#ff6161',
-          '#26e3ff',
-          '#ffc13a',
-          '#10eb98',
-          '#fff',
-          '#9a9cff',
-          '#37a3ff',
-        ],
+        '#ff6161',
+        '#26e3ff',
+        '#ffc13a',
+        '#10eb98',
+        '#fff',
+        '#9a9cff',
+        '#37a3ff'],
+
         calculable: true,
         series: [
-          {
-            type: 'pie',
-            name: '数据',
-            center: ['50%', '50%'],
-            radius: ['60%', '70%'],
-            avoidLabelOverlap: true,
-            showEmptyCircle: true,
-            label: {
-              show: true,
-              formatter: '{b} {d}%',
-              color: '#b3c9d5',
-            },
-            data: pieData,
+        {
+          type: 'pie',
+          name: '数据',
+          center: ['50%', '50%'],
+          radius: ['60%', '70%'],
+          avoidLabelOverlap: true,
+          showEmptyCircle: true,
+          label: {
+            show: true,
+            formatter: '{b} {d}%',
+            color: '#b3c9d5'
           },
+          data: pieData
+        },
+        {
+          type: 'pie',
+          name: '背景1',
+          tooltip: {
+            show: false
+          },
+          center: ['50%', '50%'],
+          radius: ['46%', '49%'],
+          labelLine: {
+            normal: {
+              show: false
+            }
+          },
+          backgroundColor: '#073b51',
+          cursor: 'default',
+          hoverAnimation: false,
+          legendHoverLink: false,
+          slient: true,
+          data: [
           {
-            type: 'pie',
-            name: '背景1',
-            tooltip: {
-              show: false,
-            },
-            center: ['50%', '50%'],
-            radius: ['46%', '49%'],
-            labelLine: {
+            value: 0,
+            name: '',
+            itemStyle: {
               normal: {
-                show: false,
-              },
-            },
-            backgroundColor: '#073b51',
-            cursor: 'default',
-            hoverAnimation: false,
-            legendHoverLink: false,
-            slient: true,
-            data: [
-              {
-                value: 0,
-                name: '',
-                itemStyle: {
-                  normal: {
-                    borderWidth: 4,
-                    color: '#093d51',
-                  },
-                },
-              },
-            ],
+                borderWidth: 4,
+                color: '#093d51'
+              }
+            }
+          }]
+
+        },
+        {
+          type: 'pie',
+          name: '背景',
+          tooltip: {
+            show: false
           },
+          center: ['50%', '50%'],
+          radius: '42%',
+          label: {
+            show: false
+          },
+          labelLine: {
+            normal: {
+              show: false
+            }
+          },
+          backgroundColor: '#073b51',
+          cursor: 'default',
+          hoverAnimation: false,
+          legendHoverLink: false,
+          slient: true,
+          data: [
           {
-            type: 'pie',
-            name: '背景',
-            tooltip: {
-              show: false,
-            },
-            center: ['50%', '50%'],
-            radius: '42%',
-            label: {
-              show: false,
-            },
-            labelLine: {
+            value: 0,
+            name: '',
+            itemStyle: {
               normal: {
-                show: false,
-              },
+                color: '#021f33'
+              }
             },
-            backgroundColor: '#073b51',
-            cursor: 'default',
-            hoverAnimation: false,
-            legendHoverLink: false,
-            slient: true,
-            data: [
-              {
-                value: 0,
-                name: '',
-                itemStyle: {
-                  normal: {
-                    color: '#021f33',
-                  },
-                },
-                hoverAnimation: false,
-              },
-            ],
-          },
-        ],
-      }
+            hoverAnimation: false
+          }]
+
+        }]
+
+      };
     },
     getOption2(data) {
-      const { usedCount, neverUsedCount } = data
+      const { usedCount, neverUsedCount } = data;
       return {
         tooltip: {
           trigger: 'item',
-          formatter: '{a} <br/>{b} : {c} ({d}%)',
+          formatter: '{a} <br/>{b} : {c} ({d}%)'
         },
         legend: {
           orient: 'vertical',
@@ -187,72 +187,71 @@ export default {
           itemWidth: 10,
           itemHeight: 10,
           icon: 'rect',
-          data: ['未使用数', '使用数'],
+          data: ['未使用数', '使用数']
         },
         calculable: true,
         series: [
-          {
-            name: '规则使用率',
-            type: 'pie',
-            radius: '67%',
-            center: ['45%', '57%'],
-            itemStyle: {
-              normal: {
-                label: {
-                  show: true,
-                  formatter: '{b}:{d}% \n\n',
-                },
-                borderColor: '#fff',
-                borderWidth: 3,
+        {
+          name: '规则使用率',
+          type: 'pie',
+          radius: '67%',
+          center: ['45%', '57%'],
+          itemStyle: {
+            normal: {
+              label: {
+                show: true,
+                formatter: '{b}:{d}% \n\n'
               },
+              borderColor: '#fff',
+              borderWidth: 3
+            }
+          },
+          labelLine: {
+            normal: {
+              lineStyle: {
+                width: 2
+              }
+            }
+          },
+          data: [
+          {
+            value: usedCount,
+            name: '使用数',
+            radius: ['40%', '67%'],
+            center: ['40%', '57%'],
+            itemStyle: { color: '#b29df7' },
+            labelLine: {
+              normal: {
+                length2: 90,
+                width: 2
+              }
+            },
+            label: {
+              padding: [0, -90]
+            }
+          },
+          {
+            value: neverUsedCount,
+            name: '未使用数',
+            itemStyle: {
+              color: '#40BEFF'
             },
             labelLine: {
               normal: {
-                lineStyle: {
-                  width: 2,
-                },
-              },
+                length2: 105
+              }
             },
-            data: [
-              {
-                value: usedCount,
-                name: '使用数',
-                radius: ['40%', '67%'],
-                center: ['40%', '57%'],
-                itemStyle: { color: '#b29df7' },
-                labelLine: {
-                  normal: {
-                    length2: 90,
-                    width: 2,
-                  },
-                },
-                label: {
-                  padding: [0, -90],
-                },
-              },
-              {
-                value: neverUsedCount,
-                name: '未使用数',
-                itemStyle: {
-                  color: '#40BEFF',
-                },
-                labelLine: {
-                  normal: {
-                    length2: 105,
-                  },
-                },
-                label: {
-                  padding: [0, -105],
-                },
-              },
-            ],
-          },
-        ],
-      }
-    },
-  },
-}
-</script>
+            label: {
+              padding: [0, -105]
+            }
+          }]
+
+        }]
+
+      };
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .data-resources {

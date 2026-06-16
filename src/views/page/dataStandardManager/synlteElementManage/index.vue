@@ -303,8 +303,8 @@
 </template>
 
 <script>
-import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
+import { getImageUrl } from '@/utils/images';
+import { Search as ElIconSearch } from '@element-plus/icons';
 import {
   getElementTreeData,
   getElementManageData,
@@ -319,118 +319,118 @@ import {
   downloadElementTableExcel,
   downloadTemplateExcel,
   getTableFilterList,
-  searchSameWord,
-} from '@/api/elementManage'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
-import SimpleSearch from '@/components/df-commons/df-search'
-import { parseTime } from '@/utils/index'
-import BaseUrl from '@/utils/baseUrl'
+  searchSameWord } from
+'@/api/elementManage';
+
+
+
+import { parseTime } from '@/utils/index';
+import BaseUrl from '@/utils/baseUrl';
 export default {
   data() {
     // 检查要素标识 它有2个规则 如果生成方式选择的是数据元 则
     var checkElementCode = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('要素标识不能为空'))
+        callback(new Error('要素标识不能为空'));
       } else if (this.dialogForm.createMode === 1) {
-        let pattern = /[\u4e00-\u9fa5]/
+        let pattern = /[\u4e00-\u9fa5]/;
         if (pattern.test(value)) {
-          callback(new Error('要素标识符不能存在中文'))
+          callback(new Error('要素标识符不能存在中文'));
         } else {
-          callback()
+          callback();
         }
       } else if (this.dialogForm.createMode === 2) {
-        let pattern = /[\u4e00-\u9fa5]/
+        let pattern = /[\u4e00-\u9fa5]/;
         if (pattern.test(value)) {
-          callback(new Error('要素标识符不能存在中文'))
+          callback(new Error('要素标识符不能存在中文'));
         } else if (value.indexOf('_') === -1 || !value.split('_')[1].trim()) {
-          callback(new Error('请选择具体的数据字典信息'))
+          callback(new Error('请选择具体的数据字典信息'));
         } else if (value.indexOf('_') === -1 || !value.split('_')[0].trim()) {
-          callback(new Error('请选择具体的数据元信息'))
+          callback(new Error('请选择具体的数据元信息'));
         } else {
-          callback()
+          callback();
         }
       } else {
-        callback(new Error('生成方式存在非法值' + this.dialogForm.createMode))
+        callback(new Error('生成方式存在非法值' + this.dialogForm.createMode));
       }
-    }
+    };
     var checkLabelName = (rule, value, callback) => {
       if (!value) {
-        callback(new Error('请输入要素名称'))
+        callback(new Error('请输入要素名称'));
       } else {
-        let patrn = /[`~!@#$%^&*()_+<>?:"{}|,.\\\-\=\/;'[\]]/im
+        let patrn = /[`~!@#$%^&*()_+<>?:"{}|,.\\\-\=\/;'[\]]/im;
         if (patrn.test(value)) {
           if (value.indexOf('+') !== -1) {
-            callback()
+            callback();
           } else {
-            callback(new Error('您输入的要素名称含有非法字符'))
+            callback(new Error('您输入的要素名称含有非法字符'));
           }
         } else {
-          callback()
+          callback();
         }
       }
-    }
+    };
     return {
       uploadAction: BaseUrl.importElementTableExcelUrl,
       filterText: '',
       treeData: [],
       defaultProps: {
         children: 'children',
-        label: 'label',
+        label: 'label'
       },
       elementTableList: [],
       columns: [
-        {
-          show: true,
-          prop: 'elementObjectType',
-          label: '主体类型',
-          sortable: 'custom',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'elementChname',
-          label: '中文名称',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'elementCode',
-          label: '要素标识符',
-          minWidth: '140',
-          align: 'left',
-        },
-        {
-          show: false,
-          prop: 'isElementType',
-          label: '要素来源',
-          sortable: 'custom',
-          filters: [],
-          columnKey: 'isElementType',
-          minWidth: '120',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'elementRule',
-          label: '要素描述',
-          minWidth: '200',
-          align: 'left',
-        },
-        // {
-        //  show: true,
-        //  prop: "relatedTablesCount",
-        //  label: "关联数据集",
-        //  sortable: "custom",
-        // }
+      {
+        show: true,
+        prop: 'elementObjectType',
+        label: '主体类型',
+        sortable: 'custom',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'elementChname',
+        label: '中文名称',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'elementCode',
+        label: '要素标识符',
+        minWidth: '140',
+        align: 'left'
+      },
+      {
+        show: false,
+        prop: 'isElementType',
+        label: '要素来源',
+        sortable: 'custom',
+        filters: [],
+        columnKey: 'isElementType',
+        minWidth: '120',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'elementRule',
+        label: '要素描述',
+        minWidth: '200',
+        align: 'left'
+      }
+      // {
+      //  show: true,
+      //  prop: "relatedTablesCount",
+      //  label: "关联数据集",
+      //  sortable: "custom",
+      // }
       ],
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       loading: false,
       dialogTitle: '新增要素',
@@ -448,25 +448,25 @@ export default {
         firstDictionary: '', // 一级字典表的相关数据
         secondaryDictionary: '', //二级字典表的相关数据
         dataElementId: '',
-        isElement: '2',
+        isElement: '2'
       },
       dialogRules: {
         elementObject: [
-          { required: true, message: '请选择关联主体', trigger: 'change' },
-        ],
+        { required: true, message: '请选择关联主体', trigger: 'change' }],
+
         elementChname: [
-          { required: true, validator: checkLabelName, trigger: 'blur' },
-        ],
+        { required: true, validator: checkLabelName, trigger: 'blur' }],
+
         createMode: [
-          { required: true, validator: checkLabelName, trigger: 'change' },
-        ],
+        { required: true, validator: checkLabelName, trigger: 'change' }],
+
         author: [{ required: true, message: '请输入修订人', trigger: 'blur' }],
         elementCode: [
-          { required: true, validator: checkElementCode, trigger: 'blur' },
-        ],
+        { required: true, validator: checkElementCode, trigger: 'blur' }],
+
         dataElementId: [
-          { required: true, message: '请选择数据元信息', trigger: 'change' },
-        ],
+        { required: true, message: '请选择数据元信息', trigger: 'change' }]
+
         // secondaryDictionary:[
         //     { required: true, message: '请选择数据字典', trigger: 'change'}
         // ]
@@ -487,205 +487,205 @@ export default {
       secondaryDictionaryLoading: false,
       editNodeDisabled: false,
       elementTypeFilter: [],
-      ElIconSearch,
-    }
+      ElIconSearch
+    };
   },
   name: 'resourceTagManage',
-  components: {
-    SimpleButton,
-    baseTable,
-    SimpleSearch,
-  },
+
+
+
+
+
   mounted() {
-    this.remoteMethods('')
-    this.getElementTreeData()
-    this.getElementManageData()
-    this.getElementObjectSelectList()
-    this.getTableFilterList()
+    this.remoteMethods('');
+    this.getElementTreeData();
+    this.getElementManageData();
+    this.getElementObjectSelectList();
+    this.getTableFilterList();
   },
   methods: {
     getImageUrl,
     //判断是否为空
     checkIsNull(value) {
       if (
-        value == 'undefine' ||
-        value == null ||
-        value == 'NaN' ||
-        value == ''
-      ) {
-        return true
+      value == 'undefine' ||
+      value == null ||
+      value == 'NaN' ||
+      value == '')
+      {
+        return true;
       }
-      return false
+      return false;
     },
     getElementCodeChanged(val, type) {
       if (val) {
-        let fieldObj = this.dataElementIdOptions.find((item) => item.id === val)
+        let fieldObj = this.dataElementIdOptions.find((item) => item.id === val);
         if (!this.checkIsNull(fieldObj)) {
           if (!fieldObj.sameId) {
-            this.dialogForm.sameIdVal = ''
+            this.dialogForm.sameIdVal = '';
           } else {
-            this.dialogForm.sameIdVal = fieldObj.sameId
+            this.dialogForm.sameIdVal = fieldObj.sameId;
           }
 
-          this.searchSameWord(this.dialogForm.sameIdVal)
+          this.searchSameWord(this.dialogForm.sameIdVal);
         }
 
         if (type === 'dataElementId') {
           if (!val) {
-            this.dialogForm.dataElementId = ''
+            this.dialogForm.dataElementId = '';
           } else {
-            this.dialogForm.dataElementId = val
+            this.dialogForm.dataElementId = val;
           }
         } else if (type === 'secondaryDictionary') {
           if (!val) {
-            this.dialogForm.secondaryDictionary = ''
+            this.dialogForm.secondaryDictionary = '';
           } else {
-            this.dialogForm.secondaryDictionary = val
+            this.dialogForm.secondaryDictionary = val;
           }
         }
         if (this.dialogForm.createMode === 1) {
-          this.dialogForm.elementCode = this.dialogForm.dataElementId
+          this.dialogForm.elementCode = this.dialogForm.dataElementId;
         } else if (this.dialogForm.createMode === 2) {
           if (!this.checkIsNull(this.dialogForm.dataElementId)) {
             this.dialogForm.elementCode =
-              this.dialogForm.dataElementId +
-              '_' +
-              this.dialogForm.secondaryDictionary
+            this.dialogForm.dataElementId +
+            '_' +
+            this.dialogForm.secondaryDictionary;
           }
         } else {
           this.$message.error(
             '生成方式为[' + this.dialogForm.elementCode + ']配置相关方法'
-          )
+          );
         }
       }
     },
     //语义类型回填
     searchSameWord(query) {
-      query = { sameId: this.dialogForm.sameIdVal }
+      query = { sameId: this.dialogForm.sameIdVal };
       searchSameWord(query).then((response) => {
-        this.dialogForm.sameId = response.data
-      })
+        this.dialogForm.sameId = response.data;
+      });
     },
     remoteFirstDictionaryMethods(query) {
       let params = {
-        searchName: query,
-      }
-      this.firstDictionaryLoading = true
+        searchName: query
+      };
+      this.firstDictionaryLoading = true;
       return new Promise((resolve, reject) => {
-        getFirstDictionaryMethods(params)
-          .then((response) => {
-            this.firstDictionaryLoading = false
-            this.firstDictionaryList = response.data
-            resolve(response)
-          })
-          .catch((error) => {
-            this.firstDictionaryList = []
-            this.firstDictionaryLoading = false
-            reject(error)
-          })
-      })
+        getFirstDictionaryMethods(params).
+        then((response) => {
+          this.firstDictionaryLoading = false;
+          this.firstDictionaryList = response.data;
+          resolve(response);
+        }).
+        catch((error) => {
+          this.firstDictionaryList = [];
+          this.firstDictionaryLoading = false;
+          reject(error);
+        });
+      });
     },
     /**
      *  获取数据字典第二个下拉框的列表
      */
     remoteSecondaryDictionaryMethods(query) {
       if (this.checkIsNull(this.dialogForm.firstDictionary)) {
-        return
+        return;
       }
       let params = {
         searchName: query,
-        codeId: this.dialogForm.firstDictionary,
-      }
-      this.secondaryDictionaryLoading = true
+        codeId: this.dialogForm.firstDictionary
+      };
+      this.secondaryDictionaryLoading = true;
       return new Promise((resolve, reject) => {
-        getSecondaryDictionaryMethods(params)
-          .then((response) => {
-            resolve(response)
-            this.secondaryDictionaryLoading = false
-            this.secondaryDictionaryList = response.data
-          })
-          .catch((error) => {
-            this.secondaryDictionaryLoading = false
-            this.secondaryDictionaryList = []
-            reject(error)
-          })
-      })
+        getSecondaryDictionaryMethods(params).
+        then((response) => {
+          resolve(response);
+          this.secondaryDictionaryLoading = false;
+          this.secondaryDictionaryList = response.data;
+        }).
+        catch((error) => {
+          this.secondaryDictionaryLoading = false;
+          this.secondaryDictionaryList = [];
+          reject(error);
+        });
+      });
     },
     // 获取筛选的码表信息
     getTableFilterList() {
       return new Promise((resolve, reject) => {
-        getTableFilterList()
-          .then((response) => {
-            resolve(response)
-            this.columns.forEach((element) => {
-              if (element.columnKey === 'isElementType') {
-                element.filters = response.data
-              }
-            })
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        getTableFilterList().
+        then((response) => {
+          resolve(response);
+          this.columns.forEach((element) => {
+            if (element.columnKey === 'isElementType') {
+              element.filters = response.data;
+            }
+          });
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     getElementObjectSelectList() {
       return new Promise((resolve, reject) => {
-        searchAllElementObjectInfo()
-          .then((response) => {
-            resolve(response)
-            this.elementObjectList = response.data
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        searchAllElementObjectInfo().
+        then((response) => {
+          resolve(response);
+          this.elementObjectList = response.data;
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     //  生成方式发生变化后 页面选择框也发生变化
     createModeChange() {
       switch (this.dialogForm.createMode) {
         case 1:
-          this.showDictionaryTable = false
-          this.dialogForm.secondaryDictionary = ''
-          this.dialogForm.firstDictionary = ''
+          this.showDictionaryTable = false;
+          this.dialogForm.secondaryDictionary = '';
+          this.dialogForm.firstDictionary = '';
           this.getElementCodeChanged(
             this.dialogForm.dataElementId,
             'dataElementId'
-          )
-          break
+          );
+          break;
         case 2:
-          this.showDictionaryTable = true
+          this.showDictionaryTable = true;
           this.getElementCodeChanged(
             this.dialogForm.secondaryDictionary,
             'secondaryDictionary'
-          )
-          break
+          );
+          break;
         default:
           this.$message.error(
             '生成方式的值为[' +
-              this.dialogForm.createMode +
-              ']没有编写对应的方法'
-          )
-          break
+            this.dialogForm.createMode +
+            ']没有编写对应的方法'
+          );
+          break;
       }
     },
     //  数据元的搜索
     remoteMethods(query) {
       let params = {
-        searchName: query,
-      }
-      this.dataElementIdLoading = true
+        searchName: query
+      };
+      this.dataElementIdLoading = true;
       return new Promise((resolve, reject) => {
-        getDataElementList(params)
-          .then((response) => {
-            resolve(response)
-            this.dataElementIdLoading = false
-            this.dataElementIdOptions = response.data
-          })
-          .catch((error) => {
-            this.dataElementIdLoading = false
-            reject(error)
-          })
-      })
+        getDataElementList(params).
+        then((response) => {
+          resolve(response);
+          this.dataElementIdLoading = false;
+          this.dataElementIdOptions = response.data;
+        }).
+        catch((error) => {
+          this.dataElementIdLoading = false;
+          reject(error);
+        });
+      });
     },
     /** 获取列表 */
     getElementManageData() {
@@ -694,279 +694,279 @@ export default {
         sortOrder: this.sortOrder,
         sort: this.sort,
         elementObject: this.treeId,
-        isElementList: this.elementTypeFilter,
-      }
-      this.loading = true
+        isElementList: this.elementTypeFilter
+      };
+      this.loading = true;
       // eslint-disable-next-line no-unused-vars
-      getElementManageData(params)
-        .then((response) => {
-          this.loading = false
-          this.elementTableList = response.data
-          this.pager.total = response.data.length
-        })
-        .catch(() => {
-          this.loading = false
-        })
+      getElementManageData(params).
+      then((response) => {
+        this.loading = false;
+        this.elementTableList = response.data;
+        this.pager.total = response.data.length;
+      }).
+      catch(() => {
+        this.loading = false;
+      });
     },
     filterChange(filters) {
       // 表格筛选条件发生改变
-      let row = null
+      let row = null;
       for (const i in filters) {
-        row = i
+        row = i;
       }
       // 标签类型
       if (row != null && row === 'isElementType') {
-        this.elementTypeFilter = filters.isElementType
+        this.elementTypeFilter = filters.isElementType;
       }
-      this.getElementManageData()
+      this.getElementManageData();
     },
     /** 表格排序 */
     sortChangeTable(data) {
       // 点击的排序的字段
-      let column = data.prop
-      let order = data.order
-      this.sort = column
-      this.sortOrder = order
-      this.getElementManageData()
+      let column = data.prop;
+      let order = data.order;
+      this.sort = column;
+      this.sortOrder = order;
+      this.getElementManageData();
     },
     /** 获取左侧树  */
     getElementTreeData() {
       // eslint-disable-next-line no-unused-vars
       getElementTreeData().then((response) => {
-        this.treeData = response.data
-      })
+        this.treeData = response.data;
+      });
     },
     filterNode(val, data) {
-      if (!val) return true
+      if (!val) return true;
       return (
         data.label.indexOf(val.toUpperCase()) !== -1 ||
-        data.label.indexOf(val.toLowerCase()) !== -1
-      )
+        data.label.indexOf(val.toLowerCase()) !== -1);
+
     },
     searchVal() {
       if (this.disabledQuery) {
-        return
+        return;
       }
-      this.$refs.nodeTree.filter(this.filterText)
+      this.$refs.nodeTree.filter(this.filterText);
     },
     handleNodeClick(data) {
-      this.pager.pageNo = 1
-      this.treeId = data.id
-      this.getElementManageData()
+      this.pager.pageNo = 1;
+      this.treeId = data.id;
+      this.getElementManageData();
     },
     clearAllFliter() {
-      this.searchName = ''
-      this.sortOrder = 'desc'
-      this.sort = ''
-      this.elementObject = ''
-      this.$refs.simpleSearch.clearInputVal()
-      this.$refs.myTable.clearAllCondition()
+      this.searchName = '';
+      this.sortOrder = 'desc';
+      this.sort = '';
+      this.elementObject = '';
+      this.$refs.simpleSearch.clearInputVal();
+      this.$refs.myTable.clearAllCondition();
     },
     /** 新增 */
     addSynlteElement() {
-      this.handleType = 'add'
-      this.dialogVisible = true
-      this.dialogTitle = '新增要素'
-      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
-      this.dialogForm.modDate = timeToday
-      this.dialogForm.author = sessionStorage.getItem('userName') || ''
-      this.dialogForm.createMode = 1
-      this.dialogForm.isElement = '2'
-      this.editNodeDisabled = false
+      this.handleType = 'add';
+      this.dialogVisible = true;
+      this.dialogTitle = '新增要素';
+      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}');
+      this.dialogForm.modDate = timeToday;
+      this.dialogForm.author = sessionStorage.getItem('userName') || '';
+      this.dialogForm.createMode = 1;
+      this.dialogForm.isElement = '2';
+      this.editNodeDisabled = false;
     },
     /** 导入成功 */
     fileUploadSuccess(respones) {
-      this.loading = true
-      let status = respones.status
+      this.loading = true;
+      let status = respones.status;
       if (status === 1) {
-        let param = respones.data
-        this.$message.info('文件导入成功，有' + param.length + '条数据导入失败')
-        this.clearAllFliter()
-        this.getElementTreeData()
-        this.treeId = ''
-        this.getElementManageData()
-        this.getElementObjectSelectList()
+        let param = respones.data;
+        this.$message.info('文件导入成功，有' + param.length + '条数据导入失败');
+        this.clearAllFliter();
+        this.getElementTreeData();
+        this.treeId = '';
+        this.getElementManageData();
+        this.getElementObjectSelectList();
         if (param.length > 0) {
           return new Promise((resolve, reject) => {
-            exportElementErrorMessage(param)
-              .then((response) => {
-                resolve(response)
-                const blob = new Blob([response], {
-                  type: 'application/binary;charset=utf-8',
-                })
-                let fileName = '数据要素管理信息错误数据文件.xls'
-                const elink = document.createElement('a')
-                elink.download = fileName
-                elink.style.display = 'none'
-                elink.href = URL.createObjectURL(blob)
-                document.body.appendChild(elink)
-                elink.click()
-                URL.revokeObjectURL(elink.href)
-                document.body.removeChild(elink)
-                this.loading = false
-              })
-              .catch((error) => {
-                reject(error)
-                this.loading = false
-              })
-          })
+            exportElementErrorMessage(param).
+            then((response) => {
+              resolve(response);
+              const blob = new Blob([response], {
+                type: 'application/binary;charset=utf-8'
+              });
+              let fileName = '数据要素管理信息错误数据文件.xls';
+              const elink = document.createElement('a');
+              elink.download = fileName;
+              elink.style.display = 'none';
+              elink.href = URL.createObjectURL(blob);
+              document.body.appendChild(elink);
+              elink.click();
+              URL.revokeObjectURL(elink.href);
+              document.body.removeChild(elink);
+              this.loading = false;
+            }).
+            catch((error) => {
+              reject(error);
+              this.loading = false;
+            });
+          });
         } else {
-          this.loading = false
+          this.loading = false;
         }
       } else {
-        this.$message.error(respones.message)
-        this.loading = false
+        this.$message.error(respones.message);
+        this.loading = false;
       }
     },
     templateDownload() {
       return new Promise((resolve, reject) => {
-        downloadTemplateExcel()
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '数据要素管理模板.xls'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadTemplateExcel().
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '数据要素管理模板.xls';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     /** 导出 */
     downloadElementTableExcel() {
       return new Promise((resolve, reject) => {
-        downloadElementTableExcel(this.elementTableList)
-          .then((response) => {
-            resolve(response)
-            const blob = new Blob([response], {
-              type: 'application/binary;charset=utf-8',
-            })
-            let fileName
-            fileName = '数据要素管理信息.xls'
-            const elink = document.createElement('a')
-            elink.download = fileName
-            elink.style.display = 'none'
-            elink.href = URL.createObjectURL(blob)
-            document.body.appendChild(elink)
-            elink.click()
-            URL.revokeObjectURL(elink.href)
-            document.body.removeChild(elink)
-          })
-          .catch((error) => {
-            reject(error)
-          })
-      })
+        downloadElementTableExcel(this.elementTableList).
+        then((response) => {
+          resolve(response);
+          const blob = new Blob([response], {
+            type: 'application/binary;charset=utf-8'
+          });
+          let fileName;
+          fileName = '数据要素管理信息.xls';
+          const elink = document.createElement('a');
+          elink.download = fileName;
+          elink.style.display = 'none';
+          elink.href = URL.createObjectURL(blob);
+          document.body.appendChild(elink);
+          elink.click();
+          URL.revokeObjectURL(elink.href);
+          document.body.removeChild(elink);
+        }).
+        catch((error) => {
+          reject(error);
+        });
+      });
     },
     openExport() {
       this.$confirm('确定要导出吗？', '提示', {
         confirmButtonText: '导出',
         cancelButtonText: '取消',
-        type: 'warning',
-      })
-        .then(() => {
-          this.downloadElementTableExcel()
-        })
-        .catch((action) => {
-          this.$message({
-            type: 'info',
-            message: '已取消导出',
-          })
-        })
+        type: 'warning'
+      }).
+      then(() => {
+        this.downloadElementTableExcel();
+      }).
+      catch((action) => {
+        this.$message({
+          type: 'info',
+          message: '已取消导出'
+        });
+      });
     },
 
     /** 搜索输入建议 */
     resourceNameSuggestions(queryString, cb) {
-      let resultList = []
+      let resultList = [];
       if (queryString === '' || this.elementTableList.length === 0) {
-        cb(resultList)
+        cb(resultList);
       }
       this.elementTableList.forEach((item, i) => {
         if (item.elementChname.indexOf(queryString) !== -1) {
           var temp = {
             key: item.elementChname,
-            value: item.elementChname,
-          }
+            value: item.elementChname
+          };
           if (
-            resultList.find((value) => value.key === item.elementChname) ===
-            undefined
-          ) {
-            resultList.push(temp)
+          resultList.find((value) => value.key === item.elementChname) ===
+          undefined)
+          {
+            resultList.push(temp);
           }
         }
-      })
-      cb(resultList)
+      });
+      cb(resultList);
     },
     /** 搜索 */
     search(val) {
-      this.searchName = val
-      this.getElementManageData()
+      this.searchName = val;
+      this.getElementManageData();
     },
     /** 编辑 */
     handleOneRowEdit(row) {
-      this.dialogTitle = '编辑要素'
-      this.dialogVisible = true
-      this.handleType = 'update'
+      this.dialogTitle = '编辑要素';
+      this.dialogVisible = true;
+      this.handleType = 'update';
       // 编辑之后 要素标识符和生成方式不可编辑，其余属性值可编辑
-      this.editNodeDisabled = true
-      this.dialogForm.isElement = row.isElement
+      this.editNodeDisabled = true;
+      this.dialogForm.isElement = row.isElement;
       this.$nextTick(() => {
-        let dataElementId
+        let dataElementId;
         if (!this.checkIsNull(row.elementCode)) {
-          dataElementId = row.elementCode.split('_')[0]
+          dataElementId = row.elementCode.split('_')[0];
         }
-        this.dialogForm.dataElementId = dataElementId
-        this.dialogForm.elementObject = row.elementObject
-        this.dialogForm.elementObjectType = row.elementObjectType
-        this.dialogForm.elementChname = row.elementChname
-        this.dialogForm.elementCode = row.elementCode
-        this.dialogForm.sameIdVal = row.sameId
-        this.searchSameWord(row.sameId)
-        this.dialogForm.modDate = row.modDate
-        this.dialogForm.author = row.author
-        this.dialogForm.elementRule = row.elementRule
-        this.dialogForm.createMode = row.createMode
-        this.dialogForm.firstDictionary = ''
-        this.dialogForm.secondaryDictionary = ''
-        this.dialogForm.modDate = row.modDate
-        this.dialogForm.author = row.author
-      })
+        this.dialogForm.dataElementId = dataElementId;
+        this.dialogForm.elementObject = row.elementObject;
+        this.dialogForm.elementObjectType = row.elementObjectType;
+        this.dialogForm.elementChname = row.elementChname;
+        this.dialogForm.elementCode = row.elementCode;
+        this.dialogForm.sameIdVal = row.sameId;
+        this.searchSameWord(row.sameId);
+        this.dialogForm.modDate = row.modDate;
+        this.dialogForm.author = row.author;
+        this.dialogForm.elementRule = row.elementRule;
+        this.dialogForm.createMode = row.createMode;
+        this.dialogForm.firstDictionary = '';
+        this.dialogForm.secondaryDictionary = '';
+        this.dialogForm.modDate = row.modDate;
+        this.dialogForm.author = row.author;
+      });
     },
     deleteElementByCode(elementCode) {
       let params = {
-        elementCode: elementCode,
-      }
+        elementCode: elementCode
+      };
       deleteElementByCode(params).then((response) => {
-        this.$message.success(response.data)
-        this.getElementManageData()
-      })
+        this.$message.success(response.data);
+        this.getElementManageData();
+      });
     },
     /** 删除 */
     handleOneRowDelete(row) {
       this.$confirm('确定要删除此条记录吗？', '删除', {
         confirmButtonText: '确 定',
         cancelButtonText: '取 消',
-        type: 'error',
-      })
-        .then(() => {
-          this.deleteElementByCode(row.elementCode)
-        })
-        .catch((action) => {})
+        type: 'error'
+      }).
+      then(() => {
+        this.deleteElementByCode(row.elementCode);
+      }).
+      catch((action) => {});
     },
     /** 关闭弹窗 */
     closeDialogVisible() {
-      this.dialogVisible = false
-      this.showDictionaryTable = false
-      this.$refs.dialogForm.resetFields()
+      this.dialogVisible = false;
+      this.showDictionaryTable = false;
+      this.$refs.dialogForm.resetFields();
       // this.dialogForm.firstDictionary="";
       // this.dialogForm.secondaryDictionary="";
     },
@@ -974,61 +974,60 @@ export default {
     submitForm(formName) {
       this.$refs[formName].validate((valid) => {
         if (valid) {
-          this.addUpdateElementManageData()
+          this.addUpdateElementManageData();
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
     },
     addUpdateElementManageData() {
       // 更新修订时间信息和修订人。
-      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}')
-      this.dialogForm.modDate = timeToday
-      let userName = sessionStorage.getItem('userName') || ''
+      let timeToday = parseTime(new Date(), '{y}-{m}-{d} {h}:{i}:{s}');
+      this.dialogForm.modDate = timeToday;
+      let userName = sessionStorage.getItem('userName') || '';
       if (!userName === false) {
-        this.dialogForm.author = userName
+        this.dialogForm.author = userName;
       }
 
-      let params = { ...this.dialogForm }
+      let params = { ...this.dialogForm };
       if (this.handleType === 'add') {
         addElementManageData(params).then((response) => {
-          this.$message.success(response.data)
-          this.closeDialogVisible()
-          this.getElementTreeData()
-          this.getElementManageData()
-        })
+          this.$message.success(response.data);
+          this.closeDialogVisible();
+          this.getElementTreeData();
+          this.getElementManageData();
+        });
       } else {
         updateElementManageData(params).then((response) => {
-          this.$message.success(response.data)
-          this.closeDialogVisible()
-          this.getElementManageData()
-        })
+          this.$message.success(response.data);
+          this.closeDialogVisible();
+          this.getElementManageData();
+        });
       }
-    },
+    }
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 255
+      return window.innerHeight - 255;
     },
     operateAuth: function () {
-      return this.$store.state.permission.operateAuth['数据标准'] || []
+      return this.$store.state.permission.operateAuth['数据标准'] || [];
     },
     disabledAdd: function () {
-      return !this.operateAuth.includes('新增')
+      return !this.operateAuth.includes('新增');
     },
     disabledEdit: function () {
-      return !this.operateAuth.includes('编辑')
+      return !this.operateAuth.includes('编辑');
     },
     disabledDel: function () {
-      return !this.operateAuth.includes('删除')
+      return !this.operateAuth.includes('删除');
     },
     disabledQuery: function () {
-      return !this.operateAuth.includes('查询')
-    },
-  },
-}
-</script>
+      return !this.operateAuth.includes('查询');
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';

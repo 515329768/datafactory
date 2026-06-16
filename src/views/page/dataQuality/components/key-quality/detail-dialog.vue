@@ -53,36 +53,36 @@
 </template>
 
 <script>
-import { getGovernDetail } from '@/api/qualityHome'
-import commonChart from '@/components/df-common-chart/index.vue'
-import baseTable from '@/components/df-base-table/index'
+import { getGovernDetail } from '@/api/qualityHome';
+
+
 
 // begin   end
 
 export default {
   name: 'trackDialog',
-  components: { commonChart, baseTable },
+
   data() {
     return {
       dayOptions: [
-        {
-          label: '15天',
-          value: 15,
-        },
-        {
-          label: '30天',
-          value: 30,
-        },
-        {
-          label: '60天',
-          value: 60,
-        },
-      ],
+      {
+        label: '15天',
+        value: 15
+      },
+      {
+        label: '30天',
+        value: 30
+      },
+      {
+        label: '60天',
+        value: 60
+      }],
+
       pager: {
         pageNo: 1,
         limit: 9999999999999,
         sizes: [10, 20, 30, 50, 100],
-        total: 0,
+        total: 0
       },
       dataArr: [],
       dateArr: [],
@@ -92,26 +92,26 @@ export default {
       tableData: [],
       markData: [],
       columns: [
-        {
-          show: true,
-          prop: 'dateTime',
-          label: '时间',
-          width: '180',
-          align: 'left',
-        },
-        {
-          show: true,
-          prop: 'detailMemo',
-          label: '质量详情',
-        },
-        {
-          show: true,
-          prop: 'passRatio',
-          label: '质量合格率',
-          width: '120',
-        },
-      ],
-    }
+      {
+        show: true,
+        prop: 'dateTime',
+        label: '时间',
+        width: '180',
+        align: 'left'
+      },
+      {
+        show: true,
+        prop: 'detailMemo',
+        label: '质量详情'
+      },
+      {
+        show: true,
+        prop: 'passRatio',
+        label: '质量合格率',
+        width: '120'
+      }]
+
+    };
   },
 
   created() {},
@@ -120,134 +120,133 @@ export default {
       return {
         color: ['#f08921', '#00c2de', '#3478fb'],
         tooltip: {
-          trigger: 'axis',
+          trigger: 'axis'
         },
         grid: {
           left: '3%',
           right: '3%',
           bottom: '3%',
-          containLabel: true,
+          containLabel: true
         },
         calculable: true,
         yAxis: [
-          {
-            type: 'value',
-            name: '',
-            alignTicks: true, // 使两个 y 轴对齐
-            axisLine: {
-              lineStyle: {
-                color: '#eeeff0',
-              },
-            },
-            axisLabel: {
-              color: '#666',
-              formatter: '{value}',
-            },
+        {
+          type: 'value',
+          name: '',
+          alignTicks: true, // 使两个 y 轴对齐
+          axisLine: {
+            lineStyle: {
+              color: '#eeeff0'
+            }
           },
-        ],
+          axisLabel: {
+            color: '#666',
+            formatter: '{value}'
+          }
+        }],
+
         series: [
-          {
-            name: '质量核检数据',
-            type: 'line',
-            barGap: 0,
-            emphasis: {
-              focus: 'series',
-            },
-            data: this.dataArr,
-            smooth: true,
-            markPoint: {
-              data: this.markData,
-            },
+        {
+          name: '质量核检数据',
+          type: 'line',
+          barGap: 0,
+          emphasis: {
+            focus: 'series'
           },
-        ],
+          data: this.dataArr,
+          smooth: true,
+          markPoint: {
+            data: this.markData
+          }
+        }],
+
         xAxis: {
           type: 'category',
           boundaryGap: false,
           data: this.dateArr,
           axisLine: {
             lineStyle: {
-              color: '#eeeff0',
-            },
+              color: '#eeeff0'
+            }
           },
           axisLabel: {
             color: '#666',
-            formatter: '{value}',
-          },
+            formatter: '{value}'
+          }
         },
-        dataZoom: [{ type: 'inside' }],
-      }
-    },
+        dataZoom: [{ type: 'inside' }]
+      };
+    }
   },
   methods: {
     openDialog(id) {
-      this.visible = true
-      this.id = id
+      this.visible = true;
+      this.id = id;
       this.$nextTick(() => {
-        this.getGovernDetailFn()
-      })
+        this.getGovernDetailFn();
+      });
     },
     closeFn() {
-      this.visible = false
+      this.visible = false;
     },
     getGovernDetailFn() {
-      this.loading = true
+      this.loading = true;
 
-      getGovernDetail({ id: this.id, dayNum: this.dayNum })
-        .then((res) => {
-          const arr = res.data || []
-          this.dateArr = arr.map((item) => item.dateTime)
-          this.dataArr = arr.map((item) => item.passRatio)
-          this.tableData = arr
+      getGovernDetail({ id: this.id, dayNum: this.dayNum }).
+      then((res) => {
+        const arr = res.data || [];
+        this.dateArr = arr.map((item) => item.dateTime);
+        this.dataArr = arr.map((item) => item.passRatio);
+        this.tableData = arr;
 
-          const beginIndex = arr.findIndex(
-            (item) => item.governPoint === 'begin'
-          )
-          const endIndex = arr.findIndex((item) => item.governPoint === 'end')
+        const beginIndex = arr.findIndex(
+          (item) => item.governPoint === 'begin'
+        );
+        const endIndex = arr.findIndex((item) => item.governPoint === 'end');
 
-          this.markData = []
+        this.markData = [];
 
-          if (beginIndex !== -1) {
-            const value = arr[beginIndex].passRatio
-            const xValue = arr[beginIndex].dateTime
+        if (beginIndex !== -1) {
+          const value = arr[beginIndex].passRatio;
+          const xValue = arr[beginIndex].dateTime;
 
-            this.markData.push({
-              name: '治理开始',
-              type: 'circle',
-              coord: [xValue, value],
-              value: '治理开始',
-              SymbolSize: 60,
-              itemStyle: { color: 'blue' },
-            })
-          }
+          this.markData.push({
+            name: '治理开始',
+            type: 'circle',
+            coord: [xValue, value],
+            value: '治理开始',
+            SymbolSize: 60,
+            itemStyle: { color: 'blue' }
+          });
+        }
 
-          if (endIndex !== -1) {
-            const value = arr[endIndex].passRatio
-            const xValue = arr[endIndex].dateTime
+        if (endIndex !== -1) {
+          const value = arr[endIndex].passRatio;
+          const xValue = arr[endIndex].dateTime;
 
-            this.markData.push({
-              name: '治理结束',
-              type: 'circle',
-              coord: [xValue, value],
-              value: '治理结束',
-              SymbolSize: 60,
-              itemStyle: { color: 'red' },
-            })
-          }
-        })
-        .catch(() => {})
-        .finally(() => {
-          this.loading = false
-        })
+          this.markData.push({
+            name: '治理结束',
+            type: 'circle',
+            coord: [xValue, value],
+            value: '治理结束',
+            SymbolSize: 60,
+            itemStyle: { color: 'red' }
+          });
+        }
+      }).
+      catch(() => {}).
+      finally(() => {
+        this.loading = false;
+      });
     },
     selectChange(value) {
-      this.dayNum = value
+      this.dayNum = value;
       this.$nextTick(() => {
-        this.getGovernDetailFn()
-      })
-    },
-  },
-}
-</script>
+        this.getGovernDetailFn();
+      });
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .flex-end {

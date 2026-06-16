@@ -86,24 +86,24 @@
 </template>
 
 <script>
-import { Warning as ElIconWarning } from '@element-plus/icons'
-import { ReconciliationMonitoringForm, TableColumnsDialog } from './components'
-import { DfTableMain } from '@/components/df-table-main'
-import { TableColumns } from './config/index-config'
+import { Warning as ElIconWarning } from '@element-plus/icons';
+import { ReconciliationMonitoringForm, TableColumnsDialog } from './components';
+
+import { TableColumns } from './config/index-config';
 import {
   getPageIssueBill,
   getAcceptCity,
-  exportIssueStatistics,
-} from '@/api/distributeAccount'
-import { objClearEmptyData, objectFreeze } from '@/utils/index'
-import { formatDateDayjs } from '@/utils/dayjs'
-import errorMessage from './mxins/error-message'
+  exportIssueStatistics } from
+'@/api/distributeAccount';
+import { objClearEmptyData, objectFreeze } from '@/utils/index';
+import { formatDateDayjs } from '@/utils/dayjs';
+import errorMessage from './mxins/error-message';
 export default {
   components: {
-    DfTableMain,
+
     TableColumnsDialog,
     ReconciliationMonitoringForm,
-    ElIconWarning,
+    ElIconWarning
   },
   name: 'reconciliationMonitoring',
   mixins: [errorMessage],
@@ -114,13 +114,13 @@ export default {
       filter: {}, // 接收表格筛选条件，数据为0时传
       params: {
         sortFiled: 'checkTime',
-        sortType: 'desc',
+        sortType: 'desc'
       }, // 接收表格筛选条件，为0是要传
       pageConfig: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 40],
-        total: 0,
+        total: 0
       }, // 页脚数据
       tableData: [], // 表格数据
       tableColumns: [], // 表格配置数据
@@ -133,12 +133,12 @@ export default {
       exportLoading: false, // 导出中判断值
       defaultDate: [new Date(), new Date()], // 默认日期
       daetIsChange: true, // 日期是否已改变
-      clearAll: true, // 重置
-    }
+      clearAll: true // 重置
+    };
   },
   created() {
-    this.initTableColumns()
-    this._getAcceptCity()
+    this.initTableColumns();
+    this._getAcceptCity();
   },
   methods: {
     /**
@@ -147,82 +147,82 @@ export default {
      */
     changeData(data, type) {
       if (type === 'reset') {
-        this.sort = {}
-        this.filter = {}
-        this.clearAll = true
+        this.sort = {};
+        this.filter = {};
+        this.clearAll = true;
       }
-      this.pageConfig.pageNo = 1
-      this.form = data
-      this.daetIsChange = false
-      this._getPageIssueBill()
+      this.pageConfig.pageNo = 1;
+      this.form = data;
+      this.daetIsChange = false;
+      this._getPageIssueBill();
     },
     /**
      * @description 导出
      */
     exportData() {
       if (this.exportLoading) {
-        return this.$message.warning('数据下发对账监控正在导出中，请稍候！')
+        return this.$message.warning('数据下发对账监控正在导出中，请稍候！');
       }
-      this._exportIssueStatistics()
+      this._exportIssueStatistics();
     },
     /**
      * @description 显示表格过滤字段弹窗
      */
     filterTable() {
-      this.tableColumnsDialogVisible = true
+      this.tableColumnsDialogVisible = true;
     },
     /**
      * @description 初始化table表格字段
      */
     initTableColumns() {
-      const localColumns = window.localStorage.getItem('IssueBillTableColumns')
-      let filterColumns = TableColumns
-      const columns = localColumns ? JSON.parse(localColumns) : []
+      const localColumns = window.localStorage.getItem('IssueBillTableColumns');
+      let filterColumns = TableColumns;
+      const columns = localColumns ? JSON.parse(localColumns) : [];
 
       if (columns.length > 0) {
-        const columns = JSON.parse(localColumns)
-        const arr = TableColumns.filter((item) => columns.includes(item.prop))
-        filterColumns = arr
+        const columns = JSON.parse(localColumns);
+        const arr = TableColumns.filter((item) => columns.includes(item.prop));
+        filterColumns = arr;
       } else {
-        filterColumns = TableColumns
+        filterColumns = TableColumns;
       }
 
-      this.tableColumns = objectFreeze(filterColumns)
-      this.isTableRender = true
-      this.filterTableFlag = filterColumns.length === TableColumns.length
+      this.tableColumns = objectFreeze(filterColumns);
+      this.isTableRender = true;
+      this.filterTableFlag = filterColumns.length === TableColumns.length;
     },
     /**
      * @description 获取数据
      */
     setTableColumns(columns) {
-      this.isTableRender = false
-      const filterColumns = []
+      this.isTableRender = false;
+      const filterColumns = [];
       columns.forEach((item) => {
         if (item.checked || item.disabled) {
-          const obj = TableColumns.find((t) => t.prop === item.prop)
-          filterColumns.push(obj)
+          const obj = TableColumns.find((t) => t.prop === item.prop);
+          filterColumns.push(obj);
         }
-      })
-      this.tableColumns = objectFreeze(filterColumns)
-      this.filterTableFlag = TableColumns.length === filterColumns.length
-      this.tableTimer && clearTimeout(this.tableTimer)
+      });
+      this.tableColumns = objectFreeze(filterColumns);
+      this.filterTableFlag = TableColumns.length === filterColumns.length;
+      this.tableTimer && clearTimeout(this.tableTimer);
       this.tableTimer = setTimeout(() => {
-        this.isTableRender = true
-      }, 200)
+        this.isTableRender = true;
+      }, 200);
     },
     /**
      * @description 打开历史比对页面
      * @param {Object} row 对账某行值
      */
     goPage(row) {
-      const { checkTime, relatedId } = row
+      const { checkTime, relatedId } = row;
       this.$router.push({
         name: 'historicalComparisonAnalysis',
         query: {
           checkTime,
-          relatedId,
-        },
-      })
+          relatedId
+        }
+      });
     },
     /**
      * @description 表格筛选 过滤字段
@@ -230,19 +230,19 @@ export default {
      */
     filterChange(filters) {
       if (filters) {
-        const key = Object.keys(filters)[0]
+        const key = Object.keys(filters)[0];
         const value =
-          filters[key] && filters[key].length ? filters[key].join(',') : ''
-        let data = { [key]: value }
+        filters[key] && filters[key].length ? filters[key].join(',') : '';
+        let data = { [key]: value };
         if (key === 'baseTime') {
-          data = { isExceptionJob: value }
+          data = { isExceptionJob: value };
         }
         this.filter = {
           ...this.filter,
-          ...data,
-        }
-        this.pageConfig.pageNo = 1
-        this._getPageIssueBill()
+          ...data
+        };
+        this.pageConfig.pageNo = 1;
+        this._getPageIssueBill();
       }
     },
     /**
@@ -251,12 +251,12 @@ export default {
      */
     sortChange(sort) {
       if (sort) {
-        const sortType = sort.order === 'ascending' ? 'asc' : 'desc'
-        const sortFiled = !sort.order ? 'checkTime' : sort.prop
-        const data = { sortFiled, sortType }
-        this.sort = data
-        this.pageConfig.pageNo = 1
-        this._getPageIssueBill()
+        const sortType = sort.order === 'ascending' ? 'asc' : 'desc';
+        const sortFiled = !sort.order ? 'checkTime' : sort.prop;
+        const data = { sortFiled, sortType };
+        this.sort = data;
+        this.pageConfig.pageNo = 1;
+        this._getPageIssueBill();
       }
     },
     /**
@@ -264,137 +264,136 @@ export default {
      * @param {Object} size
      */
     sizeChange(size) {
-      this.pageConfig.limit = size
-      this._getPageIssueBill()
+      this.pageConfig.limit = size;
+      this._getPageIssueBill();
     },
     /**
      * @description 分页改变
      * @param {Number} page
      */
     pageChange(page) {
-      this.pageConfig.pageNo = page
-      this._getPageIssueBill()
+      this.pageConfig.pageNo = page;
+      this._getPageIssueBill();
     },
     /**
      * @description 设置默认日期
      */
     getDate() {
-      const [startTime, endTime] = this.defaultDate
-      const format = 'YYYY-MM-DD'
+      const [startTime, endTime] = this.defaultDate;
+      const format = 'YYYY-MM-DD';
       return {
         startTime: formatDateDayjs(startTime, format),
-        endTime: formatDateDayjs(endTime, format),
-      }
+        endTime: formatDateDayjs(endTime, format)
+      };
     },
     /**
      * @description 合并请求参数
      */
     getParams() {
-      const { limit: pageSize, pageNo: pageNum } = this.pageConfig
-      const form = objClearEmptyData(this.form)
-      const filter = objClearEmptyData(this.filter, true)
+      const { limit: pageSize, pageNo: pageNum } = this.pageConfig;
+      const form = objClearEmptyData(this.form);
+      const filter = objClearEmptyData(this.filter, true);
       const mergeData = {
         ...this.params,
         ...this.sort,
         ...filter,
         ...form,
         pageSize,
-        pageNum,
-      }
+        pageNum
+      };
       if (this.daetIsChange) {
-        const { startTime, endTime } = this.getDate()
-        mergeData.startTime = startTime
-        mergeData.endTime = endTime
+        const { startTime, endTime } = this.getDate();
+        mergeData.startTime = startTime;
+        mergeData.endTime = endTime;
       }
-      return mergeData
+      return mergeData;
     },
     /**
      * @description 获取对账数据
      */
     _getPageIssueBill() {
-      this.loading = true
-      const params = this.getParams()
-      getPageIssueBill(params)
-        .then((res) => {
-          if (res.status === 0) return this._showEorrMessage(res.message)
-          if (res && res.data) {
-            const { total, rows } = res.data
-            this.tableData = rows
-            this.pageConfig.total = total
-          }
-        })
-        .catch((err) => {
-          this._showEorrMessage(err.message)
-        })
-        .finally(() => {
-          this.loading = false
-          this.clearAll = false
-        })
+      this.loading = true;
+      const params = this.getParams();
+      getPageIssueBill(params).
+      then((res) => {
+        if (res.status === 0) return this._showEorrMessage(res.message);
+        if (res && res.data) {
+          const { total, rows } = res.data;
+          this.tableData = rows;
+          this.pageConfig.total = total;
+        }
+      }).
+      catch((err) => {
+        this._showEorrMessage(err.message);
+      }).
+      finally(() => {
+        this.loading = false;
+        this.clearAll = false;
+      });
     },
     /**
      * 获取数据接收方过滤项
      */
     _getAcceptCity() {
-      this.loading = true
-      getAcceptCity({})
-        .then((res) => {
-          if (res.status === 0) return this._showEorrMessage(res.message)
-          const result = res.data || []
-          const filters = result.map((item) => {
-            return {
-              text: item,
-              value: item,
-            }
-          })
-          this.tableColumns.find((item) => {
-            if (item.prop === 'acceptCity') {
-              item.filters = filters
-            }
-          })
-        })
-        .catch((err) => {
-          this._showEorrMessage(err.message)
-        })
-        .finally(() => {
-          this._getPageIssueBill()
-        })
+      this.loading = true;
+      getAcceptCity({}).
+      then((res) => {
+        if (res.status === 0) return this._showEorrMessage(res.message);
+        const result = res.data || [];
+        const filters = result.map((item) => {
+          return {
+            text: item,
+            value: item
+          };
+        });
+        this.tableColumns.find((item) => {
+          if (item.prop === 'acceptCity') {
+            item.filters = filters;
+          }
+        });
+      }).
+      catch((err) => {
+        this._showEorrMessage(err.message);
+      }).
+      finally(() => {
+        this._getPageIssueBill();
+      });
     },
     /**
      * 导出
      */
     _exportIssueStatistics() {
-      this.exportLoading = true
-      const params = this.getParams()
-      exportIssueStatistics(params)
-        .then((res) => {
-          const blob = new Blob([res], {
-            type: 'application/binary;charset=utf-8',
-          })
-          this.downLoad(blob, '数据下发对账监控.xlsx')
-        })
-        .catch((err) => {
-          this._showEorrMessage(err.message)
-        })
-        .finally(() => {
-          this.exportLoading = false
-        })
+      this.exportLoading = true;
+      const params = this.getParams();
+      exportIssueStatistics(params).
+      then((res) => {
+        const blob = new Blob([res], {
+          type: 'application/binary;charset=utf-8'
+        });
+        this.downLoad(blob, '数据下发对账监控.xlsx');
+      }).
+      catch((err) => {
+        this._showEorrMessage(err.message);
+      }).
+      finally(() => {
+        this.exportLoading = false;
+      });
     },
     /**
      * 下载
      */
     downLoad(blob, downloadName) {
-      let url = window.URL.createObjectURL(blob)
-      let link = document.createElement('a')
-      link.style.display = 'none'
-      link.href = url
-      link.setAttribute('download', downloadName)
-      document.body.appendChild(link)
-      link.click()
-      link.remove()
-    },
-  },
-}
-</script>
+      let url = window.URL.createObjectURL(blob);
+      let link = document.createElement('a');
+      link.style.display = 'none';
+      link.href = url;
+      link.setAttribute('download', downloadName);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 @import 'src/styles/main-content';

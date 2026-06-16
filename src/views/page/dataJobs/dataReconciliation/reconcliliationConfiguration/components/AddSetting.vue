@@ -277,32 +277,32 @@
 </template>
 
 <script>
-import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import { DfSubTitle } from '@/components/df-sub-title'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons';
+
 import {
   saveOrUpdatePolicy,
-  getPolicyById,
-} from '@/api/dataJob/dataReconciliation'
-import { objectFreeze } from '@/utils/index'
+  getPolicyById } from
+'@/api/dataJob/dataReconciliation';
+import { objectFreeze } from '@/utils/index';
 import {
   TYPE_CONFIG,
   AccTypeOptions,
   AccMethodOptions,
   AccFromOptions,
   DateOptions,
-  TimeOptions,
-} from '../config'
-import { DfBaseDialog } from '@/components/df-base-dialog'
-import commonMessage from '@/mixins/common-message'
-import { getShortcuts, getDisabledDate } from '@/utils/picker-options'
+  TimeOptions } from
+'../config';
+
+import commonMessage from '@/mixins/common-message';
+import { getShortcuts, getDisabledDate } from '@/utils/picker-options';
 
 const OPTIONS = {
   DateOptions,
   TimeOptions,
   AccTypeOptions,
   AccMethodOptions,
-  AccFromOptions,
-}
+  AccFromOptions
+};
 
 const DefaultFormValue = {
   // dataResourceName: '数据资源名称', //数据资源名称
@@ -318,119 +318,119 @@ const DefaultFormValue = {
   accType: TYPE_CONFIG.JRSDZ, // 对账场景
   accMethod: TYPE_CONFIG.DSDZ, // 对账方法
   scheduleType: TYPE_CONFIG.CRON, // 定时配置
-  accFrom: ['recordCount'], // 对账内容
-}
+  accFrom: ['recordCount'] // 对账内容
+};
 
 export default {
   components: {
-    DfSubTitle,
-    DfBaseDialog,
-    ElIconQuestion,
+
+
+    ElIconQuestion
   },
   name: 'AddSetting',
   props: {
     visible: {
       type: Boolean,
-      default: false,
+      default: false
     },
     dialogConfig: {
       type: Object,
-      default: () => ({}),
+      default: () => ({})
     },
     rowData: {
       type: Object,
-      default: () => ({}),
-    },
+      default: () => ({})
+    }
   },
   mixins: [commonMessage],
   computed: {
     // 是否是接入时对账
     isJRSDZ() {
-      return this.form.accType === TYPE_CONFIG.JRSDZ
+      return this.form.accType === TYPE_CONFIG.JRSDZ;
     },
     // 是否定时对账
     isDSDZ() {
-      return this.form.accMethod === TYPE_CONFIG.DSDZ
+      return this.form.accMethod === TYPE_CONFIG.DSDZ;
     },
     scheduleTypeConfig() {
-      let [scheduleTypeLabel, cronLabel] = ['定时配置', '周期']
-      if (!this.isDSDZ) [scheduleTypeLabel, cronLabel] = ['盘点方式', '定期']
+      let [scheduleTypeLabel, cronLabel] = ['定时配置', '周期'];
+      if (!this.isDSDZ) [scheduleTypeLabel, cronLabel] = ['盘点方式', '定期'];
       return {
         scheduleTypeLabel,
-        cronLabel,
-      }
+        cronLabel
+      };
     },
     isAdd() {
-      return this.dialogConfig.type === 'add'
+      return this.dialogConfig.type === 'add';
     },
     settingConfig() {
       const config = {
-        msg: '新增成功！',
-      }
+        msg: '新增成功！'
+      };
       if (!this.isAdd) {
-        config.msg = '编辑成功！'
+        config.msg = '编辑成功！';
       }
-      return config
+      return config;
     },
     accMethodOptions() {
       if (TYPE_CONFIG.JRSDZ !== this.form.accType) {
         return OPTIONS.AccMethodOptions.filter(
           (item) => item.value !== TYPE_CONFIG.DSDZ
-        )
+        );
       }
-      return OPTIONS.AccMethodOptions
+      return OPTIONS.AccMethodOptions;
     },
     scheduleTypeOptions() {
       // 待优化
-      const ds = { label: '定时', value: TYPE_CONFIG.CRON }
-      const zq = { label: '周期', value: TYPE_CONFIG.INTERVAL }
-      const one = { label: '一次', value: TYPE_CONFIG.IMMEDIATE }
-      const { accMethod } = this.form
+      const ds = { label: '定时', value: TYPE_CONFIG.CRON };
+      const zq = { label: '周期', value: TYPE_CONFIG.INTERVAL };
+      const one = { label: '一次', value: TYPE_CONFIG.IMMEDIATE };
+      const { accMethod } = this.form;
       switch (accMethod) {
         case TYPE_CONFIG.DSDZ:
-          return [ds, zq]
+          return [ds, zq];
         case TYPE_CONFIG.PDDZDB:
-          return [zq, one]
+          return [zq, one];
         case TYPE_CONFIG.PDDZSB:
-          return [one]
+          return [one];
       }
     },
     pickerOptions() {
       return {
         ...getDisabledDate(),
-        shortcuts: getShortcuts(),
-      }
+        shortcuts: getShortcuts()
+      };
     },
     cronDayMax() {
-      const { unit } = this.taskTrigger
-      if (unit === TYPE_CONFIG.MONTH) return 31
-      if (unit === TYPE_CONFIG.WEEK) return 7
-    },
+      const { unit } = this.taskTrigger;
+      if (unit === TYPE_CONFIG.MONTH) return 31;
+      if (unit === TYPE_CONFIG.WEEK) return 7;
+    }
   },
   watch: {
     visible(val) {
-      if (val) this.initData()
-    },
+      if (val) this.initData();
+    }
   },
   data() {
     const validateDataOrgVal = (rule, value, callback) => {
       if (this.form.dataOrgType === TYPE_CONFIG.OTHER && value === '') {
-        callback(new Error('请输入数据提供单位'))
+        callback(new Error('请输入数据提供单位'));
       }
-      callback()
-    }
+      callback();
+    };
     const validatePdsjd = (rule, value, callback) => {
       if (this.form.scheduleType === TYPE_CONFIG.IMMEDIATE && !value) {
-        callback(new Error('请输入盘点时间段'))
+        callback(new Error('请输入盘点时间段'));
       }
-      callback()
-    }
+      callback();
+    };
     const validateDay = (rule, value, callback) => {
       if (this.form.scheduleType === TYPE_CONFIG.IMMEDIATE && !value) {
-        callback(new Error('请输入盘点时间段'))
+        callback(new Error('请输入盘点时间段'));
       }
-      callback()
-    }
+      callback();
+    };
     return {
       dialogVisible: false,
       form: {
@@ -443,7 +443,7 @@ export default {
         accMethod: '', // 对账方法
         scheduleType: TYPE_CONFIG.CRON, // 定时配置
         accFrom: ['recordCount'], // 对账内容
-        pdsjd: [], // 盘点时间段
+        pdsjd: [] // 盘点时间段
       },
       taskTrigger: {
         cronDay: '',
@@ -455,61 +455,61 @@ export default {
         intervalInput: 1, // 周期的值：多久执行一次
         intervalType: 'hour', // 周期的单位：hour(小时)/minute(分钟)/second(秒)
         scheduleType: '', // 定时配置
-        unit: 'day',
+        unit: 'day'
       },
       date: [],
       rules: {
         dataResourceName: [
-          { required: true, message: '请输入数据资源名称', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入数据资源名称', trigger: 'blur' }],
+
         dataResourceId: [
-          { required: true, message: '请输入数据资源标识', trigger: 'blur' },
-        ],
+        { required: true, message: '请输入数据资源标识', trigger: 'blur' }],
+
         accType: [
-          { required: true, message: '请选择对账场景', trigger: 'change' },
-        ],
+        { required: true, message: '请选择对账场景', trigger: 'change' }],
+
         accMethod: [
-          { required: true, message: '请选择对账方法', trigger: 'change' },
-        ],
+        { required: true, message: '请选择对账方法', trigger: 'change' }],
+
         scheduleType: [
-          { required: true, message: '请选择定时配置', trigger: 'change' },
-        ],
+        { required: true, message: '请选择定时配置', trigger: 'change' }],
+
         accFrom: [
-          { required: true, message: '请选择对账内容', trigger: 'change' },
-        ],
+        { required: true, message: '请选择对账内容', trigger: 'change' }],
+
         dataOrgType: [
-          { required: true, message: '请输入数据来源', trigger: 'change' },
-        ],
+        { required: true, message: '请输入数据来源', trigger: 'change' }],
+
         dataOrgVal: [{ validator: validateDataOrgVal, trigger: 'blur' }],
-        pdsjd: [{ validator: validatePdsjd, trigger: 'blur' }],
+        pdsjd: [{ validator: validatePdsjd, trigger: 'blur' }]
       },
       options: objectFreeze(OPTIONS),
       typeConfig: objectFreeze(TYPE_CONFIG),
-      catchParams: {},
-    }
+      catchParams: {}
+    };
   },
   methods: {
     /**
      * @description 初始化方法
      */
     initData() {
-      this.isAdd ? this.initFormData() : this._getPolicyById()
+      this.isAdd ? this.initFormData() : this._getPolicyById();
     },
     initFormData(obj) {
-      const { type } = this.dialogConfig
-      const data = obj || DefaultFormValue
+      const { type } = this.dialogConfig;
+      const data = obj || DefaultFormValue;
       if (type === 'edit') {
-        if (data.accFrom) data.accFrom = data.accFrom.split(',')
-        if (data.pdsjd) data.pdsjd = data.pdsjd.split(',')
-        data.scheduleType = data.taskTrigger.scheduleType
+        if (data.accFrom) data.accFrom = data.accFrom.split(',');
+        if (data.pdsjd) data.pdsjd = data.pdsjd.split(',');
+        data.scheduleType = data.taskTrigger.scheduleType;
         this.taskTrigger = {
           ...this.taskTrigger,
-          ...data.taskTrigger,
-        }
+          ...data.taskTrigger
+        };
       }
       Object.keys(this.form).forEach((key) => {
-        this.form[key] = data[key]
-      })
+        this.form[key] = data[key];
+      });
     },
     /**
      * @description 改变对账场景修改,清空对账方法
@@ -517,34 +517,34 @@ export default {
     changeAccType(val) {
       switch (val) {
         case TYPE_CONFIG.JRSDZ:
-          this.form.accMethod = TYPE_CONFIG.DSDZ
-          break
+          this.form.accMethod = TYPE_CONFIG.DSDZ;
+          break;
         case TYPE_CONFIG.RKHPDDZ:
         case TYPE_CONFIG.NBDZ:
-          this.form.accMethod = TYPE_CONFIG.PDDZDB
-          break
+          this.form.accMethod = TYPE_CONFIG.PDDZDB;
+          break;
       }
-      this.changeAccMethod(this.form.accMethod)
+      this.changeAccMethod(this.form.accMethod);
     },
     changeAccMethod(val) {
       switch (val) {
         case TYPE_CONFIG.DSDZ:
-          this.form.scheduleType = TYPE_CONFIG.CRON
-          break
+          this.form.scheduleType = TYPE_CONFIG.CRON;
+          break;
         case TYPE_CONFIG.PDDZDB:
-          this.form.scheduleType = TYPE_CONFIG.INTERVAL
-          break
+          this.form.scheduleType = TYPE_CONFIG.INTERVAL;
+          break;
         case TYPE_CONFIG.PDDZSB:
-          this.form.scheduleType = TYPE_CONFIG.IMMEDIATE
+          this.form.scheduleType = TYPE_CONFIG.IMMEDIATE;
         default:
-          break
+          break;
       }
     },
     /**
      * @description 当数据来源为JZ，清空dataOrgVal的值
      */
     changeDataOrgType(val) {
-      if (val === TYPE_CONFIG.JZ) this.form.dataOrgVal = '数据上报'
+      if (val === TYPE_CONFIG.JZ) this.form.dataOrgVal = '数据上报';
     },
     /**
      * @description 当数据来源为JZ，清空dataOrgVal的值
@@ -552,95 +552,95 @@ export default {
     changeScheduleType(val) {
       switch (key) {
         case value:
-          break
+          break;
         default:
-          break
+          break;
       }
-      console.log(val, 'changeScheduleType')
+      console.log(val, 'changeScheduleType');
     },
     clearSomeData(list, params) {
       list.forEach((key) => {
-        params.taskTrigger[key] = ''
+        params.taskTrigger[key] = '';
         //delete params.taskTrigger[key];
-      })
+      });
     },
     clearTaskTriggerCronByUnit(params) {
-      const { unit } = params.taskTrigger
+      const { unit } = params.taskTrigger;
       switch (unit) {
         case TYPE_CONFIG.DAY:
-          params.taskTrigger.cronDay = ''
-          params.taskTrigger.cronWeek = ''
-          params.taskTrigger.cronMonth = ''
-          break
+          params.taskTrigger.cronDay = '';
+          params.taskTrigger.cronWeek = '';
+          params.taskTrigger.cronMonth = '';
+          break;
         case TYPE_CONFIG.WEEK:
-          params.taskTrigger.cronWeek = ''
-          params.taskTrigger.cronMonth = ''
-          break
+          params.taskTrigger.cronWeek = '';
+          params.taskTrigger.cronMonth = '';
+          break;
         default:
-          break
+          break;
       }
     },
     getCronKey() {
       return [
-        'cronSecond',
-        'cronMinute',
-        'cronHour',
-        'cronDay',
-        'cronWeek',
-        'cronMonth',
-        'unit',
-      ]
+      'cronSecond',
+      'cronMinute',
+      'cronHour',
+      'cronDay',
+      'cronWeek',
+      'cronMonth',
+      'unit'];
+
     },
     getIntervalKey() {
-      return ['intervalInput', 'intervalType']
+      return ['intervalInput', 'intervalType'];
     },
     setTaskTriggerData(params) {
-      const { scheduleType } = params
-      params.scheduleType = ''
-      params.taskTrigger.scheduleType = scheduleType
+      const { scheduleType } = params;
+      params.scheduleType = '';
+      params.taskTrigger.scheduleType = scheduleType;
       switch (scheduleType) {
         case TYPE_CONFIG.CRON:
-          this.clearSomeData([...this.getIntervalKey(), 'pdsjd'], params)
-          this.clearTaskTriggerCronByUnit(params)
-          break
+          this.clearSomeData([...this.getIntervalKey(), 'pdsjd'], params);
+          this.clearTaskTriggerCronByUnit(params);
+          break;
         case TYPE_CONFIG.INTERVAL:
-          this.clearSomeData([...this.getCronKey(), 'pdsjd'], params)
-          break
+          this.clearSomeData([...this.getCronKey(), 'pdsjd'], params);
+          break;
         case TYPE_CONFIG.IMMEDIATE:
           this.clearSomeData(
             [...this.getCronKey(), ...this.getIntervalKey()],
             params
-          )
-          break
+          );
+          break;
         default:
-          break
+          break;
       }
       Object.keys(params.taskTrigger).forEach((key) => {
-        params.taskTrigger[key] = params.taskTrigger[key]
-          ? String(params.taskTrigger[key])
-          : ''
-      })
+        params.taskTrigger[key] = params.taskTrigger[key] ?
+        String(params.taskTrigger[key]) :
+        '';
+      });
     },
     /**
      * @description 获取参数，校验参数
      */
     getParams() {
-      if (this.checkedParams(this.form)) return false
+      if (this.checkedParams(this.form)) return false;
       const params = {
         ...this.catchParams,
         ...this.form,
         taskTrigger: {
-          ...this.taskTrigger,
-        },
-      }
-      this.setTaskTriggerData(params)
+          ...this.taskTrigger
+        }
+      };
+      this.setTaskTriggerData(params);
       // 请选择对账内容
-      if (params.accFrom) params.accFrom = params.accFrom.join(',')
+      if (params.accFrom) params.accFrom = params.accFrom.join(',');
       // 盘点时间段
-      if (params.pdsjd) params.pdsjd = params.pdsjd.join(',')
+      if (params.pdsjd) params.pdsjd = params.pdsjd.join(',');
       // 新增时添加状态为启用
-      if (this.isAdd) params.status = 'enable'
-      return params
+      if (this.isAdd) params.status = 'enable';
+      return params;
     },
     /**
      * @description 校验参数
@@ -650,32 +650,32 @@ export default {
       //   this._showMessage('输入数据提供单位', 'warn');
       //   return true;
       // }
-      const { taskTrigger } = this
+      const { taskTrigger } = this;
       if (TYPE_CONFIG.CRON === form.scheduleType) {
         if (!taskTrigger.unit) {
-          this._showMessage('请选择定时单位', 'error')
-          return true
+          this._showMessage('请选择定时单位', 'error');
+          return true;
         }
         if (taskTrigger.unit === TYPE_CONFIG.WEEK && taskTrigger.cronDay > 7) {
-          this._showMessage('天数不能大于7', 'error')
-          return true
+          this._showMessage('天数不能大于7', 'error');
+          return true;
         }
         if (
-          taskTrigger.unit === TYPE_CONFIG.MONTH &&
-          taskTrigger.cronDay > 31
-        ) {
-          this._showMessage('天数不能大于31', 'error')
-          return true
+        taskTrigger.unit === TYPE_CONFIG.MONTH &&
+        taskTrigger.cronDay > 31)
+        {
+          this._showMessage('天数不能大于31', 'error');
+          return true;
         }
       }
       if (TYPE_CONFIG.INTERVAL === form.scheduleType) {
         if (!taskTrigger.intervalInput) {
-          this._showMessage('请输入周期值', 'error')
-          return true
+          this._showMessage('请输入周期值', 'error');
+          return true;
         }
         if (!taskTrigger.intervalType) {
-          this._showMessage('请选择周期单位', 'error')
-          return true
+          this._showMessage('请选择周期单位', 'error');
+          return true;
         }
       }
 
@@ -691,62 +691,61 @@ export default {
       //     return true;
       //   }
       // }
-      return false
+      return false;
     },
     /**
      * @description 获取配置数据
      */
     _getPolicyById() {
       const params = {
-        policyId: this.rowData.policyId,
-      }
-      getPolicyById(params)
-        .then((res) => {
-          if (res.data) {
-            this.catchParams = res.data
-            this.initFormData(res.data)
-          }
-        })
-        .catch((err) => {
-          const message = err && err.message ? err.message : '获取失败！'
-          this._showEorrMessage(message)
-        })
+        policyId: this.rowData.policyId
+      };
+      getPolicyById(params).
+      then((res) => {
+        if (res.data) {
+          this.catchParams = res.data;
+          this.initFormData(res.data);
+        }
+      }).
+      catch((err) => {
+        const message = err && err.message ? err.message : '获取失败！';
+        this._showEorrMessage(message);
+      });
     },
     /**
      * @description 保存
      */
     _saveOrUpdatePolicy(params) {
-      saveOrUpdatePolicy(params)
-        .then((res) => {
-          this.$emit('updateValue')
-          this._showMessage(this.settingConfig.msg)
-          console.log(res, 'saveOrUpdatePolicy')
-        })
-        .catch((err) => {
-          const message = err && err.message ? err.message : '保存失败！'
-          this._showEorrMessage(message)
-        })
+      saveOrUpdatePolicy(params).
+      then((res) => {
+        this.$emit('updateValue');
+        this._showMessage(this.settingConfig.msg);
+        console.log(res, 'saveOrUpdatePolicy');
+      }).
+      catch((err) => {
+        const message = err && err.message ? err.message : '保存失败！';
+        this._showEorrMessage(message);
+      });
     },
     handleClose() {
-      this.$emit('close')
+      this.$emit('close');
     },
     handleSubmit() {
-      const params = this.getParams()
-      console.log(params, 'params')
+      const params = this.getParams();
+      console.log(params, 'params');
       this.$refs['form'].validate((valid) => {
         if (valid) {
-          if (params) this._saveOrUpdatePolicy(params)
+          if (params) this._saveOrUpdatePolicy(params);
         } else {
-          console.log('error submit!!')
-          return false
+          console.log('error submit!!');
+          return false;
         }
-      })
+      });
 
       //this.$emit('submit');
-    },
-  },
-}
-</script>
+    }
+  }
+};</script>
 
 <style lang="scss" scoped>
 .add-setting-wrap {

@@ -53,26 +53,28 @@
         @textClickHandle="textClickHandle"
         @filterChange="filterChange"
       >
-        <template #special_oper><el-table-column align="center" label="操作">
-          <template #default="scope">
-            <el-icon
-              :class="[
-                'icon-op',
-                { 'cursor-not-allow': disabledEdit },
-              ]"
-              title="编辑"
-              @click="handleOneRowEdit(scope.row)"
-            ><el-icon-edit-outline /></el-icon>
-            <el-icon
-              :class="[
-                'icon-op',
-                { 'cursor-not-allow': disabledDel },
-              ]"
-              title="删除"
-              @click="handleOneRowDelete(scope.row)"
-            ><el-icon-delete /></el-icon>
-          </template>
-        </el-table-column></template>
+        <template #special_oper>
+          <el-table-column align="center" label="操作">
+            <template #default="scope">
+              <el-icon
+                :class="[
+                  'icon-op',
+                  { 'cursor-not-allow': disabledEdit },
+                ]"
+                title="编辑"
+                @click="handleOneRowEdit(scope.row)"
+              ><el-icon-edit-outline /></el-icon>
+              <el-icon
+                :class="[
+                  'icon-op',
+                  { 'cursor-not-allow': disabledDel },
+                ]"
+                title="删除"
+                @click="handleOneRowDelete(scope.row)"
+              ><el-icon-delete /></el-icon>
+            </template>
+          </el-table-column>
+        </template>
       </df-base-table>
     </div>
     <el-dialog

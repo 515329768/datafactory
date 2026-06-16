@@ -7,12 +7,12 @@
       {{ subTitle }}
     </div>
     <div class="table-content">
-      <simple-search
+      <df-search
         v-if="!isExport"
         ref="simpleSearch"
         placehodlerContent="请输入关键词"
         @search="searchHandle"
-      ></simple-search>
+      ></df-search>
       <el-table
         class="table-lined"
         ref="multipleTable1"
@@ -199,8 +199,8 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   ATTRIBUTE_COMPLETENESS,
   FORMAT_VALIDITY,

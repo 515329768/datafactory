@@ -68,13 +68,13 @@
       </div>
       <div class="right-title mb-m">元素代码集值</div>
       <div class="btn-and-search">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           @suggestions="dmmcSuggestions"
           @search="dmmcSearch"
           @handleEnterKey="dmmcSearch"
           placehodlerContent="请输入代码中文名称"
-        ></simple-search>
+        ></df-search>
         <div class="mb-m">
           <el-button size="small" @click="codeValTableBtnExport"
             >导出</el-button
@@ -131,8 +131,8 @@
 
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import {
   createNationalCodeTableTree,

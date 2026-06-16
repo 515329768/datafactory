@@ -10,11 +10,11 @@
     </div>
     <div class="hand-box">
       <div class="app-search-box">
-        <simple-search
+        <df-search
           placehodlerContent="查询物理表名或中文表字"
           @search="searchHandle"
           @handleEnterKey="searchHandle"
-        ></simple-search>
+        ></df-search>
       </div>
       <div>
         <el-button
@@ -45,14 +45,14 @@
           :disabled="disabledQuery"
           >导出</el-button
         >
-        <simple-button
+        <df-button
           style="margin: 0 10px"
           buttonValue="导入"
           buttonType="importBut"
           :uploadUrl="uploadAction"
           @fileUploadSuccess="fileUploadSuccess"
           :disabled="disabledAdd"
-        ></simple-button>
+        ></df-button>
         <el-button size="small" plain @click="templateDownLoad"
           >模板下载</el-button
         >
@@ -60,7 +60,7 @@
     </div>
 
     <div class="table-list">
-      <baseTable
+      <df-base-table
         :frontPagination="true"
         :columns="columns"
         :data="applicationBloodList"
@@ -94,7 +94,7 @@
             />
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <div>
       <el-dialog
@@ -227,9 +227,9 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import BaseUrl from '@/utils/baseUrl'
 import {
   getSummaryInfo,

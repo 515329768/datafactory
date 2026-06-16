@@ -3,7 +3,7 @@
     <!-- <div class="service-chart-unit">单位：万次</div> -->
     <div class="service-chart-body">
       <div class="service-chart-content">
-        <commonChart :option="option" height="100%" unit=""></commonChart>
+        <df-common-chart :option="option" height="100%" unit=""></df-common-chart>
       </div>
 
       <div class="service-chart-btm">
@@ -39,7 +39,7 @@
 </template>
 
 <script>
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import * as echarts from 'echarts'
 import dotImg from '@/assets/xj/bar_dot.png'
 export default {

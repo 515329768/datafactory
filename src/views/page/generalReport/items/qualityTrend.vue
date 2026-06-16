@@ -1,21 +1,21 @@
 <template>
   <div class="qualityTrend">
     <div class="modelTitle">存储数据质量变化趋势</div>
-    <commonChart
+    <df-common-chart
       id="qualityTrend_main"
       :height="`340`"
       :option="optionData"
       v-loading="isLoading"
       element-loading-spinner="false"
       :element-loading-text="tipText"
-    ></commonChart>
+    ></df-common-chart>
   </div>
 </template>
 
 <script>
 import { dateQualityTrend } from '@/api/reporter'
 import { getPreDays } from '@/utils/validate.js'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'qualityTrend',
   components: { commonChart },

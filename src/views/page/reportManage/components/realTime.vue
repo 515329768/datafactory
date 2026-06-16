@@ -108,12 +108,12 @@
       <transition name="el-zoom-in-top">
         <div class="data-detection-table" v-if="!tableSwitch">
           <div class="online-search mb-m">
-            <SearchInput
+            <df-search-input
               style="padding: 0"
               v-on:inputVal="searchRateTableData"
               :placeholder="placeholder"
               ref="searchInput"
-            ></SearchInput>
+            ></df-search-input>
           </div>
           <el-table
             class="table-lined"
@@ -168,9 +168,9 @@
               align="center"
             >
               <template #header="scope"
-                >格式有效性(%)<simple-tooltip
+                >格式有效性(%)<df-tooltip
                   message="非法记录数不包含空值记录"
-                ></simple-tooltip>
+                ></df-tooltip>
               </template>
 
               <template #default="scope">
@@ -194,9 +194,9 @@
               align="center"
             >
               <template #header="scope"
-                >逻辑有效性(%)<simple-tooltip
+                >逻辑有效性(%)<df-tooltip
                   message="非法记录数不包含空值记录"
-                ></simple-tooltip>
+                ></df-tooltip>
               </template>
 
               <template #default="scope">
@@ -220,9 +220,9 @@
               align="center"
             >
               <template #header="scope"
-                >值域有效性(%)<simple-tooltip
+                >值域有效性(%)<df-tooltip
                   message="非法记录数不包含空值记录"
-                ></simple-tooltip>
+                ></df-tooltip>
               </template>
 
               <template #default="scope">
@@ -272,12 +272,12 @@
           v-if="tableSwitch"
         >
           <div class="online-search mb-m">
-            <SearchInput
+            <df-search-input
               style="padding: 0"
               v-on:inputVal="searchTableData"
               :placeholder="placeholder"
               ref="searchInput"
-            ></SearchInput>
+            ></df-search-input>
           </div>
 
           <div class="data-detection-table">
@@ -414,11 +414,11 @@
       >
         <div class="content">
           <div class="btn-group" style="height: 30px; width: 63px">
-            <simple-button
+            <df-button
               buttonValue="导出"
               buttonType="defaultBut"
               @handleClick="handleDictionaryExport"
-            ></simple-button>
+            ></df-button>
           </div>
           <div class="data-detection-table">
             <el-table
@@ -463,10 +463,10 @@
 <script>
 import echarts from 'echarts'
 import { export_json_to_excel } from '@/plugins/Export2Excel'
-import simpleToolTip from '@/components/commons/tooltip'
-import SearchInput from '@/components/SearchInp'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
+import SearchInput from '@/components/df-search-input'
 import { getPreDays } from '@/utils/validate.js'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   inceptRealTimeAndRecordCompletion,
   historicalPassRatio,

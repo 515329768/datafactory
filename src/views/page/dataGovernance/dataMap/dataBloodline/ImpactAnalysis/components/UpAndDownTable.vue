@@ -7,14 +7,14 @@
       style="float: right; margin-right: -10px; margin-bottom: 5px"
       class="search-table"
     >
-      <SearchInput
+      <df-search-input
         ref="search"
         @inputVal="inputVal"
         @onsubmit="inputVal"
         placeholder="请输入表英或中文名关键字"
-      ></SearchInput>
+      ></df-search-input>
     </div>
-    <baseTable
+    <df-base-table
       ref="myTable"
       :columns="columns"
       :data="tableData"
@@ -28,13 +28,13 @@
       @sortChangeTable="sortChangeTable"
       @textClickHandle="textClickHandle"
     >
-    </baseTable>
+    </df-base-table>
   </div>
 </template>
 
 <script>
-import SearchInput from '@/components/SearchInp'
-import baseTable from '@/components/baseTable/index'
+import SearchInput from '@/components/df-search-input'
+import baseTable from '@/components/df-base-table/index'
 import { impactAnalysisDownload } from '@/api/dataBloodline'
 export default {
   name: 'UpAndDownTable',

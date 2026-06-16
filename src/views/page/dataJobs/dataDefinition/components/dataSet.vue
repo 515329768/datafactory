@@ -36,7 +36,7 @@
         </el-col>
         <el-col :span="8">
           <el-form-item label="系统名称：" prop="codeTextTd">
-            <CasderTreeSelect
+            <df-casder-tree-select
               ref="codeTextTdCascader"
               placeholder="请选择系统名称"
               show-all-levels
@@ -47,7 +47,7 @@
               :value="dataInfoForm.codeTextTd"
               @change="handleCodeTextTdChange"
               style="width: 100%"
-            ></CasderTreeSelect>
+            ></df-casder-tree-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -100,7 +100,7 @@
       <el-row :gutter="20">
         <el-col :span="8">
           <el-form-item label="数据组织分类：" prop="classIds">
-            <CasderTreeSelect
+            <df-casder-tree-select
               ref="organizationCascader"
               placeholder="请选择数据组织分类"
               show-all-levels
@@ -111,12 +111,12 @@
               :value="dataInfoForm.classIds"
               @change="handleOrganizationClassifyChange"
               style="width: 100%"
-            ></CasderTreeSelect>
+            ></df-casder-tree-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
           <el-form-item label="数据来源分类：" prop="sourceClassIds">
-            <CasderTreeSelect
+            <df-casder-tree-select
               ref="sourceCascader"
               placeholder="请选择数据来源分类"
               show-all-levels
@@ -127,7 +127,7 @@
               :value="dataInfoForm.sourceClassIds"
               @change="handleSourceClassifyIdChange"
               style="width: 100%"
-            ></CasderTreeSelect>
+            ></df-casder-tree-select>
           </el-form-item>
         </el-col>
         <el-col :span="8">
@@ -204,7 +204,7 @@ import {
   getLabelTypeList,
   getLabelSelectByClassId,
 } from '@/api/resourceTagManage'
-import CasderTreeSelect from '@/components/CasderTreeSelect/index.vue'
+import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
 
 export default {
   components: {

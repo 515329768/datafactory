@@ -44,14 +44,14 @@
               :disabled="isDisabled"
               >导出</el-button
             >
-            <simple-button
+            <df-button
               buttonValue="导入"
               buttonType="importDocBut"
               :uploadDocUrl="importAction"
               :disabled="isUpload"
               @fileDocUploadSuccess="fileDocUploadSuccess"
               style="margin: 0 10px"
-            ></simple-button>
+            ></df-button>
             <el-popover placement="right" width="320" trigger="hover">
               <div>
                 导入文件的类型只支持Doc、Docx、Txt文件
@@ -158,7 +158,7 @@ import {
 } from '@element-plus/icons'
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import { ElMessage as Message } from 'element-plus'
 import {

@@ -2,12 +2,12 @@
   <div class="knowledge-base">
     <div class="knowledge-base-content">
       <div class="search-bar mb-m">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入关键词搜索"
           @search="searchHandle"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
         <div>
           <el-button
             plain
@@ -23,14 +23,14 @@
             :disabled="disabledDel"
             >删除</el-button
           >
-          <simple-button
+          <df-button
             buttonValue="导入"
             buttonType="importBut"
             :uploadUrl="uploadAction"
             @fileUploadSuccess="fileUploadSuccess"
             style="margin: 0 10px"
             :disabled="disabledAdd"
-          ></simple-button>
+          ></df-button>
           <el-button
             plain
             size="small"
@@ -143,8 +143,8 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import {
   knowledgeGetList,

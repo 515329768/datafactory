@@ -260,7 +260,7 @@ import {
   getAuthorities,
   getDataOrganization,
 } from '@/api/tableOrganization/dataOrganization'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 
 export default {
   data() {

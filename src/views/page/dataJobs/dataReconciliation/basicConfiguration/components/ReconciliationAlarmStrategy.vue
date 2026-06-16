@@ -9,7 +9,7 @@
       :model="form"
       :rules="rules"
     >
-      <!-- <sub-title class="sub-title" title="对账告警策略"></sub-title> -->
+      <!-- <df-sub-title class="sub-title" title="对账告警策略"></df-sub-title> -->
       <el-col :span="24">
         <el-form-item label="告警级别" prop="alarmLevel">
           <el-select
@@ -127,7 +127,7 @@
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import {
   saveOrUpdatePolicy,
   saveOrUpdatePolicyList,
@@ -135,7 +135,7 @@ import {
   getPolicyById,
 } from '@/api/dataJob/dataReconciliation'
 import { objectFreeze } from '@/utils/index'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import { TYPE_CONFIG, AlarmLevelOptions } from './config.js'
 
 const OPTIONS = {
@@ -175,8 +175,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
   },
   computed: {
     typeConfig() {

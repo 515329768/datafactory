@@ -5,6 +5,8 @@
 > 生成日期：2026-06-12
 >
 > 说明：本文档详细记录了 `src/components/` 下所有组件的名称、功能、Props、Events 及使用方式，供前端开发与维护参考。
+>
+> 统一命名：自定义组件统一使用 `df-` 前缀；目录型组件在组件目录名前加前缀，内部 `index.vue` 入口保持不变；模板标签可按 Vue 规范写成 kebab-case（如 `<df-base-dialog>`）。
 
 ---
 
@@ -13,46 +15,46 @@
 ```
 src/components/
 ├── index.js                          # 全局注册入口
-├── commonChart.vue                   # （遗留）旧版图表组件（根级）
-├── BaseDialog/                       # 基础弹窗
-├── baseTable/                        # 基础表格
-├── Breadcrumb/                       # 面包屑导航
-├── CasderTreeSelect/                 # 级联树选择器
-├── commonChart/                      # 图表组件（新版）
-├── commonHeader/                     # 通用标题栏
-├── commons/                          # 通用工具组件集
-│   ├── simplebutton.vue              # 通用按钮
-│   ├── simplesearch.vue              # 简单搜索框
-│   ├── tooltip.vue                   # 问号提示
-│   └── updateSec.vue                 # 更新时效配置
-├── commonTable/                      # 通用表格（两个版本）
+├── df-common-chart.vue                # （遗留）旧版图表组件（根级）
+├── df-base-dialog/                    # 基础弹窗
+├── df-base-table/                     # 基础表格
+├── df-breadcrumb/                    # 面包屑导航
+├── df-casder-tree-select/              # 级联树选择器
+├── df-common-chart/                   # 图表组件（新版）
+├── df-common-header/                  # 通用标题栏
+├── df-commons/                       # 通用工具组件集
+│   ├── df-button.vue           # 通用按钮
+│   ├── df-search.vue           # 简单搜索框
+│   ├── df-tooltip.vue                # 问号提示
+│   └── df-update-time.vue              # 更新时效配置
+├── df-common-table/                   # 通用表格（两个版本）
 │   ├── index.vue                     # 基础版
 │   └── index2.vue                    # 增强版
-├── DetailList/                       # 详情列表
-├── fieldRule/                        # 字段规则配置集
-│   ├── dateformatRule.vue            # 日期格式规则
-│   ├── defaultRule.vue               # 默认值规则
-│   ├── filterRule.vue                # 过滤规则
-│   └── translateRule.vue             # 翻译规则
-├── Hamburger/                        # 侧栏折叠按钮
-├── SearchInp/                        # 搜索输入框
-├── SearchInpDataquality/             # 数据质量远程搜索
-├── searchLog/                        # 日志高亮搜索
-├── SplitPane/                        # 分割面板
-├── SubTitle/                         # 子标题
-├── SvgIcon/                          # SVG 图标
-├── TableColumnsDialog/               # 表格列配置弹窗
-├── TableMain/                        # 综合表格
-├── ToolTip/                          # 问号提示（新版）
-├── TreeSelect/                       # 树选择器
-└── WaterMark/                        # 水印
+├── df-detail-list/                    # 详情列表
+├── df-field-rule/                     # 字段规则配置集
+│   ├── df-dateformat-rule.vue         # 日期格式规则
+│   ├── df-default-rule.vue            # 默认值规则
+│   ├── df-filter-rule.vue             # 过滤规则
+│   └── df-translate-rule.vue          # 翻译规则
+├── df-hamburger/                     # 侧栏折叠按钮
+├── df-search-input/                     # 搜索输入框
+├── df-search-dqc/          # 数据质量远程搜索
+├── df-search-log/                     # 日志高亮搜索
+├── df-split-pane/                     # 分割面板
+├── df-sub-title/                      # 子标题
+├── df-svg-icon/                       # SVG 图标
+├── df-table-dialog/            # 表格列配置弹窗
+├── df-table-main/                     # 综合表格
+├── df-tool-tip/                       # 问号提示（新版）
+├── df-tree-select/                    # 树选择器
+└── df-water-mark/                     # 水印
 ```
 
 ---
 
-## 1. BaseDialog — 基础弹窗
+## 1. df-base-dialog — 基础弹窗
 
-**路径：** `src/components/BaseDialog/index.vue`
+**路径：** `src/components/df-base-dialog/index.vue`
 
 基于 `el-dialog` 封装的标准弹窗组件，内置标题、内容区、底部确认/取消按钮。
 
@@ -76,16 +78,16 @@ src/components/
 **使用方式：**
 
 ```html
-<BaseDialog :visible.sync="dialogVisible" title="编辑" @submit="handleSubmit">
+<df-base-dialog :visible.sync="dialogVisible" title="编辑" @submit="handleSubmit">
   <p>弹窗内容</p>
-</BaseDialog>
+</df-base-dialog>
 ```
 
 ---
 
-## 2. baseTable — 基础表格
+## 2. df-base-table — 基础表格
 
-**路径：** `src/components/baseTable/index.vue`
+**路径：** `src/components/df-base-table/index.vue`
 
 基于 `el-table` 的增强表格组件，支持序号、多选、操作列、前端分页、行内编辑。
 
@@ -111,9 +113,9 @@ src/components/
 
 ---
 
-## 3. Breadcrumb — 面包屑导航
+## 3. df-breadcrumb — 面包屑导航
 
-**路径：** `src/components/Breadcrumb/index.vue`
+**路径：** `src/components/df-breadcrumb/index.vue`
 
 基于 `el-breadcrumb`，根据 `$route.matched` 自动生成面包屑。
 
@@ -125,9 +127,9 @@ src/components/
 
 ---
 
-## 4. CasderTreeSelect — 级联树选择器
+## 4. df-casder-tree-select — 级联树选择器
 
-**路径：** `src/components/CasderTreeSelect/index.vue`
+**路径：** `src/components/df-casder-tree-select/index.vue`
 
 在 `el-select` 下拉框中嵌入 `el-tree` 的树形选择器，支持级联路径显示、关键字过滤。
 
@@ -146,9 +148,9 @@ src/components/
 
 ---
 
-## 5. commonChart — ECharts 图表
+## 5. df-common-chart — ECharts 图表
 
-### 旧版：`src/components/commonChart.vue`
+### 旧版：`src/components/df-common-chart.vue`
 
 简单 ECharts 容器，监听 `option` 变化自动更新。
 
@@ -157,7 +159,7 @@ src/components/
 | `id` | String | uuidv1() | DOM id |
 | `option` | Object | {} | ECharts 配置 |
 
-### 新版：`src/components/commonChart/index.vue`
+### 新版：`src/components/df-common-chart/index.vue`
 
 扩展版本，增加 loading、height、unit 和 resize 事件监听。
 
@@ -175,9 +177,9 @@ src/components/
 
 ---
 
-## 6. commonHeader — 通用标题栏
+## 6. df-common-header — 通用标题栏
 
-**路径：** `src/components/commonHeader/header.vue`
+**路径：** `src/components/df-common-header/header.vue`
 
 蓝色竖条 + 标题文本的结构化头部。
 
@@ -188,11 +190,11 @@ src/components/
 
 ---
 
-## 7. commons — 通用工具组件集
+## 7. df-commons — 通用工具组件集
 
-### 7.1 simplebutton — 通用按钮
+### 7.1 df-button — 通用按钮
 
-**路径：** `src/components/commons/simplebutton.vue`
+**路径：** `src/components/df-commons/df-button.vue`
 
 多类型按钮集成，支持删除（含确认弹窗）、默认、蓝色文字、导入（Excel）、导入（Word）、自定义 HTTP 上传。
 
@@ -208,9 +210,9 @@ src/components/
 
 **Events：** `handleDelete`、`handleClick`、`fileUploadSuccess`、`fileUploadFailed`、`fileDocUploadSuccess`、`fileDocUploadFailed`、`httpUpload`、`beforeDelete`、`getFileName`
 
-### 7.2 simplesearch — 简单搜索框
+### 7.2 df-search — 简单搜索框
 
-**路径：** `src/components/commons/simplesearch.vue`
+**路径：** `src/components/df-commons/df-search.vue`
 
 带搜索图标的输入框，支持独立按钮模式（`detached`）和组合按钮模式。
 
@@ -224,9 +226,9 @@ src/components/
 
 **Events：** `search(inputVal)`、`input(val)`、`handleEnterKey`、`suggestions`、`handleSelect`
 
-### 7.3 tooltip — 问号提示
+### 7.3 df-tooltip — 问号提示
 
-**路径：** `src/components/commons/tooltip.vue`
+**路径：** `src/components/df-commons/df-tooltip.vue`
 
 鼠标悬浮显示问号图标的简单提示。
 
@@ -234,9 +236,9 @@ src/components/
 |------|------|--------|------|
 | `message` | String | '空的字符串' | 提示文本 |
 
-### 7.4 updateSec — 更新时效配置
+### 7.4 df-update-time — 更新时效配置
 
-**路径：** `src/components/commons/updateSec.vue`
+**路径：** `src/components/df-commons/df-update-time.vue`
 
 数据质量更新时效配置表单，支持动态增删行、选择业务/变更时间字段及格式、权重。
 
@@ -244,11 +246,11 @@ src/components/
 
 ---
 
-## 8. commonTable — 通用表格
+## 8. df-common-table — 通用表格
 
 ### 8.1 index.vue（基础版）
 
-**路径：** `src/components/commonTable/index.vue`
+**路径：** `src/components/df-common-table/index.vue`
 
 基础表格 + 底部分页，列支持自定义 formatter、filters。
 
@@ -264,7 +266,7 @@ src/components/
 
 ### 8.2 index2.vue（增强版）
 
-**路径：** `src/components/commonTable/index2.vue`
+**路径：** `src/components/df-common-table/index2.vue`
 
 增加多选列、排序、操作列（编辑/删除图标）、前端分页。
 
@@ -279,9 +281,9 @@ src/components/
 
 ---
 
-## 9. DetailList — 详情列表
+## 9. df-detail-list — 详情列表
 
-**路径：** `src/components/DetailList/index.vue`
+**路径：** `src/components/df-detail-list/index.vue`
 
 斑马纹键值对列表，用于展示详情数据。
 
@@ -291,11 +293,11 @@ src/components/
 
 ---
 
-## 10. fieldRule — 字段规则配置集
+## 10. df-field-rule — 字段规则配置集
 
-### 10.1 dateformatRule — 日期格式规则
+### 10.1 df-dateformat-rule — 日期格式规则
 
-**路径：** `src/components/fieldRule/dateformatRule.vue`
+**路径：** `src/components/df-field-rule/df-dateformat-rule.vue`
 
 日期格式转换配置表单：输入格式（多选）、输出格式、转换时区。
 
@@ -305,9 +307,9 @@ src/components/
 
 **提供方法：** `validate()`（返回 Promise）
 
-### 10.2 defaultRule — 默认值规则
+### 10.2 df-default-rule — 默认值规则
 
-**路径：** `src/components/fieldRule/defaultRule.vue`
+**路径：** `src/components/df-field-rule/df-default-rule.vue`
 
 默认值配置表单：默认值（带 autocomplete 建议「系统当前时间」）、回填方式（无数据时/覆盖原数据）。
 
@@ -315,9 +317,9 @@ src/components/
 |------|------|--------|------|
 | `ruleData` | Object | {} | 规则数据 |
 
-### 10.3 filterRule — 过滤规则
+### 10.3 df-filter-rule — 过滤规则
 
-**路径：** `src/components/fieldRule/filterRule.vue`
+**路径：** `src/components/df-field-rule/df-filter-rule.vue`
 
 数据过滤规则配置：逻辑关系（或/且）+ 表格内动态增删过滤条件（code、value、relation）。
 
@@ -325,9 +327,9 @@ src/components/
 |------|------|--------|------|
 | `ruleData` | Object | {} | 规则数据 |
 
-### 10.4 translateRule — 翻译规则
+### 10.4 df-translate-rule — 翻译规则
 
-**路径：** `src/components/fieldRule/translateRule.vue`
+**路径：** `src/components/df-field-rule/df-translate-rule.vue`
 
 数据翻译规则配置：厂商 → 字典名称 → 翻译方式。
 
@@ -339,9 +341,9 @@ src/components/
 
 ---
 
-## 11. Hamburger — 侧栏折叠按钮
+## 11. df-hamburger — 侧栏折叠按钮
 
-**路径：** `src/components/Hamburger/index.vue`
+**路径：** `src/components/df-hamburger/index.vue`
 
 SVG 汉堡菜单图标，展开/收缩侧栏。
 
@@ -353,9 +355,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 12. SearchInp — 搜索输入框
+## 12. df-search-input — 搜索输入框
 
-**路径：** `src/components/SearchInp/index.vue`
+**路径：** `src/components/df-search-input/index.vue`
 
 带图标的搜索输入框，支持单独搜索按钮或组合按钮两种模式。
 
@@ -368,9 +370,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 13. SearchInpDataquality — 数据质量远程搜索
+## 13. df-search-dqc — 数据质量远程搜索
 
-**路径：** `src/components/SearchInpDataquality/index.vue`
+**路径：** `src/components/df-search-dqc/index.vue`
 
 支持远程搜索（`filterable` + `remote`）的选择器，用于数据质量模块。
 
@@ -384,9 +386,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 14. searchLog — 日志高亮搜索
+## 14. df-search-log — 日志高亮搜索
 
-**路径：** `src/components/searchLog/searchLog.vue`
+**路径：** `src/components/df-search-log/df-search-log.vue`
 
 基于 `vue-search-highlight` 的内容高亮搜索组件。
 
@@ -401,9 +403,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 15. SplitPane — 分割面板
+## 15. df-split-pane — 分割面板
 
-**路径：** `src/components/SplitPane/index.vue`
+**路径：** `src/components/df-split-pane/index.vue`
 
 左右/上下可拖拽分割面板，使用 Vue 3 Composition API 编写。
 
@@ -418,17 +420,17 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 **使用方式：**
 
 ```html
-<SplitPane v-model="splitRatio" mode="vertical">
+<df-split-pane v-model="splitRatio" mode="vertical">
   <template #left><div>上方面板</div></template>
   <template #right><div>下方面板</div></template>
-</SplitPane>
+</df-split-pane>
 ```
 
 ---
 
-## 16. SubTitle — 子标题
+## 16. df-sub-title — 子标题
 
-**路径：** `src/components/SubTitle/index.vue`
+**路径：** `src/components/df-sub-title/index.vue`
 
 带蓝色竖条的标题文字。
 
@@ -438,9 +440,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 17. SvgIcon — SVG 图标
+## 17. df-svg-icon — SVG 图标
 
-**路径：** `src/components/SvgIcon/index.vue`
+**路径：** `src/components/df-svg-icon/index.vue`
 
 支持外部 URL 和内部 SVG symbol 的图标组件。
 
@@ -451,9 +453,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 18. TableColumnsDialog — 表格列配置弹窗
+## 18. df-table-dialog — 表格列配置弹窗
 
-**路径：** `src/components/TableColumnsDialog/index.vue`
+**路径：** `src/components/df-table-dialog/index.vue`
 
 支持拖拽排序的表格列显示配置弹窗。
 
@@ -469,9 +471,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 19. TableMain — 综合表格
+## 19. df-table-main — 综合表格
 
-**路径：** `src/components/TableMain/index.vue`
+**路径：** `src/components/df-table-main/index.vue`
 
 功能最全面的表格组件，支持 selection 列、propMethod 渲染、插槽自定义、空数据占位、分页。
 
@@ -492,9 +494,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 20. ToolTip — 问号提示（新版）
+## 20. df-tool-tip — 问号提示（新版）
 
-**路径：** `src/components/ToolTip/index.vue`
+**路径：** `src/components/df-tool-tip/index.vue`
 
 新版问号提示组件，带最大宽度设置。
 
@@ -505,11 +507,11 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 21. TreeSelect — 树选择器（简化版）
+## 21. df-tree-select — 树选择器（简化版）
 
-**路径：** `src/components/TreeSelect/index.vue`
+**路径：** `src/components/df-tree-select/index.vue`
 
-与 CasderTreeSelect 类似但更简化，采用 `v-model` 双向绑定，默认全部展开。
+与 df-casder-tree-select 类似但更简化，采用 `v-model` 双向绑定，默认全部展开。
 
 | Prop | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
@@ -523,9 +525,9 @@ SVG 汉堡菜单图标，展开/收缩侧栏。
 
 ---
 
-## 22. WaterMark — 水印
+## 22. df-water-mark — 水印
 
-**路径：** `src/components/WaterMark/index.vue`
+**路径：** `src/components/df-water-mark/index.vue`
 
 Canvas 水印组件，默认显示用户信息（机构/用户名/身份证号/时间）。
 
@@ -546,13 +548,13 @@ Canvas 水印组件，默认显示用户信息（机构/用户名/身份证号/�
 目前只注册了两个组件到全局：
 
 ```javascript
-import commonTable from './commonTable'
-import SplitPane from './SplitPane'
+import dfCommonTable from './df-common-table'
+import dfSplitPane from './df-split-pane'
 
 export default {
   install(app) {
-    app.component('commonTable', commonTable)
-    app.component('SplitPane', SplitPane)
+    app.component('df-common-table', dfCommonTable)
+    app.component('df-split-pane', dfSplitPane)
   },
 }
 ```
@@ -563,8 +565,8 @@ export default {
 
 ## 注意事项
 
-1. **Vue 2 → Vue 3 迁移状态：** 部分组件（如 `baseTable` 使用 Options API）仍需迁移适配。
-2. **SplitPane** 已升级为 Vue 3 Composition API + `v-model`。
-3. **commonTable/index.vue** 使用了 `el-table-column` 的 `formatter` prop，在 Element Plus 中仍兼容。
-4. **fieldRule 系列** 组件通过 `validate()` 返回 Promise，用于 form-create 动态表单校验。
-5. **WaterMark** 引用了全局变量 `yjAlarmSpacetimetrackWebWaterMarkText`（定义在 `public/infoConfiguration.js`）。
+1. **Vue 2 → Vue 3 迁移状态：** 部分组件（如 `df-base-table` 使用 Options API）仍需迁移适配。
+2. **df-split-pane** 已升级为 Vue 3 Composition API + `v-model`。
+3. **df-common-table/index.vue** 使用了 `el-table-column` 的 `formatter` prop，在 Element Plus 中仍兼容。
+4. **df-field-rule 系列** 组件通过 `validate()` 返回 Promise，用于 form-create 动态表单校验。
+5. **df-water-mark** 引用了全局变量 `yjAlarmSpacetimetrackWebWaterMarkText`（定义在 `public/infoConfiguration.js`）。

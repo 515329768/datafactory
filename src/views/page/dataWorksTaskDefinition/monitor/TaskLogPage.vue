@@ -17,42 +17,42 @@
             class="btn-groups"
             style="display: inline-block; margin-left: 5px; width: 282px"
           >
-            <simple-button
+            <df-button
               buttonValue="搜索"
               buttonType="defaultBut"
               @handleClick="searchText"
               iconClass="el-icon-search"
             >
-            </simple-button>
-            <simple-button
+            </df-button>
+            <df-button
               buttonValue="上一个"
               buttonType="defaultBut"
               @handleClick="searchLast"
             >
-            </simple-button>
-            <simple-button
+            </df-button>
+            <df-button
               buttonValue="下一个"
               buttonType="defaultBut"
               @handleClick="searchNext"
             >
-            </simple-button>
-            <simple-button
+            </df-button>
+            <df-button
               buttonValue="复制全部"
               @handleClick="copyAction"
               buttonType="defaultBut"
             >
-            </simple-button>
+            </df-button>
           </div>
         </el-row>
         <el-row>
-          <search-log
+          <df-search-log
             v-loading="loading"
             style="width: 100%"
             ref="log"
             :content="content"
             :keyword="keyword"
           >
-          </search-log>
+          </df-search-log>
         </el-row>
       </el-main>
     </el-container>
@@ -61,8 +61,8 @@
 
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
-import SearchLog from '@/components/searchLog/searchLog'
-import SimpleButton from '@/components/commons/simplebutton'
+import SearchLog from '@/components/df-search-log/df-search-log'
+import SimpleButton from '@/components/df-commons/df-button'
 import { ElMessage as Message } from 'element-plus'
 import { getTaskLog } from '@/api/datawork/TaskMonitor'
 

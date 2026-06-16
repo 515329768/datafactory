@@ -334,12 +334,12 @@
           <div class="header-title">
             {{ isTable ? '物理表字段' : '存储字段' }}
           </div>
-          <simple-search
+          <df-search
             ref="simpleSearch2"
             placehodlerContent="请输入字段名称关键字"
             @search="searchHandle2"
             style="margin: 5px 0 10px"
-          ></simple-search>
+          ></df-search>
           <el-table
             class="table-lined"
             v-if="isTable"
@@ -522,12 +522,12 @@
         </el-col>
         <el-col :span="12">
           <div class="header-title">标准数据项</div>
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="请输入字段名称关键字"
             @search="searchHandle"
             style="margin: 5px 0 10px"
-          ></simple-search>
+          ></df-search>
           <el-table
             class="table-lined"
             :data="
@@ -607,8 +607,8 @@ import {
   saveCreateTableInfo,
   getCreateTableInfo,
 } from '@/api/dataStandardManager/dataSetManagement'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import { getDataCenter } from '@/api/dataDefinition/dataDefinition'
 import isEqual from 'lodash/isEqual'
 export default {

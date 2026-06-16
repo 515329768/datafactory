@@ -57,7 +57,7 @@
               <div class="data-info-list">
                 <el-form-item label="数据组织分类：" prop="classIds">
                   <div style="width: calc(100% - 28px)">
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       placeholder="请选择数据组织分类"
                       :key="cascaderIndex"
                       ref="organizationCascader"
@@ -68,7 +68,7 @@
                       :data="organizationClassifyArray"
                       :value="dataInfoForm.classIds"
                       @change="handleOrganizationClassifyChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </div>
                 </el-form-item>
               </div>
@@ -77,7 +77,7 @@
               <div class="data-info-list">
                 <el-form-item label="数据来源分类：" prop="sourceClassIds">
                   <div style="width: calc(100% - 28px)">
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       placeholder="请选择数据来源分类"
                       :key="cascaderIndex"
                       ref="sourceCascader"
@@ -88,7 +88,7 @@
                       :data="sourceClassifyArray"
                       :value="dataInfoForm.sourceClassIds"
                       @change="handleSourceClassifyIdChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </div>
                 </el-form-item>
               </div>
@@ -456,7 +456,7 @@ import {
   getLabelSelectByClassId,
 } from '@/api/resourceTagManage'
 
-import CasderTreeSelect from '@/components/CasderTreeSelect/index.vue'
+import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
 export default {
   components: {
     ObjectFieldTab,

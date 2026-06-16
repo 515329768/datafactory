@@ -1,7 +1,7 @@
 <template>
   <div class="data-resources">
     <SubTitle title="数据资源" pyTitle="SHUJUZIYUAN" />
-    <CommonChart
+    <df-common-chart
       class="resources-chart"
       height="210"
       :option="option"
@@ -12,7 +12,7 @@
 
 <script>
 import SubTitle from './SubTitle'
-import CommonChart from '@/components/commonChart/index.vue'
+import CommonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'DataResources',
   components: {

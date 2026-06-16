@@ -1,9 +1,9 @@
 <template>
-  <CommonChart height="250" :option="option" v-loading="loading" />
+  <df-common-chart height="250" :option="option" v-loading="loading" />
 </template>
 
 <script>
-import CommonChart from '@/components/commonChart/index.vue'
+import CommonChart from '@/components/df-common-chart/index.vue'
 import { quotaUseRatio } from '@/api/dataQuality/qualityManage'
 export default {
   name: 'QuotaUseRatio',

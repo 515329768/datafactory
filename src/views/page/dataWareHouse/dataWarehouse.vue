@@ -2,12 +2,12 @@
   <div class="warehouse-content">
     <div class="content-left">
       <div class="search-wrap">
-        <simple-search
+        <df-search
           inputWidth="160px"
           placehodlerContent="请输入仓库名称查询"
           @input="handleTreeInput"
           @search="handleTreeSearch"
-        ></simple-search>
+        ></df-search>
       </div>
       <el-tree
         class="filter-tree custom-tree"
@@ -179,7 +179,7 @@
           v-loading="loadingTree"
           v-if="showType === 'list'"
         >
-          <baseTable
+          <df-base-table
             :frontPagination="true"
             :isIndex="true"
             :columns="columns"
@@ -219,7 +219,7 @@
                 ><el-icon-delete /></el-icon>
               </template>
             </el-table-column></template>
-          </baseTable>
+          </df-base-table>
         </div>
       </div>
 
@@ -300,8 +300,8 @@ import BaseUrl from '@/utils/baseUrl'
 import WarehouseInfo from './warehouseInfo'
 import WarehouseDetail from './warehouseDetail'
 import WarehouseType from './warehouseType'
-import baseTable from '@/components/baseTable/index'
-import SimpleSearch from '@/components/commons/simplesearch'
+import baseTable from '@/components/df-base-table/index'
+import SimpleSearch from '@/components/df-commons/df-search'
 import {
   getResourceTree,
   deleteDataResource,

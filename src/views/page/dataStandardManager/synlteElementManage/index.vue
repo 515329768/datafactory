@@ -50,7 +50,7 @@
     </div>
     <div class="content-right">
       <div class="handle-area mb-m">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           class="handle-area-item"
           @suggestions="resourceNameSuggestions"
@@ -58,7 +58,7 @@
           @search="search"
           @handleEnterKey="search"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
         <div class="handle-area-item">
           <el-button
             plain
@@ -67,14 +67,14 @@
             :disabled="disabledAdd"
             >新增</el-button
           >
-          <simple-button
+          <df-button
             style="margin: 0 10px"
             buttonValue="导入"
             buttonType="importBut"
             :uploadUrl="uploadAction"
             @fileUploadSuccess="fileUploadSuccess"
             :disabled="disabledAdd"
-          ></simple-button>
+          ></df-button>
           <el-button
             plain
             size="small"
@@ -88,7 +88,7 @@
         </div>
       </div>
       <div class="table-list">
-        <baseTable
+        <df-base-table
           ref="myTable"
           :rowEditable="true"
           :rowDeletable="true"
@@ -105,7 +105,7 @@
           :disabled-edit="disabledEdit"
           :disabled-del="disabledDel"
           :disabled-query="disabledQuery"
-        ></baseTable>
+        ></df-base-table>
       </div>
     </div>
     <el-dialog
@@ -321,9 +321,9 @@ import {
   getTableFilterList,
   searchSameWord,
 } from '@/api/elementManage'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
+import SimpleSearch from '@/components/df-commons/df-search'
 import { parseTime } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
 export default {

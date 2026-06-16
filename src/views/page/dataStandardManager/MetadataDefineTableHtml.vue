@@ -29,7 +29,7 @@
       </div>
     </div>
     <div>
-      <baseTable
+      <df-base-table
         :columns="columns"
         :data="metaDataTableList"
         :pager="pager"
@@ -51,7 +51,7 @@
             /></el-icon>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -66,7 +66,7 @@
           style="margin-bottom: 10px"
           >导出</el-button
         >
-        <baseTable
+        <df-base-table
           :columns="relationTableColumns"
           :data="relationTableList"
           :pager="relationTablePager"
@@ -74,7 +74,7 @@
           :headerStyle="{ height: '20px', padding: '6px 0' }"
           @handleSizeChange="relationHandleSizeChange"
           @handleCurrentChange="relationHandleCurrentChange"
-        ></baseTable>
+        ></df-base-table>
       </el-dialog>
     </div>
     <div class="dialog-common">
@@ -108,7 +108,7 @@
             >
           </div>
         </div>
-        <baseTable
+        <df-base-table
           :columns="codeTableColumns"
           :data="codeTableList"
           :pager="codeTablePager"
@@ -116,7 +116,7 @@
           :headerStyle="{ height: '20px', padding: '6px 0' }"
           @handleSizeChange="codeHandleSizeChange"
           @handleCurrentChange="codeHandleCurrentChange"
-        ></baseTable>
+        ></df-base-table>
       </el-dialog>
     </div>
   </div>
@@ -124,8 +124,8 @@
 
 <script>
 import { View as ElIconView } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
 import BaseUrl from '@/utils/baseUrl'
 import {
   getMetadataDefineTable,

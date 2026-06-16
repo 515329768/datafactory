@@ -1,6 +1,6 @@
 <template>
   <div>
-    <sub-title class="sub-title mb-14" title="关键业务指标"></sub-title>
+    <df-sub-title class="sub-title mb-14" title="关键业务指标"></df-sub-title>
     <el-row :gutter="12" class="mb-10 service-wrap">
       <el-col :span="3">
         <el-card class="custom-card">
@@ -36,7 +36,7 @@
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import CardItem from './CardItem.vue'
 import { getTotalInfo } from '@/api/dataJob/dataReconciliation'
 import { countObj, rankObj } from '../config'
@@ -50,7 +50,7 @@ export default {
     },
   },
   components: {
-    SubTitle,
+    DfSubTitle,
     CardItem,
   },
   computed: {

@@ -40,9 +40,9 @@
           @change="changeBill1"
         ></el-input-number>
         天的账单流水，视为失效信息
-        <tool-tip
+        <df-tool-tip
           content="为了保证对账单的及时性和有效性，设置账单流水的逾期时间。若某个账单流水的接收时间，超出目标对账单最后更新时间的逾期时间，则丢弃该账单流水，不再合并到历史对账单库。"
-        ></tool-tip>
+        ></df-tool-tip>
       </el-form-item>
       <el-form-item label="账单流水存储周期" prop="bill2">
         <el-input-number
@@ -55,7 +55,7 @@
           @change="changeBill2"
         ></el-input-number>
         天
-        <tool-tip content="默认15天"></tool-tip>
+        <df-tool-tip content="默认15天"></df-tool-tip>
       </el-form-item>
       <el-form-item label="对账单存储周期" prop="bill3">
         <el-input-number
@@ -68,9 +68,9 @@
           @change="changeBill3"
         ></el-input-number>
         天
-        <tool-tip
+        <df-tool-tip
           content="配置所有对账单的存储天数，每天定时清除最后更新时间超出指定天数的对账单。"
-        ></tool-tip>
+        ></df-tool-tip>
       </el-form-item>
       <el-form-item label="对账结果存储周期" prop="bill4">
         <el-input-number
@@ -83,9 +83,9 @@
           @change="changeBill4"
         ></el-input-number>
         天
-        <tool-tip
+        <df-tool-tip
           content="配置所有数据对账信息的存储天数，每天定时清除最后更新时间超出指定天数的数据对账信息。"
-        ></tool-tip>
+        ></df-tool-tip>
       </el-form-item>
       <el-form-item label="对账分析存储周期" prop="bill5">
         <el-input-number
@@ -98,20 +98,20 @@
           @change="changeBill5"
         ></el-input-number>
         天
-        <tool-tip
+        <df-tool-tip
           content="配置所有对账分析结果的存储天数，每天定时清除最后更新时间超出指定天数的对账分析信息。"
-        ></tool-tip>
+        ></df-tool-tip>
       </el-form-item>
     </el-form>
   </div>
 </template>
 
 <script>
-import { ToolTip } from '@/components/ToolTip'
+import { DfToolTip } from '@/components/df-tool-tip'
 export default {
   name: 'BillMergeStrategy',
   components: {
-    ToolTip,
+    DfToolTip,
   },
   props: {
     baseData: {

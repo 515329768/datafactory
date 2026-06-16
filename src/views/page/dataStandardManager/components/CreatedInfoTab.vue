@@ -15,7 +15,7 @@
         <el-icon style="margin-left: 5px"><el-icon-question /></el-icon>
       </el-popover>
     </div>
-    <baseTable
+    <df-base-table
       :frontPagination="true"
       style="width: 100%"
       :columns="columns"
@@ -34,7 +34,7 @@
           >
         </template>
       </el-table-column></template>
-    </baseTable>
+    </df-base-table>
     <el-dialog
       title="字段对比"
       v-model="contrastDialogVisible"
@@ -45,7 +45,7 @@
       <el-row :loading="contrastLoading" :gutter="10">
         <el-col :span="12">
           <div style="margin-bottom: 10px">数据定义字段</div>
-          <baseTable
+          <df-base-table
             :frontPagination="true"
             :headerStyle="{ height: '20px', padding: '6px 0' }"
             style="width: 100%"
@@ -117,11 +117,11 @@
                 >
               </template>
             </el-table-column></template>
-          </baseTable>
+          </df-base-table>
         </el-col>
         <el-col :span="12">
           <div style="margin-bottom: 10px">{{ rightTitle }}建表字段</div>
-          <baseTable
+          <df-base-table
             :frontPagination="true"
             :headerStyle="{ height: '20px', padding: '6px 0' }"
             style="width: 100%"
@@ -140,7 +140,7 @@
                 >
               </template>
             </el-table-column></template>
-          </baseTable>
+          </df-base-table>
         </el-col>
       </el-row>
       <template #footer><span class="dialog-footer">
@@ -159,7 +159,7 @@ import {
   Check as ElIconCheck,
   Close as ElIconClose,
 } from '@element-plus/icons'
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 import {
   getAllStandardTableCreatedList,
   getOrganizationDetailUrl,

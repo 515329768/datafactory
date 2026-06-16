@@ -584,7 +584,7 @@
             @change="timeRangeValueChange"
           ></el-date-picker>
           <div class="define-search">
-            <simple-search
+            <df-search
               ref="simpleSearch"
               isSingleBtn
               @suggestions="dataNameSuggestions"
@@ -592,7 +592,7 @@
               @search="searchHandle"
               @handleEnterKey="searchHandle"
               :disabled="disabledQuery"
-            ></simple-search>
+            ></df-search>
           </div>
           <el-button
             plain
@@ -659,7 +659,7 @@
           </el-dropdown>
         </div>
       </div>
-      <baseTable
+      <df-base-table
         ref="myTable"
         :allSelectionHand="true"
         :showSelection="true"
@@ -697,7 +697,7 @@
             </div>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -927,9 +927,9 @@ import {
   Close as ElIconClose,
   Refresh as ElIconRefresh,
 } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import { parseTime } from '@/utils/index'
 import {
   getStandardPrimaryClassifyData,

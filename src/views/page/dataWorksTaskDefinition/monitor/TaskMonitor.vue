@@ -309,19 +309,19 @@
               width: 142px;
             "
           >
-            <simple-button
+            <df-button
               buttonValue="搜索"
               buttonType="defaultBut"
               @handleClick="searchTask"
               iconClass="el-icon-search"
             >
-            </simple-button>
-            <simple-button
+            </df-button>
+            <df-button
               buttonValue="重置"
               buttonType="defaultBut"
               @handleClick="initPage()"
             >
-            </simple-button>
+            </df-button>
           </div>
         </el-col>
       </el-row>
@@ -564,9 +564,9 @@
 <script>
 import { View as ElIconView, Search as ElIconSearch } from '@element-plus/icons'
 import { parseTime } from '@/utils/index'
-import SearchInput from '@/components/SearchInp/index'
+import SearchInput from '@/components/df-search-input/index'
 import { getTaskInOutRecord, getTaskInfo } from '@/api/datawork/TaskMonitor'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 
 export default {
   data() {

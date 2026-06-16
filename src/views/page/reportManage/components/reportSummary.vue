@@ -35,18 +35,18 @@
 
         <div class="my-editor-box">
           <div class="btn-group" style="height: 30px">
-            <simple-button
+            <df-button
               buttonValue="保存"
               buttonType="defaultBut"
               @handleClick="saveEditerContent"
               :class="{ isDisabled: isDisabled }"
-            ></simple-button>
-            <simple-button
+            ></df-button>
+            <df-button
               buttonValue="导出"
               buttonType="defaultBut"
               @handleClick="exportReportSummaryContent"
               :class="{ isDisabled: isDisabled }"
-            ></simple-button>
+            ></df-button>
           </div>
 
           <QuillEditor
@@ -179,7 +179,7 @@ import {
 } from '@element-plus/icons'
 import { QuillEditor } from '@vueup/vue-quill'
 import '@vueup/vue-quill/dist/vue-quill.snow.css'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import { ElMessage as Message } from 'element-plus'
 import { parseTime } from '@/utils/index'

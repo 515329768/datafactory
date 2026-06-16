@@ -1,7 +1,7 @@
-import SvgIcon from '@/components/SvgIcon' // svg component
+import DfSvgIcon from '@/components/df-svg-icon' // svg component
 
 export function setupIcons(app) {
-  app.component('svg-icon', SvgIcon)
+  app.component('df-svg-icon', DfSvgIcon)
 }
 
 // Vite: use import.meta.glob instead of require.context

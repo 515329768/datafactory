@@ -41,7 +41,7 @@ import presentation from './items/presentation'
 import unqualified from './items/unqualified'
 import detectionTask from './items/detectionTask'
 import qualityTrend from './items/qualityTrend'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 
 export default {
   name: 'generalReport',

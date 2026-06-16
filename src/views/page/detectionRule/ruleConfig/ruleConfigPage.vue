@@ -2,12 +2,12 @@
   <el-card class="box-card cardClass rule-config-page-box" shadow="never">
     <div class="content">
       <div class="cont-menu-rule">
-        <simple-search
+        <df-search
           @suggestions="dataNameSuggestions"
           placehodlerContent="请输入规则名称"
           @search="search"
           @handleEnterKey="search"
-        ></simple-search>
+        ></df-search>
         <div>
           <el-button size="small" @click="addRulelab">新增</el-button>
           <el-button size="small" @click="beforeDelete">删除</el-button>
@@ -17,12 +17,12 @@
             style="margin-right: 10px"
             >导出</el-button
           >
-          <simple-button
+          <df-button
             buttonValue="导入"
             buttonType="importBut"
             :uploadUrl="uploadAction"
             @fileUploadSuccess="fileUploadSuccess"
-          ></simple-button>
+          ></df-button>
         </div>
       </div>
 
@@ -384,11 +384,11 @@
 <script>
 import { Edit as ElIconEdit, Delete as ElIconDelete } from '@element-plus/icons'
 import { export_json_to_excel } from '@/plugins/Export2Excel'
-import simpleToolTip from '@/components/commons/tooltip'
-import SearchInp from '@/components/SearchInp'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
+import SearchInp from '@/components/df-search-input'
 import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
 import XLSX from 'xlsx'
 
 import {

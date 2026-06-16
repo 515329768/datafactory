@@ -2,12 +2,12 @@
   <div class="rule-manage">
     <div class="rule-manage-content">
       <div class="search-bar mb-m">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入规则名称"
           @search="searchHandle"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
         <div>
           <el-button
             plain
@@ -24,14 +24,14 @@
             >删除</el-button
           >
 
-          <simple-button
+          <df-button
             buttonValue="导入"
             buttonType="importBut"
             :uploadUrl="uploadAction"
             @fileUploadSuccess="fileUploadSuccess"
             style="margin: 0 10px"
             :disabled="disabledAdd"
-          ></simple-button>
+          ></df-button>
 
           <el-button
             plain
@@ -315,8 +315,8 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import ValidRegexModal from './components/validRegexModal'
 import BaseUrl from '@/utils/baseUrl'
 import {

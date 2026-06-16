@@ -2,12 +2,12 @@
   <div class="dataAccumulation">
     <div class="hand-box mb-m">
       <div class="search-groups">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入规则名称"
           @search="search"
           @handleEnterKey="search"
-        ></simple-search>
+        ></df-search>
       </div>
       <div>
         <el-button plain size="small" @click="add">新增</el-button>
@@ -28,7 +28,7 @@
       </div>
     </div>
     <div class="table-list">
-      <base-table
+      <df-base-table
         ref="baseTable"
         :showSelection="true"
         :isIndex="true"
@@ -41,7 +41,7 @@
         @textClickHandle="textClickHandle"
         @handleSizeChange="handleSizeChange"
         @handleCurrentChange="handleCurrentChange"
-      ></base-table>
+      ></df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -148,9 +148,9 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import BaseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import BaseTable from '@/components/df-base-table/index'
 import { del, add, edit, fetchTable } from './fekerTableData'
 
 export default {

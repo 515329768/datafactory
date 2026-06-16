@@ -1,15 +1,15 @@
 <template>
   <div class="navbar">
-    <!-- <hamburger v-if="!sidebar.hide" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" /> -->
-    <breadcrumb class="breadcrumb-container" />
+    <!-- <df-hamburger v-if="!sidebar.hide" :is-active="sidebar.opened" class="hamburger-container" @toggleClick="toggleSideBar" /> -->
+    <df-breadcrumb class="breadcrumb-container" />
     <!-- <span class="main-title"> {{ $store.state.common.mainTitle }}</span> -->
   </div>
 </template>
 
 <script>
 import { mapGetters } from 'vuex'
-import Breadcrumb from '@/components/Breadcrumb'
-// import Hamburger from '@/components/Hamburger'
+import Breadcrumb from '@/components/df-breadcrumb'
+// import Hamburger from '@/components/df-hamburger'
 
 export default {
   components: {

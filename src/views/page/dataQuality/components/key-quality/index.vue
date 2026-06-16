@@ -15,11 +15,11 @@
           ></el-button>
         </el-input> -->
 
-      <simple-search
+      <df-search
         ref="simpleSearch"
         placehodlerContent="请输入关键词"
         @search="searchHandle"
-      ></simple-search>
+      ></df-search>
 
       <div class="btns-wrap">
         <el-button size="small" @click="delFn" :loading="delLoad"
@@ -30,7 +30,7 @@
     </div>
 
     <div class="table-list">
-      <base-table
+      <df-base-table
         ref="baseTable"
         :showSelection="true"
         :isIndex="true"
@@ -75,7 +75,7 @@
             </template>
           </el-table-column>
         </template>
-      </base-table>
+      </df-base-table>
     </div>
 
     <governed-dialog ref="toBeRef" @confirm="initTable"></governed-dialog>
@@ -86,7 +86,7 @@
 </template>
 
 <script>
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 import {
   getImportantDQCList,
   getGovernStatus,
@@ -95,7 +95,7 @@ import {
 } from '@/api/qualityHome'
 import governedDialog from './to-governed.vue'
 import detailDialog from './detail-dialog.vue'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import trackDialog from './track-dialog.vue'
 
 export default {

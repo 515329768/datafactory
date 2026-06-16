@@ -276,7 +276,7 @@ AppMain 背景色 `#F5F5F5`，内容区本身为白色容器，在其上方渲�
     </div>
   </div>
   <div class="table-list">
-    <baseTable :columns="columns" :data="tableList" />
+    <df-base-table :columns="columns" :data="tableList" />
   </div>
 </div>
 ```

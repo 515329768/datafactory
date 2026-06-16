@@ -46,11 +46,11 @@
 </template>
 
 <script>
-import { ToolTip } from '@/components/ToolTip'
+import { DfToolTip } from '@/components/df-tool-tip'
 export default {
   name: 'BillMergeStrategy',
   components: {
-    ToolTip,
+    DfToolTip,
   },
   data() {
     return {

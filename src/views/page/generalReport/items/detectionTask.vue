@@ -2,20 +2,20 @@
   <div class="detectionTask">
     <div class="modelTitle">检测规则使用热度</div>
     <!--图表-->
-    <commonChart
+    <df-common-chart
       @handleClick="handleClick"
       id="detectionTask_main"
       :height="`340`"
       :option="optionData"
       v-loading="isLoading"
       element-loading-spinner="false"
-    ></commonChart>
+    ></df-common-chart>
   </div>
 </template>
 
 <script>
 import { detectionHot } from '@/api/reporter'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'detectionTask',
   components: { commonChart },

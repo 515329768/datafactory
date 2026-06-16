@@ -483,9 +483,9 @@ import {
   getSectionNodeRelation,
 } from '@/api/dataBloodline'
 import { ElMessage as Message } from 'element-plus'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SearchInput from '@/components/SearchInp'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SearchInput from '@/components/df-search-input'
 import ImpactAnalysis from './ImpactAnalysis/index'
 import lingXing from '@/assets/image/dataBlood/lingxing.png'
 import { createDom } from '@antv/dom-util'

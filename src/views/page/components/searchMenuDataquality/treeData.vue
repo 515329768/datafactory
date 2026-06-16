@@ -51,7 +51,7 @@
 
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
-import SearchInput from '@/components/SearchInp'
+import SearchInput from '@/components/df-search-input'
 import config from '@/assets/image/config.png'
 import noconfig from '@/assets/image/noconfig.png'
 

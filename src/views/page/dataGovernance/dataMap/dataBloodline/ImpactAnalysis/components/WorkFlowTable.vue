@@ -7,14 +7,14 @@
       style="float: right; margin-right: -10px; margin-bottom: 5px"
       class="search-table"
     >
-      <SearchInput
+      <df-search-input
         @inputVal="inputVal"
         @onsubmit="inputVal"
         ref="search"
         placeholder="请输入工作流名称关键字"
-      ></SearchInput>
+      ></df-search-input>
     </div>
-    <baseTable
+    <df-base-table
       ref="myTable"
       :columns="columns"
       :data="tableData"
@@ -36,13 +36,13 @@
           </div>
         </template>
       </el-table-column></template>
-    </baseTable>
+    </df-base-table>
   </div>
 </template>
 
 <script>
-import SearchInput from '@/components/SearchInp'
-import baseTable from '@/components/baseTable/index'
+import SearchInput from '@/components/df-search-input'
+import baseTable from '@/components/df-base-table/index'
 import { impactAnalysisDownload } from '@/api/dataBloodline'
 export default {
   name: 'WorkFlowTable',

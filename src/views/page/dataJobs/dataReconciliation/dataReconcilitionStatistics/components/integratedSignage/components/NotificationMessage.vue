@@ -1,6 +1,6 @@
 <template>
   <el-card class="h-full">
-    <sub-title class="sub-title mb-20" title="数据对账通知消息"></sub-title>
+    <df-sub-title class="sub-title mb-20" title="数据对账通知消息"></df-sub-title>
     <div class="table-wrap">
       <el-table
         :loading="loading"
@@ -58,7 +58,7 @@
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import { getAnalyseMessage } from '@/api/dataJob/dataReconciliation'
 import { pageSizes } from '@/utils'
 
@@ -75,7 +75,7 @@ export default {
     },
   },
   components: {
-    SubTitle,
+    DfSubTitle,
   },
   computed: {},
   data() {

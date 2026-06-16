@@ -191,9 +191,9 @@
           type="textarea"
           style="width: 800px"
         ></el-input>
-        <simple-tooltip
+        <df-tooltip
           message="输入格式为查询SQL中Where后的SQL语句"
-        ></simple-tooltip>
+        ></df-tooltip>
       </el-form-item>
     </el-form>
   </div>
@@ -211,7 +211,7 @@ import {
   getTableNameByCondition,
   getSchemaByResourceId,
 } from '@/api/config'
-import simpleToolTip from '@/components/commons/tooltip'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
 import { parseTime } from '@/utils/index'
 export default {
   components: {

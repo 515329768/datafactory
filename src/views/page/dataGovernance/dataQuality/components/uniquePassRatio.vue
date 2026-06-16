@@ -3,7 +3,7 @@
     <div class="sub-title cur-pointer" @click="showModal">
       主键唯一性和数据唯一性
     </div>
-    <commonChart
+    <df-common-chart
       v-if="Object.keys(optionData).length > 0"
       id="unique-passRatio"
       @handleClick="handleClick"
@@ -12,7 +12,7 @@
       v-loading="isLoading"
       element-loading-spinner="false"
       :element-loading-text="tipText"
-    ></commonChart>
+    ></df-common-chart>
 
     <div class="table-content" v-if="tableData.length > 0">
       <el-table
@@ -134,7 +134,7 @@
 
     <div v-for="(timelinessObj, index) in timelinessArr">
       <template>
-        <commonChart
+        <df-common-chart
           class="timeliness-chart"
           v-if="Object.keys(timelinessObj).length > 0"
           :id="`unique-passRatio${index}`"
@@ -145,7 +145,7 @@
           element-loading-spinner="false"
           :element-loading-text="tipText"
           :key="`unique-passRatio${index}`"
-        ></commonChart>
+        ></df-common-chart>
 
         <div
           class="table-content"
@@ -395,7 +395,7 @@ import {
   getUpdateRealTimeHistoryPassRatio,
 } from '@/api/dataQuality/qualityManage'
 import echarts from 'echarts'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import { QUEUE_DATA, DATA_ARR, UPDATE_ARR } from './config'
 export default {
   components: {

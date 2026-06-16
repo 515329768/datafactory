@@ -10,24 +10,24 @@
         <div class="main-content">
           <div class="cont-menu">
             <div class="btn-group" style="height: 30px">
-              <simple-button
+              <df-button
                 buttonValue="新增"
                 buttonType="defaultBut"
                 @handleClick="openBusinessQuestionDialog"
-              ></simple-button>
-              <simple-button
+              ></df-button>
+              <df-button
                 buttonValue="删除"
                 buttonType="deleteBut"
                 @beforeDelete="beforeDelete"
                 @handleDelete="deleteBusinessQuestion"
-              ></simple-button>
+              ></df-button>
             </div>
-            <simple-search
+            <df-search
               @suggestions="dataNameSuggestions"
               placehodlerContent="请输入业务关键字"
               @search="search"
               @handleEnterKey="search"
-            ></simple-search>
+            ></df-search>
           </div>
           <div class="cont-table">
             <el-table
@@ -177,10 +177,10 @@
 
 <script>
 import { Edit as ElIconEdit, Delete as ElIconDelete } from '@element-plus/icons'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import { parseTime } from '@/utils/index'
 import { ElMessage as Message } from 'element-plus'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   exceptionTrackInfoList,
   getTrackInfo,

@@ -1,12 +1,12 @@
 <template>
   <div class="regional-code-wrap">
     <div class="wrap-left">
-      <simple-search
+      <df-search
         @suggestions="dmzdzwmSuggestions"
         @search="search"
         @handleEnterKey="search"
         placehodlerContent="请输入代码字段中文名"
-      ></simple-search>
+      ></df-search>
       <el-menu default-active="" class="el-menu-vertical">
         <el-menu-item
           v-for="(item, index) in treeList"
@@ -21,16 +21,16 @@
     <div class="wrap-right">
       <div class="right-title mb-m">代码类型</div>
       <div class="btn-groups mb-m">
-        <simple-button
+        <df-button
           buttonValue="导入"
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
-        ></simple-button>
-        <simple-button
+        ></df-button>
+        <df-button
           buttonValue="模板下载"
           buttonType="defaultBut"
           @handleClick="exportTemp"
-        ></simple-button>
+        ></df-button>
       </div>
       <div>
         <el-table
@@ -61,28 +61,28 @@
       <div class="right-title">代码集值</div>
       <div class="btn-and-search">
         <div class="btn-groups mb-m">
-          <simple-button
+          <df-button
             buttonValue="导出"
             buttonType="defaultBut"
             :disabled="disabledQuery"
             @handleClick="codeValTableBtnExport"
-          ></simple-button>
-          <simple-button
+          ></df-button>
+          <df-button
             buttonValue="删除"
             buttonType="deleteBut"
             :disabled="disabledDel"
             @beforeDelete="beforeDelete"
             @handleDelete="manageDelete"
-          ></simple-button>
+          ></df-button>
         </div>
-        <simple-search
+        <df-search
           ref="simpleSearch"
           @suggestions="dmmcSuggestions"
           @search="dmmcSearch"
           @handleEnterKey="dmmcSearch"
           placehodlerContent="请输入代码名称"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
       </div>
       <el-table
         tooltip-effect="light"
@@ -189,8 +189,8 @@
 
 <script>
 import { Check as ElIconCheck, Close as ElIconClose } from '@element-plus/icons'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import {
   getCreateDMZDZWMTree,

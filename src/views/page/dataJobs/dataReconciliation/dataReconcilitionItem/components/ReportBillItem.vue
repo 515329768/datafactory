@@ -1,7 +1,7 @@
 <template>
   <div class="report-bill-main">
     <div class="report-bill-content">
-      <sub-title class="sub-title mt-10" title="数据信息"></sub-title>
+      <df-sub-title class="sub-title mt-10" title="数据信息"></df-sub-title>
       <div class="report-info mt-10">
         <div class="info-item">
           <span class="info-item-label">数据资源名称：</span>
@@ -16,7 +16,7 @@
           <span class="info-item-value">{{ currentRow.dataOrg }}</span>
         </div>
       </div>
-      <sub-title class="sub-title mt-15" title="重报账单"></sub-title>
+      <df-sub-title class="sub-title mt-15" title="重报账单"></df-sub-title>
       <el-table
         stripe
         class="table-lined multiple-table mt-15"
@@ -256,8 +256,8 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import { BaseDialog } from '@/components/BaseDialog'
-import { SubTitle } from '@/components/SubTitle'
+import { DfBaseDialog } from '@/components/df-base-dialog'
+import { DfSubTitle } from '@/components/df-sub-title'
 import ConfirmDialog from './ConfirmDialog.vue'
 //import ReportBillDialog from './ReportBillDialog.vue';
 import DetailDialog from './DetailDialog.vue'
@@ -323,8 +323,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
     CustomText,
     DetailDialog,
     ConfirmDialog,

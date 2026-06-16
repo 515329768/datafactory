@@ -12,10 +12,10 @@
           size="small"
         >
           <el-form-item label="引用预配规则" prop="tableNameZh" inline-message>
-            <simple-tooltip
+            <df-tooltip
               message="未配置过的数据"
               style="font-size: 12px; color: #303133; margin-left: 8px"
-            ></simple-tooltip>
+            ></df-tooltip>
             <el-select
               v-model="ruleForm.tableNameZh"
               filterable
@@ -52,10 +52,10 @@
                 <el-checkbox v-model="ruleForm.recordCompletion"
                   >记录完整性</el-checkbox
                 >
-                <simple-tooltip
+                <df-tooltip
                   style="font-size: 12px; color: #303133; margin-left: 8px"
                   message="数据读取前后记录数是否一致"
-                ></simple-tooltip>
+                ></df-tooltip>
               </div>
               <div>
                 <el-checkbox
@@ -64,10 +64,10 @@
                   @change="timedChange"
                   >接入及时性</el-checkbox
                 >
-                <simple-tooltip
+                <df-tooltip
                   style="font-size: 12px; color: #303133; margin-left: 8px"
                   message="数据业务时间与当前检测时间对比"
-                ></simple-tooltip>
+                ></df-tooltip>
                 <el-form-item prop="inceptRealTimeFieldNameEn">
                   <div class="second">
                     <span class="label-name">数据业务时间字段：</span>
@@ -123,10 +123,10 @@
                 @change="uniqueChange"
                 >主键唯一性</el-checkbox
               >
-              <simple-tooltip
+              <df-tooltip
                 message="数据的主键属性值应确保唯一，不允许重复"
                 style="font-size: 12px; color: #303133; margin-left: 8px"
-              ></simple-tooltip>
+              ></df-tooltip>
               <el-form-item prop="primaryKey">
                 <el-select
                   v-model="ruleForm.primaryKey"
@@ -152,12 +152,12 @@
       </div>
       <div class="config-table">
         <div class="field-search mb-m">
-          <simple-search
+          <df-search
             @suggestions="fieldsSuggestion"
             placehodlerContent="请输入字段中/英文名或数据元内部标识符"
             @search="fieldSearch"
             @handleEnterKey="fieldSearch"
-          ></simple-search>
+          ></df-search>
         </div>
         <el-table
           class="table-lined"
@@ -648,11 +648,11 @@ import {
   updateRelateTask,
 } from '@/api/rule'
 
-import simpleToolTip from '@/components/commons/tooltip'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
 import { regularNameByFieldInfo, getRegularInfoByName } from '@/api/rule'
 import StandTableRuleAlarm from './StandTableRuleAlarm'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 export default {
   name: 'knowledgeBaseConfig',
   components: {

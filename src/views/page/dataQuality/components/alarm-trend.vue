@@ -2,20 +2,20 @@
   <el-card>
     <div class="title">质量告警趋势</div>
     <div class="chart-wrap">
-      <commonChart
+      <df-common-chart
         :option="options"
         height="100%"
         id="alarmTrendChart"
         unit=""
         :loading="loading"
-      ></commonChart>
+      ></df-common-chart>
     </div>
   </el-card>
 </template>
 
 <script>
 import { getAlarmTrend } from '@/api/qualityHome'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 
 export default {
   props: {},

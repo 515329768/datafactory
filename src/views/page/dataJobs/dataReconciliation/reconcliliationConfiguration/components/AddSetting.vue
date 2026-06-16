@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     :title="dialogConfig.title"
     :width="dialogConfig.width"
     :visible="visible"
@@ -16,7 +16,7 @@
         :model="form"
         :rules="rules"
       >
-        <sub-title class="sub-title" title="数据信息"></sub-title>
+        <df-sub-title class="sub-title" title="数据信息"></df-sub-title>
         <el-col :span="12">
           <el-form-item label="数据资源名称" prop="dataResourceName">
             <el-input
@@ -86,7 +86,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="24">
-          <sub-title class="sub-title" title="对账策略"></sub-title>
+          <df-sub-title class="sub-title" title="对账策略"></df-sub-title>
         </el-col>
         <el-col :span="12">
           <el-form-item label="对账场景" prop="accType">
@@ -273,12 +273,12 @@
         </el-col>
       </el-form>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import {
   saveOrUpdatePolicy,
   getPolicyById,
@@ -292,7 +292,7 @@ import {
   DateOptions,
   TimeOptions,
 } from '../config'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import commonMessage from '@/mixins/common-message'
 import { getShortcuts, getDisabledDate } from '@/utils/picker-options'
 
@@ -323,8 +323,8 @@ const DefaultFormValue = {
 
 export default {
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
     ElIconQuestion,
   },
   name: 'AddSetting',

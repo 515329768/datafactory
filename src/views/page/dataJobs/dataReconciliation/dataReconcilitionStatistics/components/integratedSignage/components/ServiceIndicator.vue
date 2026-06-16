@@ -1,16 +1,16 @@
 <template>
   <el-card>
-    <sub-title class="sub-title mb-14" title="对账单状态分布"></sub-title>
+    <df-sub-title class="sub-title mb-14" title="对账单状态分布"></df-sub-title>
     <div ref="pieCharts">
-      <commonChart id="pie" height="350" :option="option"></commonChart>
+      <df-common-chart id="pie" height="350" :option="option"></df-common-chart>
     </div>
   </el-card>
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import { getBillStatusStatistics } from '@/api/dataJob/dataReconciliation'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import echarts from 'echarts'
 
 export default {
@@ -22,7 +22,7 @@ export default {
     },
   },
   components: {
-    SubTitle,
+    DfSubTitle,
     commonChart,
   },
   computed: {

@@ -30,20 +30,20 @@
     </el-tabs>
 
     <div class="chart-wrap">
-      <commonChart
+      <df-common-chart
         :option="options"
         height="100%"
         id="topAlarmChart"
         unit=""
         :loading="loading"
-      ></commonChart>
+      ></df-common-chart>
     </div>
   </el-card>
 </template>
 
 <script>
 import { getAlarmTop } from '@/api/qualityHome'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import echarts from 'echarts'
 
 export default {

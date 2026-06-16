@@ -169,12 +169,12 @@
 
         <div class="header-title">字典代码管理</div>
         <div class="btn-line">
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="输入代码名称"
             @search="searchHandle"
             :disabled="disabledQuery"
-          ></simple-search>
+          ></df-search>
           <div>
             <el-button
               size="small"
@@ -206,7 +206,7 @@
             >
           </div>
         </div>
-        <baseTable
+        <df-base-table
           :frontPagination="true"
           style="width: 100%"
           :rowEditable="true"
@@ -226,7 +226,7 @@
           :disabled-query="disabledQuery"
           :disabled-add="disabledAdd"
           :disabled-del="disabledDel"
-        ></baseTable>
+        ></df-base-table>
       </div>
     </div>
     <div class="dictionary-content" v-if="!showContent">
@@ -352,11 +352,11 @@
           placeholder="支持固定格式Excel文件导入"
           style="width: 260px; margin-right: 5px"
         ></el-input>
-        <simple-button
+        <df-button
           buttonValue="浏览"
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
-        ></simple-button>
+        ></df-button>
         <el-button
           size="small"
           plain
@@ -391,9 +391,9 @@ import {
   uploadCodeValXlsFile,
   downloadStandardDictionaryFieldExcel,
 } from '@/api/dataStandardManager/elementCodeSetManage'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
-import BaseTable from '@/components/baseTable/index'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
+import BaseTable from '@/components/df-base-table/index'
 import cloneDeep from 'lodash/cloneDeep'
 export default {
   data() {

@@ -54,7 +54,7 @@
             </el-form-item>
           </el-form>
 
-          <simple-search
+          <df-search
             style="display: inline-block"
             isSingleBtn
             @suggestions="dataNameSuggestions"
@@ -62,7 +62,7 @@
             @handleSelect=""
             @search="search"
             @handleEnterKey="search"
-          ></simple-search>
+          ></df-search>
         </div>
         <div style="float: right">
           <el-button @click="onExport" plain size="small">导出</el-button>
@@ -469,11 +469,11 @@
 <script>
 import { Check as ElIconCheck, View as ElIconView } from '@element-plus/icons'
 import NavSearch from '../components/searchMenuDataquality/treeData'
-import SearchInput from '@/components/SearchInpDataquality'
+import SearchInput from '@/components/df-search-dqc'
 import InceptTree from '../components/searchMenuDataquality/inceptTree'
 import { parseTime } from '@/utils/index'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
 import {
   detectionExceptionInfoList,
   exportDetectionAlarmContent,

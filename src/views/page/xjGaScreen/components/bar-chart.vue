@@ -12,14 +12,14 @@
         </div>
       </div>
       <div class="bar-chart-content">
-        <commonChart :option="option" height="100%" unit></commonChart>
+        <df-common-chart :option="option" height="100%" unit></df-common-chart>
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import * as echarts from 'echarts'
 export default {
   components: {

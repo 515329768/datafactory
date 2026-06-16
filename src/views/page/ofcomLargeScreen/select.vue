@@ -1,17 +1,17 @@
 <template>
   <div class="w-100px">
-    <tree-select
+    <df-tree-select
       placeholder="请选择管理单位名称"
       clearable
       :value.sync="selectedValue"
       :data="data"
       @update:value="change"
-    ></tree-select>
+    ></df-tree-select>
   </div>
 </template>
 
 <script>
-import TreeSelect from '@/components/TreeSelect/index.vue'
+import TreeSelect from '@/components/df-tree-select/index.vue'
 export default {
   components: {
     'tree-select': TreeSelect,

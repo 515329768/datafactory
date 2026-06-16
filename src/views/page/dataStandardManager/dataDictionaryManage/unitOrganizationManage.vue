@@ -45,13 +45,13 @@
     <div class="unit-main">
       <div class="unit-content">
         <div class="handle-area mb-m">
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="输入机构名/代码关键词"
             @search="search"
             @handleEnterKey="search"
             :disabled="disabledQuery"
-          ></simple-search>
+          ></df-search>
           <div>
             <el-button
               plain
@@ -348,9 +348,9 @@ import {
   updateOneUnitOrganization,
   getLevelFilterObject,
 } from '@/api/dataStandardManager/elementCodeSetManage'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
+import SimpleSearch from '@/components/df-commons/df-search'
 export default {
   data() {
     var numberLen = (rule, value, callback) => {

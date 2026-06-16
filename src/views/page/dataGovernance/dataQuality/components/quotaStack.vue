@@ -1,6 +1,6 @@
 <template>
   <div class="quotaStack">
-    <commonChart
+    <df-common-chart
       v-if="Object.keys(optionData).length > 0"
       id="quota-stack"
       @handleClick="handleClick"
@@ -9,13 +9,13 @@
       v-loading="isLoading"
       element-loading-spinner="false"
       :element-loading-text="tipText"
-    ></commonChart>
+    ></df-common-chart>
   </div>
 </template>
 
 <script>
 import { getRegexHistoryPassRatio } from '@/api/dataQuality/qualityManage'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'quotaStack',
   components: { commonChart },

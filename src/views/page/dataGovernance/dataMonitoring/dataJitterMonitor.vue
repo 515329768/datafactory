@@ -99,12 +99,12 @@
               <el-radio-button label="24hours">最近24小时</el-radio-button>
             </el-radio-group>
           </div>
-          <commonChart
+          <df-common-chart
             v-if="Object.keys(this.lineOptionData).length"
             id="line-chart"
             height="350"
             :option="lineOptionData"
-          ></commonChart>
+          ></df-common-chart>
           <el-empty
             v-else
             :image-size="350"
@@ -144,9 +144,9 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
-import commonChart from '@/components/commonChart/index.vue'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import commonChart from '@/components/df-common-chart/index.vue'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   getDataJitterMonitor,
   getChartDataDJM,

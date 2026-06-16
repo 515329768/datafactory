@@ -156,7 +156,7 @@
                 ></el-button>
               </div>
             </div>
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :isIndex="true"
               :columns="structureColumns"
@@ -164,17 +164,17 @@
               :pager="structurePager"
               :height="440"
             >
-            </baseTable>
+            </df-base-table>
           </div>
           <div class="step-three-div" v-if="stepShow === 'stepThree'">
-            <baseTable
+            <df-base-table
               v-loading="loadingSample"
               :frontPagination="true"
               :columns="sampleColumns"
               :data="sampleList"
               :pager="samplePager"
               :height="490"
-            ></baseTable>
+            ></df-base-table>
           </div>
         </div>
       </div>
@@ -189,7 +189,7 @@ import {
 } from '@element-plus/icons'
 import { compare, escapeReg, unescapeReg } from '@/utils/index'
 import { getDetectedTopicDataDetail } from '@/api/dataWarehouse/dataWarehouse'
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 export default {
   data() {
     return {

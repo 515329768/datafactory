@@ -1,13 +1,13 @@
 <template>
   <div class="queue-manage">
     <div class="queue-manage-content">
-      <simple-search
+      <df-search
         ref="simpleSearch"
         placehodlerContent="输入任务名称关键词"
         @search="searchHandle"
         style="float: left"
         class="mb-m"
-      ></simple-search>
+      ></df-search>
       <div style="float: right">
         <span v-if="isEdit" style="margin-right: 15px">
           提示：任务暂停，保存或倒计时结束后开始：<el-link
@@ -134,8 +134,8 @@ import {
   getUpdateWaitOrderPower,
   updateWaitOrder,
 } from '@/api/dataAccess/dataAccess'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import { clearInterval } from 'timers'
 import { ElMessageBox as MessageBox } from 'element-plus'
 export default {

@@ -74,7 +74,7 @@
         >
       </div>
     </div>
-    <baseTable
+    <df-base-table
       ref="baseTable"
       :allSelectionHand="true"
       :frontPagination="true"
@@ -90,7 +90,7 @@
       @filterChange="filterChange"
       @handleSelectionChange="handleSelectionChange"
       @rowdbClick="rowdbClick"
-    ></baseTable>
+    ></df-base-table>
     <div class="dialog-common">
       <el-dialog
         :title="fieldTitle"
@@ -1404,20 +1404,20 @@
           }"
         >
           <div class="btn-group mb-m" style="display: inline-block">
-            <simple-button
+            <df-button
               buttonValue="字段类型匹配"
               buttonType="defaultBut"
               style="width: 100px"
               @handleClick="columnCorrespondClick"
             />
-            <simple-button
+            <df-button
               buttonValue="生成SQL"
               buttonType="defaultBut"
               @handleClick="showCreateTableSql"
             />
           </div>
 
-          <baseTable
+          <df-base-table
             :frontPagination="true"
             :headerStyle="{ height: '20px', padding: '6px 0' }"
             style="width: 100%"
@@ -1664,7 +1664,7 @@
                 ></el-checkbox>
               </template>
             </el-table-column></template>
-          </baseTable>
+          </df-base-table>
           <div>
             <div class="mb-m">SQL生成结果展示页面：</div>
             <el-input
@@ -2107,9 +2107,9 @@ import {
   Check as ElIconCheck,
   Close as ElIconClose,
 } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import SearchInput from '@/components/SearchInp'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SearchInput from '@/components/df-search-input'
+import baseTable from '@/components/df-base-table/index'
 import {
   getDataResourceInfo,
   getDataCenter,

@@ -1,9 +1,9 @@
 <template>
-  <commonChart :option="option" height="100%" unit=""></commonChart>
+  <df-common-chart :option="option" height="100%" unit=""></df-common-chart>
 </template>
 
 <script>
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import * as echarts from 'echarts'
 import dotImg from '@/assets/xj_ga/bar_dot.png'
 export default {

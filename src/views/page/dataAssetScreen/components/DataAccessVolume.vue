@@ -1,7 +1,7 @@
 <template>
   <div class="data-access-volume">
     <SubTitle title="数据接入量" pyTitle="SHUJUJIERULIANG" />
-    <CommonChart
+    <df-common-chart
       class="chart"
       v-if="rendering"
       :height="height"
@@ -13,7 +13,7 @@
 
 <script>
 import SubTitle from './SubTitle'
-import CommonChart from '@/components/commonChart/index.vue'
+import CommonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'DataAccessVolume',
   components: {

@@ -2,12 +2,12 @@
   <div class="warehouse-data">
     <div class="search-div">
       <div class="input-div">
-        <simple-search
+        <df-search
           detached
           placehodlerContent="数据搜索(表名、中文名)"
           @search="querySearch"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
       </div>
       <div class="operate-div">
         <el-button
@@ -300,12 +300,12 @@
             </div>
             <div class="tab-panel" v-show="tabShow == 'structure'">
               <div class="panel-search">
-                <simple-search
+                <df-search
                   placehodlerContent="模糊搜索(字段名称)"
                   @search="queryStructure"
-                ></simple-search>
+                ></df-search>
               </div>
-              <baseTable
+              <df-base-table
                 :frontPagination="true"
                 :isIndex="true"
                 :columns="
@@ -318,30 +318,30 @@
                 :pager="structurePager"
                 :height="360"
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
-              ></baseTable>
+              ></df-base-table>
             </div>
             <div class="tab-panel" v-show="tabShow == 'sample'">
-              <baseTable
+              <df-base-table
                 :frontPagination="true"
                 :columns="sampleColumns"
                 :data="sampleData"
                 :pager="samplePager"
                 :height="detailTableHeight"
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
-              ></baseTable>
+              ></df-base-table>
               <div class="panel-footer" v-if="sampleData.length > 0">
                 <el-button plain size="small" @click="exportSampleData">导出</el-button>
               </div>
             </div>
             <div class="tab-panel" v-show="tabShow == 'partition'">
-              <baseTable
+              <df-base-table
                 :frontPagination="true"
                 :isIndex="true"
                 :columns="partitionColumns"
                 :data="partitionData"
                 :pager="partitionPager"
                 :height="detailTableHeight"
-              ></baseTable>
+              ></df-base-table>
             </div>
           </div>
       </el-dialog>
@@ -460,8 +460,8 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { formatDate } from '@/utils/index'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import {
   getTablesByResId,
   refreshProject,

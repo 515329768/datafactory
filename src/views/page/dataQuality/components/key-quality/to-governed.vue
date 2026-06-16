@@ -20,11 +20,11 @@
           ></el-button>
         </el-input> -->
 
-      <simple-search
+      <df-search
         ref="simpleSearch"
         placehodlerContent="请输入关键词"
         @search="searchHandle"
-      ></simple-search>
+      ></df-search>
 
       <div class="btns-wrap">
         <!-- <el-button size="small" type="primary" @click="openAdd">新增</el-button> -->
@@ -39,7 +39,7 @@
     </div>
 
     <div class="table-list">
-      <base-table
+      <df-base-table
         ref="baseTable"
         :showSelection="true"
         :isIndex="true"
@@ -69,7 +69,7 @@
               </template>
             </el-table-column> 
           </template>-->
-      </base-table>
+      </df-base-table>
     </div>
 
     <track-dialog ref="trackRef" @confirm="confirmTrack"></track-dialog>
@@ -78,14 +78,14 @@
 
 <script>
 import trackDialog from './track-dialog.vue'
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 import { getDQCList } from '@/api/qualityHome'
 import {
   getResultSrcFilter,
   addImportantDQCResult,
   getGovernStatus,
 } from '@/api/qualityHome'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 
 export default {
   name: 'toGoverned',

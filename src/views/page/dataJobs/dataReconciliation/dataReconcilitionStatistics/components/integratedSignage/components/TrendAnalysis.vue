@@ -1,21 +1,21 @@
 <template>
   <el-card>
-    <sub-title class="sub-title mb-14" title="数据对账趋势分析"></sub-title>
-    <commonChart
+    <df-sub-title class="sub-title mb-14" title="数据对账趋势分析"></df-sub-title>
+    <df-common-chart
       id="line-stack"
       :show-selected="true"
       @legendselectchanged="legendselectchanged"
       ref="chartsRef"
       height="350"
       :option="option"
-    ></commonChart>
+    ></df-common-chart>
   </el-card>
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import { getAccTrend } from '@/api/dataJob/dataReconciliation'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import echarts from 'echarts'
 const titleArr = ['数据接入', '补报成功', '数据提供-all']
 
@@ -33,7 +33,7 @@ export default {
     },
   },
   components: {
-    SubTitle,
+    DfSubTitle,
     commonChart,
   },
   computed: {

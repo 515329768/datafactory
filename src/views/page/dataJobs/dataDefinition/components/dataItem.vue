@@ -54,11 +54,11 @@
     </div>
     <div class="header-title">数据项信息</div>
     <div class="search-line mb-m">
-      <simple-search
+      <df-search
         ref="simpleSearch"
         placehodlerContent="输入数据项中文名/英文名关键词"
         @search="searchHandle"
-      ></simple-search>
+      ></df-search>
       <div>
         <el-button
           type="primary"
@@ -721,12 +721,12 @@
       :close-on-click-modal="false"
     >
       <div>
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="输入中文名或英文名关键词"
           @search="importSearchHandle"
           class="mb-m"
-        ></simple-search>
+        ></df-search>
         <el-table
           class="table-lined mb-m"
           ref="importMultipleTable"
@@ -817,8 +817,8 @@ import {
 import { mapState } from 'vuex'
 import cloneDeep from 'lodash/cloneDeep'
 import uniqBy from 'lodash/uniqBy'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   getDataResourceInformation,
   sourceRelationShipDataGet,

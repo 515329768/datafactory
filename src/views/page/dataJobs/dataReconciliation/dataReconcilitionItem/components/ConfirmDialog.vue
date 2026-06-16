@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     title="提交确认"
     width="400px"
     :visible="visible"
@@ -7,12 +7,12 @@
     @submit="handleSubmit"
   >
     <div class="dialog-tip">即将选择的对账信息全部销账，继续操作？</div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
 import { cancelBill } from '@/api/dataJob/dataReconciliation'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import commonMessage from '@/mixins/common-message'
 
 export default {
@@ -32,7 +32,7 @@ export default {
     },
   },
   components: {
-    BaseDialog,
+    DfBaseDialog,
   },
   mixins: [commonMessage],
   computed: {},

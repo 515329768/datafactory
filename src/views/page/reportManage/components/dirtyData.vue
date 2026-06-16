@@ -2,7 +2,7 @@
   <div class="content-wrap">
     <div class="main-content" :style="{ height: scrollerHeight }">
       <div class="btn-group mb-m">
-        <simple-button
+        <df-button
           buttonValue="导出"
           buttonType="defaultBut"
           @handleClick="exportDirtyData"
@@ -50,7 +50,7 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import { export_json_to_excel } from '@/plugins/Export2Excel'
 import BaseUrl from '@/utils/baseUrl'
 import { transformArrayToStr } from '@/utils/dqcUtil'

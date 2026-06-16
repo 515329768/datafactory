@@ -42,7 +42,7 @@
       </div>
     </div>
     <div>
-      <baseTable
+      <df-base-table
         :frontPagination="true"
         :isIndex="true"
         :columns="columns"
@@ -73,7 +73,7 @@
             ><el-icon-delete /></el-icon>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <el-dialog
       :title="dialogTitle"
@@ -144,7 +144,7 @@
 </template>
 
 <script>
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 import {
   getDataCenterList,
   saveOrUpdateDataCenter,

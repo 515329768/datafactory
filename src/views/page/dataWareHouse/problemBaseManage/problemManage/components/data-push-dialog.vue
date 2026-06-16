@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     title="问题数据推送配置"
     width="600px"
     top="50px"
@@ -10,7 +10,7 @@
     :loading="loading"
   >
     <div class="dialog-detail">
-      <SubTitle
+      <df-sub-title
         class="mb-20"
         title="问题数据推送规则"
         pyTitle="WENTISHUJUTUISONGGUIZE"
@@ -98,12 +98,12 @@
         </el-form-item>
       </el-form>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
-import { BaseDialog } from '@/components/BaseDialog'
-import { SubTitle } from '@/components/SubTitle'
+import { DfBaseDialog } from '@/components/df-base-dialog'
+import { DfSubTitle } from '@/components/df-sub-title'
 import commonMessage from '@/mixins/common-message'
 import { backDataPushCfg, saveDataPushCfg } from '@/api/dataProblem'
 
@@ -116,8 +116,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
   },
   mixins: [commonMessage],
   computed: {},

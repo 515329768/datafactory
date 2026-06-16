@@ -17,9 +17,9 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import DataSet from './DataSet'
 import DataElement from './DataElement'
 import Determiner from './Determiner'

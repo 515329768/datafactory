@@ -51,7 +51,7 @@ export default {
     draggable,
     ElIconWarning,
   },
-  name: 'TableColumnsDialog',
+  name: 'df-table-dialog',
   props: {
     visible: {
       type: Boolean,

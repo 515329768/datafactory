@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     :title="dialogConfig.title"
     :width="dialogConfig.width"
     :visible="visible"
@@ -16,7 +16,7 @@
         :model="form"
         :rules="rules"
       >
-        <sub-title class="sub-title" title="数据信息"></sub-title>
+        <df-sub-title class="sub-title" title="数据信息"></df-sub-title>
         <el-col :span="12">
           <el-form-item label="数据名称" prop="sjzyzwmc">
             <el-input
@@ -36,7 +36,7 @@
         </el-col>
 
         <el-col :span="24">
-          <sub-title class="sub-title" title="对账策略"></sub-title>
+          <df-sub-title class="sub-title" title="对账策略"></df-sub-title>
         </el-col>
 
         <el-col :span="12">
@@ -142,13 +142,13 @@
         </el-col>
       </el-form>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import { saveOrUpdateReconTask, getById } from '@/api/dataBilling'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import commonMessage from '@/mixins/common-message'
 import { getShortcuts, getDisabledDate } from '@/utils/picker-options'
 
@@ -169,8 +169,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
   },
   mixins: [commonMessage],
   computed: {

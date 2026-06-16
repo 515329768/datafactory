@@ -26,17 +26,17 @@
       </div>
 
       <div class="chart-wrap">
-        <commonChart
+        <df-common-chart
           :option="options"
           height="100%"
           id="detailChart"
           unit=""
           :loading="loading"
-        ></commonChart>
+        ></df-common-chart>
       </div>
 
       <div class="table-list">
-        <base-table
+        <df-base-table
           ref="detailTable"
           :showSelection="false"
           :isIndex="false"
@@ -46,7 +46,7 @@
           :loading="loading"
           :showPage="false"
         >
-        </base-table>
+        </df-base-table>
       </div>
     </div>
   </el-dialog>
@@ -54,8 +54,8 @@
 
 <script>
 import { getGovernDetail } from '@/api/qualityHome'
-import commonChart from '@/components/commonChart/index.vue'
-import baseTable from '@/components/baseTable/index'
+import commonChart from '@/components/df-common-chart/index.vue'
+import baseTable from '@/components/df-base-table/index'
 
 // begin   end
 

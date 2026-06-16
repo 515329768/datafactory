@@ -18,15 +18,15 @@
       >
       <div style="float: right">
         <el-button plain size="small" @click="addElementCode">新建</el-button>
-        <simple-button
+        <df-button
           buttonValue="删除"
           buttonType="deleteBut"
           @beforeDelete="beforeDelete"
           @handleDelete="manageDelete"
-        ></simple-button>
+        ></df-button>
       </div>
     </div>
-    <baseTable
+    <df-base-table
       style="width: 100%"
       :rowEditable="true"
       :rowDeletable="true"
@@ -41,14 +41,14 @@
       @handleSelectionChange="handleSelectionChange"
       @handleOneRowEdit="handleOneRowEdit"
       @handleOneRowDelete="handleOneRowDelete"
-    ></baseTable>
+    ></df-base-table>
   </div>
 </template>
 
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
 import {
   getCodeTable,
   delAllSelectCode,

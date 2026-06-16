@@ -14,7 +14,7 @@
         >删除</el-button
       >
     </div>
-    <table-main
+    <df-table-main
       v-if="isTableRender"
       v-loading="loading"
       class="mt-10"
@@ -27,7 +27,7 @@
       @sizeChange="sizeChange"
       @selectionChange="handleSelectionChange"
     >
-    </table-main>
+    </df-table-main>
 
     <component
       :is="dialogConfig.component"
@@ -43,7 +43,7 @@
 </template>
 
 <script>
-import { TableMain } from '@/components/TableMain'
+import { DfTableMain } from '@/components/df-table-main'
 import ConfimSetting from './ConfimSetting'
 import BillCollectionStrategyAdd from './BillCollectionStrategyAdd'
 import { BillCollectionStrategyColumns } from './config.js'
@@ -80,7 +80,7 @@ const DailogSetting = {
 export default {
   name: 'BillCollectionStrategy',
   components: {
-    TableMain,
+    DfTableMain,
     ConfimSetting,
     BillCollectionStrategyAdd,
   },

@@ -77,11 +77,11 @@
           class="search-div"
           style="padding: 0 10px; margin: 12px 0px 8px 0px"
         >
-          <simple-search
+          <df-search
               v-if="!fileInfoVisible"
               placehodlerContent="模糊检索（数据名称）"
               @search="query"
-            ></simple-search>
+            ></df-search>
           <div class="operate-div">
             <el-button
               v-if="!fileInfoVisible"
@@ -302,14 +302,14 @@
               >
             </div>
             <div v-else>
-              <baseTable
+              <df-base-table
                 :frontPagination="true"
                 :isIndex="true"
                 :columns="dataStructureColumns"
                 :data="dataStructure"
                 :pager="dataStructurePager"
                 :height="tableHeight"
-              ></baseTable>
+              ></df-base-table>
             </div>
           </div>
           <div class="tab-four-div" v-if="tabShow === 'tabFour'">
@@ -326,13 +326,13 @@
               ></pre>
             </div>
             <div v-else>
-              <baseTable
+              <df-base-table
                 :frontPagination="true"
                 :columns="dataSampleColumns"
                 :data="dataSample"
                 :pager="dataSamplePager"
                 :height="tableHeight"
-              ></baseTable>
+              ></df-base-table>
             </div>
           </div>
         </div>
@@ -537,10 +537,10 @@
             </div>
             <div class="step-two-div" v-show="stepShow === 'stepTwo'">
               <div class="search-div">
-                <simple-search
+                <df-search
                 placehodlerContent="模糊搜索(字段名称/描述)"
                 @search="queryStructure"
-              ></simple-search>
+              ></df-search>
                 <div class="operate-div">
                   <el-button
                     size="small"
@@ -738,14 +738,14 @@
               </div>
             </div>
             <div class="step-three-div" v-if="stepShow === 'stepThree'">
-              <baseTable
+              <df-base-table
                 v-loading="loadingSample"
                 :frontPagination="true"
                 :columns="sampleColumns"
                 :data="sampleList"
                 :pager="samplePager"
                 :height="detailTableHeight"
-              ></baseTable>
+              ></df-base-table>
 
               <el-button plain @click="exportSampleData" v-if="sampleList.length > 0"
                 >导出</el-button
@@ -869,9 +869,9 @@ import {
 } from '@element-plus/icons'
 import { compare, escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/commons/simplebutton'
-import simpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import simpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import {
   uploadFile,
   downloadTemplate,

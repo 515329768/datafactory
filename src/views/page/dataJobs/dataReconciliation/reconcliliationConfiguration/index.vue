@@ -17,7 +17,7 @@
         @btnClick="handleClickByForm"
       >
       </data-form>
-      <table-main
+      <df-table-main
         v-if="isTableRender"
         v-loading="loading"
         class="mt-10"
@@ -40,7 +40,7 @@
           <el-divider direction="vertical"></el-divider>
           <el-link type="primary" :test="scope" :underline="false" @click="handleClickTableItem(scope.row, 'dz')">对账</el-link>
         </template>
-      </table-main>
+      </df-table-main>
     </div>
 
     <component
@@ -67,13 +67,13 @@ import {
   WarnSetting,
   ConfimSetting,
 } from "./components/index";
-import { TableMain } from "@/components/TableMain";
+import { DfTableMain } from "@/components/df-table-main";
 import { TableColumns } from "./config";
 import { getDataOrgFromConfig, getConfigList } from "@/api/dataJob/dataReconciliation";
 import { objClearEmptyData, objectFreeze } from "@/utils/index";
 import { formatDateDayjs } from "@/utils/dayjs";
 import commonMessage from "@/mixins/common-message";
-import { BaseDialog } from "@/components/BaseDialog";
+import { DfBaseDialog } from "@/components/df-base-dialog";
 // 弹窗配置
 const DailogSetting = {
   add: {
@@ -124,8 +124,8 @@ const DailogSetting = {
 export default {
   name: "ReconcliliationConfiguration",
   components: {
-    TableMain,
-    BaseDialog,
+    DfTableMain,
+    DfBaseDialog,
     TableColumnsDialog,
     DataForm,
     AddSetting,

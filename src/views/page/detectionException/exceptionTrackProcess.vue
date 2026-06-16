@@ -10,12 +10,12 @@
         <div class="main-content">
           <div style="float: left; margin-bottom: 10px">
             <div class="track-search">
-              <simple-search
+              <df-search
                 @suggestions="dataNameSuggestions"
                 placehodlerContent="请输入任务名称关键字"
                 @search="search"
                 @handleEnterKey="search"
-              ></simple-search>
+              ></df-search>
             </div>
           </div>
           <div style="float: right">
@@ -361,7 +361,7 @@
 
 <script>
 import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import { parseTime } from '@/utils/index'
 import { ElMessage as Message } from 'element-plus'
 import {

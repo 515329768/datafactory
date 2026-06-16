@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     :title="dialogConfig.title"
     :width="dialogConfig.width"
     :visible="visible"
@@ -7,7 +7,7 @@
     @close="handleClose"
   >
     <div class="billing-detail">
-      <!-- <sub-title class="sub-title" :title="dialogConfig.subTitle"></sub-title> -->
+      <!-- <df-sub-title class="sub-title" :title="dialogConfig.subTitle"></df-sub-title> -->
       <div class="detail-list">
         <ul class="detail-list-ul">
           <li
@@ -23,11 +23,11 @@
         </ul>
       </div>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import {
   getAccessBillById,
   getProviderBillById,
@@ -40,7 +40,7 @@ import {
   // DateOptions,
   // TimeOptions,
 } from '../config'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import cloneDeep from 'lodash/cloneDeep'
 import commonMessage from '@/mixins/common-message'
 import { AcceptorDetails, ProviderDetails } from './detail-config'
@@ -62,8 +62,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
   },
   mixins: [commonMessage],
   computed: {},

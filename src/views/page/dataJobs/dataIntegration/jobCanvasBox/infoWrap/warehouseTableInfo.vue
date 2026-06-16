@@ -105,7 +105,7 @@
                 @click="queryStructure"
               ></el-button>
             </div>
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :isIndex="true"
               :columns="
@@ -118,20 +118,20 @@
               :pager="structurePager"
               :height="340"
             >
-            </baseTable>
+            </df-base-table>
           </div>
           <div class="tab-data" v-show="tabShow == 'sample'">
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :columns="sampleColumns"
               :data="sampleData"
               :pager="samplePager"
               :height="380"
             >
-            </baseTable>
+            </df-base-table>
           </div>
           <div class="tab-partition" v-show="tabShow == 'partition'">
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :isIndex="true"
               :columns="partitionColumns"
@@ -139,7 +139,7 @@
               :pager="partitionPager"
               :height="380"
             >
-            </baseTable>
+            </df-base-table>
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { getTableDetailInfo } from '@/api/dataWarehouse/dataWarehouse'
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 export default {
   data() {
     return {

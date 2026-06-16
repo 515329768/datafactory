@@ -2,38 +2,38 @@
   <div class="boundary-manage">
     <div class="boundary-manage-container">
       <div class="hand-box mb-m">
-        <simple-search
+        <df-search
           @suggestions="boundaryNameSuggestions"
           placehodlerContent="请输入边界名称关键字"
           @search="searchHandle"
           @handleEnterKey="searchHandle"
-        ></simple-search>
+        ></df-search>
         <div>
-          <simple-button
+          <df-button
             buttonValue="新增"
             buttonType="defaultBut"
             @handleClick="addBoundaryManage"
           />
-          <simple-button
+          <df-button
             buttonValue="导入"
             buttonType="importBut"
             :uploadUrl="uploadAction"
             @fileUploadSuccess="fileUploadSuccess"
             style="margin: 0 10px"
-          ></simple-button>
-          <simple-button
+          ></df-button>
+          <df-button
             buttonValue="导出"
             buttonType="defaultBut"
             @handleClick="exportHandle"
-          ></simple-button>
-          <simple-button
+          ></df-button>
+          <df-button
             buttonValue="模板下载"
             buttonType="defaultBut"
             @handleClick="exportTemplateFile"
-          ></simple-button>
+          ></df-button>
         </div>
       </div>
-      <baseTable
+      <df-base-table
         :frontPagination="true"
         :columns="columns"
         :data="boundaryManageList"
@@ -53,7 +53,7 @@
               @click="deleteBoundaryManage(scope.row)"><Delete /></el-icon>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
       <div class="dialog-common">
         <el-dialog
           title="传输信息展示"
@@ -70,7 +70,7 @@
             }"
             ref="dialogDiv"
           >
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :columns="channelDataColumns"
               :data="channelDataList"
@@ -78,7 +78,7 @@
               :loading="channelDataLoading"
               :height="scrollerHeight - 50"
               :showSelection="true"
-            ></baseTable>
+            ></df-base-table>
           </div>
         </el-dialog>
       </div>
@@ -308,9 +308,9 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import BaseUrl from '@/utils/baseUrl'
 import {
   exportBoundaryManage,

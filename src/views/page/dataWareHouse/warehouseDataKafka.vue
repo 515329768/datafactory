@@ -110,10 +110,10 @@
           <span>数据信息</span>
         </div>
         <div class="search-div" style="padding: 0 10px; margin: 20px 0px 10px">
-          <simple-search
+          <df-search
             placehodlerContent="模糊检索（数据名称）"
             @search="query"
-          ></simple-search>
+          ></df-search>
           <div class="serial-div" v-if="currentRow.serialFormat">
             数据序列化格式
             <el-popover placement="right" width="350" trigger="hover">
@@ -595,10 +595,10 @@
             </div>
             <div class="step-two-div" v-show="stepShow === 'stepTwo'">
               <div class="search-div">
-                <simple-search
+                <df-search
                   placehodlerContent="模糊搜索(字段名称/描述)"
                   @search="queryStructure"
-                ></simple-search>
+                ></df-search>
                 <div class="operate-div" v-if="!detailReadOnly">
                   <el-button
                     size="small"
@@ -796,14 +796,14 @@
               </div>
             </div>
             <div class="step-three-div" v-if="stepShow === 'stepThree'">
-              <baseTable
+              <df-base-table
                 v-loading="loadingSample"
                 :frontPagination="true"
                 :columns="sampleColumns"
                 :data="sampleList"
                 :pager="samplePager"
                 :height="detailTableHeight"
-              ></baseTable>
+              ></df-base-table>
               <el-button plain @click="exportSampleData" v-if="sampleList.length > 0"
                 >导出</el-button
               >
@@ -922,9 +922,9 @@ import {
 } from '@element-plus/icons'
 import { compare, escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/commons/simplebutton'
-import simpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import simpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import {
   uploadFile,
   downloadTemplate,

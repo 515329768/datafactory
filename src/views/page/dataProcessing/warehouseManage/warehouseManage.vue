@@ -5,11 +5,11 @@
     </div>
     <div class="page-content" v-loading="loading">
       <div class="search-bar mb-m">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入表名关键字"
           @search="searchHandle"
-        ></simple-search>
+        ></df-search>
         <el-button type="primary" size="small" @click="savePlatformRelate"
           >保存</el-button
         >
@@ -118,7 +118,7 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import warehouseTactics from './warehouseTactics'
 import fieldInfo from './fieldInfo'
 import mixinPage from '../mixins/pagination.vue'

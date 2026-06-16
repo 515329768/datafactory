@@ -50,12 +50,12 @@
             </el-col>
           </el-row>
           <div class="header-title">依赖字段配置</div>
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="请输入字段名称关键字"
             @search="searchHandle"
             class="mb-m"
-          ></simple-search>
+          ></df-search>
           <el-table
             class="table-lined"
             ref="multipleTable"
@@ -187,12 +187,12 @@
         <!-- REDIS -->
         <div v-if="isRedis">
           <div class="header-title">key值</div>
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="请输入字段名称关键字"
             @search="searchHandle"
             class="mb-m"
-          ></simple-search>
+          ></df-search>
           <el-table
             class="table-lined mb-m"
             ref="multipleTable"
@@ -359,7 +359,7 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import protocolAdapte from './protocolAdapte'
 import {
   platformImportStrategyList,

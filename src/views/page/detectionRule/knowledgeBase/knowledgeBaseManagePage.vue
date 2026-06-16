@@ -4,22 +4,22 @@
       <div class="content-wrap">
         <div class="main-content">
           <div class="konw-cont-menu mb-m">
-            <simple-search
+            <df-search
               @suggestions="dataNameSuggestions"
               placehodlerContent="请输入数据名、表名、协议名称"
               @search="search"
               @handleEnterKey="search"
-            ></simple-search>
+            ></df-search>
             <div>
               <el-button size="small" @click="addManagement">新增</el-button>
               <el-button size="small" @click="beforeDelete">删除</el-button>
-              <simple-button
+              <df-button
                 buttonValue="导入"
                 buttonType="importBut"
                 :uploadUrl="importAction"
                 @fileUploadSuccess="fileUploadSuccess"
                 style="margin: 0 10px"
-              ></simple-button>
+              ></df-button>
               <el-button size="small" @click="onExport">导出</el-button>
               <el-button size="small" @click="batchCreateTask"
                 >批量检测</el-button
@@ -276,8 +276,8 @@ import {
   More as ElIconMore,
 } from '@element-plus/icons'
 import { export_json_to_excel } from '@/plugins/Export2Excel'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import { ElMessage as Message } from 'element-plus'
 import {

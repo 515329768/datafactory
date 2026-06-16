@@ -6,12 +6,12 @@
     :tableNameEn="tableNameEn"
   >
     <div class="stucture-search mb-m">
-      <SearchInput
+      <df-search-input
         v-on:inputVal="search"
         v-on:onsubmit="search"
         :placeholder="placeholder"
         ref="searchInput"
-      ></SearchInput>
+      ></df-search-input>
     </div>
     <el-table
       class="table-lined"
@@ -94,7 +94,7 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { getTableStructure } from '@/api/tableOrganization/organizationDetail'
-import SearchInput from '@/components/SearchInp'
+import SearchInput from '@/components/df-search-input'
 export default {
   name: 'TableStructurePane',
   components: {

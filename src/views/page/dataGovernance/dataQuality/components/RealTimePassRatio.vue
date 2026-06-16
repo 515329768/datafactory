@@ -3,7 +3,7 @@
     <div class="sub-title cur-pointer" @click="receiverDialogFn">
       接入及时性
     </div>
-    <commonChart
+    <df-common-chart
       v-if="Object.keys(optionData).length > 0"
       id="unique-passRatio"
       @handleClick="handleClick"
@@ -12,7 +12,7 @@
       v-loading="isLoading"
       element-loading-spinner="false"
       :element-loading-text="tipText"
-    ></commonChart>
+    ></df-common-chart>
     <div class="table-content" v-if="tableData.length > 0">
       <el-table
         class="table-lined"
@@ -261,7 +261,7 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import { getRealTimeHistoryPassRatio } from '@/api/dataQuality/qualityManage'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 import { RECEIVE_ARR, RECORD_ARR } from './config'
 
 export default {

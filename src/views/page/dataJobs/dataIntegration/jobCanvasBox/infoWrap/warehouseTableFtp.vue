@@ -99,7 +99,7 @@
                 ></el-button>
               </div>
             </div>
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :isIndex="true"
               :columns="structureColumns"
@@ -107,17 +107,17 @@
               :pager="structurePager"
               :height="440"
             >
-            </baseTable>
+            </df-base-table>
           </div>
           <div class="step-three-div" v-if="stepShow === 'stepThree'">
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :columns="sampleColumns"
               :data="sampleList"
               :pager="samplePager"
               :height="490"
             >
-            </baseTable>
+            </df-base-table>
           </div>
         </div>
       </div>
@@ -146,7 +146,7 @@
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 import {
   getFileInfo,
   getFileListByRule,

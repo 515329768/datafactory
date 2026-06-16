@@ -160,7 +160,7 @@ import {
 import NavSearch from '../components/searchMenuDataquality/index'
 import offLine from './components/offLine'
 import realTime from './components/realTime'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import BaseUrl from '@/utils/baseUrl'
 import {
   getReportID,

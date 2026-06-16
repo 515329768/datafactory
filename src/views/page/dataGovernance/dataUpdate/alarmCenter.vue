@@ -6,13 +6,13 @@
           <div class="alarm-box">
             <div class="header-title">告警模块</div>
             <!-- 柱形图-->
-            <commonChart
+            <df-common-chart
               v-if="alarmModuleChart.length > 0"
               id="model-chart"
               @handleClick="handleClickModel"
               :height="`250`"
               :option="optionModelData"
-            ></commonChart>
+            ></df-common-chart>
             <el-empty
               v-else
               :image-size="200"
@@ -24,13 +24,13 @@
           <div class="alarm-box">
             <div class="header-title">告警状态</div>
             <!-- 饼图-->
-            <commonChart
+            <df-common-chart
               v-if="alarmStatusChart.length > 0"
               id="status-chart"
               @handleClick="handleClickStatus"
               :height="`250`"
               :option="optionStatusData"
-            ></commonChart>
+            ></df-common-chart>
             <el-empty
               v-else
               :image-size="200"
@@ -42,13 +42,13 @@
     </div>
     <div class="content-list" v-loading="tableLoad">
       <div class="search-bar">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入关键词"
           @search="searchHandle"
           style="float: left"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
         <el-select
           v-model="searchTime"
           @change="changeTime"
@@ -159,8 +159,8 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import echarts from 'echarts'
-import commonChart from '@/components/commonChart/index.vue'
-import SimpleSearch from '@/components/commons/simplesearch'
+import commonChart from '@/components/df-common-chart/index.vue'
+import SimpleSearch from '@/components/df-commons/df-search'
 import { timeStampToTime } from '@/utils/index'
 import { getAlarmData, getAlarmList } from '@/api/dataUpdate/dataUpdate'
 export default {

@@ -19,7 +19,7 @@
             :value="item.value"
           ></el-option>
         </el-select>
-        <simple-search
+        <df-search
           ref="simpleSearch"
           isSingleBtn
           @suggestions="determinerSuggestions"
@@ -27,7 +27,7 @@
           @search="search"
           @handleEnterKey="search"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
       </div>
       <div>
         <el-button
@@ -40,7 +40,7 @@
       </div>
     </div>
     <div class="table-list">
-      <baseTable
+      <df-base-table
         :frontPagination="true"
         :columns="columns"
         :data="determinerTableList"
@@ -64,7 +64,7 @@
             </div>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -263,9 +263,9 @@
 
 <script>
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import { parseTime } from '@/utils/index'
 import {
   getfieldDeterminer,

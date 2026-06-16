@@ -2,11 +2,11 @@
   <div class="standard-info">
     <div class="standard-info-content">
       <div class="header-bar">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入关键字"
           @search="searchHandle"
-        ></simple-search>
+        ></df-search>
         <div>
           <span>编辑模式：</span>
           <el-switch v-model="isEdit" style="margin-right: 25px"></el-switch>
@@ -162,13 +162,13 @@
         :close-on-click-modal="false"
       >
         <div>
-          <simple-search
+          <df-search
             ref="addSimpleSearch"
             placehodlerContent="请输入关键字"
             @search="addSearchHandle"
             style="float: left"
             class="mb-m"
-          ></simple-search>
+          ></df-search>
           <el-button plain style="float: right" @click="handleAddAll"
             >批量添加</el-button
           >
@@ -387,8 +387,8 @@ import {
   addNotifyStandDataInfo,
   getNotifyStandOutTableName,
 } from '@/api/resourceManage/notificationSettings'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 export default {
   components: {
     'simple-search': SimpleSearch,

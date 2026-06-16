@@ -29,7 +29,7 @@
 </template>
 
 <script>
-import CommonHeader from '@/components/commonHeader/header.vue'
+import CommonHeader from '@/components/df-common-header/header.vue'
 import {
   QuotaUseRatio,
   FocusOnNum,

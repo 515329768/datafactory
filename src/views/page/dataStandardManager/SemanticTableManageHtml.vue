@@ -36,7 +36,7 @@
           :disabled="disabledAdd"
           >新增</el-button
         >
-        <simple-button
+        <df-button
           buttonValue="删除"
           buttonType="deleteBut"
           @beforeDelete="beforeDelete"
@@ -51,20 +51,20 @@
           >导出</el-button
         >
 
-        <simple-button
+        <df-button
           style="margin: 0 10px"
           buttonValue="导入"
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
           @fileUploadSuccess="fileUploadSuccess"
           :disabled="disabledAdd"
-        ></simple-button>
+        ></df-button>
 
         <el-button plain size="small" @click="exportTemp">模板下载</el-button>
       </div>
     </div>
     <div class="table-list">
-      <baseTable
+      <df-base-table
         :rowEditable="true"
         :rowDeletable="true"
         :frontPagination="true"
@@ -102,7 +102,7 @@
             />
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -173,7 +173,7 @@
         :close-on-click-modal="false"
         width="60%"
       >
-        <baseTable
+        <df-base-table
           :columns="dialogColumns"
           :data="elementTableList"
           :pager="dialogPager"
@@ -181,7 +181,7 @@
           :headerStyle="{ height: '20px', padding: '6px 0' }"
           @handleSizeChange="handleSizeChange"
           @handleCurrentChange="handleCurrentChange"
-        ></baseTable>
+        ></df-base-table>
       </el-dialog>
     </div>
   </div>
@@ -189,8 +189,8 @@
 
 <script>
 import { Search as ElIconSearch } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
 import BaseUrl from '@/utils/baseUrl'
 import {
   getSemanticTableManage,

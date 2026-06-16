@@ -2,7 +2,7 @@
   <div class="rulerUtilization">
     <div class="modelTitle">规则使用率</div>
     <!--图表-->
-    <commonChart
+    <df-common-chart
       id="ruler_main"
       @handleClick="handleClick"
       :height="`220`"
@@ -10,13 +10,13 @@
       v-loading="isLoading"
       element-loading-spinner="false"
       :element-loading-text="tipText"
-    ></commonChart>
+    ></df-common-chart>
   </div>
 </template>
 
 <script>
 import { regularUseRatio } from '@/api/reporter'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'rulerUtilization',
   components: { commonChart },

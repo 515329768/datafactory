@@ -98,7 +98,7 @@ import {
   saveOrUpdateGeneralSetting,
 } from '@/api/resourceManage/generalManage'
 
-// import synTable from "@/components/baseTable/index";
+// import synTable from "@/components/df-base-table/index";
 export default {
   name: 'dataRelation',
   props: {
@@ -114,7 +114,7 @@ export default {
     isActive: {
       type: null
     }
-  }
+  },
 
   // components: {
   //   synTable,

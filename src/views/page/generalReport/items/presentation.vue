@@ -2,20 +2,20 @@
   <div class="presentation">
     <div class="modelTitle">关注报告统计</div>
     <!--图表-->
-    <commonChart
+    <df-common-chart
       @handleClick="handleClick"
       id="presentation_main"
       :option="optionData"
       :height="`220`"
       v-loading="isLoading"
       element-loading-spinner="false"
-    ></commonChart>
+    ></df-common-chart>
   </div>
 </template>
 
 <script>
 import { unConfirmed } from '@/api/reporter'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'presentation',
   components: { commonChart },

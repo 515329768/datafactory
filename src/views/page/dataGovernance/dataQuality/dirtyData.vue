@@ -4,12 +4,12 @@
     <div class="dirtyData-content">
       <div class="search-bar" v-loading="loadingBar">
         <div class="header-title">质检错误数据</div>
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入关键字"
           @search="searchHandle"
           class="simpleSearch"
-        ></simple-search>
+        ></df-search>
         <div class="bar-list" v-show="searchQuotaList.length > 0">
           <div
             v-for="(item, index) in searchQuotaList"
@@ -102,8 +102,8 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   getQuotaByReportId,
   getDirtyDataById,

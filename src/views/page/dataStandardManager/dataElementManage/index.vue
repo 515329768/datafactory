@@ -2,7 +2,7 @@
   <div class="dataelement-manage">
     <div class="hand-box mb-m">
       <div class="search-groups">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           isSingleBtn
           @suggestions="dataElementSuggestions"
@@ -10,7 +10,7 @@
           @search="search"
           @handleEnterKey="search"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
       </div>
       <div>
         <el-button
@@ -45,7 +45,7 @@
       </div>
     </div>
     <div class="table-list">
-      <baseTable
+      <df-base-table
         ref="baseTable"
         :showSelection="true"
         :isIndex="true"
@@ -75,7 +75,7 @@
             </div>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -758,14 +758,14 @@
             >
           </div>
         </div>
-        <baseTable
+        <df-base-table
           :columns="relationTableColumns"
           :data="relationTableList"
           :pager="relationTablePager"
           :height="relationTableHeight"
           @handleSizeChange="relationHandleSizeChange"
           @handleCurrentChange="relationHandleCurrentChange"
-        ></baseTable>
+        ></df-base-table>
       </el-dialog>
     </div>
     <!-- 代码表名称弹框 -->
@@ -801,14 +801,14 @@
           </div>
           <el-button size="small" @click="onCodeTableExport">导出</el-button>
         </div>
-        <baseTable
+        <df-base-table
           :columns="codeTableColumns"
           :data="codeTableList"
           :pager="codeTablePager"
           :height="relationTableHeight"
           @handleSizeChange="codeHandleSizeChange"
           @handleCurrentChange="codeHandleCurrentChange"
-        ></baseTable>
+        ></df-base-table>
       </el-dialog>
     </div>
     <el-dialog
@@ -851,11 +851,11 @@
             placeholder="支持固定格式Excel文件导入"
             style="width: 280px; margin-right: 5px"
           ></el-input>
-          <simple-button
+          <df-button
             buttonValue="浏览"
             buttonType="httpImportBut"
             @httpUpload="httpUpload"
-          ></simple-button>
+          ></df-button>
         </div>
       </div>
       <template #footer><div class="dialog-footer">
@@ -906,9 +906,9 @@ import {
   QuestionFilled as ElIconQuestion,
   Search as ElIconSearch,
 } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import { transformArrayToStr } from '@/utils/dqcUtil'
 import BaseUrl from '@/utils/baseUrl'
 import { checkInt } from '../../../../utils/validate'

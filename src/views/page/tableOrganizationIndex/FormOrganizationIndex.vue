@@ -1191,7 +1191,7 @@ import {
   Refresh as ElIconRefresh,
   Setting as ElIconSetting,
 } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import TableAdvancedTermSetting from './TableAdvancedTermSetting'
 import { parseTime } from '@/utils/index'
 import {

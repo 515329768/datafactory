@@ -334,10 +334,10 @@ import {
   Refresh as ElIconRefresh,
 } from '@element-plus/icons'
 import { parseTime } from '@/utils/index'
-import SearchInput from '@/components/SearchInp/index'
+import SearchInput from '@/components/df-search-input/index'
 import { getWorkflowInstanceTable } from '@/api/datawork/BusinessMonitor'
-import headerTools from '@/components/commonHeader/header'
-import SimpleButton from '@/components/commons/simplebutton'
+import headerTools from '@/components/df-common-header/header'
+import SimpleButton from '@/components/df-commons/df-button'
 
 export default {
   data() {

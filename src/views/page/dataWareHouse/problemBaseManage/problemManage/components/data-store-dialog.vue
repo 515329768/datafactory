@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     title="问题数据保存周期配置"
     width="600px"
     top="100px"
@@ -11,7 +11,7 @@
     :loading="saveLoad"
   >
     <div class="dialog-detail">
-      <SubTitle
+      <df-sub-title
         title="问题数据保存规则"
         class="mb-10"
         pyTitle="WENTISHUJUBAOCUNGUIZE"
@@ -30,12 +30,12 @@
         天
       </div>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
-import { BaseDialog } from '@/components/BaseDialog'
-import { SubTitle } from '@/components/SubTitle'
+import { DfBaseDialog } from '@/components/df-base-dialog'
+import { DfSubTitle } from '@/components/df-sub-title'
 import commonMessage from '@/mixins/common-message'
 import { backDataStoreCfg, saveDataStoreCfg } from '@/api/dataProblem'
 
@@ -48,8 +48,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
   },
   mixins: [commonMessage],
   computed: {},

@@ -32,7 +32,7 @@
           </el-button>
         </div>
       </div>
-      <table-main
+      <df-table-main
         v-loading="loading"
         class="mt-10"
         size="small"
@@ -65,7 +65,7 @@
           <!-- <el-divider direction="vertical"></el-divider>
               <el-link type="primary" :underline="false" @click="clearBaseTime(scope.row)">清空</el-link> -->
         </template>
-      </table-main>
+      </df-table-main>
     </div>
     <base-time-dialog
       v-model="baseLineDialogVisible"
@@ -78,7 +78,7 @@
 
 <script>
 import { BaseTimeDialog } from './components'
-import { TableMain } from '@/components/TableMain'
+import { DfTableMain } from '@/components/df-table-main'
 import {
   TableColumns,
   FormButtons,
@@ -98,7 +98,7 @@ export default {
   name: 'baseTimeManage',
   components: {
     BaseTimeDialog,
-    TableMain,
+    DfTableMain,
   },
   mixins: [errorMessage],
   data() {

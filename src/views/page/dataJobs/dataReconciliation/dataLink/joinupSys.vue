@@ -2,7 +2,7 @@
   <div>
     <div class="modelTitle mb-m">服务器状况</div>
     <div v-show="tableDivName === 'accessTable'">
-      <commonTable
+      <df-common-table
         :columns="joinupCol"
         :data="joinupData"
         :pager="pageDetail"
@@ -19,10 +19,10 @@
             ></i>
           </template>
         </el-table-column></template>
-      </commonTable>
+      </df-common-table>
     </div>
     <div v-show="tableDivName === 'standardizationTable'">
-      <commonTable
+      <df-common-table
         :columns="standardizationJoinupCol"
         :data="standardizationJoinupData"
         :pager="standardizationpageDetail"
@@ -39,7 +39,7 @@
             ></i>
           </template>
         </el-table-column></template>
-      </commonTable>
+      </df-common-table>
     </div>
   </div>
 </template>

@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <baseTable
+    <df-base-table
       :columns="columns"
       :data="testData"
       :pager="pager"
@@ -14,12 +14,12 @@
       @selectChange="selectChange"
       @textClickHandle="textClickHandle"
     >
-    </baseTable>
+    </df-base-table>
   </div>
 </template>
 
 <script>
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 
 export default {
   name: 'tableExample',

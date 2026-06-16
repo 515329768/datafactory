@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     :title="dialogConfig.title"
     :width="dialogConfig.width"
     :visible="visible"
@@ -118,12 +118,12 @@
         </el-form-item>
       </el-form>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
 import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import commonMessage from '@/mixins/common-message'
 import {
   getSchema,
@@ -148,7 +148,7 @@ export default {
     },
   },
   components: {
-    BaseDialog,
+    DfBaseDialog,
   },
   mixins: [commonMessage],
   computed: {},

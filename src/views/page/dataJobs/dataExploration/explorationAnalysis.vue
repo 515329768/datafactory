@@ -525,7 +525,7 @@
                     :label-width="formLabelWidth"
                     prop="routineUnit"
                   >
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       ref="routineUnit"
                       placeholder="请选择事权单位名称"
                       show-all-levels
@@ -536,7 +536,7 @@
                       :data="routineUnitList"
                       :value="form.routineUnit"
                       @change="routineUnitChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
@@ -589,7 +589,7 @@
                     :label-width="formLabelWidth"
                     prop="manageUnit"
                   >
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       ref="manageUnit"
                       placeholder="请选择管理单位名称"
                       show-all-levels
@@ -600,7 +600,7 @@
                       :data="routineUnitList"
                       :value="form.manageUnit"
                       @change="manageUnitChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
@@ -660,7 +660,7 @@
                     :label-width="formLabelWidth"
                     prop="appName"
                   >
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       ref="appName"
                       placeholder="请选择系统名称"
                       show-all-levels
@@ -670,7 +670,7 @@
                       :data="appNameList"
                       :value="form.appName"
                       @change="appNameChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
@@ -703,7 +703,7 @@
                     :label-width="formLabelWidth140"
                     prop="appManageUnitName"
                   >
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       ref="appManageUnitName"
                       placeholder="请选择应用系统管理单位"
                       show-all-levels
@@ -714,7 +714,7 @@
                       :data="routineUnitList"
                       :value="form.appManageUnitName"
                       @change="appManageUnitChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6" class="pdl14">
@@ -741,7 +741,7 @@
                     :label-width="formLabelWidth"
                     prop="sourceClassify"
                   >
-                    <CasderTreeSelect
+                    <df-casder-tree-select
                       ref="sourceClassify"
                       placeholder="请选择数据来源分类"
                       show-all-levels
@@ -751,7 +751,7 @@
                       :data="sourceClassifyList"
                       :value="form.sourceClassify"
                       @change="sourceClassifyChange"
-                    ></CasderTreeSelect>
+                    ></df-casder-tree-select>
                   </el-form-item>
                 </el-col>
                 <el-col :span="6">
@@ -1265,7 +1265,7 @@
               <span>数据样例预览</span>
             </div>
             <div class="sample-table">
-              <baseTable
+              <df-base-table
                 :frontPagination="true"
                 :columns="sampleColumns"
                 :data="sampleData"
@@ -1273,7 +1273,7 @@
                 :pager="samplePager"
                 :height="scrollerHeight - 480"
                 :headerStyle="{ height: '20px', padding: '6px 0 !important' }"
-              ></baseTable>
+              ></df-base-table>
             </div>
             <div class="dialog-common">
               <el-dialog
@@ -1934,7 +1934,7 @@
             >
           </div>
           <div class="dataset-table">
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :isIndex="true"
               :columns="datasetColumns"
@@ -1950,7 +1950,7 @@
                   <el-icon class="icon-op"><el-icon-document /></el-icon>
                 </template>
               </el-table-column></template>
-            </baseTable>
+            </df-base-table>
           </div>
         </div>
         <div
@@ -2000,8 +2000,8 @@ import {
 import { _debounce } from '@/utils/index'
 import PinyinMatch from 'pinyin-match'
 import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
 import fieldBenchmarking from './fieldBenchmarking'
 import {
   getResourceById,
@@ -2037,7 +2037,7 @@ import {
   saveDatasetDetectMapping,
   exportDatasetDetectMapping,
 } from '@/api/dataWarehouse/dataExploration'
-import CasderTreeSelect from '@/components/CasderTreeSelect/index.vue'
+import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import 'swiper/css'
 

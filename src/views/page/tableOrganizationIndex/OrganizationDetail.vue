@@ -73,7 +73,7 @@
 </template>
 
 <script>
-import headerTools from '@/components/commonHeader/header'
+import headerTools from '@/components/df-common-header/header'
 import TableStructurePane from './TableStructurePane'
 import TableExampleDataPane from './TableExampleDataPane'
 import DataCountPane from './DataCountPane'

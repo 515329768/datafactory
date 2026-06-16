@@ -300,7 +300,7 @@ import {
   DetailDialog,
   CustomText,
 } from './components/index'
-import { TableColumnsDialog } from '@/components/TableColumnsDialog'
+import { DfTableDialog } from '@/components/df-table-dialog'
 import {
   TableColumns,
   AccMethodOptions,
@@ -362,7 +362,7 @@ export default {
     DetailDialog,
     ConfirmDialog,
     ReportBillDialog,
-    TableColumnsDialog,
+    DfTableDialog,
   },
   mixins: [commonMessage],
   computed: {},

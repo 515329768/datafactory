@@ -2,12 +2,12 @@
   <div class="task">
     <div class="task-content">
       <div class="search-bar mb-m">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="输入任务名关键词"
           @search="searchHandle"
         >
-        </simple-search>
+        </df-search>
         <div>
           <el-dropdown @command="handleAdd">
             <el-button
@@ -275,8 +275,8 @@ import {
   Tickets as ElIconTickets,
 } from '@element-plus/icons'
 import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import {
   taskGetList,

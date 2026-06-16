@@ -8,7 +8,7 @@
         @exportData="exportData"
       ></reconciliation-monitoring-form>
 
-      <table-main
+      <df-table-main
         v-if="isTableRender"
         v-loading="loading"
         class="mt-10"
@@ -76,19 +76,19 @@
             >历史</el-link
           >
         </template>
-      </table-main>
+      </df-table-main>
     </div>
-    <table-columns-dialog
+    <df-table-dialog
       v-model="tableColumnsDialogVisible"
       @change="setTableColumns"
-    ></table-columns-dialog>
+    ></df-table-dialog>
   </div>
 </template>
 
 <script>
 import { Warning as ElIconWarning } from '@element-plus/icons'
 import { ReconciliationMonitoringForm, TableColumnsDialog } from './components'
-import { TableMain } from '@/components/TableMain'
+import { DfTableMain } from '@/components/df-table-main'
 import { TableColumns } from './config/index-config'
 import {
   getPageIssueBill,
@@ -100,7 +100,7 @@ import { formatDateDayjs } from '@/utils/dayjs'
 import errorMessage from './mxins/error-message'
 export default {
   components: {
-    TableMain,
+    DfTableMain,
     TableColumnsDialog,
     ReconciliationMonitoringForm,
     ElIconWarning,

@@ -169,12 +169,12 @@
 
         <div class="header-title">字典代码管理</div>
         <div class="btn-line">
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="输入代码名称"
             @search="searchHandle"
             :disabled="disabledQuery"
-          ></simple-search>
+          ></df-search>
           <div>
             <el-button
               size="small"
@@ -398,11 +398,11 @@
           placeholder="支持固定格式Excel文件导入"
           style="width: 260px; margin-right: 5px"
         ></el-input>
-        <simple-button
+        <df-button
           buttonValue="浏览"
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
-        ></simple-button>
+        ></df-button>
         <el-button
           size="small"
           plain
@@ -438,8 +438,8 @@ import {
   importDictionaryFieldExcel,
   downloadDictionaryExcelTemplate,
 } from '@/api/dataStandardManager/elementCodeSetManage'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import { formatDate } from '@/utils/index'
 import uuidv1 from 'uuid/v1'
 export default {

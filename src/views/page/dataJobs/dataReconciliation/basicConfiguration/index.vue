@@ -5,9 +5,9 @@
         <el-tab-pane name="BillCollectionStrategy">
           <template #label><span>
             账单采集策略
-            <tool-tip
+            <df-tool-tip
               content="实时监听配置中的账单位置，采集不同类型的账单（流水），入库到相应的账单库中。"
-            ></tool-tip>
+            ></df-tool-tip>
           </span></template>
           <bill-collection-strategy
             class="basic-box"
@@ -35,9 +35,9 @@
         <el-tab-pane name="BillPushStrategy">
           <template #label><span>
             账单推送策略
-            <tool-tip
+            <df-tool-tip
               content="将不同类型的对账单，推送到外部系统的指定位置。"
-            ></tool-tip>
+            ></df-tool-tip>
           </span></template>
           <bill-push-strategy
             class="basic-box"
@@ -65,7 +65,7 @@
 </template>
 
 <script>
-import { ToolTip } from '@/components/ToolTip'
+import { DfToolTip } from '@/components/df-tool-tip'
 import {
   BillCollectionStrategy,
   BillMergeStrategy,
@@ -81,7 +81,7 @@ import commonMessage from '@/mixins/common-message'
 export default {
   name: 'basicConfiguration',
   components: {
-    ToolTip,
+    DfToolTip,
     BillCollectionStrategy,
     BillMergeStrategy,
     DataReonciliationStrategy,

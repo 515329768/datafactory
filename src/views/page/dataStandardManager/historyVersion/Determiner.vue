@@ -21,7 +21,7 @@
           @change="dateChanged"
         ></el-date-picker>
       </div>
-      <simple-search
+      <df-search
         ref="simpleSearch"
         isSingleBtn
         @suggestions="determinerSuggestions"
@@ -29,12 +29,12 @@
         @search="search"
         @handleEnterKey="search"
         :disabled="disabledQuery"
-      ></simple-search>
+      ></df-search>
     </div>
 
     <!--限定词表格-->
     <div class="table-div">
-      <baseTable
+      <df-base-table
         :frontPagination="true"
         ref="myTable"
         border
@@ -82,7 +82,7 @@
             </div>
           </template>
         </el-table-column></template>
-      </baseTable>
+      </df-base-table>
     </div>
 
     <!--限定词对话框-->
@@ -223,9 +223,9 @@
 </template>
 
 <script>
-import baseTable from '@/components/baseTable/index'
-import SearchInput from '@/components/SearchInp'
-import SimpleSearch from '@/components/commons/simplesearch'
+import baseTable from '@/components/df-base-table/index'
+import SearchInput from '@/components/df-search-input'
+import SimpleSearch from '@/components/df-commons/df-search'
 import { parseTime } from '@/utils/index'
 import {
   getDeterminerTableData,

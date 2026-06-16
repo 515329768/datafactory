@@ -1,9 +1,9 @@
 <template>
-  <CommonChart height="380" :option="option" v-loading="loading" />
+  <df-common-chart height="380" :option="option" v-loading="loading" />
 </template>
 
 <script>
-import CommonChart from '@/components/commonChart/index.vue'
+import CommonChart from '@/components/df-common-chart/index.vue'
 import { dateQualityTrend } from '@/api/dataQuality/qualityManage'
 export default {
   name: 'DateQualityTrend',

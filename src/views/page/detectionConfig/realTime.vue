@@ -63,7 +63,7 @@
                 >
               </el-option>
             </el-select>
-            <simple-tooltip message="数据仓库中定义的数据中心"></simple-tooltip>
+            <df-tooltip message="数据仓库中定义的数据中心"></df-tooltip>
           </el-form-item>
 
           <el-form-item label="数据源:" prop="dataSource.resId">
@@ -92,7 +92,7 @@
                 }}</span>
               </el-option>
             </el-select>
-            <simple-tooltip message="即仓库名称"></simple-tooltip>
+            <df-tooltip message="即仓库名称"></df-tooltip>
           </el-form-item>
 
           <el-form-item v-show="!taskType" :label="getSchemaName" prop="schema">
@@ -116,9 +116,9 @@
                 :value="item"
               ></el-option>
             </el-select>
-            <simple-tooltip
+            <df-tooltip
               message="如ORACLE数据库中的用户名、ODPS数据库中的项目名等"
-            ></simple-tooltip>
+            ></df-tooltip>
           </el-form-item>
 
           <el-form-item
@@ -149,7 +149,7 @@
                 :value="item"
               ></el-option>
             </el-select>
-            <simple-tooltip message="表英文名称"></simple-tooltip>
+            <df-tooltip message="表英文名称"></df-tooltip>
           </el-form-item>
 
           <el-form-item
@@ -179,7 +179,7 @@
                 :value="item"
               ></el-option>
             </el-select>
-            <simple-tooltip message="文件路径"></simple-tooltip>
+            <df-tooltip message="文件路径"></df-tooltip>
           </el-form-item>
           <el-form-item label="匹配预配规则:" prop="tableDataName.value">
             <el-select
@@ -205,9 +205,9 @@
                 :value="item"
               ></el-option>
             </el-select>
-            <simple-tooltip
+            <df-tooltip
               message="在知识库中已经配置好的数据"
-            ></simple-tooltip>
+            ></df-tooltip>
           </el-form-item>
 
           <el-form-item label="是否保留异常错误数据:" prop="dirtyData">
@@ -280,7 +280,7 @@
 
 <script>
 import isEqual from 'lodash/isEqual'
-import simpleToolTip from '@/components/commons/tooltip'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
 import onlineTaskConfig from './components/onlineTaskConfig'
 import ETLConfig from '../components/taskConfig/localTaskConfig/ETLTaskConfig'
 import validityConfig from '../components/taskConfig/localTaskConfig/validityConfig'
@@ -297,7 +297,7 @@ import {
   getDataInfoById,
   getTaskInfoByTableId,
 } from '@/api/config'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import { dataNameQualitySuggestions } from '@/api/dataQualityKnowledge'
 import { setTimeout } from 'timers'
 

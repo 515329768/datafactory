@@ -6,12 +6,12 @@
         <div class="dot-title">读取来源字段</div>
         <div class="flex-div">
           <div class="flex-div">
-            <simple-search
+            <df-search
               ref="simpleSearch"
               placehodlerContent="请输入字段名称关键字"
               @search="searchHandle"
               style="margin-right: 10px"
-            ></simple-search>
+            ></df-search>
             <el-popover
               placement="right"
               trigger="hover"
@@ -67,11 +67,11 @@
           @click="showAddFieldDialog"
           >新建字段</el-button
         >
-        <simple-tooltip
+        <df-tooltip
           class="ml-4"
           v-if="isFileMap"
           message="输出目标非数据库时，按字段名关联输出"
-        ></simple-tooltip>
+        ></df-tooltip>
       </el-col>
     </el-row>
     <!-- 新增字段 -->
@@ -450,13 +450,13 @@ import {
   Delete as ElIconDelete,
 } from '@element-plus/icons'
 import { pushStandardizeMetaInfo } from '@/api/dataAccess/dataAccess'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
-import simpleToolTip from '@/components/commons/tooltip'
-import filterRule from '@/components/fieldRule/filterRule.vue'
-import dateformatRule from '@/components/fieldRule/dateformatRule.vue'
-import translateRule from '@/components/fieldRule/translateRule.vue'
-import defaultRule from '@/components/fieldRule/defaultRule.vue'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
+import filterRule from '@/components/df-field-rule/df-filter-rule.vue'
+import dateformatRule from '@/components/df-field-rule/df-dateformat-rule.vue'
+import translateRule from '@/components/df-field-rule/df-translate-rule.vue'
+import defaultRule from '@/components/df-field-rule/df-default-rule.vue'
 import editRow from './edit-row.vue'
 
 export default {

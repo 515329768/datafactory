@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     :title="dialogConfig.title"
     :width="dialogConfig.width"
     :visible="visible"
@@ -16,7 +16,7 @@
         :model="form"
         :rules="rules"
       >
-        <sub-title class="sub-title" title="对账告警配置"></sub-title>
+        <df-sub-title class="sub-title" title="对账告警配置"></df-sub-title>
         <el-col :span="24">
           <el-form-item label="告警级别" prop="alarmLevel">
             <el-select
@@ -122,17 +122,17 @@
         </el-col>
       </el-form>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import {
   saveOrUpdatePolicy,
   saveOrUpdatePolicyList,
   getPolicyById,
 } from '@/api/dataJob/dataReconciliation'
-import { BaseDialog } from '@/components/BaseDialog'
+import { DfBaseDialog } from '@/components/df-base-dialog'
 import { TYPE_CONFIG, AlarmLevelOptions } from '../config.js'
 
 const OPTIONS = {
@@ -166,8 +166,8 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
+    DfSubTitle,
+    DfBaseDialog,
   },
   mixins: [],
   computed: {

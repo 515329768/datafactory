@@ -2,7 +2,7 @@
   <div class="unqualified">
     <div class="modelTitle">检测任务执行情况</div>
     <!--图表-->
-    <commonChart
+    <df-common-chart
       @handleClick="handleClick"
       id="unqualified_main"
       :height="`220`"
@@ -10,14 +10,14 @@
       v-loading="isLoading"
       element-loading-spinner="false"
       :element-loading-text="tipText"
-    ></commonChart>
+    ></df-common-chart>
   </div>
 </template>
 
 <script>
 import { reReportMiss } from '@/api/reporter'
 import { getPreDays } from '@/utils/validate.js'
-import commonChart from '@/components/commonChart/index.vue'
+import commonChart from '@/components/df-common-chart/index.vue'
 export default {
   name: 'unqualified',
   components: { commonChart },

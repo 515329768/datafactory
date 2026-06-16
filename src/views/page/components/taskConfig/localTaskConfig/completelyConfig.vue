@@ -121,8 +121,8 @@ import {
   Delete as ElIconDelete,
   Plus as ElIconPlus,
 } from '@element-plus/icons'
-import simpleButton from '@/components/commons/simplebutton'
-import simpleTooltip from '@/components/commons/tooltip'
+import simpleButton from '@/components/df-commons/df-button'
+import simpleTooltip from '@/components/df-commons/df-tooltip'
 import {
   addBusinessConfig,
   getBusinessConfig,

@@ -79,12 +79,6 @@ export default {
     oObjGuid: {
       type: null
     }
-  }
-  filters: {
-    filterA(val) {
-      console.log('filters------------------')
-      return this.platformList
-    },
   },
   data() {
     return {

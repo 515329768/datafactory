@@ -1,7 +1,7 @@
 <template>
   <el-card class="h-full">
     <div class="title-sec mb-20">
-      <sub-title class="sub-title" title="数据对账指标排行"></sub-title>
+      <df-sub-title class="sub-title" title="数据对账指标排行"></df-sub-title>
       <div class="title-sec-title">
         <el-radio-group v-model="rankType" size="small">
           <el-radio-button label="accSuccessRatio" size="small"
@@ -112,7 +112,7 @@
 </template>
 
 <script>
-import { SubTitle } from '@/components/SubTitle'
+import { DfSubTitle } from '@/components/df-sub-title'
 import { getAnalyseRank } from '@/api/dataJob/dataReconciliation'
 import { pageSizes } from '@/utils'
 
@@ -125,7 +125,7 @@ export default {
     },
   },
   components: {
-    SubTitle,
+    DfSubTitle,
   },
   computed: {},
   watch: {

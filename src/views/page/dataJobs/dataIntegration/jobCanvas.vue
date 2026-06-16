@@ -1,6 +1,6 @@
 <template>
   <div class="content-wrap">
-    <SplitPane v-model="splitWidth" min="50px">
+    <df-split-pane v-model="splitWidth" min="50px">
       <template #left><div class="leftCon" v-loading="navLoading">
         <div class="topNav">
           <div
@@ -47,7 +47,7 @@
       </div></template>
       <template #right><div style="height: 100%" v-loading="fullscreenLoading">
         <div class="rightCon" v-if="tabList.length > 0">
-          <SplitPane 
+          <df-split-pane
             v-model="splitHeight"
             min="0"
             mode="vertical"
@@ -138,7 +138,7 @@
                 :splitHeight.sync="splitHeight"
               ></infoWrap>
             </div></template>
-          </SplitPane>
+          </df-split-pane>
           <!-- 画布的右键菜单内容 -->
           <div
             v-show="canvasMenuShow"
@@ -167,7 +167,7 @@
           </el-empty>
         </div>
       </div></template>
-    </SplitPane>
+    </df-split-pane>
     <createJob
       :dialogVisible="createDialogShow"
       @getCreateInfo="getCreateInfo"

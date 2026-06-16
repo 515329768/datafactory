@@ -316,7 +316,7 @@
 
       <!--表格-->
       <div class="table-div">
-        <baseTable
+        <df-base-table
           :showSelection="true"
           ref="myTable"
           border
@@ -356,7 +356,7 @@
               </div>
             </template>
           </el-table-column></template>
-        </baseTable>
+        </df-base-table>
       </div>
     </div>
 
@@ -792,9 +792,9 @@ import {
   Refresh as ElIconRefresh,
   Setting as ElIconSetting,
 } from '@element-plus/icons'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import { parseTime } from '@/utils/index'
 import {
   getLifeCycleTableData,

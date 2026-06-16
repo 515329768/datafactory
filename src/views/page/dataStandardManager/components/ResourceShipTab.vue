@@ -12,7 +12,7 @@
         <!--        <el-button plain size="small" @click="beforeDelete" :disabled="isDisabled">删除</el-button>-->
       </div>
     </div>
-    <!--    <baseTable-->
+    <!--    <df-base-table-->
     <!--      class="myBaseTable"-->
     <!--      ref="myBaseTable"-->
     <!--      :frontPagination="true"-->
@@ -36,7 +36,7 @@
     <!--          ></span>-->
     <!--        </template>-->
     <!--      </el-table-column>-->
-    <!--    </baseTable>-->
+    <!--    </df-base-table>-->
 
     <el-table
       class="table-lined myBaseTable"
@@ -467,8 +467,8 @@
 </template>
 
 <script>
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
 import {
   getFirstClassModeByMain,
   getSecondaryClassLayui,

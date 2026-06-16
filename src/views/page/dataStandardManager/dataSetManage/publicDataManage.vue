@@ -101,12 +101,12 @@
         </el-form>
         <div class="header-title">包含数据项信息</div>
         <div class="btn-line">
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="输入数据项中文名/英文名关键词"
             @search="searchHandle"
             :disabled="disabledQuery"
-          ></simple-search>
+          ></df-search>
           <div>
             <el-button
               size="small"
@@ -381,11 +381,11 @@
           placeholder="支持固定格式Excel文件导入"
           style="width: 280px; margin-right: 5px"
         ></el-input>
-        <simple-button
+        <df-button
           buttonValue="浏览"
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
-        ></simple-button>
+        ></df-button>
       </div>
       <template #footer><div class="dialog-footer">
         <el-button class="footer-btn" @click="cancelImportDialog"
@@ -403,8 +403,8 @@
 import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   searchGroupName,
   deleteOnePublicDataGroup,

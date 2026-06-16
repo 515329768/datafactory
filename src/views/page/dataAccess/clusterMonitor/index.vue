@@ -8,13 +8,13 @@
     <div class="tab-container" v-if="activeName == 0">
       <div class="cluster-node">
         <div class="header-title">集群节点</div>
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入节点名称"
           @search="searchHandle"
           style="float: left"
           class="mb-m"
-        ></simple-search>
+        ></df-search>
         <div style="float: right">
           <el-button plain size="small" @click="handleStart">启用</el-button>
           <el-button plain size="small" @click="handleDelete">删除</el-button>
@@ -443,11 +443,11 @@
           <el-radio-button label="2">当天</el-radio-button>
           <el-radio-button label="3">一周内</el-radio-button>
         </el-radio-group>
-        <commonChart
+        <df-common-chart
           id="line-chart"
           height="320"
           :option="lineOptionData"
-        ></commonChart>
+        ></df-common-chart>
       </div>
     </el-dialog>
 
@@ -492,9 +492,9 @@ import {
   setRunSet,
 } from '@/api/dataAccess/dataAccess'
 
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
-import commonChart from '@/components/commonChart/index.vue'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
+import commonChart from '@/components/df-common-chart/index.vue'
 import echarts from 'echarts'
 export default {
   components: {

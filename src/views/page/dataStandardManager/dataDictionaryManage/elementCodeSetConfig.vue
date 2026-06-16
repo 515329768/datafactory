@@ -106,23 +106,23 @@
         <el-button plain size="small" @click="openAddDialog('add')"
           >添加</el-button
         >
-        <simple-button
+        <df-button
           buttonValue="导入"
           buttonType="httpImportBut"
           @httpUpload="httpUpload"
           style="margin: 0 10px"
-        ></simple-button>
-        <simple-button
+        ></df-button>
+        <df-button
           buttonValue="删除"
           buttonType="deleteBut"
           @beforeDelete="beforeDelete"
           @handleDelete="manageDelete"
-        ></simple-button>
+        ></df-button>
         <el-button plain size="small" @click="downTemplateFile"
           >模板下载</el-button
         >
       </div>
-      <baseTable
+      <df-base-table
         :frontPagination="true"
         style="width: 100%"
         :rowEditable="true"
@@ -138,7 +138,7 @@
         @handleSelectionChange="handleSelectionChange"
         @handleOneRowEdit="handleOneRowEdit"
         @handleOneRowDelete="handleOneRowDelete"
-      ></baseTable>
+      ></df-base-table>
     </div>
     <div class="dialog-common">
       <el-dialog
@@ -207,8 +207,8 @@
 <script>
 import isEqual from 'lodash/isEqual'
 import BaseUrl from '@/utils/baseUrl'
-import SimpleButton from '@/components/commons/simplebutton'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import baseTable from '@/components/df-base-table/index'
 import {
   getCodeValTable,
   addOneCodeValMessage,

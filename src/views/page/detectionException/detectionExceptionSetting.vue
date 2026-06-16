@@ -163,10 +163,10 @@
                 :value="index"
               /> </el-select
             >个月的数据
-            <simple-tooltip
+            <df-tooltip
               message="离线报告存储表，用于报告内容的存储，在报告的合并也是通过此表，合并完后，数据就没用了，
                             表数据量:1个月70W条数据（100M左右）."
-            ></simple-tooltip>
+            ></df-tooltip>
 
             DETECTION_DETAIL_REPORT表
             <el-select
@@ -179,9 +179,9 @@
               <el-option key="6" label="6" value="6" />
               <el-option key="12" label="12" value="12" /> </el-select
             >个月备份一次
-            <simple-tooltip
+            <df-tooltip
               message="检测字段详情表，用于报告页面的字段检测结果展示,数据量大约1月200w条."
-            ></simple-tooltip>
+            ></df-tooltip>
 
             DQC_HISTORYEXCEPTION表
             <el-select
@@ -195,9 +195,9 @@
               <el-option key="12" label="12" value="12" />
             </el-select>
             个月备份一次
-            <simple-tooltip
+            <df-tooltip
               message="历史检测字段详情表，用于报告页面的历史数据对比,数据量大约1月200w条."
-            ></simple-tooltip>
+            ></df-tooltip>
           </span>
         </el-form-item>
       </div>
@@ -238,7 +238,7 @@ import {
 } from '@/api/detectionException'
 import { ElMessage as Message } from 'element-plus'
 import { checkInt, check02n } from '@/utils/validate'
-import simpleToolTip from '@/components/commons/tooltip'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
 import detectionExceptionSetting from '@/views/page/detectionException/detectionExceptionSetting'
 export default {
   name: '',

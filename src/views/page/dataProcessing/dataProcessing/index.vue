@@ -489,7 +489,7 @@
       :close-on-click-modal="false"
     >
       <div style="padding: 10px 0">
-        <simple-button
+        <df-button
           class="excel-upload"
           buttonValue="打开"
           buttonType="httpImportBut"
@@ -502,7 +502,7 @@
  placeholder="支持固定格式Excel文件导入"
  style="width: 280px; margin-right: 5px"
 ></el-input></template>
-        </simple-button>
+        </df-button>
         <el-button
           size="small"
           plain
@@ -548,7 +548,7 @@ import {
   importDictionaryAdapter,
 } from '@/api/dataProcessing/dataProcessing'
 import isEqual from 'lodash/isEqual'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 
 export default {
   components: {

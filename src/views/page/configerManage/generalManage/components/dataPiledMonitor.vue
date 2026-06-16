@@ -4,13 +4,13 @@
       <div class="form-title">数据堆积设置</div>
       <div class="pushSet">
         <div class="btn-group">
-          <simple-button
+          <df-button
             buttonValue="删除"
             buttonType="deleteBut"
             @beforeDelete="beforeDelete"
             @handleDelete="del"
             style="margin-left: 10px"
-          ></simple-button>
+          ></df-button>
           <el-button
             :disabled="multipleSelection.length !== 1"
             plain
@@ -18,11 +18,11 @@
             @click="edit"
             >编辑</el-button
           >
-          <simple-button
+          <df-button
             buttonValue="新增"
             buttonType="defaultBut"
             @handleClick="add"
-          ></simple-button>
+          ></df-button>
         </div>
         <el-table
           :data="dataSoruce"
@@ -220,7 +220,7 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleButton from '@/components/df-commons/df-button'
 import {
   getGeneralSetting,
   saveOrUpdateGeneralSetting,

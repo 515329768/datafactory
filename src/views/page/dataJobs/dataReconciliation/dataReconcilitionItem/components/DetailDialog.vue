@@ -1,5 +1,5 @@
 <template>
-  <base-dialog
+  <df-base-dialog
     title="对账详情"
     width="1200px"
     top="25px"
@@ -9,31 +9,31 @@
   >
     <div class="dialog-detail">
       <div class="dialog-detail-item">
-        <sub-title class="sub-title" title="数据提供方账单"></sub-title>
-        <detail-list
+        <df-sub-title class="sub-title" title="数据提供方账单"></df-sub-title>
+        <df-detail-list
           v-if="providerData.length"
           :list-data="providerData"
-        ></detail-list>
+        ></df-detail-list>
         <el-empty v-else :image-size="300" :image="emptyImage"></el-empty>
       </div>
       <div class="dialog-detail-item dialog-detail-item-right">
-        <sub-title class="sub-title" title="数据接入方对账单"></sub-title>
-        <detail-list
+        <df-sub-title class="sub-title" title="数据接入方对账单"></df-sub-title>
+        <df-detail-list
           v-if="accessData.length"
           :list-data="accessData"
-        ></detail-list>
+        ></df-detail-list>
         <el-empty v-else :image-size="300" :image="emptyImage"></el-empty>
       </div>
     </div>
-  </base-dialog>
+  </df-base-dialog>
 </template>
 
 <script>
 import { getImageUrl } from '@/utils/images'
 import { enablePolicy, deleteFn } from '@/api/dataJob/dataReconciliation'
-import { BaseDialog } from '@/components/BaseDialog'
-import { DetailList } from '@/components/DetailList'
-import { SubTitle } from '@/components/SubTitle'
+import { DfBaseDialog } from '@/components/df-base-dialog'
+import { DfDetailList } from '@/components/df-detail-list'
+import { DfSubTitle } from '@/components/df-sub-title'
 import commonMessage from '@/mixins/common-message'
 import {
   getAccessBillById,
@@ -58,9 +58,9 @@ export default {
     },
   },
   components: {
-    SubTitle,
-    BaseDialog,
-    DetailList,
+    DfSubTitle,
+    DfBaseDialog,
+    DfDetailList,
   },
   mixins: [commonMessage],
   computed: {},

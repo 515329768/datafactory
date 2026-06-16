@@ -156,12 +156,12 @@
             <div style="margin-bottom: 0px" class="header-title mb-m">
               数据量趋势
             </div>
-            <commonChart
+            <df-common-chart
               v-if="dataCountTrends.length > 0"
               id="line-chart"
               height="300"
               :option="lineOptionData"
-            ></commonChart>
+            ></df-common-chart>
             <el-empty
               v-else
               :image-size="200"
@@ -172,12 +172,12 @@
             <div style="margin-bottom: 0px" class="header-title mb-m">
               数据区域分布
             </div>
-            <commonChart
+            <df-common-chart
               v-if="dataAreaCity.length > 0"
               id="line-chart2"
               height="300"
               :option="barOptionData"
-            ></commonChart>
+            ></df-common-chart>
             <el-empty
               v-else
               :image-size="200"
@@ -328,11 +328,11 @@
       </div>
     </div>
     <el-dialog :title="dialogTitle" v-model="dialogVisible" width="650px">
-      <simple-search
+      <df-search
         ref="simpleSearch"
         placehodlerContent="请输入关键词"
         @search="searchHandle"
-      ></simple-search>
+      ></df-search>
       <el-table
         class="table-lined"
         ref="multipleTable"
@@ -398,9 +398,9 @@
 import { getImageUrl } from '@/utils/images'
 import { Search as ElIconSearch } from '@element-plus/icons'
 import echarts from 'echarts'
-import commonChart from '@/components/commonChart/index.vue'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import commonChart from '@/components/df-common-chart/index.vue'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import { timeStampToTime, formatDate } from '@/utils/index'
 import { getHDMCommon, getHDMData } from '@/api/dataUpdate/dataUpdate'
 export default {

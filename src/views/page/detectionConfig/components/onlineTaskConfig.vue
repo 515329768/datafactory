@@ -8,10 +8,10 @@
               >记录完整性</span
             ></el-checkbox
           >
-          <simple-tooltip
+          <df-tooltip
             style="font-size: 12px; color: #303133; margin-left: 8px"
             message="数据读取前后记录数是否一致"
-          ></simple-tooltip>
+          ></df-tooltip>
         </div>
       </el-col>
     </el-row>
@@ -22,17 +22,17 @@
     >
       <span style="font-size: 20px; color: #333">●</span>
       字段项有效性预览
-      <simple-tooltip
+      <df-tooltip
         message="对于每个字段的值，配置合法的规则"
-      ></simple-tooltip>
+      ></df-tooltip>
     </label>
     <div class="field-search mb-m">
-      <simple-search
+      <df-search
         @suggestions="fieldsSuggestion"
         placehodlerContent="请输入字段中/英文名或数据元内部标识符"
         @search="fieldSearch"
         @handleEnterKey="fieldSearch"
-      ></simple-search>
+      ></df-search>
     </div>
     <el-table
       border
@@ -85,7 +85,7 @@
             v-model="attributeCompletionSelectAll"
             @change="selectAllCompletion"
           />
-          属性完整性<simple-tooltip message="即非空的判断"></simple-tooltip>
+          属性完整性<df-tooltip message="即非空的判断"></df-tooltip>
         </template>
         <template #default="scope">
           <el-checkbox v-model="scope.row.attributeCompletion"></el-checkbox>
@@ -315,7 +315,7 @@
 </template>
 
 <script>
-import simpleToolTip from '@/components/commons/tooltip'
+import simpleToolTip from '@/components/df-commons/df-tooltip'
 import {
   regularInfoList,
   regularNameByFieldInfo,
@@ -323,7 +323,7 @@ import {
   getCodeValueList,
 } from '@/api/rule'
 import { regularNameList, addOnlineTask } from '@/api/config'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 
 export default {
   name: 'onlineTaskConfig',

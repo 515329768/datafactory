@@ -93,18 +93,18 @@
           margin-top: 18px;
         "
       >
-        <simple-button
+        <df-button
           buttonValue="删除"
           @handleClick="deleteRows()"
           buttonType="defaultBut"
           >删除
-        </simple-button>
-        <simple-button
+        </df-button>
+        <df-button
           buttonValue="清空"
           buttonType="defaultBut"
           @handleClick="clearContent()"
           >清空
-        </simple-button>
+        </df-button>
       </div>
     </el-row>
     <el-row style="margin-left: 10px">
@@ -184,8 +184,8 @@
 
 <script>
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
-import headerTools from '@/components/commonHeader/header'
-import SimpleButton from '@/components/commons/simplebutton'
+import headerTools from '@/components/df-common-header/header'
+import SimpleButton from '@/components/df-commons/df-button'
 
 import {
   loadFieldTerms,

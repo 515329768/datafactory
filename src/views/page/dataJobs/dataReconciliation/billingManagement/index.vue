@@ -7,7 +7,7 @@
         @filterTable="filterTableByForm"
       >
       </data-form>
-      <table-main
+      <df-table-main
         v-if="isTableRender"
         v-loading="loading"
         class="mt-10"
@@ -23,14 +23,14 @@
         @filterChange="filterChange"
         @rowItemClick="handleRowItemClick"
       >
-      </table-main>
+      </df-table-main>
     </div>
-    <table-columns-dialog
+    <df-table-dialog
       v-model="tableColumnsDialogVisible"
       :table-columns="cTableColumns"
       table-columns-key="BillingManagementTableColumns1"
       @updateValue="setTableColumns"
-    ></table-columns-dialog>
+    ></df-table-dialog>
 
     <billing-detail-dialog
       :dialog-config="detailDialogConfig"
@@ -43,8 +43,8 @@
 
 <script>
 import { DataForm, BillingDetailDialog } from './components/index'
-import { TableMain } from '@/components/TableMain'
-import { TableColumnsDialog } from '@/components/TableColumnsDialog'
+import { DfTableMain } from '@/components/df-table-main'
+import { DfTableDialog } from '@/components/df-table-dialog'
 import { AcceptorTableColumns, ProviderTableColumns } from './config'
 import {
   getAcceptorBillList,
@@ -59,9 +59,9 @@ import commonMessage from '@/mixins/common-message'
 export default {
   name: 'billingManagement',
   components: {
-    TableMain,
+    DfTableMain,
     DataForm,
-    TableColumnsDialog,
+    DfTableDialog,
     BillingDetailDialog,
   },
   mixins: [commonMessage],

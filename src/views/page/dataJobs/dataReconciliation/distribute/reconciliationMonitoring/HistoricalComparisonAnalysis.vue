@@ -44,7 +44,7 @@
       <div id="historicalEcharts" class="chart"></div>
       <div class="title sub-title">下发历史记录</div>
       <transition name="fade">
-        <table-main
+        <df-table-main
           v-if="tableRendering"
           class="mt-15"
           height="calc(100vh - 615px)"
@@ -53,7 +53,7 @@
           :pageConfig="pageConfig"
           :columns="tableColumns"
           size="small"
-        ></table-main>
+        ></df-table-main>
       </transition>
     </div>
   </div>
@@ -61,7 +61,7 @@
 
 <script>
 import echarts from '@/plugins/echarts'
-import { TableMain } from '@/components/TableMain'
+import { DfTableMain } from '@/components/df-table-main'
 import { MultipleSelect } from './components'
 import { getIssueHistoryBill } from '@/api/distributeAccount'
 import { formatDateDayjs } from '@/utils/dayjs'
@@ -79,7 +79,7 @@ import isEqual from 'lodash/isEqual'
 
 export default {
   name: 'historicalComparisonAnalysis',
-  components: { TableMain, MultipleSelect },
+  components: { DfTableMain, MultipleSelect },
   mixins: [errorMessage],
   computed: {
     title() {

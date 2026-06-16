@@ -92,7 +92,7 @@
 
           <el-col :span="8">
             <el-form-item label="系统名称" prop="yyyxtmm">
-              <CasderTreeSelect
+              <df-casder-tree-select
                 ref="sourceAppSysCascader"
                 :disabled="isShow"
                 style="width: 100%"
@@ -103,12 +103,12 @@
                 :data="sourceAppSysNameList"
                 :value="ruleForm.yyyxtmm"
                 @change="changeSourceAppSysName"
-              ></CasderTreeSelect>
+              ></df-casder-tree-select>
             </el-form-item>
           </el-col>
           <el-col :span="8">
             <el-form-item label="源应用系统管理单位" prop="yyyxtgldw">
-              <CasderTreeSelect
+              <df-casder-tree-select
                 ref="yyyxtgldwCascader"
                 :disabled="isShow"
                 style="width: 100%"
@@ -120,13 +120,13 @@
                 :data="dataResourceGovernanceUnitList"
                 :value="ruleForm.yyyxtgldw"
                 @change="changeYyyxtgldw"
-              ></CasderTreeSelect>
+              ></df-casder-tree-select>
             </el-form-item>
           </el-col>
 
           <el-col :span="8">
             <el-form-item label="数据资源事权单位" prop="sjzysqdwSqdwdm">
-              <CasderTreeSelect
+              <df-casder-tree-select
                 ref="dataResourceGovernanceUnitCascader"
                 :disabled="isShow"
                 style="width: 100%"
@@ -138,7 +138,7 @@
                 :data="dataResourceGovernanceUnitList"
                 :value="ruleForm.sjzysqdwSqdwdm"
                 @change="changeDataResourceGovernanceUnit"
-              ></CasderTreeSelect>
+              ></df-casder-tree-select>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -161,7 +161,7 @@
           </el-col>
           <el-col :span="8">
             <el-form-item label="数据资源来源类型" prop="sjzylylxValue">
-              <CasderTreeSelect
+              <df-casder-tree-select
                 ref="dataResourceClassifyCascader"
                 :disabled="isShow"
                 style="width: 100%"
@@ -172,12 +172,12 @@
                 :data="dataResourceClassifyList"
                 :value="ruleForm.sjzylylxValue"
                 @change="changeDataResourceClassify"
-              ></CasderTreeSelect>
+              ></df-casder-tree-select>
             </el-form-item>
           </el-col>
           <el-col :span="8">
             <el-form-item label="数据组织分类" prop="sjzzfl">
-              <CasderTreeSelect
+              <df-casder-tree-select
                 ref="dataOrganizationClassifyCascader"
                 :disabled="isShow"
                 style="width: 100%"
@@ -188,7 +188,7 @@
                 :data="dataOrganizationClassifyList"
                 :value="ruleForm.sjzzfl"
                 @change="changeOrganizationClassify"
-              ></CasderTreeSelect>
+              ></df-casder-tree-select>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -276,7 +276,7 @@
         <el-row>
           <el-col :span="8">
             <el-form-item label="数据资源管理单位" prop="sjzygldwGajgjgdm">
-              <CasderTreeSelect
+              <df-casder-tree-select
                 ref="dataResouceManangerUnitCascader"
                 :disabled="isShow || disabledData"
                 style="width: 100%"
@@ -288,7 +288,7 @@
                 :data="dataResouceManangerUnitList"
                 :value="ruleForm.sjzygldwGajgjgdm"
                 @change="changeDataResouceManangerUnit"
-              ></CasderTreeSelect>
+              ></df-casder-tree-select>
             </el-form-item>
           </el-col>
           <el-col :span="8">
@@ -540,12 +540,12 @@
         <div class="headerColor"></div>
         <p class="headerFont">包含数据项信息</p>
       </div>
-      <simple-search
+      <df-search
         ref="simpleSearch"
         placehodlerContent="请输入中文名或英文名关键词"
         @search="registerTableSearch"
         style="margin: 10px 0"
-      ></simple-search>
+      ></df-search>
 
       <el-table
         class="table-lined"
@@ -655,7 +655,7 @@
                 @change="zdflChange($event, scope.row)"
               ></el-cascader>-->
             <!--2024-09-24新改 S-->
-            <CasderTreeSelect
+            <df-casder-tree-select
               :ref="'zdfl'"
               :key="scope.row.zdfl"
               style="width: 100%"
@@ -666,7 +666,7 @@
               :data="zdfl"
               :value="scope.row.fieldClassArr"
               @change="(value) => zdflChange(value, scope.row)"
-            ></CasderTreeSelect>
+            ></df-casder-tree-select>
             <!--2024-09-24新改 E-->
           </template>
         </el-table-column>
@@ -844,9 +844,9 @@
 <script>
 import { getImageUrl } from '@/utils/images'
 import isEqual from 'lodash/isEqual'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
-import baseTable from '@/components/baseTable/index'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
+import baseTable from '@/components/df-base-table/index'
 import { parseTime } from '@/utils/index'
 import { isNotBlank } from '@/utils/dqcUtil'
 import {
@@ -865,7 +865,7 @@ import {
   getLabelSelectByClassId,
 } from '@/api/resourceTagManage'
 import { getLocalStorageData, removeLocalStorageData } from '@/utils'
-import CasderTreeSelect from '@/components/CasderTreeSelect/index.vue'
+import CasderTreeSelect from '@/components/df-casder-tree-select/index.vue'
 
 const defaultObj = {
   sjxjzwmc: '', // 数据资源名称

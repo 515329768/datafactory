@@ -329,11 +329,11 @@
             </div>
             <div v-if="adapteFormData.transformType == 1" style="padding: 0">
               <div class="search-bar">
-                <simple-search
+                <df-search
                   ref="simpleSearch"
                   placehodlerContent="请输入关键词搜索"
                   @search="searchHandle"
-                ></simple-search>
+                ></df-search>
                 <div>
                   <el-button plain @click="addUserDefined" style="width: 60px"
                     >新增</el-button
@@ -483,14 +483,14 @@
               placeholder="自定义适配文件地址"
               style="width: 280px; margin-right: 5px"
             ></el-input>
-            <simple-button
+            <df-button
               buttonValue="打开"
               buttonType="importBut"
               :uploadUrl="uploadAction"
               @getFileName="getFileName"
               @fileUploadSuccess="fileUploadSuccess"
               @fileUploadFailed="fileUploadFailed"
-            ></simple-button>
+            ></df-button>
             <el-button
               size="small"
               plain
@@ -556,8 +556,8 @@ import {
   // importDictionaryTxt,
 } from '@/api/dataIntegration/jobCanvas'
 import outputParametersTable from './components/outputParametersTable'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import uuidv1 from 'uuid/v1'
 export default {

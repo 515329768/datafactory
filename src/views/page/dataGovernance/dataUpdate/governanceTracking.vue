@@ -2,12 +2,12 @@
   <div class="governance-tracking">
     <div class="governance-tracking-content">
       <div class="search-bar">
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入关键词"
           @search="searchHandle"
           :disabled="disabledQuery"
-        ></simple-search>
+        ></df-search>
         <div>
           <el-button
             plain
@@ -378,8 +378,8 @@
 import { getImageUrl } from '@/utils/images'
 import { ArrowDown as ElIconArrowDown } from '@element-plus/icons'
 import isEqual from 'lodash/isEqual'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import BaseUrl from '@/utils/baseUrl'
 import { timeStampToTime } from '@/utils/index'
 import {

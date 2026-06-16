@@ -9,12 +9,12 @@
     >
       <div>
         <div class="searchBar">
-          <simple-search
+          <df-search
             ref="simpleSearch"
             placehodlerContent="请输入字段原值关键字"
             @search="searchHandle"
             class="mb-m"
-          ></simple-search>
+          ></df-search>
           <el-button size="mini" plain @click="handleAdd">新增</el-button>
         </div>
         <el-form :model="formData" ref="ruleForm" size="mini">
@@ -122,7 +122,7 @@
 
 <script>
 import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SimpleSearch from '@/components/df-commons/df-search'
 import {
   platformFieldAdapterList,
   savePlatformFieldAdapter,

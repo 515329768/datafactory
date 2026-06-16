@@ -180,11 +180,11 @@
     <!-- 合格率 -->
     <el-dialog :title="dialogTitle" v-model="dialogVisible" width="900px">
       <!-- 折线图 -->
-      <commonChart
+      <df-common-chart
         id="line-chart"
         :height="`350`"
         :option="lineOptionData"
-      ></commonChart>
+      ></df-common-chart>
       <el-table
         class="table-lined"
         ref="multipleTable"
@@ -214,9 +214,9 @@
 <script>
 import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import echarts from 'echarts'
-import commonChart from '@/components/commonChart/index.vue'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
+import commonChart from '@/components/df-common-chart/index.vue'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
 import quotaStack from './components/quotaStack'
 import uniquePassRatio from './components/uniquePassRatio'
 import RealTimePassRatio from './components/RealTimePassRatio'

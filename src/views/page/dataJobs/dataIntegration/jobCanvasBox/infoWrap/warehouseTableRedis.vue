@@ -125,7 +125,7 @@
                 ></el-button>
               </div>
             </div>
-            <baseTable
+            <df-base-table
               :frontPagination="true"
               :isIndex="true"
               :columns="structureColumns"
@@ -133,7 +133,7 @@
               :pager="structurePager"
               :height="440"
             >
-            </baseTable>
+            </df-base-table>
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@
 import { Search as ElIconSearch } from '@element-plus/icons'
 import { escapeReg, unescapeReg } from '@/utils/index'
 import BaseUrl from '@/utils/baseUrl'
-import baseTable from '@/components/baseTable/index'
+import baseTable from '@/components/df-base-table/index'
 import {
   uploadFile,
   downloadTemplate,

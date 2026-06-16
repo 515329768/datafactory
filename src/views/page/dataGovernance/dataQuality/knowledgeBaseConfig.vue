@@ -305,12 +305,12 @@
 
       <div class="config-box">
         <div class="header-title">字段级指标信息</div>
-        <simple-search
+        <df-search
           ref="simpleSearch"
           placehodlerContent="请输入中文名或英文名关键词"
           @search="searchHandle"
           style="margin: 10px 0"
-        ></simple-search>
+        ></df-search>
         <el-table
           class="table-lined"
           ref="multipleTable"
@@ -570,9 +570,9 @@ import {
   Delete as ElIconDelete,
 } from '@element-plus/icons'
 import uuidv1 from 'uuid/v1'
-import SimpleSearch from '@/components/commons/simplesearch'
-import SimpleButton from '@/components/commons/simplebutton'
-import updateSec from '@/components/commons/updateSec'
+import SimpleSearch from '@/components/df-commons/df-search'
+import SimpleButton from '@/components/df-commons/df-button'
+import updateSec from '@/components/df-commons/df-update-time'
 import {
   quotaGetList,
   getListForConfiging,

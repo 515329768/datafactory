@@ -8,15 +8,15 @@
     <div class="content-wrap">
       <div class="main-content">
         <div class="task-btn-and-search mb-m">
-          <simple-search
+          <df-search
             @suggestions="dataNameSuggestions"
             @search="search"
             @handleEnterKey="search"
             placehodlerContent="请输入要搜索内容"
-          ></simple-search>
+          ></df-search>
           <div>
             <el-button size="small" @click="addTask">新增</el-button>
-            <simple-button
+            <df-button
               buttonValue="删除"
               buttonType="deleteBut"
               @beforeDelete="beforeDelete"
@@ -33,8 +33,8 @@
             <el-button size="small" @click="startOrStopTask('stopTask')"
               >停止</el-button
             >
-            <!-- <simple-button buttonValue="导出" buttonType="defaultBut" @handleClick="exportTask"></simple-button>
-                  <simple-button buttonValue="导入" buttonType="importBut" :uploadUrl="uploadAction" @fileUploadSuccess="fileUploadSuccess" ></simple-button> -->
+            <!-- <df-button buttonValue="导出" buttonType="defaultBut" @handleClick="exportTask"></df-button>
+                  <df-button buttonValue="导入" buttonType="importBut" :uploadUrl="uploadAction" @fileUploadSuccess="fileUploadSuccess" ></df-button> -->
           </div>
         </div>
 
@@ -298,9 +298,9 @@ import {
 // import NavSearch from "../components/searchMenuDataquality/index";
 import NavSearch from '../components/searchMenuDataquality/treeData'
 import InceptTree from '../components/searchMenuDataquality/inceptTree'
-import SearchInput from '@/components/SearchInpDataquality'
-import SimpleButton from '@/components/commons/simplebutton'
-import SimpleSearch from '@/components/commons/simplesearch'
+import SearchInput from '@/components/df-search-dqc'
+import SimpleButton from '@/components/df-commons/df-button'
+import SimpleSearch from '@/components/df-commons/df-search'
 import BaseUrl from '@/utils/baseUrl'
 import {
   dataResourceList,

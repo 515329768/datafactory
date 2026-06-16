@@ -10,7 +10,7 @@
 
 <script>
 export default {
-  name: 'SubTitle',
+  name: 'df-sub-title',
   components: {},
   props: {
     title: {

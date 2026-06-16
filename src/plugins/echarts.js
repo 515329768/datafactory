@@ -1,18 +1,15 @@
-let echarts = require('echarts/lib/echarts')
-//引入柱状图
-require('echarts/lib/chart/bar')
-//引入折线图
-require('echarts/lib/chart/line')
-//引入饼图
-require('echarts/lib/chart/pie')
+import echarts from 'echarts/lib/echarts'
 
-//引入提示框和标题组件
-require('echarts/lib/component/tooltip')
-require('echarts/lib/component/title')
-require('echarts/lib/component/legend')
-require('echarts/lib/component/dataZoom')
-require('echarts/lib/component/markPoint')
-require('echarts/lib/component/markLine')
-require('echarts/lib/component/graphic')
+import 'echarts/lib/chart/bar'
+import 'echarts/lib/chart/line'
+import 'echarts/lib/chart/pie'
+
+import 'echarts/lib/component/tooltip'
+import 'echarts/lib/component/title'
+import 'echarts/lib/component/legend'
+import 'echarts/lib/component/dataZoom'
+import 'echarts/lib/component/markPoint'
+import 'echarts/lib/component/markLine'
+import 'echarts/lib/component/graphic'
 
 export default echarts

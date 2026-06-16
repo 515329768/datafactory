@@ -6,7 +6,7 @@ import path from 'path'
 import fs from 'fs'
 
 export default defineConfig(({ mode }) => {
-  const backendUrl = process.env.VITE_BACKEND_URL || 'http://172.18.60.91:2889'
+  const backendUrl = process.env.VITE_BACKEND_URL || 'http://172.18.60.72:2889'
 
   return {
     plugins: [

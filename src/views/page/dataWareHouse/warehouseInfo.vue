@@ -237,7 +237,7 @@ export default {
       margin-right: 32px;
       font-size: 14px;
       transition: border-color 0.2s, color 0.2s;
-
+      border: none;
       :deep(.el-icon) {
         margin-right: 4px;
         font-size: 15px;

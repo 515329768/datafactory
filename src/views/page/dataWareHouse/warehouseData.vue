@@ -3,10 +3,9 @@
     <div class="search-div">
       <div class="input-div">
         <df-search
-          detached
           placehodlerContent="数据搜索(表名、中文名)"
           @search="querySearch"
-          :disabled="disabledQuery"
+          :disabled=true
         ></df-search>
       </div>
       <div class="operate-div">
@@ -194,14 +193,6 @@
               style="margin-left: 10px"
               @click="openRegister(scope.row)"
             />
-
-            <!--            <i
-                :class="['el-icon-refresh-right', { 'icon-op': !disabledQuery, 'cursor-not-allow': disabledQuery }]"
-                title="数据刷新"
-                style="margin-left:10px;"
-                @click="refreshTableInfo(scope.row)"
-              />
-              -->
           </template>
         </el-table-column>
         <template #empty>

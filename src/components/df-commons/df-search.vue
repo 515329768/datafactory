@@ -1,10 +1,11 @@
 <template>
-  <div :class="isSingleBtn ? 'simple-search-button' : 'simple-search'">
+  <div :class="simple-search">
     <!-- 搜索输入框屏蔽下拉可选效果，改为仅输入 -->
     <el-input
       class="search-autocomplete"
       size="small"
       :placeholder="placehodlerContent"
+      :style="{ width: inputWidth }"
       @keyup.enter.native="search"
       v-model="inputVal"
     >
@@ -12,12 +13,11 @@
     </el-input>
     <!-- 与input分开的单独的搜索按钮 -->
     <el-button
-      v-if="isSingleBtn"
+      v-if="disabled"
       class="searchBtn"
-      plain
+      type="primary"
       size="small"
       @click="search"
-      :disabled="disabled"
       ><el-icon><Search /></el-icon>搜索</el-button
     >
     <!-- 和input结合在一起的搜索按钮 -->
@@ -27,8 +27,9 @@
       type="primary"
       size="small"
       @click="search"
-      :disabled="disabled"
-    ><el-icon><Search /></el-icon></el-button>
+    >
+      <el-icon style="vertical-align: middle"><Search /></el-icon>
+    </el-button>
   </div>
 </template>
 
@@ -46,14 +47,14 @@ export default {
       default: false,
       required: false,
     },
-    isSingleBtn: {
-      type: Boolean,
-      default: false,
-      required: false,
-    },
     placehodlerContent: {
       type: String,
       default: '请输入内容',
+      required: false,
+    },
+    inputWidth: {
+      type: String,
+      default: '220px',
       required: false,
     },
     loading: {
@@ -96,7 +97,7 @@ export default {
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';
 .simple-search {
-  :deep(.el-input input){
+  :deep(.el-input__wrapper) {
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
   }
@@ -109,12 +110,9 @@ export default {
   margin-left: 10px;
 }
 .iconBtn {
-  width: 46px !important;
+  width: 32px !important;
+  min-width: 32px !important;
   border-top-left-radius: 0 !important;
   border-bottom-left-radius: 0 !important;
-  padding: 5px 12px !important;
-  :deep(.el-icon-search:before){
-    font-size: 20px;
-  }
 }
 </style>

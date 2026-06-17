@@ -57,7 +57,7 @@
                 plain
                 size="small"
                 @click="testConnect"
-                ><el-icon><Edit /></el-icon>测试</el-button
+                ><el-icon><RefreshRight /></el-icon>测试</el-button
               >
             </div>
           </div>

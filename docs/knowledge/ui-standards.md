@@ -97,7 +97,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | 弹框主操作（保存/确定/提交） | `primary` | `small` | 无 | `<el-button type="primary" size="small">保 存</el-button>` |
 | 弹框次操作（取消/上一步/关闭） | 无 | `small` | 无 | `<el-button size="small">取 消</el-button>` |
 | 弹框辅助操作（测试连接/验证） | `plain` | `small` | `:icon` prop | `<el-button plain size="small" :icon="iconVar">测试</el-button>` |
-| 搜索栏查询按钮 | `plain` | `small` | `<el-icon>` 内嵌 | `<el-button plain size="small"><el-icon><Search /></el-icon>搜索</el-button>` |
+| 搜索栏查询按钮 | `primary` | `small` | `<el-icon>` 内嵌 | `<el-button type="primary" size="small"><el-icon><Search /></el-icon>搜索</el-button>` |
 | 搜索栏重置按钮 | 无 | `small` | 无 | `<el-button size="small">重置</el-button>` |
 | 模块操作栏（新增/导出/批量） | `plain` | `small` | `<el-icon>` 内嵌 | `<el-button plain size="small"><el-icon><CirclePlus /></el-icon>新增</el-button>` |
 | 表格行操作（编辑/删除/查看） | — | — | `<el-icon class="icon-op">` | `<el-icon class="icon-op"><Edit /></el-icon>` |
@@ -118,7 +118,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 | 方式 | 场景 | 语法 |
 |------|------|------|
-| `<el-icon>` 内嵌 | **静态图标**（99% 场景） | `<el-button plain size="small"><el-icon><Search /></el-icon>搜索</el-button>` |
+| `<el-icon>` 内嵌 | **静态图标**（99% 场景） | `<el-button type="primary" size="small"><el-icon><Search /></el-icon>搜索</el-button>` |
 | `:icon` prop + `markRaw` | **运行时切换**（如 loading 态） | `<el-button :icon="iconVar">测试</el-button>` + `data() { iconVar: null }` |
 | `<el-icon class="icon-op">` | 表格操作列（纯图标无文字） | `<el-icon class="icon-op"><Edit /></el-icon>` |
 
@@ -126,7 +126,8 @@ $mainColor: #00c2de;                // SCSS 变量别名
 
 - **每个弹框 footer 最多一个 `type="primary"` 按钮**（主操作），其余用 `plain` 或无 type
 - 取消/上一步/测试/重置 都不是主操作，禁止使用 `primary`
-- 搜索栏查询按钮统一用 `plain`，禁止 `primary`
+- 搜索栏查询按钮统一用 `primary`
+- 搜索栏查询按钮的规则同时适用于公共组件和页面内手写按钮；即使未使用 `df-search`，只要语义是“查询/搜索”，也不能写成 `plain`
 - `size="small"` 是项目中所有按钮的默认规格，不使用 large/default 尺寸
 - 禁止页面 scoped 覆盖按钮的背景色/边框色/字色（依赖全局 `items/el-button.scss`）
 

@@ -3,7 +3,7 @@
     <div class="content-left">
       <div class="search-wrap">
         <df-search
-          inputWidth="160px"
+          inputWidth="180px"
           placehodlerContent="请输入仓库名称查询"
           @input="handleTreeInput"
           @search="handleTreeSearch"
@@ -94,7 +94,7 @@
             ></el-input>
 
             <el-button
-              plain
+              type="primary"
               size="small"
               :disabled="disabledQuery"
               @click="searchWarehouse"
@@ -121,43 +121,14 @@
             <el-col :span="6" v-for="item in listData">
               <el-card
                 class="warehouse-box-card"
-                style="background-color: #fff; cursor: pointer"
                 @click.native="textClickHandle(null, item)"
               >
-                <div class="card-left" @click="textClickHandle(null, item)">
-                  <img :src="imgUrl + item.image" />
+                <div class="card-body" @click="textClickHandle(null, item)">
+                  <el-image class="card-img" :src="imgUrl + item.image" :fit="contain" />
+                  <div class="card-context">
+                    {{ item.label }}
+                  </div>
                 </div>
-                <div class="card-right" @click="textClickHandle(null, item)">
-                  <el-row>
-                    <el-col :span="24">
-                      <div
-                        v-if="item.status == 2"
-                        class="connect-status connect-status-error"
-                      ></div>
-                    </el-col>
-                  </el-row>
-                  <el-row>
-                    <el-col
-                      :span="24"
-                      class="card-span-heavy"
-                      style="
-                        margin-bottom: 14px;
-                        margin-top: 25px;
-                        color: #00c2de;
-                      "
-                      >{{ item.label }}</el-col
-                    >
-                  </el-row>
-                  <el-row>
-                    <el-col
-                      :span="24"
-                      class="card-span-medium"
-                      style="color: #999"
-                      >{{ item.centerName }}</el-col
-                    >
-                  </el-row>
-                </div>
-                <div class="clearfix"></div>
               </el-card>
             </el-col>
           </el-row>
@@ -962,7 +933,7 @@ export default {
     float: left;
     padding: 15px 5px;
     box-sizing: border-box;
-    border-right: 1px solid #E6EAEE;
+    border-right: 1px solid #cccfd1;
     .search-wrap {
       text-align: center;
     }
@@ -995,38 +966,24 @@ export default {
       height: 32px;
       padding-top: 0px;
     }
+    .el-card__header{
+      height: 10px;
+    }
     .card-div {
-      font-size: 14px;
-      height: calc(100% - 32px);
-      overflow-y: auto;
-      .card-left {
-        width: 150px;
-        height: 100px;
-        float: left;
+      width: 100%;
+      height: 100%;
+      .card-body {
+        height: 100%;
+        width: 100%;
+        text-align: center;
+        .card-img {
+          width: 150px;
+          height: 100px;
+        }
       }
-      .card-right {
-        width: calc(100% - 160px);
-        float: right;
-        position: relative;
-        .connect-status {
-          width: 17px;
-          height: 17px;
-          position: absolute;
-          right: 0;
-        }
-        .card-span-heavy {
-          font-weight: bold;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          word-break: break-all;
-        }
-        .card-span-medium {
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-          word-break: break-all;
-        }
+      .card-context {
+        height: 20px;
+        text-align: center;
       }
     }
     .card-div.el-loading-parent--relative {
@@ -1067,13 +1024,21 @@ export default {
 
 .warehouse-box {
   height: calc(100% - 40px);
-   border: 1px solid #EDF0F3;
+  border: 1px solid #f5f7f8;
   border-radius: 8px;
+}
+
+:deep(.warehouse-box .warehouse-box-card){
+  border: 1px solid #d1cfcf;
+  background-color: #fff; 
+  cursor: pointer;
 }
 
 :deep(.warehouse-box .warehouse-box-card:hover){
   transform: scale(1.01);
+  border: 1px solid #c7c6c6;
 }
+
 </style>
 
 <style lang="scss">
@@ -1151,5 +1116,6 @@ export default {
     padding: 16px 24px;
     border-top: 1px solid #F0F2F5;
   }
+
 }
 </style>

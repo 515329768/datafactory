@@ -6,7 +6,7 @@
         class="back-btn"
         size="small"
         @click="backCard"
-        ><el-icon><Back /></el-icon>返回
+        ><el-icon><Back /></el-icon>
       </el-button>
       <el-button
         class="tab-btn"

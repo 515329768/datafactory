@@ -25,7 +25,7 @@
         >
         </el-date-picker>
         <el-button
-          plain
+          type="primary"
           size="small"
           :disabled="disabledQuery"
           @click="getDataCenterList"

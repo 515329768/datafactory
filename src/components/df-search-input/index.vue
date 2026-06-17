@@ -16,6 +16,7 @@
     <el-button
       v-if="isSingleBtn"
       class="searchBtn"
+      type="primary"
       :icon="ElIconSearch"
       size="small"
       @click="search"

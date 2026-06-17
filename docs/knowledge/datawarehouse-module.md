@@ -63,6 +63,11 @@ dataCenter.vue ─── 数据中心管理
 - 表格列过滤项（centerLevel/userName）从数据中 `new Set(...)` 动态生成
 - 点击名称 → `router.push` 到 `dataWareHouses`（携带 centerId/centerName）
 
+**搜索按钮规范：**
+- 顶部“搜索”按钮使用 `type="primary"` + `size="small"`
+- 顶部“新增”等操作按钮保持 `plain` + `size="small"`
+- 该页当前搜索按钮为页面内手写 `el-button`，不是 `df-search`，改样式时要先确认组件来源
+
 **权限：** `operateAuth['数据仓库']` → 新增/编辑/删除/查询
 
 ---
@@ -99,6 +104,11 @@ dataCenter.vue ─── 数据中心管理
 - `infoVisible`: 是否显示仓库详情子页面
 - 树节点展开/折叠记忆（`expandedList`）
 - 树搜索过滤（`filterNode` 方法 + `inputValSearch` watcher）
+
+**搜索按钮规范：**
+- 左树搜索使用 `df-search`，图标按钮与单独查询按钮都使用 `primary`
+- 右侧列表工具栏“搜索”按钮即使是页面内手写 `el-button`，也统一使用 `type="primary"` + `size="small"`
+- 右侧列表工具栏“新增 / 卡片 / 表格”等切换或操作按钮保持 `plain`
 
 **视图切换逻辑：**
 - `infoVisible = false` → 显示卡片/表格列表
@@ -292,7 +302,7 @@ el-dialog .detail-dialog (600px × 620px)
 │ │ │ Tab 2「数据结构」(v-show)                                    │││
 │ │ │   .search-input-div                                          │││
 │ │ │     el-input（prefix Search，模糊搜索字段名称，w:200px）       │││
-│ │ │     el-button .iconBtn（Search icon，type=primary）           │││
+│ │ │     el-button .iconBtn（Search icon，primary + small）        │││
 │ │ │   baseTable (frontPagination, h:360, 字段名/描述/类型/长度)   │││
 │ │ │   hive/clickhouse → structureColumnsNoLength（无长度列）      │││
 │ │ │   其他 → structureColumns                                     │││

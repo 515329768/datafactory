@@ -628,3 +628,9 @@ src/styles/
 - [[Layout Framework]] — 主框架布局
 - [[Datawarehouse Module]] — 数据仓库模块
 
+## AppMain / 页面底色
+
+- `AppMain` 是应用外层背景层，不是业务页面本体。
+- `AppMain` 使用偏深的暗灰背景并保留内边距，让各业务页面四周露出暗色空间。
+- 业务页面的根容器保持白色，避免把页面底色铺满到外层。
+- 当前项目标准：`AppMain` 背景色 `#e7e7f1`，`padding: 8px`；页面内容区域背景色 `#fff`。

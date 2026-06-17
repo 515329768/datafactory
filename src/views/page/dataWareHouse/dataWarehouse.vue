@@ -123,27 +123,26 @@
                 class="warehouse-box-card"
                 @click.native="textClickHandle(null, item)"
               >
-                <div
-                  :class="[
-                    'connect-status',
-                    item.status == 0
-                      ? 'connect-status-unknown'
-                      : item.status == 1
-                      ? 'connect-status-success'
-                      : 'connect-status-error',
-                  ]"
-                ></div>
-                <el-row justify="center">
-                  <el-col :span="24">
-                    <div class="card-body" @click="textClickHandle(null, item)">
-                      <el-image class="card-img" :src="imgUrl + item.image" :fit="contain" />
-                    </div>
+                <el-row>
+                  <el-col :span="6">
+                    <div :class="[
+                      'connect-status',
+                      item.status == 0
+                        ? 'connect-status-unknown'
+                        : item.status == 1
+                        ? 'connect-status-success'
+                        : 'connect-status-error',
+                      ]"
+                    ></div>
                   </el-col>
                 </el-row>
                 <el-row justify="center">
                   <el-col :span="24">
-                    <div class="card-context">
-                      <span>{{ item.label }}</span>
+                    <div class="card-img-container" @click="textClickHandle(null, item)">
+                      <el-image class="card-img" :src="imgUrl + item.image" :fit="contain" />
+                    </div>
+                    <div class="card-title">
+                      {{ item.label }}
                     </div>
                   </el-col>
                 </el-row>
@@ -990,18 +989,14 @@ export default {
     .card-div {
       width: 100%;
       height: 100%;
-      .card-body {
-        height: 100%;
+      .card-img-container {
         width: 100%;
+        height: 100px;
         text-align: center;
         .card-img {
           width: 150px;
           height: 100px;
         }
-      }
-      .card-context {
-        height: 20px;
-        text-align: center;
       }
     }
     .card-div.el-loading-parent--relative {
@@ -1047,15 +1042,31 @@ export default {
 }
 
 :deep(.warehouse-box .warehouse-box-card){
-  border: 1px solid #d1cfcf;
-  background-color: #fff; 
+  border: 2px solid #d7e6f5;
   cursor: pointer;
   position: relative;
 }
 
 :deep(.warehouse-box .warehouse-box-card:hover){
   transform: scale(1.01);
-  border: 1px solid #c7c6c6;
+  border: 1px solid #bcdcf7;
+}
+
+.card-context {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.card-title {
+  color: #303133;
+  font-size: 14px;
+  width: 100%;
+  // background-color: #c71a1a;
+  text-align: center;
 }
 
 .connect-status {

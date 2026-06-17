@@ -148,6 +148,13 @@ AppMain .app-main
 
 不要在业务页面额外包一层分页，除非该页没有使用 `baseTable`。
 
+### 强制限制
+
+- 只有本来就是 `df-base-table` / `baseTable` 体系的列表页，才按本模板使用 `baseTable`。
+- 已经使用原生 `el-table` 的页面，不要为了统一而强行改成 `baseTable`。
+- `el-table` 页面继续沿用项目全局 `el-table` / `.table-lined` 样式即可，不单独引入新的表格容器。
+- 如果页面已经有稳定的 `el-table` + 分页实现，只做容器、背景色、间距和样式对齐，不改技术实现。
+
 ## 5. 表格高度计算
 
 数据中心当前写法：
@@ -334,6 +341,7 @@ export default {
 | 查询按钮 | `plain size="small"`，图标用 `<el-icon><Search /></el-icon>` |
 | 新增按钮 | `plain size="small"`，图标用 `<el-icon><CirclePlus /></el-icon>` |
 | 表格 | 优先使用 `baseTable`，传入 `height` 和 `pager` |
+| 已有 `el-table` 页面 | 保持原实现，使用全局 `el-table` 样式，不转换为 `baseTable` |
 | 分页 | 使用 `baseTable` 内部分页，右对齐 |
 | 表格高度 | 默认 `window.innerHeight - 218`，有额外区块时再扣减 |
 | 局部样式 | 只写容器尺寸和业务宽度，不覆盖全局表格/按钮/分页关键样式 |

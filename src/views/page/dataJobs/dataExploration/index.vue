@@ -1,7 +1,7 @@
 <template>
-  <div class="data-exploration">
-    <div class="search-div mb-m">
-      <div class="input-div">
+  <div class="content-container data-exploration">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
         <el-date-picker
           style="width: 356px"
           v-model="searchForm.dataTime"
@@ -20,31 +20,39 @@
           placeholder="模糊检索(表名/中文/协议)"
           size="small"
           clearable
-          style="width: 200px"
+          style="width: 180px"
         ></el-input>
         <el-button
-          plain
-          :icon="ElIconSearch"
+          type="primary"
           size="small"
           :disabled="disabledQuery"
           @click="query()"
-          >搜索</el-button
         >
+          <el-icon><Search /></el-icon>
+          搜索
+        </el-button>
       </div>
-      <div class="operate-div">
-        <!--                <el-button size="small" @click="newDetect">新增探查</el-button>-->
+      <div class="btn-groups">
         <el-button
           plain
           size="small"
           @click="batchDelete"
           :disabled="disabledDel"
-          >批量删除</el-button
         >
-        <el-button plain size="small" @click="refreshList">刷新列表</el-button>
-        <el-button plain size="small" @click="exportList">导出列表</el-button>
+          <el-icon><Delete /></el-icon>
+          批量删除
+        </el-button>
+        <el-button plain size="small" @click="refreshList">
+          <el-icon><Refresh /></el-icon>
+          刷新列表
+        </el-button>
+        <el-button plain size="small" @click="exportList">
+          <el-icon><Download /></el-icon>
+          导出列表
+        </el-button>
       </div>
     </div>
-    <div class="content-div">
+    <div class="list-table">
       <el-table
         class="table-lined"
         border
@@ -167,25 +175,23 @@
           ></el-empty>
         </template>
       </el-table>
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        style="text-align: right; margin: 10px 0 0 0"
-        :current-page="currentPage"
-        :page-size="pageSize"
-        :page-sizes="pageSizes"
-        :total="totalCount"
-        layout="total, sizes,prev, pager, next, jumper"
-      ></el-pagination>
     </div>
+    <el-pagination
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+      style="justify-content: flex-end; margin: 10px 0"
+      :current-page="currentPage"
+      :page-size="pageSize"
+      :page-sizes="pageSizes"
+      :total="totalCount"
+      layout="total, sizes, prev, pager, next, jumper"
+    ></el-pagination>
   </div>
 </template>
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
-import SimpleButton from '@/components/df-commons/df-button'
-import baseTable from '@/components/df-base-table/index'
+import { Search, Refresh, Download, Delete } from '@element-plus/icons'
 import {
   getTableDetectManage,
   getTableDetectFilter,
@@ -219,14 +225,13 @@ export default {
       centerNameFilter: [],
       detectUserFilter: [],
       resNameFilter: [],
-      ElIconSearch,
+      Search,
+      Refresh,
+      Download,
+      Delete,
     }
   },
   name: 'dataExploration',
-  components: {
-    'simple-button': SimpleButton,
-    baseTable: baseTable,
-  },
   mounted() {
     this.getTableDetectManage()
     this.getTableDetectFilter()
@@ -551,34 +556,33 @@ export default {
   padding: 15px;
   background-color: #fff;
   font-size: 14px;
-
-  .search-div {
-    display: -webkit-box;
-    display: -ms-flexbox;
+  .hand-box {
     display: flex;
-    -webkit-box-orient: horizontal;
-    -webkit-box-direction: normal;
-    -ms-flex-direction: row;
-    flex-direction: row;
-    -webkit-box-pack: justify;
-    -ms-flex-pack: justify;
     justify-content: space-between;
-    -webkit-box-align: center;
-    -ms-flex-align: center;
     align-items: center;
-    .input-div {
-      line-height: 32px;
-      & > div {
-        margin-right: 10px;
-      }
-    }
-    .operate-div .handle-btn {
-      border: 1px solid $mainColor;
+  }
+  .search-groups {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    line-height: 32px;
+    & > * {
       margin-right: 10px;
     }
-    .operate-div .handle-btn:active {
-      border: 1px solid $mainColor;
+  }
+  .btn-groups {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    & > * {
+      margin-left: 10px;
     }
+  }
+  .list-table {
+    width: 100%;
   }
   .click-text {
     color: $mainColor;

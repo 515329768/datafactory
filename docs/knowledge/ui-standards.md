@@ -238,8 +238,49 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | 表头背景 | `#edf4f7` | 不可覆盖 |
 | 表头字色 | `#333`（bold） | 不可覆盖 |
 | 数据行高 | `36px` | 不可覆盖 |
-| 数据字色 | `#595959`（border 表），`#484848`（CSS 变量） | 不可覆盖 |
+| 数据字色 | `#484848` | 不可覆盖 |
 | 边框色 | `#c3c8d3` | 不可覆盖 |
+
+### 项目标准表样式
+
+```vue
+<el-table class="table-lined" border />
+```
+
+```scss
+.el-table--border {
+  border: 1px solid #c3c8d3;
+  background-color: #fff;
+  border-radius: 0;
+}
+
+.el-table--border th,
+.el-table--border th.el-table__cell,
+.el-table--border th.el-table__cell .cell {
+  height: 36px;
+  color: #333;
+  font-weight: bold;
+  background-color: #edf4f7 !important;
+  border-top: 1px solid #c3c8d3;
+  border-right: 1px solid #c3c8d3;
+}
+
+.el-table--border td {
+  height: 36px;
+  color: #484848;
+  border-top: 1px solid #c3c8d3;
+  border-right: 1px solid #c3c8d3;
+}
+```
+
+### 适用范围
+
+- 默认列表页
+- 详情页中的标准数据表
+- 只要语义是普通线框表格，都优先使用 `table-lined`
+- 小尺寸表格可使用 `customTableClass`，但表头/边框色仍沿用同一标准
+- 表四个角不需要弧度
+- 表格四边必须有完整 border，不能省略右边或底边
 
 ### 表格操作列图标
 
@@ -294,8 +335,7 @@ $mainColor: #00c2de;                // SCSS 变量别名
 | 条纹行背景 `#f5f5f7` | 未单独覆盖，使用 el-plus stripe 默认 |
 | 行高 36px | 同线框式 |
 
-> **Spec 偏差**：设计规范标注表头背景 `#efeff3`，代码实际为 `#edf4f7`（同色系）。
-> 表格数据文字 Spec 为 `#595959`，CSS 变量 `--el-table-text-color` 为 `#484848`（略亮）。
+> **Spec 偏差**：设计图里表头标注为 `#efeff3`，项目代码标准已统一为 `#edf4f7`。表格数据文字标准以 `#484848` 为准。
 
 ---
 

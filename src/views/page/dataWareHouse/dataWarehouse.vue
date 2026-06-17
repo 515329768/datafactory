@@ -1042,14 +1042,22 @@ export default {
 }
 
 :deep(.warehouse-box .warehouse-box-card){
-  border: 2px solid #d7e6f5;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, rgba(109, 110, 110, 0.514), rgba(114, 113, 113, 0.459) 45%, rgba(124, 123, 123, 0.199)) border-box;
   cursor: pointer;
   position: relative;
+  box-shadow: 0 2px 8px rgba(48, 49, 51, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 :deep(.warehouse-box .warehouse-box-card:hover){
-  transform: scale(1.01);
-  border: 1px solid #bcdcf7;
+  transform: translateY(-2px);
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(135deg, rgba(0, 194, 222, 0.9), rgba(98, 224, 237, 0.72) 52%, rgba(0, 194, 222, 0.34)) border-box;
+  box-shadow: 0 8px 20px rgba(0, 194, 222, 0.14);
 }
 
 .card-context {

@@ -1,50 +1,58 @@
-.el-table--border{
+// 项目标准线框表：使用时给 el-table 添加 border + table-lined
+$table-border-color: #c3c8d3;
+$table-header-bg: #edf4f7;
+$table-header-color: #333;
+$table-cell-color: #484848;
+$table-row-height: 36px;
+
+.el-table--border {
   font-size: 14px;
+  border: 1px solid $table-border-color;
+
   thead {
     tr:nth-child(2) {
       th {
-        border-top: 1px solid #c3c8d3;
+        border-top: 1px solid $table-border-color;
       }
     }
   }
+
   tr {
-    th{
-      padding: 0px;
-      height: 36px;
+    th {
+      padding: 0;
+      height: $table-row-height;
       line-height: 1;
-      background-color: #efeff3;
-      color: #333;
+      color: $table-header-color;
       font-weight: bold;
-      border-right: 1px solid #c3c8d3;
-      background-color: #efeff3;
+      border-right: 1px solid $table-border-color;
+
       &.is-leaf {
         border-top: 1px solid transparent;
       }
     }
+
     &:last-child td {
-      border-bottom: 1px solid #c3c8d3;
+      border-bottom: 1px solid $table-border-color;
     }
-    td{
-      padding: 0px;
-      height: 36px;
+
+    td {
+      padding: 0;
+      height: $table-row-height;
       line-height: 1;
-      color: #595959;
-      border-top: 1px solid #c3c8d3;
-      border-right: 1px solid #c3c8d3;
+      color: $table-cell-color;
+      border-top: 1px solid $table-border-color;
+      border-right: 1px solid $table-border-color;
+
       &:first-child {
-        border-left: 1px solid #c3c8d3;
+        border-left: 1px solid $table-border-color;
       }
-      // &:last-child {
-      //   border-right: 1px solid #c3c8d3;
-      // }
     }
   }
 }
-.el-table--border {
-  border: 1px solid #c3c8d3;
-  border-right: none;
-}
-.el-table--border::after, .el-table--group::after, .el-table::before {
+
+.el-table--border::after,
+.el-table--group::after,
+.el-table::before {
   background-color: transparent;
 }
 .customTableClass{
@@ -76,7 +84,7 @@
       padding: 0px;
     }
     .el-row{
-      border: 1px solid #E2E2E2;
+      border: 1px solid $table-border-color;
     }
     .el-table .cell,
     .el-table th div,
@@ -148,11 +156,11 @@
 //  《设计规范》线框式表格 （使用时 只需在el-table 上加上 border属性 和 my-table/table-lined 类名）
 .my-table.el-table.el-table--border,
 .table-lined.el-table.el-table--border {
-    border-bottom: 1px solid #c3c8d3;
+    border-bottom: 1px solid $table-border-color;
 
     td,
     th {
-        height: 36px !important;
+        height: $table-row-height !important;
         padding: 0 !important;
         font-size: 14px;
     }
@@ -175,7 +183,7 @@
 }
 
 .el-table__fixed-right-patch {
-    background-color: #DCDFE6;
+    background-color: $table-border-color;
 }
 
 .multiple-table thead.is-group th {
@@ -189,7 +197,7 @@
 
 .multiple-table.el-table--border td,
 .multiple-table.el-table--border th {
-    border-top: 1px solid #ddd;
+    border-top: 1px solid $table-border-color;
 }
 
 .multiple-table .cell {
@@ -197,13 +205,36 @@
 }
 
 .el-table--border td {
-    color: #484848;
+    color: $table-cell-color;
+}
+
+.el-table--border td.el-table__cell,
+.el-table--border th.el-table__cell {
+    border-right: 1px solid $table-border-color;
+}
+
+.el-table--border td.el-table__cell:last-child,
+.el-table--border th.el-table__cell:last-child {
+    border-right: none;
+}
+
+.el-table--border td.el-table__cell {
+    border-top: 1px solid $table-border-color;
+}
+
+.el-table--border td.el-table__cell:first-child {
+    border-left: 1px solid $table-border-color;
 }
 
 .el-table--border th {
-    border-top: 1px solid #ddd;
-    color: #333;
-    background-color: #edf4f7 !important;
+    border-top: 1px solid $table-border-color;
+    color: $table-header-color;
+    background-color: $table-header-bg !important;
+}
+
+.el-table--border th.el-table__cell,
+.el-table--border th.el-table__cell .cell {
+    background-color: $table-header-bg !important;
 }
 
 .el-table--small{

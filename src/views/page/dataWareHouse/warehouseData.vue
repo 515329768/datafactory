@@ -39,14 +39,25 @@
         @row-click="rowClick"
         @filter-change="filterChange"
         @selection-change="handleSelectionChange"
-        :class="{ isControlStyle: isControlStyle }"
       >
         <el-table-column type="selection" align="center"></el-table-column>
-        <el-table-column type="index" align="center" label="序号" width="70">
+        <el-table-column type="index" align="center" label="序号" min-width="40">
           <template #default="scope">
             <span>{{ (currentPage - 1) * pageSize + scope.$index + 1 }}</span>
           </template>
         </el-table-column>
+        <el-table-column
+          prop="projectName"
+          min-width="60"
+          align="center"
+          show-overflow-tooltip
+          label="项目空间"
+          column-key="projectName"
+          :filters="projectNameFilters"
+          :filter-method="filterStatus"
+          :filter-multiple="true"
+          filter-placement="bottom-end"
+        ></el-table-column>
         <el-table-column
           min-width="140"
           prop="tableNameEN"
@@ -81,18 +92,6 @@
             >
           </template>
         </el-table-column>
-        <el-table-column
-          prop="projectName"
-          min-width="100"
-          align="left"
-          show-overflow-tooltip
-          label="项目空间"
-          column-key="projectName"
-          :filters="projectNameFilters"
-          :filter-method="filterStatus"
-          :filter-multiple="true"
-          filter-placement="bottom-end"
-        ></el-table-column>
         <el-table-column
           v-if="!isDataExchange"
           width="120"
@@ -1415,14 +1414,21 @@ export default {
   .content-div {
     position: relative;
     height: 100%;
+    padding: 0;
+    background: #fff;
     .el-table--border {
-      border-bottom: 1px solid #dcdfe6;
+      border: 1px solid #c3c8d3;
+      border-radius: 0;
     }
     .detail-wrapper {
       height: 100%;
     }
   }
   .detail-dialog {
+    :deep(.el-dialog__body) {
+      padding: 0;
+      background-color: #fff;
+    }
     .tabs-header {
       padding: 4px 12px 0;
       :deep(.el-tabs__nav-wrap) {

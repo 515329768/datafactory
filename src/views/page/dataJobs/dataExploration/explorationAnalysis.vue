@@ -4062,7 +4062,7 @@ export default {
   height: 100%;
   position: relative;
   font-size: 14px;
-  background-color: #ebeef7;
+  background-color: #fff;
   overflow-y: hidden;
   .exploration-header {
     position: relative;

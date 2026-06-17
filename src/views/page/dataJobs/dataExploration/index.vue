@@ -549,6 +549,7 @@ export default {
   overflow-y: auto;
   position: relative;
   padding: 15px;
+  background-color: #fff;
   font-size: 14px;
 
   .search-div {

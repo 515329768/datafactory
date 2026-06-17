@@ -6,12 +6,12 @@
 
 ## 1. 页面层级
 
-AppMain 自身已经提供灰色背景和 8px 外边距感，业务页面只负责白色内容容器。
+AppMain 自身已经提供淡紫灰背景和 8px 外边距感，业务页面只负责白色内容容器。
 
 ```
 AppMain .app-main
   padding: 8px
-  background: #F5F5F5
+  background: #e7e7f1
   overflow: auto
   height: calc(100% - 90px)
 

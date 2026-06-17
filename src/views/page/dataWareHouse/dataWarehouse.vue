@@ -123,12 +123,30 @@
                 class="warehouse-box-card"
                 @click.native="textClickHandle(null, item)"
               >
-                <div class="card-body" @click="textClickHandle(null, item)">
-                  <el-image class="card-img" :src="imgUrl + item.image" :fit="contain" />
-                  <div class="card-context">
-                    {{ item.label }}
-                  </div>
-                </div>
+                <div
+                  :class="[
+                    'connect-status',
+                    item.status == 0
+                      ? 'connect-status-unknown'
+                      : item.status == 1
+                      ? 'connect-status-success'
+                      : 'connect-status-error',
+                  ]"
+                ></div>
+                <el-row justify="center">
+                  <el-col :span="24">
+                    <div class="card-body" @click="textClickHandle(null, item)">
+                      <el-image class="card-img" :src="imgUrl + item.image" :fit="contain" />
+                    </div>
+                  </el-col>
+                </el-row>
+                <el-row justify="center">
+                  <el-col :span="24">
+                    <div class="card-context">
+                      <span>{{ item.label }}</span>
+                    </div>
+                  </el-col>
+                </el-row>
               </el-card>
             </el-col>
           </el-row>
@@ -1032,11 +1050,36 @@ export default {
   border: 1px solid #d1cfcf;
   background-color: #fff; 
   cursor: pointer;
+  position: relative;
 }
 
 :deep(.warehouse-box .warehouse-box-card:hover){
   transform: scale(1.01);
   border: 1px solid #c7c6c6;
+}
+
+.connect-status {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
+  z-index: 1;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.connect-status-unknown {
+  background-image: url(@/assets/image/icon-tree-unknown.png);
+}
+
+.connect-status-success {
+  background-image: url(@/assets/image/icon-warehouse-success.png);
+}
+
+.connect-status-error {
+  background-image: url(@/assets/image/icon-warehouse-error.png);
 }
 
 </style>

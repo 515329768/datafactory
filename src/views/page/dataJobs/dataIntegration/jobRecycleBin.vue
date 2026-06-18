@@ -1,7 +1,7 @@
 <template>
-  <div style="height: 100%; padding: 15px">
-    <div class="searchcon mb-m">
-      <div>
+  <div class="content-container job-recycle-bin">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
         <el-date-picker
           v-model="timeRange"
           type="datetimerange"
@@ -19,31 +19,32 @@
           placeholder="模糊检索(作业名称)"
           size="small"
           clearable
-          style="width: 165px; margin: 0 8px"
+          style="width: 165px"
         ></el-input>
-        <el-button plain :icon="ElIconSearch" size="small" @click="search"
-          >搜索</el-button
-        >
+        <el-button type="primary" :icon="ElIconSearch" size="small" @click="search">
+          搜索
+        </el-button>
       </div>
-      <div class="oprBtn">
+      <div class="btn-groups">
         <el-button size="small" plain @click="restoreAll">还原</el-button>
         <el-button size="small" plain @click="DeleteAll">清除</el-button>
         <el-button size="small" plain @click="getClean">自动清除设置</el-button>
       </div>
     </div>
-    <el-table
-      class="table-lined"
-      ref="multipleTable"
-      border
-      :data="jobList"
-      row-key="jobId"
-      tooltip-effect="light"
-      height="calc(100% - 104px)"
-      v-loading="loading"
-      style="width: 100%"
-      @filter-change="filterChange"
-      @selection-change="handleSelectionChange"
-    >
+    <div class="list-table">
+      <el-table
+        class="table-lined"
+        ref="multipleTable"
+        border
+        :data="jobList"
+        row-key="jobId"
+        tooltip-effect="light"
+        height="calc(100% - 104px)"
+        v-loading="loading"
+        style="width: 100%"
+        @filter-change="filterChange"
+        @selection-change="handleSelectionChange"
+      >
       <el-table-column fixed type="selection" width="40"></el-table-column>
       <el-table-column
         type="index"
@@ -98,8 +99,8 @@
       ></el-table-column>
       <el-table-column label="操作" align="center" width="120" fixed="right">
         <template #default="scope">
-          <el-icon class="el-icon"><el-icon-refresh-right /></el-icon>
-          <el-icon class="el-icon"><el-icon-delete /></el-icon>
+          <el-icon class="icon-op"><el-icon-refresh-right /></el-icon>
+          <el-icon class="icon-op"><el-icon-delete /></el-icon>
         </template>
       </el-table-column>
       <template #empty>
@@ -108,7 +109,8 @@
           :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
-    </el-table>
+      </el-table>
+    </div>
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -400,20 +402,13 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.searchcon {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  & > div {
-    display: flex;
-  }
-  .oprBtn {
-    .el-button {
-      margin-left: 10px;
-    }
+.job-recycle-bin {
+  background-color: #fff;
+  :deep(.el-dialog__body) {
+    padding: 0;
   }
 }
-.el-icon {
+.icon-op {
   padding: 4px;
   cursor: pointer;
   &:hover {

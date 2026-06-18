@@ -394,6 +394,6 @@ el-dialog .detail-dialog (600px × 620px)
 ## 相关笔记
 
 - [[Frontend Patterns]] — 搜索栏/图标/form-create 等模式
-- [[UI Standards]] — 样式规范
-- [[Layout Framework]] — 主框架布局
+- [[Style Standards]] — 样式规范
+- [[Layout Standards]] — 主框架布局
 - [[Vue3 Completed Checklist]] — Vue 3 迁移记录

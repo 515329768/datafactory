@@ -2,8 +2,8 @@
 
 > 从 Vue 2 → Vue 3 迁移及后续修复中总结的编码模式与组件配方。
 >
-> **布局参考**：[[Layout Framework]]
-> **样式参考**：[[UI Standards]]
+> **布局参考**：[[Layout Standards]]
+> **样式参考**：[[Style Standards]]
 
 ---
 

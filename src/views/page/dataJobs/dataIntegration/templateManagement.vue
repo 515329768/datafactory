@@ -1,7 +1,7 @@
 <template>
-  <div style="height: 100%; padding: 15px">
-    <div class="searchcon mb-m">
-      <div>
+  <div class="content-container template-management">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
         <el-date-picker
           v-model="timeRange"
           type="datetimerange"
@@ -19,13 +19,13 @@
           placeholder="模糊检索(模板名称)"
           size="small"
           clearable
-          style="width: 165px; margin: 0 8px"
+          style="width: 165px"
         ></el-input>
-        <el-button plain :icon="ElIconSearch" size="small" @click="search"
-          >搜索</el-button
-        >
+        <el-button type="primary" :icon="ElIconSearch" size="small" @click="search">
+          搜索
+        </el-button>
       </div>
-      <div class="oprBtn">
+      <div class="btn-groups">
         <el-button plain size="small" @click="handleBatch()">删除</el-button>
         <el-button plain size="small" @click="getTemplateData()"
           >刷新</el-button
@@ -45,19 +45,20 @@
         <el-button plain size="small" @click="handleExport()">导出</el-button>
       </div>
     </div>
-    <el-table
-      class="table-lined"
-      ref="multipleTable"
-      border
-      :data="templateList"
-      row-key="temId"
-      tooltip-effect="light"
-      height="calc(100% - 104px)"
-      v-loading="loading"
-      style="width: 100%"
-      @filter-change="filterChange"
-      @selection-change="handleSelectionChange"
-    >
+    <div class="list-table">
+      <el-table
+        class="table-lined"
+        ref="multipleTable"
+        border
+        :data="templateList"
+        row-key="temId"
+        tooltip-effect="light"
+        height="calc(100% - 104px)"
+        v-loading="loading"
+        style="width: 100%"
+        @filter-change="filterChange"
+        @selection-change="handleSelectionChange"
+      >
       <el-table-column fixed type="selection" width="40"></el-table-column>
       <el-table-column
         type="index"
@@ -106,15 +107,15 @@
       ></el-table-column>
       <el-table-column label="操作" align="center" width="110" fixed="right">
         <template #default="scope">
-          <el-icon class="el-icon"><el-icon-edit /></el-icon>
-          <el-icon class="el-icon"><el-icon-delete /></el-icon>
-          <el-icon class="el-icon"><el-icon-document-copy /></el-icon>
+          <el-icon class="icon-op"><el-icon-edit /></el-icon>
+          <el-icon class="icon-op"><el-icon-delete /></el-icon>
+          <el-icon class="icon-op"><el-icon-document-copy /></el-icon>
           <el-popover placement="bottom" width="120" trigger="hover">
-            <el-icon class="el-icon"><el-icon-edit /></el-icon>
-            <el-icon class="el-icon"><el-icon-delete /></el-icon>
-            <el-icon class="el-icon"><el-icon-document-copy /></el-icon>
-            <el-icon class="el-icon"><el-icon-s-promotion /></el-icon>
-            <el-icon class="el-icon ml-s"><el-icon-more /></el-icon>
+            <el-icon class="icon-op"><el-icon-edit /></el-icon>
+            <el-icon class="icon-op"><el-icon-delete /></el-icon>
+            <el-icon class="icon-op"><el-icon-document-copy /></el-icon>
+            <el-icon class="icon-op"><el-icon-s-promotion /></el-icon>
+            <el-icon class="icon-op ml-s"><el-icon-more /></el-icon>
           </el-popover>
         </template>
       </el-table-column>
@@ -124,7 +125,8 @@
           :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
-    </el-table>
+      </el-table>
+    </div>
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -417,20 +419,16 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.searchcon {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  & > div {
-    display: flex;
-  }
-  .oprBtn {
-    .el-button {
-      margin-left: 10px;
+.template-management {
+  background-color: #fff;
+  :deep(.el-dropdown-menu__item) {
+    text-align: center;
+    .el-button--small {
+      font-size: 14px;
     }
   }
 }
-.el-icon {
+.icon-op {
   padding: 4px;
   cursor: pointer;
   &:hover {

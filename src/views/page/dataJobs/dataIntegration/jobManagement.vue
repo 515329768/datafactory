@@ -1,7 +1,7 @@
 <template>
-  <div style="height: 100%; padding: 15px">
-    <div class="searchcon mb-m">
-      <div>
+  <div class="content-container job-management">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
         <el-date-picker
           v-model="timeRange"
           type="datetimerange"
@@ -19,13 +19,13 @@
           placeholder="模糊检索(作业名称)"
           size="small"
           clearable
-          style="width: 165px; margin: 0 8px"
+          style="width: 165px"
         ></el-input>
-        <el-button plain :icon="ElIconSearch" size="small" @click="search"
-          >搜索</el-button
-        >
+        <el-button type="primary" :icon="ElIconSearch" size="small" @click="search">
+          搜索
+        </el-button>
       </div>
-      <div class="oprBtn">
+      <div class="btn-groups">
         <el-button size="small" plain @click="addJobClick">新增作业</el-button>
         <el-button plain size="small" @click="goRecycle()">回收站</el-button>
         <el-button plain size="small" @click="getJobData()">刷新</el-button>
@@ -43,47 +43,50 @@
           <el-button plain size="small">导入</el-button>
         </el-upload>
         <el-dropdown trigger="click" @command="handleBatch">
-          <el-button type="primary" size="small">
+          <el-button plain size="small">
             批量操作<el-icon class="el-icon--right"
               ><el-icon-arrow-down
             /></el-icon>
           </el-button>
-          <template #dropdown><el-dropdown-menu>
-            <el-dropdown-item command="start">
-              <el-button size="small" type="text">启 动</el-button>
-            </el-dropdown-item>
-            <el-dropdown-item command="stop">
-              <el-button size="small" type="text">终 止</el-button>
-            </el-dropdown-item>
-            <el-dropdown-item command="pause">
-              <el-button size="small" type="text">暂 停</el-button>
-            </el-dropdown-item>
-            <el-dropdown-item command="restore">
-              <el-button size="small" type="text">恢 复</el-button>
-            </el-dropdown-item>
-            <el-dropdown-item command="init">
-              <el-button size="small" type="text">初始化</el-button>
-            </el-dropdown-item>
-            <el-dropdown-item command="delete">
-              <el-button size="small" type="text">删 除</el-button>
-            </el-dropdown-item>
-          </el-dropdown-menu></template>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="start">
+                <el-button size="small" type="text">启 动</el-button>
+              </el-dropdown-item>
+              <el-dropdown-item command="stop">
+                <el-button size="small" type="text">终 止</el-button>
+              </el-dropdown-item>
+              <el-dropdown-item command="pause">
+                <el-button size="small" type="text">暂 停</el-button>
+              </el-dropdown-item>
+              <el-dropdown-item command="restore">
+                <el-button size="small" type="text">恢 复</el-button>
+              </el-dropdown-item>
+              <el-dropdown-item command="init">
+                <el-button size="small" type="text">初始化</el-button>
+              </el-dropdown-item>
+              <el-dropdown-item command="delete">
+                <el-button size="small" type="text">删 除</el-button>
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
         </el-dropdown>
       </div>
     </div>
-    <el-table
-      class="table-lined"
-      ref="multipleTable"
-      border
-      :data="jobList"
-      row-key="jobId"
-      tooltip-effect="light"
-      height="calc(100% - 104px)"
-      v-loading="loading"
-      style="width: 100%"
-      @filter-change="filterChange"
-      @selection-change="handleSelectionChange"
-    >
+    <div class="list-table">
+      <el-table
+        class="table-lined"
+        ref="multipleTable"
+        border
+        :data="jobList"
+        row-key="jobId"
+        tooltip-effect="light"
+        height="calc(100% - 104px)"
+        v-loading="loading"
+        style="width: 100%"
+        @filter-change="filterChange"
+        @selection-change="handleSelectionChange"
+      >
       <el-table-column fixed type="selection" width="40"></el-table-column>
       <el-table-column
         type="index"
@@ -187,15 +190,15 @@
       ></el-table-column>
       <el-table-column label="操作" align="center" width="130" fixed="right">
         <template #default="scope">
-          <el-icon class="el-icon"><el-icon-date /></el-icon>
-          <el-icon class="el-icon"><el-icon-edit /></el-icon>
-          <el-icon class="el-icon"><el-icon-document-copy /></el-icon>
+          <el-icon class="icon-op"><el-icon-date /></el-icon>
+          <el-icon class="icon-op"><el-icon-edit /></el-icon>
+          <el-icon class="icon-op"><el-icon-document-copy /></el-icon>
           <el-popover placement="bottom-end" width="120" trigger="hover">
-            <el-icon class="el-icon"><el-icon-date /></el-icon>
-            <el-icon class="el-icon"><el-icon-edit /></el-icon>
-            <el-icon class="el-icon"><el-icon-document-copy /></el-icon>
-            <el-icon class="el-icon"><el-icon-printer /></el-icon>
-            <el-icon class="el-icon ml-s"><el-icon-more /></el-icon>
+            <el-icon class="icon-op"><el-icon-date /></el-icon>
+            <el-icon class="icon-op"><el-icon-edit /></el-icon>
+            <el-icon class="icon-op"><el-icon-document-copy /></el-icon>
+            <el-icon class="icon-op"><el-icon-printer /></el-icon>
+            <el-icon class="icon-op ml-s"><el-icon-more /></el-icon>
           </el-popover>
         </template>
       </el-table-column>
@@ -205,7 +208,8 @@
           :image="getImageUrl('@/assets/image/nodata.png')"
         ></el-empty>
       </template>
-    </el-table>
+      </el-table>
+    </div>
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -656,16 +660,12 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.searchcon {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  & > div {
-    display: flex;
-  }
-  .oprBtn {
-    .el-button {
-      margin-left: 10px;
+.job-management {
+  background-color: #fff;
+  :deep(.el-dropdown-menu__item) {
+    text-align: center;
+    .el-button--small {
+      font-size: 14px;
     }
   }
 }
@@ -689,17 +689,11 @@ export default {
 .dot4 {
   background-color: #c0c4cc;
 }
-.el-icon {
+.icon-op {
   padding: 4px;
   cursor: pointer;
   &:hover {
     color: #00c2de;
-  }
-}
-:deep(.el-dropdown-menu__item){
-  text-align: center;
-  .el-button--small {
-    font-size: 14px;
   }
 }
 </style>

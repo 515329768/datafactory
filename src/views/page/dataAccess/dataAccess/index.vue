@@ -36,7 +36,7 @@
             @keyup.enter.native="searchHandle"
           ></el-input>
           <el-button
-            plain
+            type="primary"
             :icon="ElIconSearch"
             size="small"
             :disabled="disabledQuery"
@@ -437,7 +437,7 @@
               style="width: 240px; margin: 0 10px 10px 0"
             ></el-date-picker>
             <el-button
-              plain
+              type="primary"
               :icon="ElIconSearch"
               size="small"
               @click="searchTable"
@@ -1179,7 +1179,7 @@ export default {
   width: 100%;
   height: 100%;
   padding: 15px;
-  background-color: #ebeef7;
+  background-color: #fff;
 
   .search-bar {
     display: flex;
@@ -1191,7 +1191,6 @@ export default {
     height: 100%;
     padding: 15px;
     background-color: #ffffff;
-    border-radius: 4px;
   }
 
   .input-line {

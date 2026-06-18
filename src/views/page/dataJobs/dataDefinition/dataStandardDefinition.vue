@@ -394,25 +394,23 @@ export default {
   width: 100%;
   height: 100%;
   color: #606266;
-  padding: 15px 20px;
-  background-color: #ebeef7;
+  padding: 15px;
+  background-color: #fff;
   .btnBox {
     position: absolute;
-    top: 8px;
-    right: 30px;
+    top: 15px;
+    right: 15px;
   }
   .standard-content {
     height: calc(100% - 45px);
     padding: 15px;
     margin-top: 15px;
-    border-radius: 4px;
     background-color: #ffffff;
     overflow: scroll;
   }
   .tab-container {
     height: calc(100% - 40px);
     margin-top: 15px;
-    border-radius: 4px;
     overflow: scroll;
   }
   :deep(.el-tabs__nav-wrap::after){
@@ -425,7 +423,6 @@ export default {
       height: calc(100% - 32px);
       padding: 15px;
       margin-top: 15px;
-      border-radius: 4px;
       background-color: #ffffff;
       overflow: scroll;
     }

@@ -1,104 +1,108 @@
 <template>
-  <div class="dataDefinitionIndex">
-    <div class="searchBar">
-      <el-input
-        v-model="searchInput"
-        placeholder="输入关键字"
-        size="small"
-        clearable
-        @keyup.enter.native="searchHandle"
-        style="width: 200px; margin-right: 10px"
-      ></el-input>
-      <el-button
-        plain
-        :icon="ElIconSearch"
-        size="small"
-        @click="searchHandle"
-        :disabled="disabledQuery"
-        >搜索</el-button
-      >
+  <div class="content-container dataDefinitionIndex">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
+        <el-input
+          v-model="searchInput"
+          placeholder="输入关键字"
+          size="small"
+          clearable
+          @keyup.enter.native="searchHandle"
+          style="width: 200px"
+        ></el-input>
+        <el-button
+          type="primary"
+          :icon="ElIconSearch"
+          size="small"
+          @click="searchHandle"
+          :disabled="disabledQuery"
+        >
+          搜索
+        </el-button>
+      </div>
     </div>
-
-    <el-table
-      class="table-lined"
-      border
-      :data="tableList"
-      v-loading="loading"
-      tooltip-effect="light"
-      height="calc(100% - 84px)"
-      style="width: 100%"
-    >
-      <el-table-column
-        prop="sIndex"
-        label="序号"
-        align="center"
-        width="50"
-      ></el-table-column>
-      <el-table-column
-        prop="objectChineseName"
-        label="数据集中文名"
-        min-width="110px"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        prop="objectEnglishName"
-        label="数据集英文名"
-        min-width="110px"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        prop="tableId"
-        label="数据集编码"
-        min-width="110px"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        prop="sourceId"
-        label="数据来源协议"
-        min-width="110px"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column
-        prop="dataSourceClassify"
-        label="数据来源分类"
-        min-width="110px"
-        show-overflow-tooltip
-      ></el-table-column>
-      <el-table-column align="center" label="数据标准定义" width="110px">
-        <template #default="scope">
-          <span
-            :class="[
-              { textSpan: !disabledEdit, 'cursor-not-allow': disabledEdit },
-            ]"
-            @click="toJumpPageStandard(scope.row)"
-            >编辑</span
-          >
+    <div class="list-table">
+      <el-table
+        class="table-lined"
+        border
+        :data="tableList"
+        v-loading="loading"
+        tooltip-effect="light"
+        height="calc(100% - 84px)"
+        style="width: 100%"
+      >
+        <el-table-column
+          prop="sIndex"
+          label="序号"
+          align="center"
+          width="50"
+        ></el-table-column>
+        <el-table-column
+          prop="objectChineseName"
+          label="数据集中文名"
+          min-width="110px"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          prop="objectEnglishName"
+          label="数据集英文名"
+          min-width="110px"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          prop="tableId"
+          label="数据集编码"
+          min-width="110px"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          prop="sourceId"
+          label="数据来源协议"
+          min-width="110px"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column
+          prop="dataSourceClassify"
+          label="数据来源分类"
+          min-width="110px"
+          show-overflow-tooltip
+        ></el-table-column>
+        <el-table-column align="center" label="数据标准定义" width="110px">
+          <template #default="scope">
+            <span
+              :class="[
+                { textSpan: !disabledEdit, 'cursor-not-allow': disabledEdit },
+              ]"
+              @click="toJumpPageStandard(scope.row)"
+              >编辑</span
+            >
+          </template>
+        </el-table-column>
+        <el-table-column align="center" label="数据质量定义" width="110px">
+          <template #default="scope">
+            <span
+              :class="[
+                { textSpan: !disabledEdit, 'cursor-not-allow': disabledEdit },
+              ]"
+              @click="toJumpPageQuality(scope.row)"
+              >编辑</span
+            >
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="modDate"
+          sortable
+          label="发布时间"
+          width="160px"
+        ></el-table-column>
+        <template #empty>
+          <el-empty
+            :image-size="300"
+            :image="getImageUrl('@/assets/image/nodata.png')"
+          ></el-empty>
         </template>
-      </el-table-column>
-      <el-table-column align="center" label="数据质量定义" width="110px">
-        <template #default="scope">
-          <span
-            :class="[
-              { textSpan: !disabledEdit, 'cursor-not-allow': disabledEdit },
-            ]"
-            @click="toJumpPageQuality(scope.row)"
-            >编辑</span
-          >
-        </template>
-      </el-table-column>
-      <el-table-column
-        prop="modDate"
-        sortable
-        label="发布时间"
-        width="160px"
-      ></el-table-column>
-      <template #empty>
-        <el-empty
-          :image-size="300"
-          :image="getImageUrl('@/assets/image/nodata.png')"
-        ></el-empty>
-      </template>
-    </el-table>
+      </el-table>
+    </div>
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
@@ -258,11 +262,6 @@ export default {
 
 <style lang="scss" scoped>
 .dataDefinitionIndex {
-  height: 100%;
-  padding: 15px;
-  .searchBar {
-    padding-bottom: 10px;
-  }
   .textSpan {
     color: #00c2de;
     cursor: pointer;

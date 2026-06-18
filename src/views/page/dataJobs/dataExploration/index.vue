@@ -149,23 +149,20 @@
         ></el-table-column>
         <el-table-column label="操作" width="100" align="center">
           <template #default="scope">
-            <i
-              :class="[
-                'el-icon-edit-outline',
-                { 'icon-op': !disabledEdit, 'cursor-not-allow': disabledEdit },
-              ]"
+            <el-icon
+              :class="['icon-op', { 'cursor-not-allow': disabledEdit }]"
               title="数据探查"
               @click="detect(scope.row)"
-            />
-            <i
-              :class="[
-                'el-icon-delete',
-                { 'icon-op': !disabledDel, 'cursor-not-allow': disabledDel },
-              ]"
+            >
+              <Edit />
+            </el-icon>
+            <el-icon
+              :class="['icon-op', { 'cursor-not-allow': disabledDel }]"
               title="删除"
-              style="margin-left: 10px"
               @click="singleDelete(scope.row)"
-            />
+            >
+              <Delete />
+            </el-icon>
           </template>
         </el-table-column>
         <template #empty>
@@ -191,7 +188,7 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import { Search, Refresh, Download, Delete } from '@element-plus/icons'
+import { Search, Refresh, Download, Delete, Edit } from '@element-plus/icons'
 import {
   getTableDetectManage,
   getTableDetectFilter,
@@ -556,31 +553,6 @@ export default {
   padding: 15px;
   background-color: #fff;
   font-size: 14px;
-  .hand-box {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .search-groups {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    row-gap: 8px;
-    line-height: 32px;
-    & > * {
-      margin-right: 10px;
-    }
-  }
-  .btn-groups {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    row-gap: 8px;
-    & > * {
-      margin-left: 10px;
-    }
-  }
   .list-table {
     width: 100%;
   }

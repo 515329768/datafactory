@@ -48,7 +48,7 @@
           </el-form-item>
           <el-form-item>
             <el-button
-              plain
+              type="primary"
               :icon="ElIconSearch"
               size="small"
               :disabled="disabledQuery"

@@ -34,7 +34,7 @@
                 clearable
               ></el-input>
               <el-button
-                plain
+                type="primary"
                 :icon="ElIconSearch"
                 size="small"
                 @click="initSearch()"

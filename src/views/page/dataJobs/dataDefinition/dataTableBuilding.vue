@@ -389,7 +389,7 @@
           placeholder="请输入中文名或英文名关键词"
           style="width: 200px; margin-right: 10px"
         ></el-input>
-        <el-button plain :icon="ElIconSearch" size="small" @click="searchHandle"
+        <el-button type="primary" :icon="ElIconSearch" size="small" @click="searchHandle"
           >搜索</el-button
         >
         <el-button plain size="small" @click="showCreateTableSql"
@@ -1852,17 +1852,16 @@ export default {
   width: 100%;
   height: 100%;
   color: #606266;
-  padding: 15px 20px;
-  background-color: #ebeef7;
+  padding: 15px;
+  background-color: #fff;
   .topBar {
     text-align: right;
-    padding-right: 15px;
+    padding: 0 15px 0 15px;
   }
   .container {
     height: calc(100% - 50px);
     padding: 15px;
     margin-top: 15px;
-    border-radius: 4px;
     background-color: #ffffff;
     overflow: scroll;
     .el-row {

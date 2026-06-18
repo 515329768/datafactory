@@ -58,17 +58,17 @@ export default {
   width: 100%;
   height: 100%;
   padding: 15px;
-  background-color: #ebeef7;
-  :deep(.el-tabs){
+  background-color: #fff;
+  :deep(.el-tabs) {
     height: calc(100% - 30px);
     .el-tabs__item:not(.is-active) {
       color: #818590;
     }
   }
-  :deep(.el-tabs__nav-wrap::after){
+  :deep(.el-tabs__nav-wrap::after) {
     background-color: #e0e0e9;
   }
-  :deep(.el-tabs__content){
+  :deep(.el-tabs__content) {
     height: 100%;
     overflow-y: auto;
     padding: 20px 10px 10px;

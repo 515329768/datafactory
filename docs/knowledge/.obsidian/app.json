@@ -1,1 +1,10 @@
-{}
+{
+  "alwaysUpdateLinks": true,
+  "attachmentFolderPath": "assets",
+  "newFileLocation": "current",
+  "promptDelete": false,
+  "showLineNumber": false,
+  "showUnsupportedFiles": true,
+  "spellcheck": false,
+  "useMarkdownLinks": false
+}

@@ -1146,7 +1146,7 @@ export default {
   height: 100%;
   color: #606266;
   padding: 15px 20px;
-  background-color: #ebeef7;
+  background-color: #fff;
   .tab-container {
     width: 100%;
     padding-top: 20px;
@@ -1157,7 +1157,7 @@ export default {
     margin-top: 20px;
     padding: 10px 25px 25px;
     background-color: #ffffff;
-    border-radius: 4px;
+    border-radius: 0;
   }
   .card-bar {
     display: flex;
@@ -1198,7 +1198,7 @@ export default {
     height: 100%;
     padding: 15px 20px;
     background-color: #ffffff;
-    border-radius: 4px;
+    border-radius: 0;
   }
   .dot {
     display: inline-block;

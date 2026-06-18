@@ -337,13 +337,13 @@ export default {
   width: 100%;
   height: 100%;
   padding: 15px;
-  background-color: #ebeef7;
+  background-color: #fff;
   .queue-manage-content {
     width: 100%;
     height: 100%;
     padding: 15px;
     background-color: #ffffff;
-    border-radius: 4px;
+    border-radius: 0;
   }
 }
 </style>

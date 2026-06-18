@@ -74,10 +74,10 @@
 ## 相关笔记
 
 - [[Frontend Patterns]] — 开发模式
-- [[UI Standards]] — 样式规范
-- [[Layout Framework]] — 主框架布局
+- [[Style Standards]] — 样式规范
+- [[Layout Standards]] — 主框架布局
 - [[Datawarehouse Module]] — 数据仓库模块
-- [[Components Overview]] — 组件目录说明
+- [[Components Standards]] — 组件目录说明
 
 ---
 

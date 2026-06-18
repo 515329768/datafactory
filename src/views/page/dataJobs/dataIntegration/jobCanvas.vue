@@ -1,5 +1,5 @@
 <template>
-  <div class="content-wrap">
+  <div class="content-container content-wrap job-canvas">
     <df-split-pane v-model="splitWidth" min="50px">
       <template #left><div class="leftCon" v-loading="navLoading">
         <div class="topNav">
@@ -2666,6 +2666,10 @@ export default {
   height: 100%;
   overflow: hidden;
   position: relative;
+}
+.job-canvas {
+  padding: 0;
+  background-color: #fff;
 }
 .leftCon {
   height: 100%;

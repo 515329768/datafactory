@@ -48,7 +48,7 @@
         </el-select>
 
         <el-button
-          plain
+          type="primary"
           :icon="ElIconSearch"
           size="small"
           :disabled="disabledQuery"
@@ -772,7 +772,7 @@ export default {
   width: 100%;
   height: 100%;
   padding: 15px;
-  background-color: #ebeef7;
+  background-color: #fff;
   .search-bar {
     .el-button {
       margin-left: 10px;
@@ -783,7 +783,6 @@ export default {
     height: 100%;
     padding: 15px;
     background-color: #ffffff;
-    border-radius: 4px;
   }
 }
 .detail-content {

@@ -334,7 +334,7 @@ export default {
   width: 100%;
   height: 100%;
   padding: 15px;
-  background-color: #ebeef7;
+  background-color: #fff;
 
   .config-content {
     width: 100%;
@@ -342,7 +342,7 @@ export default {
     padding: 15px 30px 15px 15px;
     margin-top: 15px;
     background-color: #ffffff;
-    border-radius: 4px;
+    border-radius: 0;
     overflow: scroll;
   }
   .btnBox {

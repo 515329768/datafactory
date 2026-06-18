@@ -4059,9 +4059,9 @@ export default {
 .data-exploration {
   width: 100%;
   height: 100%;
-  height: 100%;
   position: relative;
   font-size: 14px;
+  padding: 15px;
   background-color: #fff;
   overflow-y: hidden;
   .exploration-header {

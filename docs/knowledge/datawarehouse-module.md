@@ -45,7 +45,7 @@ dataCenter.vue ─── 数据中心管理
 
 ```
 ┌────────────────────────────────────────────────────┐
-│ .content-container (padding:15px, bg:#fff)          │
+│ .content-container (global padding:12px, bg:#fff)   │
 │ ┌──────────────────────────────────────────────────┐│
 │ │ .hand-box 全局工具类                             ││
 │ │   .search-groups: [名称输入] [日期范围] [搜索]   ││
@@ -271,7 +271,7 @@ el-dialog .detail-dialog (600px × 620px)
 │ │        数据探查 数据对标 资源注册 操作                             ││
 │ │ （操作列：数据探查 icon + 资源注册 icon，条件渲染）                ││
 │ ├──────────────────────────────────────────────────────────────────┤│
-│ │ el-pagination (justify-content:flex-end, margin:5px 0)           ││
+│ │ el-pagination.page-right (fixed h:40px, right aligned)           ││
 │ └──────────────────────────────────────────────────────────────────┘│
 └────────────────────────────────────────────────────────────────────┘
 ```
@@ -357,7 +357,7 @@ el-dialog .detail-dialog (600px × 620px)
 
 | 选择器 | 定义位置 | 用途 |
 |--------|---------|------|
-| `.content-container` | 页面 scoped | dataCenter 全宽容器 |
+| `.content-container` | 全局 `src/styles/utilities/_layout.scss` | dataCenter 全宽容器 |
 | `.warehouse-content` | 页面 scoped | dataWarehouse 双栏容器 |
 | `.content-left` / `.content-right` | 页面 scoped + `index.scss` | 双栏布局 |
 | `.detail-dialog` | 页面非 scoped | 新增/编辑弹框（复用项目规范） |

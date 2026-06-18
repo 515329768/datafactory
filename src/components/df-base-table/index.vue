@@ -213,7 +213,7 @@
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      style="justify-content: flex-end; margin: 10px 0"
+      class="page-right"
       :current-page="pager.pageNo"
       :page-size="pager.limit"
       :page-sizes="pager.sizes"
@@ -524,6 +524,15 @@ export default {
 <style lang="scss">
 #baseTable {
   width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+
+  .el-table {
+    flex: 1;
+    min-height: 0;
+  }
 }
 .base-table-checkbox {
   margin: 15px 0;

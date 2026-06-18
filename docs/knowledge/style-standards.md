@@ -55,6 +55,7 @@
 - 使用 `el-table` 的页面继续走全局表格样式。
 - 使用 `df-base-table` 的页面保留原组件。
 - 不为了统一样式互相迁移表格实现。
+- 表格高度不要在模板里直接写 `height="calc(...)"`；优先让外层 `.list-table` flex 填充，确需计算时使用 `computed tableHeight` 统一维护。
 
 ## 搜索栏
 
@@ -62,6 +63,7 @@
 
 要点：
 
+- `.hand-box` 统一固定高度 `32px`。
 - 输入框宽度一般使用 `style="width: 180px"`。
 - 日期范围选择器按页面需要保持稳定宽度。
 - 查询按钮为主按钮。
@@ -77,11 +79,10 @@
 <el-pagination class="page-right" />
 ```
 
-或：
+要点：
 
-```html
-<el-pagination style="display: flex; justify-content: flex-end; margin-top: 10px" />
-```
+- `.page-right` 统一固定高度 `40px`。
+- 页面优先使用全局 `class="page-right"`，不要重复写内联右对齐样式。
 
 ## 弹框
 

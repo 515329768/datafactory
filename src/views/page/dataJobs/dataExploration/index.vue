@@ -176,7 +176,7 @@
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      style="justify-content: flex-end; margin: 10px 0"
+      class="page-right"
       :current-page="currentPage"
       :page-size="pageSize"
       :page-sizes="pageSizes"
@@ -546,25 +546,12 @@ export default {
 <style lang="scss" scoped>
 @import 'src/styles/index.scss';
 .data-exploration {
-  width: 100%;
-  height: 100%;
-  overflow-y: auto;
   position: relative;
-  padding: 15px;
-  background-color: #fff;
   font-size: 14px;
-  .list-table {
-    width: 100%;
-  }
+
   .click-text {
     color: $mainColor;
     cursor: pointer;
   }
-}
-</style>
-
-<style lang="scss">
-.data-exploration .el-table th.gutter {
-  display: table-cell !important;
 }
 </style>

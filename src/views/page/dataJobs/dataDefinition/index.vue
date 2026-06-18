@@ -106,7 +106,7 @@
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      style="text-align: right; margin-top: 10px"
+      class="page-right"
       :current-page="page.currentpage"
       :page-size="page.pagesize"
       :page-sizes="page.sizes"

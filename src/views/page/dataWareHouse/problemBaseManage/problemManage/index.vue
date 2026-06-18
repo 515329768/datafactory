@@ -53,7 +53,7 @@
         ref="multipleTable"
         tooltip-effect="light"
         style="width: 100%"
-        height="calc(100vh - 255px)"
+        height="100%"
         align="center"
         header-align="center"
         v-loading="loading"
@@ -181,7 +181,7 @@
         v-if="pageConfig.total"
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="text-align: right; margin: 20px 0"
+        class="page-right"
         :current-page="pageConfig.pageNo"
         :page-size="pageConfig.limit"
         :page-sizes="pageConfig.sizes"
@@ -484,6 +484,15 @@ export default {
   @include content;
   &-inner {
     @include contentInner;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    .multiple-table {
+      flex: 1;
+      min-height: 0;
+    }
+
     .mt-10 {
       margin-top: 10px;
     }

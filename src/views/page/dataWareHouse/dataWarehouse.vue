@@ -153,7 +153,7 @@
             <el-pagination
               @size-change="handleSizeChange"
               @current-change="handleCurrentChange"
-              style="justify-content: flex-end; margin: 0px"
+              class="page-right"
               :current-page="pager.pageNo"
               :page-size="pager.limit"
               :page-sizes="pager.sizes"
@@ -973,6 +973,9 @@ export default {
   }
   .content-right {
     float: left;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     padding: 15px 15px;
     box-sizing: border-box;
     .search-div {
@@ -1003,15 +1006,19 @@ export default {
       position: static !important;
     }
     .pagination {
-      height: 32px;
-      margin-top: 6px;
+      margin-top: 0;
     }
     .list-div {
-      padding: 15px 20px 0px 20px;
+      flex: 1;
+      min-height: 0;
+      padding: 15px 20px 0 20px;
+      display: flex;
+      flex-direction: column;
     }
   }
   .content-right > div {
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
   }
   .connect-status-error {

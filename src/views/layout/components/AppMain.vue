@@ -36,7 +36,7 @@ export default {
   position: relative;
   overflow: auto;
   background-color: #e7e7f1;
-  padding: 8px;
+  padding: 6px;
   & > div {
     height: 100%;
   }

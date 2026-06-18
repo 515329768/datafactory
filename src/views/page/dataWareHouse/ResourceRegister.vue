@@ -553,7 +553,7 @@
         border
         :data="registerTableData"
         tooltip-effect="light"
-        height="calc(100% - 124px)"
+        height="100%"
         style="width: 100%"
         @header-dragend="headerDragend"
       >
@@ -748,7 +748,7 @@
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="text-align: right; margin-top: 10px"
+        class="page-right"
         :current-page="page.currentpage"
         :page-size="page.pagesize"
         :page-sizes="page.sizes"
@@ -2301,13 +2301,17 @@ export default {
   color: #606266;
   padding: 15px 20px;
   background-color: #ebeef7;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   .btnBox {
     position: absolute;
     top: 8px;
     right: 30px;
   }
   .register-content {
-    height: calc(100% - 45px);
+    flex: 1;
+    min-height: 0;
     padding: 15px;
     margin-top: 15px;
     border-radius: 4px;

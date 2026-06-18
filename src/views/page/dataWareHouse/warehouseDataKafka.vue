@@ -272,7 +272,7 @@
             <el-pagination
               @size-change="handleSizeChange"
               @current-change="handleCurrentChange"
-              style="text-align: right; margin: 10px 0 0 0"
+              class="page-right"
               :current-page="currentPage"
               :page-size="pageSize"
               :page-sizes="pageSizes"
@@ -2216,7 +2216,7 @@ export default {
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 470 + 'px';
+      return window.innerHeight - 474 + 'px';
     },
     detailTableHeight: function () {
       return '509px';
@@ -2309,7 +2309,7 @@ export default {
   .content-div {
     position: relative;
     margin-top: 10px;
-    height: calc(100%);
+    height: 100%;
 
     & > div {
       float: left;

@@ -239,6 +239,10 @@ $table-row-height: 36px;
     background-color: $table-header-bg !important;
 }
 
+.el-table th.gutter {
+    display: table-cell !important;
+}
+
 .el-table--border th.el-table__cell,
 .el-table--border td.el-table__cell {
     border-right: 1px solid $table-border-color;

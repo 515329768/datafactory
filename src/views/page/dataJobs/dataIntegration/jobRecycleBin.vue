@@ -114,7 +114,7 @@
     <el-pagination
       @size-change="handleSizeChange"
       @current-change="handleCurrentChange"
-      style="text-align: right; margin-top: 10px"
+      class="page-right"
       :current-page="page.currentpage"
       :page-size="page.pagesize"
       :page-sizes="page.sizes"
@@ -403,7 +403,6 @@ export default {
 
 <style lang="scss" scoped>
 .job-recycle-bin {
-  background-color: #fff;
   :deep(.el-dialog__body) {
     padding: 0;
   }

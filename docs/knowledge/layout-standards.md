@@ -121,10 +121,13 @@ Layout
 要点：
 
 - `.content-container` 负责页面白底和内边距。
+- `.content-container` 的样式统一定义在 `src/styles/utilities/_layout.scss`，页面 scoped 样式不重复定义宽高、白底和 padding。
 - `.hand-box`、`.search-groups`、`.btn-groups` 使用全局工具类，页面不重复定义 flex。
+- `.hand-box` 统一固定高度 `32px`，用于稳定搜索栏区域高度和表格高度计算。
 - 搜索/查询按钮统一 `type="primary"`。
 - 右侧功能按钮默认 `plain`，除非是明确主操作。
-- 分页组件统一放到最右侧。
+- `.page-right` 统一固定高度 `40px`，分页组件统一放到最右侧，用于稳定底部分页区域高度和表格高度计算。
+- 表格组件不在模板中直接写 `height="calc(...)"`；标准列表页优先用 `.list-table { flex: 1; min-height: 0 }` 承接剩余高度，特殊页确需固定表高时使用计算属性集中维护。
 - 既有 `el-table` 页面继续使用 `el-table`，不强制改成 `df-base-table`。
 
 ## 推荐工具类
@@ -132,11 +135,11 @@ Layout
 | 类名 | 语义 |
 |------|------|
 | `.content-container` | 页面白底内容容器 |
-| `.hand-box` | 顶部搜索和按钮左右分栏 |
+| `.hand-box` | 顶部搜索和按钮左右分栏，固定高 `32px` |
 | `.search-groups` | 左侧查询控件组 |
 | `.btn-groups` | 右侧操作按钮组 |
 | `.list-table` | 表格区域 |
-| `.page-right` | 分页右对齐 |
+| `.page-right` | 分页右对齐，固定高 `40px` |
 
 ## 页面改造原则
 

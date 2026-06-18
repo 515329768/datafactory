@@ -204,7 +204,7 @@
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="justify-content: flex-end; margin: 5px 0"
+        class="page-right"
         :current-page="currentPage"
         :page-size="pageSize"
         :page-sizes="pageSizes"
@@ -1357,7 +1357,7 @@ export default {
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 259;
+      return window.innerHeight - 264;
     },
     detailTableHeight: function () {
       return '400px';

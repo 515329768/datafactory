@@ -5,7 +5,7 @@
         <div class="title-div">
           <span>数据信息</span>
         </div>
-        <div class="search-div" style="padding: 0 10px; margin: 20px 0px 10px">
+        <div class="search-div data-toolbar">
           <df-search
             placehodlerContent="模糊检索（数据名称）"
             @search="query"
@@ -28,7 +28,7 @@
         <div class="show-div">
           <div class="tab-zero-div">
             <el-table
-              class="table-lined"
+              class="table-lined warehouse-list-table"
               border
               ref="detectedInfoTable"
               :data="detectedList"
@@ -1737,7 +1737,7 @@ export default {
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 342 + 'px';
+      return 'calc(100% - 40px)';
     },
     detailTableHeight: function () {
       return '509px';
@@ -1784,7 +1784,13 @@ export default {
 .warehouse-data {
   width: 100%;
   height: 100%;
-  padding: 0px 18px;
+  min-height: 0;
+  padding: 0px 18px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
   .search-div {
     height: 50px;
     background-color: #fff;
@@ -1830,18 +1836,28 @@ export default {
   }
   .content-div {
     position: relative;
-    margin-top: 10px;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
 
     & > div {
-      float: left;
       background-color: #fff;
     }
+
     .content-right {
       width: 100%;
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+
       .title-div {
         width: 100%;
         height: 48px;
+        flex-shrink: 0;
         padding-left: 20px;
         border-bottom: 1px solid #eee;
         span {
@@ -1857,10 +1873,37 @@ export default {
         margin-top: 10px;
         min-height: 90px;
       }
+
+      .data-toolbar {
+        height: 32px;
+        min-height: 32px;
+        flex-shrink: 0;
+        margin: 8px 0;
+        padding: 0 10px;
+      }
+
       .show-div {
         width: 100%;
-        height: calc(100% - 520px);
+        flex: 1;
+        min-height: 0;
         padding: 0px 5px 0px 10px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        .tab-zero-div {
+          flex: 1;
+          min-height: 0;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+        }
+
+        .warehouse-list-table {
+          flex: 1;
+          min-height: 0;
+        }
+
         .el-row {
           margin: 12px 0px;
           span {

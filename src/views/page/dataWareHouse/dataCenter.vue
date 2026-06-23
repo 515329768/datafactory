@@ -1,5 +1,5 @@
 <template>
-  <div class="content-container">
+  <div class="content-container data-center-page">
     <div class="hand-box mb-m">
       <div class="search-groups">
         <el-input
@@ -41,42 +41,94 @@
         ><el-icon><CirclePlus /></el-icon> 新增</el-button>
       </div>
     </div>
-    <div>
-      <df-base-table
-        :frontPagination="true"
-        :isIndex="true"
-        :columns="columns"
-        :data="tableList"
-        :pager="pager"
-        :loading="loading"
+    <div class="list-table">
+      <el-table
+        class="table-lined"
+        border
+        :data="pagedTableList"
         :height="tableHeight"
-        @textClickHandle="textClickHandle"
-        @filterChange="filterChange"
+        v-loading="loading"
+        size="small"
+        tooltip-effect="light"
+        @filter-change="filterChange"
       >
-        <template #special_oper>
-          <el-table-column align="center" label="操作">
-            <template #default="scope">
-              <el-icon
-                :class="[
-                  'icon-op',
-                  { 'cursor-not-allow': disabledEdit },
-                ]"
-                title="编辑"
-                @click="handleOneRowEdit(scope.row)"
-              ><el-icon-edit-outline /></el-icon>
-              <el-icon
-                :class="[
-                  'icon-op',
-                  { 'cursor-not-allow': disabledDel },
-                ]"
-                title="删除"
-                @click="handleOneRowDelete(scope.row)"
-              ><el-icon-delete /></el-icon>
-            </template>
-          </el-table-column>
-        </template>
-      </df-base-table>
+        <el-table-column label="序号" align="center" width="70">
+          <template #default="scope">
+            <span>{{ (pager.pageNo - 1) * pager.limit + scope.$index + 1 }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="centerName"
+          label="数据中心名称"
+          min-width="140"
+          show-overflow-tooltip
+        >
+          <template #default="scope">
+            <span class="click-text" @click="textClickHandle(null, scope.row)">
+              {{ scope.row.centerName }}
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          prop="centerLevel"
+          label="数据中心位置"
+          column-key="centerLevel"
+          min-width="140"
+          :filters="centerLevelFilters"
+          :filter-multiple="true"
+          filter-placement="bottom-end"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="remark"
+          label="数据中心说明"
+          min-width="140"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="resCount"
+          label="数据仓库数目"
+          min-width="180"
+          show-overflow-tooltip
+        />
+        <el-table-column
+          prop="gmtCreate"
+          label="创建时间"
+          min-width="160"
+          show-overflow-tooltip
+        />
+        <el-table-column align="center" label="操作" width="100">
+          <template #default="scope">
+            <el-icon
+              :class="[
+                'icon-op',
+                { 'cursor-not-allow': disabledEdit },
+              ]"
+              title="编辑"
+              @click="handleOneRowEdit(scope.row)"
+            ><el-icon-edit-outline /></el-icon>
+            <el-icon
+              :class="[
+                'icon-op',
+                { 'cursor-not-allow': disabledDel },
+              ]"
+              title="删除"
+              @click="handleOneRowDelete(scope.row)"
+            ><el-icon-delete /></el-icon>
+          </template>
+        </el-table-column>
+      </el-table>
     </div>
+    <el-pagination
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+      class="page-right"
+      :current-page="pager.pageNo"
+      :page-size="pager.limit"
+      :page-sizes="pager.sizes"
+      :total="pager.total"
+      layout="total, sizes, prev, pager, next, jumper"
+    ></el-pagination>
     <el-dialog
       :title="dialogTitle"
       @close="cancelAddDataCenter('dataCenterForm')"
@@ -157,58 +209,13 @@ export default {
   data() {
     return {
       tableList: [],
-      columns: [
-      {
-        show: true,
-        prop: 'centerName',
-        label: '数据中心名称',
-        minWidth: '140',
-        type: 'click',
-        templet: function (d) {
-          return true;
-        }
-      },
-      {
-        show: true,
-        prop: 'centerLevel',
-        label: '数据中心位置',
-        filters: [],
-        columnKey: 'centerLevel',
-        minWidth: '140'
-      },
-      {
-        show: true,
-        prop: 'remark',
-        label: '数据中心说明',
-        minWidth: '140'
-      },
-      {
-        show: true,
-        prop: 'resCount',
-        label: '数据仓库数目',
-        minWidth: '180'
-      },
-      // {
-      //     show: true,
-      //     prop: "userName",
-      //     label: "创建人",
-      //     filters: [],
-      //     columnKey: "userName",
-      //     minWidth: "140"
-      // },
-      {
-        show: true,
-        prop: 'gmtCreate',
-        label: '创建时间',
-        minWidth: '160'
-      }],
-
       pager: {
         pageNo: 1,
         limit: 20,
         sizes: [10, 20, 30, 50, 100],
         total: 0
       },
+      centerLevelFilters: [],
       loading: false,
       addDialogVisible: false,
       dialogTitle: '新增数据中心信息',
@@ -230,8 +237,7 @@ export default {
       searchForm: {
         name: '',
         dataTime: '',
-        centerLevel: '',
-        userName: ''
+        centerLevel: ''
       },
       userId: '',
       userName: '',
@@ -288,14 +294,10 @@ export default {
           this.loading = false;
           this.tableList = response.data;
           this.pager.total = this.tableList.length;
-          // 数据中心位置、创建人 过滤项
-          let centerLevelFilters = [],
-            userNameFilters = [];
+          // 数据中心位置过滤项
+          let centerLevelFilters = [];
           let centerLevelList = [
           ...new Set(this.tableList.map((item) => item.centerLevel))];
-
-          let userNameList = [
-          ...new Set(this.tableList.map((item) => item.userName))];
 
           centerLevelList.forEach((v) => {
             let item = {
@@ -304,15 +306,7 @@ export default {
             };
             centerLevelFilters.push(item);
           });
-          this.columns[1].filters = centerLevelFilters;
-          userNameList.forEach((v) => {
-            let item = {
-              text: v,
-              value: v
-            };
-            userNameFilters.push(item);
-          });
-          this.columns[4].filters = userNameFilters;
+          this.centerLevelFilters = centerLevelFilters;
         }).
         catch((error) => {
           this.loading = false;
@@ -452,12 +446,8 @@ export default {
       if (val === undefined) {
         val = '';
       }
-      // 项目空间
       if (row === 'centerLevel') {
         this.searchForm.centerLevel = val;
-      } else if (row === 'userName') {
-        // 数据类型
-        this.searchForm.userName = val;
       }
       this.getDataCenterList();
     },
@@ -471,9 +461,21 @@ export default {
         result += element + ',';
       });
       return result.substring(0, result.length - 1);
+    },
+    handleSizeChange(val) {
+      this.pager.limit = val;
+      this.pager.pageNo = 1;
+    },
+    handleCurrentChange(val) {
+      this.pager.pageNo = val;
     }
   },
   computed: {
+    pagedTableList: function () {
+      const start = (this.pager.pageNo - 1) * this.pager.limit;
+      const end = start + this.pager.limit;
+      return this.tableList.slice(start, end);
+    },
     tableHeight: function () {
       return window.innerHeight - 218;
     },
@@ -504,19 +506,19 @@ export default {
 };</script>
 
 <style lang="scss" scoped>
-.content-container {
-  padding: 15px;
-  width: 100%;
-  height: 100%;
-  background-color: #fff;
-}
-</style>
+.data-center-page {
+  overflow: hidden;
 
-<style lang="scss">
-.content-container {
-  .el-table th.gutter {
-    display: table-cell !important;
+  .list-table {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 }
 
+.click-text {
+  color: #00c2de;
+  cursor: pointer;
+}
 </style>

@@ -44,11 +44,11 @@
         </el-button>
         <el-button plain size="small" @click="refreshList">
           <el-icon><Refresh /></el-icon>
-          刷新列表
+          刷新
         </el-button>
         <el-button plain size="small" @click="exportList">
           <el-icon><Download /></el-icon>
-          导出列表
+          导出
         </el-button>
       </div>
     </div>
@@ -130,7 +130,7 @@
           :filter-method="filterStatus"
           :filter-multiple="true"
           filter-placement="bottom-end"
-          min-width="90px"
+          min-width="100px"
         ></el-table-column>
         <el-table-column
           prop="sourceId"
@@ -145,7 +145,7 @@
           show-overflow-tooltip
           label="最新探查时间"
           sortable="custom"
-          min-width="130px"
+          min-width="150px"
         ></el-table-column>
         <el-table-column label="操作" width="100" align="center">
           <template #default="scope">
@@ -548,6 +548,15 @@ export default {
 .data-exploration {
   position: relative;
   font-size: 14px;
+  overflow: hidden;
+
+  .list-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
 
   .click-text {
     color: $mainColor;

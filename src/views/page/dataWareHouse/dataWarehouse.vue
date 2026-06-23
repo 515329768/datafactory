@@ -149,41 +149,98 @@
               </el-card>
             </el-col>
           </el-row>
-          <div class="pagination">
-            <el-pagination
-              @size-change="handleSizeChange"
-              @current-change="handleCurrentChange"
-              class="page-right"
-              :current-page="pager.pageNo"
-              :page-size="pager.limit"
-              :page-sizes="pager.sizes"
-              :total="pager.total"
-              layout="total, sizes,prev, pager, next, jumper"
-            ></el-pagination>
-          </div>
         </div>
         <div
           class="list-div"
           v-loading="loadingTree"
           v-if="showType === 'list'"
         >
-          <df-base-table
-            :frontPagination="true"
-            :isIndex="true"
-            :columns="columns"
-            :data="tableList"
-            :pager="pager"
-            :loading="loadingTree"
+          <el-table
+            class="table-lined"
+            border
+            :data="pagedTableList"
             :height="tableHeight"
-            @textClickHandle="textClickHandle"
-            @filterChange="filterChange"
-            @sortChangeTable="sortChangeTable"
+            v-loading="loadingTree"
+            size="small"
+            tooltip-effect="light"
+            @filter-change="filterChange"
+            @sort-change="sortChangeTable"
           >
-            <template #special_oper><el-table-column
+            <el-table-column label="序号" align="center" width="70">
+              <template #default="scope">
+                <span>{{ (pager.pageNo - 1) * pager.limit + scope.$index + 1 }}</span>
+              </template>
+            </el-table-column>
+            <el-table-column
+              prop="label"
+              label="数据仓库名称"
+              min-width="110px"
+              show-overflow-tooltip
+            >
+              <template #default="scope">
+                <span class="click-text" @click="textClickHandle(null, scope.row)">
+                  {{ scope.row.label }}
+                </span>
+              </template>
+            </el-table-column>
+            <el-table-column
+              prop="resType"
+              label="类型"
+              sortable="custom"
+              min-width="110px"
+              show-overflow-tooltip
+            />
+            <el-table-column
+              prop="isLocal"
+              column-key="isLocal"
+              label="标识"
+              sortable="custom"
+              min-width="110px"
+              :filters="isLocalFilters"
+              :filter-multiple="true"
+              filter-placement="bottom-end"
+              :formatter="formatIsLocal"
+              show-overflow-tooltip
+            />
+            <el-table-column
+              prop="status"
+              label="连通性"
+              column-key="status"
+              min-width="90px"
+              :filters="statusFilters"
+              :filter-multiple="true"
+              filter-placement="bottom-end"
+              show-overflow-tooltip
+            >
+              <template #default="scope">
+                <i :class="getStatusIconClass(scope.row)"></i>
+              </template>
+            </el-table-column>
+            <el-table-column
+              prop="tableCount"
+              label="数据数目"
+              min-width="110px"
+              show-overflow-tooltip
+            />
+            <el-table-column
+              prop="centerName"
+              label="所属数据中心"
+              sortable="custom"
+              min-width="130px"
+              show-overflow-tooltip
+            />
+            <el-table-column
+              prop="createTime"
+              label="创建时间"
+              sortable="custom"
+              min-width="160px"
+              show-overflow-tooltip
+            />
+            <el-table-column
               align="center"
               min-width="90px"
               label="操作"
-              >
+            >
               <template #default="scope">
                 <el-icon
                   :class="[
@@ -206,9 +263,19 @@
                   @click="handleOneRowDelete(scope.row)"
                 ><el-icon-delete /></el-icon>
               </template>
-            </el-table-column></template>
-          </df-base-table>
+            </el-table-column>
+          </el-table>
         </div>
+        <el-pagination
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          class="page-right"
+          :current-page="pager.pageNo"
+          :page-size="pager.limit"
+          :page-sizes="pager.sizes"
+          :total="pager.total"
+          layout="total, sizes, prev, pager, next, jumper"
+        ></el-pagination>
       </div>
 
       <div v-else>
@@ -410,6 +477,14 @@ export default {
         sizes: [16, 32, 48, 80, 96],
         total: 0
       },
+      statusFilters: [
+        { text: '连通', value: 1 },
+        { text: '不通', value: 2 }
+      ],
+      isLocalFilters: [
+        { text: '未托管', value: 1 },
+        { text: '托管', value: 2 }
+      ],
       infoVisible: false,
       resourceId: '',
       resourceType: '',
@@ -585,6 +660,22 @@ export default {
           }
         }
       };
+    },
+    formatIsLocal(row) {
+      if (row.isLocal == 1) {
+        return '未托管';
+      } else if (row.isLocal == 2) {
+        return '托管';
+      }
+      return '';
+    },
+    getStatusIconClass(row) {
+      if (row.status == 1) {
+        return 'warehouse-success';
+      } else if (row.status == 2) {
+        return 'warehouse-error';
+      }
+      return '';
     },
     // 表格过滤
     filterChange(filters) {
@@ -899,11 +990,16 @@ export default {
     }
   },
   computed: {
+    pagedTableList: function () {
+      const start = (this.pager.pageNo - 1) * this.pager.limit;
+      const end = start + this.pager.limit;
+      return this.tableList.slice(start, end);
+    },
     scrollerHeight: function () {
       return window.innerHeight - 280;
     },
     tableHeight: function () {
-      return window.innerHeight - 242;
+      return window.innerHeight - 218;
     },
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据仓库'] || [];
@@ -971,55 +1067,69 @@ export default {
       }
     }
   }
-  .content-right {
-    float: left;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: 15px 15px;
-    box-sizing: border-box;
-    .search-div {
-      display: flex;
-      flex-direction: row;
-      justify-content: space-between;
-      align-items: flex-start;
-      height: 32px;
-      padding-top: 0px;
-    }
-    .el-card__header{
-      height: 10px;
-    }
-    .card-div {
-      width: 100%;
-      height: 100%;
-      .card-img-container {
-        width: 100%;
-        height: 100px;
-        text-align: center;
-        .card-img {
-          width: 150px;
-          height: 100px;
-        }
-      }
-    }
-    .card-div.el-loading-parent--relative {
-      position: static !important;
-    }
-    .pagination {
-      margin-top: 0;
-    }
-    .list-div {
-      flex: 1;
-      min-height: 0;
-      padding: 15px 20px 0 20px;
+    .content-right {
+      float: left;
       display: flex;
       flex-direction: column;
-    }
+      flex: 1;
+      min-height: 0;
+      padding: 10px;
+      box-sizing: border-box;
+      overflow: hidden;
+      .search-div {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        height: 32px;
+        flex-shrink: 0;
+        padding-top: 0px;
+      }
+      .el-card__header{
+        height: 10px;
+      }
+      .card-div {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+
+        .card-content {
+          flex: 1;
+          min-height: 0;
+          overflow: auto;
+        }
+
+        .card-img-container {
+          width: 100%;
+          height: 100px;
+          text-align: center;
+          .card-img {
+            width: 150px;
+            height: 100px;
+          }
+        }
+      }
+      .card-div.el-loading-parent--relative {
+        position: static !important;
+      }
+      .list-div {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        padding: 12px 0 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
   }
   .content-right > div {
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
   .connect-status-error {
     background: url(@/assets/image/connect-error.png) no-repeat center right;
@@ -1082,6 +1192,11 @@ export default {
   width: 100%;
   // background-color: #c71a1a;
   text-align: center;
+}
+
+.click-text {
+  color: #00c2de;
+  cursor: pointer;
 }
 
 .connect-status {

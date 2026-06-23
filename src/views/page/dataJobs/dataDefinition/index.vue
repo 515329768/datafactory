@@ -28,14 +28,14 @@
         :data="tableList"
         v-loading="loading"
         tooltip-effect="light"
-        height="calc(100% - 84px)"
+        :height="tableHeight"
         style="width: 100%"
       >
         <el-table-column
           prop="sIndex"
           label="序号"
           align="center"
-          width="50"
+          width="80"
         ></el-table-column>
         <el-table-column
           prop="objectChineseName"
@@ -160,6 +160,9 @@ export default {
     this.getTableData()
   },
   computed: {
+    tableHeight: function () {
+      return window.innerHeight - 218
+    },
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据定义'] || []
     },
@@ -262,6 +265,16 @@ export default {
 
 <style lang="scss" scoped>
 .dataDefinitionIndex {
+  overflow: hidden;
+
+  .list-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
   .textSpan {
     color: #00c2de;
     cursor: pointer;

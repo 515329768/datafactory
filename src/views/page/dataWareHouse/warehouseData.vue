@@ -28,7 +28,7 @@
     </div>
     <div class="content-div">
       <el-table
-        class="table-lined"
+        class="table-lined warehouse-list-table"
         border
         ref="warehouseDataTable"
         :data="tableList"
@@ -1357,7 +1357,7 @@ export default {
   },
   computed: {
     tableHeight: function () {
-      return window.innerHeight - 264;
+      return 'calc(100% - 40px)';
     },
     detailTableHeight: function () {
       return '400px';
@@ -1384,9 +1384,17 @@ export default {
 .warehouse-data {
   width: 100%;
   height: 100%;
-  padding: 0px 18px;
+  min-height: 0;
+  padding: 0px 18px 10px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
   .search-div {
-    height: 42px;
+    height: 32px;
+    flex-shrink: 0;
+    margin-bottom: 8px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -1413,9 +1421,19 @@ export default {
   }
   .content-div {
     position: relative;
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     padding: 0;
     background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .warehouse-list-table {
+      flex: 1;
+      min-height: 0;
+    }
+
     .el-table--border {
       border: 1px solid #c3c8d3;
       border-radius: 0;

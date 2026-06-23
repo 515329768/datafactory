@@ -215,10 +215,17 @@ export default {
 .warehouse-info {
   width: 100%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   overflow: hidden;
+  background-color: #fff;
+
   .tab-div {
     border-bottom: 1px solid #ddd;
     position: relative;
+    flex-shrink: 0;
+
     .tab-btn {
       width: 70px;
       margin-left: 20px;
@@ -261,8 +268,10 @@ export default {
   }
   .info-div {
     width: 100%;
-    height: calc(100% - 65px);
+    flex: 1;
+    min-height: 0;
     position: relative;
+    overflow: hidden;
   }
 }
 </style>

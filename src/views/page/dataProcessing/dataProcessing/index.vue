@@ -1,41 +1,35 @@
 <template>
-  <div class="page-dealwrapper">
-    <div class="page-title">
-      <div>数据处理</div>
-
-      <el-button
-        size="small"
-        type="primary"
-        @click="handleRefresh"
-        style="position: absolute; right: 124px; top: 6px"
-      >
-        刷新配置</el-button
-      >
-      <!-- 重启标准化服务 -->
-      <el-button
-        size="small"
-        type="primary"
-        @click="restart"
-        style="position: absolute; right: 24px; top: 6px"
-        :disabled="disabledEdit"
-        >启用配置</el-button
-      >
+  <div class="content-container data-processing-page">
+    <div class="hand-box mb-m">
+      <div class="search-groups data-processing-title">
+        <span>数据处理</span>
+      </div>
+      <div class="btn-groups">
+        <el-button size="small" plain @click="handleRefresh">
+          刷新配置
+        </el-button>
+        <el-button
+          size="small"
+          type="primary"
+          @click="restart"
+          :disabled="disabledEdit"
+        >
+          启用配置
+        </el-button>
+      </div>
     </div>
-    <div class="page-content">
+    <div class="data-processing-body">
       <div class="tabs-wrapper">
-        <div style="font-size: 14px; color: #111c33; margin-bottom: 10px">
-          {{ tabWhich }}
-        </div>
+        <div class="tab-title">{{ tabWhich }}</div>
 
         <div class="map-content" v-show="tabWhich == '数据映射关系'">
-          <div>
+          <div class="map-toolbar">
             <el-form
               :inline="true"
               ref="tabPaneForm"
               :model="tabPaneForm"
               label-width="140px"
               size="small"
-              style="padding: 10px 0 0 0"
             >
               <el-form-item label="源协议中文名称：">
                 <el-input
@@ -59,6 +53,7 @@
               </el-form-item>
               <el-button
                 size="small"
+                type="primary"
                 @click="getQueryData"
                 :disabled="disabledQuery"
                 >搜索</el-button
@@ -95,20 +90,20 @@
               </div>
             </el-form>
           </div>
-          <el-table
-            class="table-lined"
-            border
-            :data="tableData"
-            tooltip-effect="light"
-            ref="singleTable"
-            style="width: 100%; margin-top: 10px"
-            max-height="300"
-            highlight-current-row
-            @current-change="tableCurrentChange"
-            v-loading="loading"
-            @filter-change="filterChange"
-            @sort-change="sortChange"
-          >
+          <div class="table-wrap">
+            <el-table
+              class="table-lined"
+              border
+              :data="tableData"
+              tooltip-effect="light"
+              ref="singleTable"
+              :height="tableHeight"
+              highlight-current-row
+              @current-change="tableCurrentChange"
+              v-loading="loading"
+              @filter-change="filterChange"
+              @sort-change="sortChange"
+            >
             <el-table-column
               prop="iobjSysChi"
               label="源协议系统"
@@ -178,7 +173,8 @@
                 :image="getImageUrl('@/assets/image/nodata.png')"
               ></el-empty>
             </template>
-          </el-table>
+            </el-table>
+          </div>
           <mixin-page
             :total="total"
             :currentPage="currentPage"
@@ -195,12 +191,12 @@
             :tabWhich="tabWhich"
             :sourceId="sourceId"
             :resourceId="resourceId"
-          ></echart-index>
+            ></echart-index>
         </div>
       </div>
       <el-row
         :gutter="24"
-        style="padding: 10px 25px"
+        class="rule-card-row"
         v-show="tabWhich == '数据映射关系' && tableData.length > 0"
       >
         <el-col :sm="12" :lg="6" :md="6">

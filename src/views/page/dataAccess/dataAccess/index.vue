@@ -1,111 +1,111 @@
 <template>
-  <div class="data-access">
-    <div class="data-access-content">
-      <div class="search-bar mb-m">
-        <div>
-          <el-date-picker
-            v-model="scheduleTime"
-            type="daterange"
-            size="small"
-            range-separator="-"
-            start-placeholder="调度开始日期"
-            end-placeholder="调度结束日期"
-            value-format="yyyy-MM-dd"
-            style="width: 240px"
-          ></el-date-picker>
-          <el-select
-            v-model="queryFieldType"
-            size="small"
-            placeholder="请选择"
-            style="width: 200px; margin: 0 10px"
-            @keyup.enter.native="searchHandle"
-          >
-            <el-option
-              v-for="item in searchOptions"
-              :key="item.value"
-              :label="item.text"
-              :value="item.value"
-            ></el-option>
-          </el-select>
-          <el-input
-            v-model="queryInfo"
-            placeholder="请输入检索关键字"
-            clearable
-            size="small"
-            style="width: 200px; margin-right: 10px"
-            @keyup.enter.native="searchHandle"
-          ></el-input>
-          <el-button
-            type="primary"
-            :icon="ElIconSearch"
-            size="small"
-            :disabled="disabledQuery"
-            @click="searchHandle"
-            >搜索</el-button
-          >
-        </div>
-        <div>
-          <el-button
-            plain
-            size="small"
-            @click="handleAdd"
-            :disabled="disabledAdd"
-            >新增</el-button
-          >
-
-          <el-button
-            plain
-            size="small"
-            @click="handleStart"
-            :disabled="disabledEdit || disabledAdd"
-            >启动</el-button
-          >
-          <el-button
-            plain
-            size="small"
-            @click="handleStop"
-            :disabled="disabledEdit || disabledAdd"
-            >停止</el-button
-          >
-
-          <el-badge :model-value="waitSize" style="margin: 0 20px 2px 10px">
-            <el-button
-              plain
-              size="small"
-              @click="goQueue"
-              :disabled="disabledEdit"
-              >排队管理</el-button
-            >
-          </el-badge>
-          <el-dropdown trigger="click" @command="handleCommand">
-            <el-button type="primary" size="small">
-              更多
-              <el-icon class="el-icon--right"><el-icon-arrow-down /></el-icon>
-            </el-button>
-            <template #dropdown><el-dropdown-menu>
-              <el-dropdown-item command="delete">
-                <el-button size="medium" type="text" :disabled="disabledDel"
-                  >删 除</el-button
-                >
-              </el-dropdown-item>
-              <el-dropdown-item command="export">
-                <el-button size="medium" type="text" :disabled="disabledQuery"
-                  >导 出</el-button
-                >
-              </el-dropdown-item>
-
-              <el-dropdown-item command="pointToSpan">
-                <el-button
-                  size="medium"
-                  type="text"
-                  :disabled="disabledAdd && disabledEdit"
-                  >立即执行</el-button
-                >
-              </el-dropdown-item>
-            </el-dropdown-menu></template>
-          </el-dropdown>
-        </div>
+  <div class="content-container data-access-page">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
+        <el-date-picker
+          v-model="scheduleTime"
+          type="daterange"
+          size="small"
+          range-separator="-"
+          start-placeholder="调度开始日期"
+          end-placeholder="调度结束日期"
+          value-format="yyyy-MM-dd"
+          style="width: 240px"
+        ></el-date-picker>
+        <el-select
+          v-model="queryFieldType"
+          size="small"
+          placeholder="请选择"
+          style="width: 200px"
+          @keyup.enter.native="searchHandle"
+        >
+          <el-option
+            v-for="item in searchOptions"
+            :key="item.value"
+            :label="item.text"
+            :value="item.value"
+          ></el-option>
+        </el-select>
+        <el-input
+          v-model="queryInfo"
+          placeholder="请输入检索关键字"
+          clearable
+          size="small"
+          style="width: 200px"
+          @keyup.enter.native="searchHandle"
+        ></el-input>
+        <el-button
+          type="primary"
+          :icon="ElIconSearch"
+          size="small"
+          :disabled="disabledQuery"
+          @click="searchHandle"
+          >搜索</el-button
+        >
       </div>
+      <div class="btn-groups">
+        <el-button
+          plain
+          size="small"
+          @click="handleAdd"
+          :disabled="disabledAdd"
+          >新增</el-button
+        >
+
+        <el-button
+          plain
+          size="small"
+          @click="handleStart"
+          :disabled="disabledEdit || disabledAdd"
+          >启动</el-button
+        >
+        <el-button
+          plain
+          size="small"
+          @click="handleStop"
+          :disabled="disabledEdit || disabledAdd"
+          >停止</el-button
+        >
+
+        <el-badge :model-value="waitSize" style="margin: 0 20px 2px 10px">
+          <el-button
+            plain
+            size="small"
+            @click="goQueue"
+            :disabled="disabledEdit"
+            >排队管理</el-button
+          >
+        </el-badge>
+        <el-dropdown trigger="click" @command="handleCommand">
+          <el-button type="primary" size="small">
+            更多
+            <el-icon class="el-icon--right"><el-icon-arrow-down /></el-icon>
+          </el-button>
+          <template #dropdown><el-dropdown-menu>
+            <el-dropdown-item command="delete">
+              <el-button size="medium" type="text" :disabled="disabledDel"
+                >删 除</el-button
+              >
+            </el-dropdown-item>
+            <el-dropdown-item command="export">
+              <el-button size="medium" type="text" :disabled="disabledQuery"
+                >导 出</el-button
+              >
+            </el-dropdown-item>
+
+            <el-dropdown-item command="pointToSpan">
+              <el-button
+                size="medium"
+                type="text"
+                :disabled="disabledAdd && disabledEdit"
+                >立即执行</el-button
+              >
+            </el-dropdown-item>
+          </el-dropdown-menu></template>
+        </el-dropdown>
+      </div>
+    </div>
+    <div class="list-table data-access-table-wrap">
       <el-table
         class="table-lined"
         ref="multipleTable"
@@ -116,7 +116,7 @@
         @filter-change="filterChange"
         @sort-change="sortChange"
         @selection-change="handleSelectionChange"
-        height="calc(100% - 84px)"
+        height="100%"
         style="width: 100%"
         @header-dragend="headerDragend"
       >
@@ -327,16 +327,17 @@
           ></el-empty>
         </template>
       </el-table>
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        style="text-align: right; margin-top: 10px"
-        :current-page="page.currentpage"
-        :page-size="page.pagesize"
-        :page-sizes="page.sizes"
-        :total="page.total"
-        layout="total, sizes, prev, pager, next, jumper"
-      ></el-pagination>
+    </div>
+    <el-pagination
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+      class="page-right"
+      :current-page="page.currentpage"
+      :page-size="page.pagesize"
+      :page-sizes="page.sizes"
+      :total="page.total"
+      layout="total, sizes, prev, pager, next, jumper"
+    ></el-pagination>
 
       <!-- 目标数据源---更多 -->
       <el-dialog
@@ -448,7 +449,7 @@
               ref="singleTable"
               border
               :data="tableData"
-              height="calc(100vh - 540px)"
+              :height="dialogTableHeight"
               highlight-current-row
               @current-change="handleCurrentRow"
               tooltip-effect="light"
@@ -498,7 +499,6 @@
           <el-button type="primary" @click="resetConfirm">确 定</el-button>
         </span></template>
       </el-dialog>
-    </div>
   </div>
 </template>
 
@@ -602,6 +602,9 @@ export default {
     this.queryValue = Object.assign({}, this.$route.query)
   },
   computed: {
+    dialogTableHeight() {
+      return 'calc(100vh - 540px)'
+    },
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据接入'] || []
     },
@@ -1175,128 +1178,123 @@ export default {
 .mr-6 {
   margin-right: 6px;
 }
-.data-access {
-  width: 100%;
-  height: 100%;
-  padding: 15px;
-  background-color: #fff;
 
-  .search-bar {
-    display: flex;
-    justify-content: space-between;
+.data-access-page {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.data-access-table-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.input-line {
+  margin-bottom: 10px;
+
+  span {
+    display: inline-block;
+    width: 185px;
+  }
+}
+
+.radio-line {
+  .el-radio {
+    margin-bottom: 12px;
   }
 
-  .data-access-content {
-    width: 100%;
-    height: 100%;
-    padding: 15px;
-    background-color: #ffffff;
-  }
-
-  .input-line {
-    // padding-left: 80px;
-    margin-bottom: 10px;
-
+  .el-radio__label {
     span {
       display: inline-block;
-      width: 185px;
+      width: 180px;
     }
   }
+}
 
-  .radio-line {
-    .el-radio {
-      margin-bottom: 12px;
-    }
+.dot-title {
+  height: 22px;
+  line-height: 22px;
+  font-size: 14px;
+  color: #141736;
+  font-weight: bold;
+  margin-bottom: 10px;
 
-    .el-radio__label {
-      span {
-        display: inline-block;
-        width: 180px;
-      }
-    }
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #00c2de;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 10px;
   }
+}
 
-  .dot-title {
-    height: 22px;
-    line-height: 22px;
-    font-size: 14px;
-    color: #141736;
-    font-weight: bold;
-    margin-bottom: 10px;
+.fieldSpan {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(100% - 50px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-    &::before {
-      content: '';
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background-color: #00c2de;
-      border-radius: 50%;
-      vertical-align: middle;
-      margin-right: 10px;
-    }
-  }
+.fieldRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
   .fieldSpan {
-    display: inline-block;
-    vertical-align: middle;
-    width: calc(100% - 50px);
+    width: calc(100% - 46px);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .fieldRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  i {
+    cursor: pointer;
 
-    .fieldSpan {
-      width: calc(100% - 46px);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    i {
-      cursor: pointer;
-
-      &:hover {
-        color: #00c2de;
-      }
+    &:hover {
+      color: #00c2de;
     }
   }
+}
 
-  .dot {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    vertical-align: middle;
-    margin-right: 5px;
-  }
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 5px;
+}
 
-  .dot1 {
-    background-color: #00de7d;
-  }
+.dot1 {
+  background-color: #00de7d;
+}
 
-  .dot2 {
-    background-color: #ff5959;
-  }
+.dot2 {
+  background-color: #ff5959;
+}
 
-  .dot3 {
-    background-color: #00c2de;
-  }
+.dot3 {
+  background-color: #00c2de;
+}
 
-  .dot4 {
-    background-color: #f2ab46;
-  }
+.dot4 {
+  background-color: #f2ab46;
+}
 
-  :deep(.el-dropdown-menu__item){
-    text-align: center;
-  }
-  .cursor-not-allow + .cursor-not-allow {
-    margin-left: 10px !important;
-  }
+:deep(.el-dropdown-menu__item) {
+  text-align: center;
+}
+
+.cursor-not-allow + .cursor-not-allow {
+  margin-left: 10px !important;
 }
 
 .dot-sec {

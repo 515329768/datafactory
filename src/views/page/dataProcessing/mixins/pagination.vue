@@ -1,8 +1,5 @@
 <template>
-  <div
-    style="padding-top: 10px; text-align: right; height: 46px"
-    class="bbbbbb"
-  >
+  <div class="page-right mixin-page">
     <el-pagination
       class="pagination-cus"
       small
@@ -46,12 +43,7 @@
       class="pagination-cus"
       small
       layout="jumper"
-    >
-      <!-- <div class="cus-ele">
-          前往
-          <el-autocomplete v-model.number="jumpPage" :fetch-suggestions="querySearch" size="mini"></el-autocomplete>页
-        </div> -->
-    </el-pagination>
+    ></el-pagination>
   </div>
 </template>
 
@@ -60,20 +52,20 @@ export default {
   name: 'pagination',
   props: {
     total: {
-      type: null
+      type: null,
     },
     currentPage: {
-      type: null
+      type: null,
     },
     pageSize: {
-      type: null
+      type: null,
     },
     pageSizes: {
-      type: null
+      type: null,
     },
     eventName: {
-      type: null
-    }
+      type: null,
+    },
   },
   data() {
     return {
@@ -82,8 +74,8 @@ export default {
   },
   watch: {
     totalPage(val) {
-      let arr = []
-      for (let i = 1; i <= val; i++) {
+      const arr = []
+      for (let i = 1; i <= val; i += 1) {
         arr.push({
           value: i,
         })
@@ -91,31 +83,25 @@ export default {
       this.results = arr
     },
   },
-  created() {},
-  mounted() {},
   computed: {
     totalPage() {
       return Math.ceil(this.total / this.pageSize)
     },
     isFirstDisabled() {
-      if (this.currentPage === 1) {
-        return true
-      }
-      return false
+      return this.currentPage === 1
     },
     isLastDisabled() {
       if (this.totalPage <= 0) {
         return true
       }
-      return this.currentPage == this.totalPage ? true : false
+      return this.currentPage == this.totalPage
     },
     jumpPage: {
       get() {
         return this.currentPage + ''
       },
       set(val) {
-        console.log(val)
-        let reg = /^[0-9]*$/
+        const reg = /^[0-9]*$/
         if (val === '' || val === '0' || !reg.test(val)) {
           this.jumpPage = 1
           return false
@@ -145,13 +131,19 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.mixin-page {
+  gap: 8px;
+}
+
 .pagination-cus {
   display: inline-block;
+
   .cus-ele {
     font-size: 13px;
     color: #303133;
   }
 }
+
 .pagi-button {
   margin: 0;
   padding: 0;
@@ -159,11 +151,10 @@ export default {
   color: #303133;
   cursor: pointer;
 }
-:deep(.el-input--small .el-input__inner){
+
+:deep(.el-input--small .el-input__inner) {
   width: 46px;
   height: 22px;
   line-height: 22px;
 }
 </style>
-
-<style lang="scss"></style>

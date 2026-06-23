@@ -313,7 +313,7 @@
             <div
               v-if="!isDetected"
               :style="{
-                maxHeight: dataSampleTableHeight,
+                maxHeight: detailTableHeight,
                 overflowY: 'auto',
               }"
             >
@@ -2082,10 +2082,7 @@ export default {
       return 'calc(100% - 40px)';
     },
     detailTableHeight: function () {
-      return '480px';
-    },
-    dataSampleTableHeight: function () {
-      return window.innerHeight - 380 + 'px';
+      return 'calc(100% - 40px)';
     },
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据仓库'] || [];
@@ -2277,7 +2274,7 @@ export default {
         height: 32px;
         min-height: 32px;
         flex-shrink: 0;
-        margin: 8px 0;
+        margin: 0 0 8px;
         padding: 0 10px;
       }
 

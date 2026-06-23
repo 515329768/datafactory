@@ -1742,10 +1742,6 @@ export default {
     detailTableHeight: function () {
       return '509px';
     },
-    dataSampleTableHeight: function () {
-      return window.innerHeight - 380 + 'px';
-    },
-
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据仓库'] || [];
     },
@@ -1870,7 +1866,7 @@ export default {
         }
       }
       .tab-serial-div {
-        margin-top: 10px;
+        margin-top: 0;
         min-height: 90px;
       }
 
@@ -1878,7 +1874,7 @@ export default {
         height: 32px;
         min-height: 32px;
         flex-shrink: 0;
-        margin: 8px 0;
+        margin: 0 0 8px;
         padding: 0 10px;
       }
 

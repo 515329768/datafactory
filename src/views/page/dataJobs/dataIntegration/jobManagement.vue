@@ -19,9 +19,10 @@
           placeholder="模糊检索(作业名称)"
           size="small"
           clearable
-          style="width: 165px"
+          style="width: 180px"
         ></el-input>
-        <el-button type="primary" :icon="ElIconSearch" size="small" @click="search">
+        <el-button type="primary" size="small" @click="search">
+          <el-icon><Search /></el-icon>
           搜索
         </el-button>
       </div>
@@ -81,7 +82,7 @@
         :data="jobList"
         row-key="jobId"
         tooltip-effect="light"
-        height="calc(100% - 104px)"
+        height="100%"
         v-loading="loading"
         style="width: 100%"
         @filter-change="filterChange"
@@ -247,7 +248,6 @@ import {
   DocumentCopy as ElIconDocumentCopy,
   Printer as ElIconPrinter,
   More as ElIconMore,
-  Search as ElIconSearch,
 } from '@element-plus/icons'
 import {
   getjobListData,
@@ -304,7 +304,6 @@ export default {
       jobDetail: {},
       templateDialogShow: false,
       templateDetail: {},
-      ElIconSearch,
     }
   },
   components: {
@@ -661,6 +660,8 @@ export default {
 
 <style lang="scss" scoped>
 .job-management {
+  overflow: hidden;
+
   :deep(.el-dropdown-menu__item) {
     text-align: center;
     .el-button--small {

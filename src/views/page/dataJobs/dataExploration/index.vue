@@ -3,7 +3,7 @@
     <div class="hand-box mb-m">
       <div class="search-groups">
         <el-date-picker
-          style="width: 356px"
+          style="width: 340px"
           v-model="searchForm.dataTime"
           type="daterange"
           size="small"
@@ -59,7 +59,7 @@
         ref="explorationTable"
         :data="tableList"
         tooltip-effect="light"
-        :height="tableHeight"
+        height="100%"
         v-loading="loading"
         @filter-change="filterChange"
         @sort-change="sortChange"
@@ -188,7 +188,7 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import { Search, Refresh, Download, Delete, Edit } from '@element-plus/icons'
+import { Refresh, Download, Delete, Edit } from '@element-plus/icons'
 import {
   getTableDetectManage,
   getTableDetectFilter,
@@ -222,7 +222,6 @@ export default {
       centerNameFilter: [],
       detectUserFilter: [],
       resNameFilter: [],
-      Search,
       Refresh,
       Download,
       Delete,
@@ -521,9 +520,6 @@ export default {
     },
   },
   computed: {
-    tableHeight: function () {
-      return window.innerHeight - 218
-    },
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据仓库'] || []
     },
@@ -549,14 +545,6 @@ export default {
   position: relative;
   font-size: 14px;
   overflow: hidden;
-
-  .list-table {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
 
   .click-text {
     color: $mainColor;

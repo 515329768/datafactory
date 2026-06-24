@@ -1,94 +1,330 @@
 <template>
   <div class="content-container data-processing-page">
-    <div class="hand-box mb-m">
-      <div class="search-groups data-processing-title">
-        <span>数据处理</span>
-      </div>
-      <div class="btn-groups">
-        <el-button size="small" plain @click="handleRefresh">
-          刷新配置
-        </el-button>
-        <el-button
-          size="small"
-          type="primary"
-          @click="restart"
-          :disabled="disabledEdit"
-        >
-          启用配置
-        </el-button>
-      </div>
-    </div>
     <div class="data-processing-body">
       <div class="tabs-wrapper">
-        <div class="tab-title">{{ tabWhich }}</div>
-
+        <el-row
+          :gutter="24"
+          class="rule-card-row"
+          v-show="tabWhich == '数据映射关系'"
+        >
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>数据清洗</span>
+                <el-popover placement="top" trigger="click" width="240">
+                  <div slot>
+                    去除不符合规范的数据，包括垃圾过滤、数据去重、格式清洗。
+                  </div>
+                  <template #reference><span class="sjcl-tooltip"></span></template>
+                </el-popover>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  过滤规则：
+                  <span :class="rulesInfoObj.hasFilterInfo ? 'active' : ''">{{
+                    rulesInfoObj.hasFilterInfo ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+                <div style="margin-bottom: 4px">
+                  格转规则：
+                  <span :class="rulesInfoObj.hasUnifyInfo ? 'active' : ''">{{
+                    rulesInfoObj.hasUnifyInfo ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+                <div style="margin-bottom: 4px">
+                  校验规则：
+                  <span
+                    :class="rulesInfoObj.hasDataVerification ? 'active' : ''"
+                    >{{
+                      rulesInfoObj.hasDataVerification ? '已配置' : '未配置'
+                    }}</span
+                  >
+                </div>
+                <div style="margin-bottom: 4px">
+                  去重规则：
+                  <span :class="rulesInfoObj.hasMidInfo ? 'active' : ''">{{
+                    rulesInfoObj.hasMidInfo ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('cleanRule')"
+                  >进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>数据关联</span>
+                <el-popover placement="top" trigger="click" width="240">
+                  <div slot>
+                    将数据和其它知识数据、业务数据等进行关联。例如：机卡号回填、身份证回填等。
+                  </div>
+                  <template #reference><span class="sjcl-tooltip"></span></template>
+                </el-popover>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  关联规则：
+                  <span :class="rulesInfoObj.hasRelateInfo ? 'active' : ''">{{
+                    rulesInfoObj.hasRelateInfo ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('associaRule')"
+                  >进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>数据比对</span>
+                <el-popover placement="top" trigger="click" width="240">
+                  <div slot>
+                    按照规则对结构化数据进行相同比较或相似度计算，对于命中规则的数据，支持按照输出描述进行输出。
+                  </div>
+                  <template #reference><span class="sjcl-tooltip"></span></template>
+                </el-popover>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  比对规则：
+                  <span :class="rulesInfoObj.hasMatchInfo ? 'active' : ''">{{
+                    rulesInfoObj.hasMatchInfo ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('matchRule')"
+                  >进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>数据标识</span>
+                <el-popover placement="top" trigger="click" width="240">
+                  <div slot>
+                    按照规则对数据属性进行扩展标识，并将标签的信息记录输出。包括行为标签、内容标签、语种标签、使用标签等。
+                  </div>
+                  <template #reference><span class="sjcl-tooltip"></span></template>
+                </el-popover>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  标识规则：
+                  <span
+                    :class="rulesInfoObj.hasLanguageMarkInfo ? 'active' : ''"
+                    >{{
+                      rulesInfoObj.hasLanguageMarkInfo ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('markRule')"
+                  >进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>其他规则</span>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  时间字段规则：
+                  <span :class="rulesInfoObj.hasTimeFieldRule ? 'active' : ''">{{
+                    rulesInfoObj.hasTimeFieldRule ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+                <div style="margin-bottom: 4px">
+                  数据对账字段规则：
+                  <span :class="rulesInfoObj.hasStatementField ? 'active' : ''">{{
+                    rulesInfoObj.hasStatementField ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+                <div style="margin-bottom: 4px">
+                  问题数据采集规则：
+                  <span :class="rulesInfoObj.hasErrDataCapRule ? 'active' : ''">{{
+                    rulesInfoObj.hasErrDataCapRule ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+                <div style="margin-bottom: 4px">
+                  实体文件编码转换规则：
+                  <span :class="rulesInfoObj.hasEntityTrans ? 'active' : ''">{{
+                    rulesInfoObj.hasEntityTrans ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+                <div style="margin-bottom: 4px">
+                  实体文件上传规则：
+                  <span :class="rulesInfoObj.hasEntityUpload ? 'active' : ''">{{
+                    rulesInfoObj.hasEntityUpload ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('otherRules')"
+                  >进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>数据分发</span>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  数据分发：
+                  <span :class="rulesInfoObj.hasPlatform ? 'active' : ''">{{
+                    rulesInfoObj.hasPlatform ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('warehouseManage')"
+                >
+                  进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+          <el-col :sm="12" :lg="6" :md="6">
+            <el-card shadow="hover" class="card-style">
+              <template #header><div class="clearfix">
+                <span>存储配置</span>
+              </div></template>
+              <div class="text">
+                <div style="margin-bottom: 4px">
+                  FTP,OSS,高密存储配置：
+                  <span :class="rulesInfoObj.hasOther ? 'active' : ''">{{
+                    rulesInfoObj.hasOther ? '已配置' : '未配置'
+                  }}</span>
+                </div>
+              </div>
+              <div class="btn">
+                <el-button
+                  type="primary"
+                  size="small"
+                  :disabled="disabledEdit"
+                  @click="goEditView('otherSettingManage')"
+                  >进入编辑
+                </el-button>
+              </div>
+            </el-card>
+          </el-col>
+        </el-row>
         <div class="map-content" v-show="tabWhich == '数据映射关系'">
           <div class="map-toolbar">
-            <el-form
-              :inline="true"
-              ref="tabPaneForm"
-              :model="tabPaneForm"
-              label-width="140px"
-              size="small"
-            >
-              <el-form-item label="源协议中文名称：">
-                <el-input
-                  v-model="relateParams.iobjName"
-                  @keyup.enter.native="getQueryData"
-                  clearable
-                  placeholder="请输入源协议中文名/英文名"
-                >
-                  <el-icon class="el-input__icon"><el-icon-search /></el-icon>
-                </el-input>
-              </el-form-item>
-              <el-form-item label="目标协议中文名称：">
-                <el-input
-                  v-model="relateParams.oobjName"
-                  @keyup.enter.native="getQueryData"
-                  clearable
-                  placeholder="请输入目标协议中文名/英文名"
-                >
-                  <el-icon class="el-input__icon"><el-icon-search /></el-icon>
-                </el-input>
-              </el-form-item>
+            <div class="search-groups map-search">
+              <el-input
+                v-model="relateParams.iobjName"
+                @keyup.enter.native="getQueryData"
+                clearable
+                size="small"
+                placeholder="源协议中文名/英文名"
+                style="width: 180px"
+              >
+                <el-icon class="el-input__icon"><ElIconSearch /></el-icon>
+              </el-input>
+              <el-input
+                v-model="relateParams.oobjName"
+                @keyup.enter.native="getQueryData"
+                clearable
+                size="small"
+                placeholder="目标协议中文名/英文名"
+                style="width: 180px"
+              >
+                <el-icon class="el-input__icon"><ElIconSearch /></el-icon>
+              </el-input>
               <el-button
                 size="small"
                 type="primary"
                 @click="getQueryData"
                 :disabled="disabledQuery"
-                >搜索</el-button
               >
-              <div class="creat-map-btn">
-                <el-button
-                  size="small"
-                  type="primary"
-                  @click="importVisible = true"
-                  :disabled="disabledAdd"
-                  >导入引用配置</el-button
-                >
-
-                <el-button
-                  size="small"
-                  type="primary"
-                  :disabled="disabledAdd"
-                  @click="creatMapBtn"
-                  >创建映射</el-button
-                >
-                <el-popover placement="top" width="250" trigger="hover">
-                  <div>创建一条源协议到目标协议的映射。</div>
-                  <el-icon style="margin: 0 15px 0 5px"
-                    ><el-icon-question
-                  /></el-icon>
-                </el-popover>
-                <el-button
-                  size="small"
-                  type="primary"
-                  :disabled="disabledEdit"
-                  @click="goToPublic"
-                  >公共字段</el-button
-                >
-              </div>
-            </el-form>
+                <el-icon><ElIconSearch /></el-icon>
+                搜索
+              </el-button>
+            </div>
+            <div class="btn-groups map-actions">
+              <el-button
+                size="small"
+                plain
+                @click="importVisible = true"
+                :disabled="disabledAdd"
+              >
+                导入引用配置
+              </el-button>
+              <el-button
+                size="small"
+                plain
+                :disabled="disabledAdd"
+                @click="creatMapBtn"
+              >
+                创建映射
+              </el-button>
+              <el-tooltip
+                effect="dark"
+                content="创建一条源协议到目标协议的映射。"
+                placement="top"
+              >
+                <el-icon class="icon-op map-tip-icon"><ElIconQuestion /></el-icon>
+              </el-tooltip>
+              <el-button
+                size="small"
+                plain
+                :disabled="disabledEdit"
+                @click="goToPublic"
+              >
+                公共字段
+              </el-button>
+              <el-button size="small" plain @click="handleRefresh">
+                刷新配置
+              </el-button>
+              <el-button
+                size="small"
+                type="primary"
+                @click="restart"
+                :disabled="disabledEdit"
+              >
+                启用配置
+              </el-button>
+            </div>
           </div>
           <div class="table-wrap">
             <el-table
@@ -97,7 +333,6 @@
               :data="tableData"
               tooltip-effect="light"
               ref="singleTable"
-              :height="tableHeight"
               highlight-current-row
               @current-change="tableCurrentChange"
               v-loading="loading"
@@ -175,16 +410,16 @@
             </template>
             </el-table>
           </div>
-          <mixin-page
+          <el-pagination
+            class="page-right"
+            layout="total, sizes, prev, pager, next, jumper"
+            :current-page="currentPage"
+            :page-size="pageSize"
+            :page-sizes="[10, 20, 50]"
             :total="total"
-            :currentPage="currentPage"
-            :pageSize="pageSize"
-            :pageSizes="[10, 20, 50]"
-            eventName="getMapLists"
-            @handleSizeChange="handleSizeChange"
-            @handleCurrentChange="handleCurrentChange"
-          >
-          </mixin-page>
+            @size-change="handleSizeChange($event, 'getMapLists')"
+            @current-change="handleCurrentChange($event, 'getMapLists')"
+          ></el-pagination>
         </div>
         <div class="echarts-content" v-show="tabWhich == '提取规则'">
           <echart-index
@@ -194,281 +429,6 @@
             ></echart-index>
         </div>
       </div>
-      <el-row
-        :gutter="24"
-        class="rule-card-row"
-        v-show="tabWhich == '数据映射关系' && tableData.length > 0"
-      >
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>数据清洗</span>
-              <el-popover placement="top" trigger="click" width="240">
-                <div slot>
-                  去除不符合规范的数据，包括垃圾过滤、数据去重、格式清洗。
-                </div>
-                <template #reference><span class="sjcl-tooltip"></span></template>
-              </el-popover>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                过滤规则：
-                <span :class="rulesInfoObj.hasFilterInfo ? 'active' : ''">{{
-                  rulesInfoObj.hasFilterInfo ? '已配置' : '未配置'
-                }}</span>
-              </div>
-              <div style="margin-bottom: 4px">
-                格转规则：
-                <span :class="rulesInfoObj.hasUnifyInfo ? 'active' : ''">{{
-                  rulesInfoObj.hasUnifyInfo ? '已配置' : '未配置'
-                }}</span>
-              </div>
-              <div style="margin-bottom: 4px">
-                校验规则：
-                <span
-                  :class="rulesInfoObj.hasDataVerification ? 'active' : ''"
-                  >{{
-                    rulesInfoObj.hasDataVerification ? '已配置' : '未配置'
-                  }}</span
-                >
-              </div>
-              <div style="margin-bottom: 4px">
-                去重规则：
-                <span :class="rulesInfoObj.hasMidInfo ? 'active' : ''">{{
-                  rulesInfoObj.hasMidInfo ? '已配置' : '未配置'
-                }}</span>
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                :disabled="disabledEdit"
-                @click="goEditView('cleanRule')"
-                >进入编辑
-              </el-button>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>数据关联</span>
-              <el-popover placement="top" trigger="click" width="240">
-                <div slot>
-                  将数据和其它知识数据、业务数据等进行关联。例如：机卡号回填、身份证回填等。
-                </div>
-                <template #reference><span class="sjcl-tooltip"></span></template>
-              </el-popover>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                关联规则：
-                <span :class="rulesInfoObj.hasRelateInfo ? 'active' : ''">{{
-                  rulesInfoObj.hasRelateInfo ? '已配置' : '未配置'
-                }}</span>
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                :disabled="disabledEdit"
-                @click="goEditView('associaRule')"
-                >进入编辑
-              </el-button>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>数据比对</span>
-              <el-popover placement="top" trigger="click" width="240">
-                <div slot>
-                  按照规则对结构化数据进行相同比较或相似度计算，对于命中规则的数据，支持按照输出描述进行输出。
-                </div>
-                <template #reference><span class="sjcl-tooltip"></span></template>
-              </el-popover>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                比对规则：
-                <span :class="rulesInfoObj.hasMatchInfo ? 'active' : ''">{{
-                  rulesInfoObj.hasMatchInfo ? '已配置' : '未配置'
-                }}</span>
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                :disabled="disabledEdit"
-                @click="goEditView('matchRule')"
-                >进入编辑
-              </el-button>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>数据标识</span>
-              <el-popover placement="top" trigger="click" width="240">
-                <div slot>
-                  按照规则对数据属性进行扩展标识，并将标签的信息记录输出。包括行为标签、内容标签、语种标签、使用标签等。
-                </div>
-                <template #reference><span class="sjcl-tooltip"></span></template>
-              </el-popover>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                标识规则：
-                <span
-                  :class="rulesInfoObj.hasLanguageMarkInfo ? 'active' : ''"
-                  >{{
-                    rulesInfoObj.hasLanguageMarkInfo ? '已配置' : '未配置'
-                  }}</span
-                >
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                :disabled="disabledEdit"
-                @click="goEditView('markRule')"
-                >进入编辑
-              </el-button>
-            </div>
-          </el-card>
-        </el-col>
-
-        <!-- <el-col :sm="12" :lg="6" :md="6">
-            <el-card shadow="hover" class="card-style">
-              <div slot="header" class="clearfix">
-                <span>数据分发</span>
-                <el-popover placement="top" trigger="click" width="240">
-                  <div slot>将结果数据对应分发到原始库、资源库、主题库、知识库、业务库。</div>
-                  <span slot="reference" class="sjcl-tooltip"></span>
-                </el-popover>
-              </div>
-              <div class="text">
-                <div style="margin-bottom:4px;">
-                  分发规则：
-                  <span
-                    :class="rulesInfoObj.hasClassifyInfo ? 'active' : ''">{{ rulesInfoObj.hasClassifyInfo ? '已配置' : '未配置' }}</span>
-                </div>
-              </div>
-
-              <div class="btn">
-                <el-button type="primary" size="small" :disabled="disabledEdit" @click="goEditView('distributeData')">
-                  进入编辑</el-button>
-              </div>
-            </el-card>
-          </el-col> -->
-
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>其他规则</span>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                时间字段规则：
-                <span :class="rulesInfoObj.hasTimeFieldRule ? 'active' : ''">{{
-                  rulesInfoObj.hasTimeFieldRule ? '已配置' : '未配置'
-                }}</span>
-              </div>
-              <div style="margin-bottom: 4px">
-                数据对账字段规则：
-                <span :class="rulesInfoObj.hasStatementField ? 'active' : ''">{{
-                  rulesInfoObj.hasStatementField ? '已配置' : '未配置'
-                }}</span>
-              </div>
-
-              <div style="margin-bottom: 4px">
-                问题数据采集规则：
-                <span :class="rulesInfoObj.hasErrDataCapRule ? 'active' : ''">{{
-                  rulesInfoObj.hasErrDataCapRule ? '已配置' : '未配置'
-                }}</span>
-              </div>
-
-              <div style="margin-bottom: 4px">
-                实体文件编码转换规则：
-                <span :class="rulesInfoObj.hasEntityTrans ? 'active' : ''">{{
-                  rulesInfoObj.hasEntityTrans ? '已配置' : '未配置'
-                }}</span>
-              </div>
-
-              <div style="margin-bottom: 4px">
-                实体文件上传规则：
-                <span :class="rulesInfoObj.hasEntityUpload ? 'active' : ''">{{
-                  rulesInfoObj.hasEntityUpload ? '已配置' : '未配置'
-                }}</span>
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                :disabled="disabledEdit"
-                @click="goEditView('otherRules')"
-                >进入编辑
-              </el-button>
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>数据分发</span>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                数据分发：
-                <span :class="rulesInfoObj.hasPlatform ? 'active' : ''">{{
-                  rulesInfoObj.hasPlatform ? '已配置' : '未配置'
-                }}</span>
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                :disabled="disabledEdit"
-                @click="goEditView('warehouseManage')"
-              >
-                进入编辑</el-button
-              >
-            </div>
-          </el-card>
-        </el-col>
-        <el-col :sm="12" :lg="6" :md="6">
-          <el-card shadow="hover" class="card-style">
-            <template #header><div class="clearfix">
-              <span>存储配置</span>
-            </div></template>
-            <div class="text">
-              <div style="margin-bottom: 4px">
-                FTP,OSS,高密存储配置：
-                <span :class="rulesInfoObj.hasOther ? 'active' : ''">{{
-                  rulesInfoObj.hasOther ? '已配置' : '未配置'
-                }}</span>
-              </div>
-            </div>
-            <div class="btn">
-              <el-button
-                type="primary"
-                size="small"
-                @click="goEditView('otherSettingManage')"
-                :disabled="disabledEdit"
-                >进入编辑</el-button
-              >
-            </div>
-          </el-card>
-        </el-col>
-      </el-row>
     </div>
 
     <enable-dialog
@@ -528,7 +488,6 @@ import {
 '@element-plus/icons';
 import enableDialog from './enableDialog.vue';
 import echartIndex from './echartIndex.vue';
-import mixinPage from '../mixins/pagination.vue';
 import { mixin } from '../mixins/pagination.js';
 // restartApi,
 
@@ -549,8 +508,6 @@ import isEqual from 'lodash/isEqual';
 export default {
   components: {
     echartIndex,
-    mixinPage,
-
     'enable-dialog': enableDialog,
     ElIconSearch,
     ElIconQuestion
@@ -562,7 +519,6 @@ export default {
       loading: false,
       tabWhich: '数据映射关系', //提取规则   数据映射关系
       activeName: '1',
-      tabPaneForm: {},
       value: '',
       tableData: [],
       pageSize: 10,
@@ -641,6 +597,15 @@ export default {
   mounted() {},
   methods: {
     getImageUrl,
+    handleSizeChange(val, eventName) {
+      this.currentPage = 1
+      this.pageSize = val
+      this[eventName]()
+    },
+    handleCurrentChange(val, eventName) {
+      this.currentPage = val
+      this[eventName]()
+    },
     closeEnableDialog() {
       this.enableVisble = false;
     },
@@ -1021,20 +986,82 @@ export default {
   cursor: pointer;
 }
 
-.page-content {
-  .tabs-wrapper {
-    padding: 10px 25px;
-  }
+.data-processing-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
 
-  .page-btn {
-    padding: 10px 20px;
-    border-bottom: 1px solid #e4e7ed;
-  }
+.tabs-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  padding: 10px 25px 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tab-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111c33;
+  margin-bottom: 12px;
+}
+
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+
+.map-search {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.map-actions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.map-tip-icon {
+  font-size: 18px;
+  color: #8a94a6;
+  cursor: help;
+}
+
+.table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.table-wrap :deep(.el-table) {
+  width: 100%;
+  height: 100%;
+}
+
+.map-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .echarts-content {
+  flex: 1;
+  min-height: 0;
   border: 1px solid #e4e7ed;
   margin-top: 20px;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 :deep(.el-card__header){
@@ -1050,13 +1077,12 @@ export default {
   height: 100px !important;
 }
 
-.creat-map-btn {
-  float: right;
-  margin-top: 5px;
-}
-
 .card-style {
-  margin-bottom: 20px;
+  margin-bottom: 0;
+  width: 70%;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 12px;
 
   &:hover {
     .card-btn {
@@ -1076,9 +1102,9 @@ export default {
   .card-btn {
     display: inline-block;
     background-color: #409eff;
-    width: 80px;
-    height: 30px;
-    line-height: 32px;
+    width: 70px;
+    height: 26px;
+    line-height: 26px;
     border-radius: 2px;
     margin: 0 auto;
     cursor: pointer;
@@ -1088,6 +1114,7 @@ export default {
 
   .text {
     height: 80px;
+    font-size: 12px;
 
     .active {
       color: #00c2de;
@@ -1100,6 +1127,18 @@ export default {
 }
 
 .card-style :deep(.el-card__body){
-  padding: 10px;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.card-style :deep(.el-card__header) {
+  font-size: 12px;
+  padding: 8px 10px;
+}
+
+.rule-card-row {
+  flex-shrink: 0;
+  padding: 0 25px 16px;
+  box-sizing: border-box;
 }
 </style>

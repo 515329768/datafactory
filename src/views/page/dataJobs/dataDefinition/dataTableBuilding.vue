@@ -238,7 +238,7 @@
                 onkeyup="value=value.replace(/[^\d]/g,'')"
                 :disabled="createdTableInfo.lifeCycle == '0' ? true : false"
                 size="small"
-                style="width: calc(100% - 180px); margin: 0 8px"
+                style="width: 180px; margin: 0 8px"
               ></el-input
               >天
             </el-form-item>
@@ -381,31 +381,36 @@
         </el-row>
       </el-form>
       <div class="header-title">建表字段设置</div>
-      <div class="mb-m">
-        <el-input
-          v-model="searchVal"
-          @keyup.enter.native="searchHandle"
-          size="small"
-          placeholder="请输入中文名或英文名关键词"
-          style="width: 200px; margin-right: 10px"
-        ></el-input>
-        <el-button type="primary" :icon="ElIconSearch" size="small" @click="searchHandle"
-          >搜索</el-button
-        >
-        <el-button plain size="small" @click="showCreateTableSql"
-          >查看SQL</el-button
-        >
+      <div class="hand-box mb-m">
+        <div class="search-groups">
+          <el-input
+            v-model="searchVal"
+            @keyup.enter.native="searchHandle"
+            size="small"
+            placeholder="请输入中文名或英文名关键词"
+            style="width: 180px"
+          ></el-input>
+          <el-button type="primary" size="small" @click="searchHandle">
+            <el-icon><Search /></el-icon>
+            搜索
+          </el-button>
+          <el-button plain size="small" @click="showCreateTableSql">
+            查看SQL
+          </el-button>
+        </div>
       </div>
-      <el-table
-        class="table-lined"
-        ref="multipleTable"
-        border
-        :data="tableData"
-        height="calc(100% - 295px)"
-        tooltip-effect="light"
-        style="width: 100%"
-        @header-dragend="headerDragend"
-      >
+      <div class="table-wrap">
+        <div class="table-body">
+          <el-table
+            class="table-lined"
+            ref="multipleTable"
+            border
+            :data="tableData"
+            height="100%"
+            tooltip-effect="light"
+            style="width: 100%"
+            @header-dragend="headerDragend"
+          >
         <el-table-column
           prop="recno"
           align="center"
@@ -651,18 +656,20 @@
             </el-cascader>
           </template>
         </el-table-column>
-      </el-table>
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        style="text-align: right; margin-top: 10px"
-        :current-page="page.currentpage"
-        :page-size="page.pagesize"
-        :page-sizes="page.sizes"
-        :total="page.total"
-        layout="total, sizes, prev, pager, next, jumper"
-      >
-      </el-pagination>
+          </el-table>
+        </div>
+        <el-pagination
+          @size-change="handleSizeChange"
+          @current-change="handleCurrentChange"
+          class="page-right"
+          :current-page="page.currentpage"
+          :page-size="page.pagesize"
+          :page-sizes="page.sizes"
+          :total="page.total"
+          layout="total, sizes, prev, pager, next, jumper"
+        >
+        </el-pagination>
+      </div>
     </div>
 
     <!-- SQL生成结果 -->
@@ -678,10 +685,7 @@
 </template>
 
 <script>
-import {
-  QuestionFilled as ElIconQuestion,
-  Search as ElIconSearch,
-} from '@element-plus/icons'
+import { QuestionFilled as ElIconQuestion } from '@element-plus/icons'
 import isEqual from 'lodash/isEqual'
 import {
   resourceManageObjectDetail,
@@ -884,7 +888,6 @@ export default {
       loadFlag: true,
       // 页面中携带的参数信息
       queryValue: {},
-      ElIconSearch,
     }
   },
   components: {
@@ -1854,18 +1857,51 @@ export default {
   color: #606266;
   padding: 15px;
   background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
   .topBar {
     text-align: right;
     padding: 0 15px 0 15px;
+    flex-shrink: 0;
   }
   .container {
-    height: calc(100% - 50px);
+    flex: 1;
+    min-height: 0;
     padding: 15px;
     margin-top: 15px;
     background-color: #ffffff;
-    overflow: scroll;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
     .el-row {
       padding: 0 20px;
+    }
+    .hand-box {
+      margin-bottom: 10px;
+    }
+    .table-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .table-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    :deep(.el-table) {
+      flex: 1;
+      min-height: 0;
+    }
+    :deep(.page-right) {
+      flex-shrink: 0;
+      margin-top: 12px;
     }
   }
 }

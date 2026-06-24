@@ -127,31 +127,14 @@ Layout
 - 搜索/查询按钮统一 `type="primary"`。
 - 右侧功能按钮默认 `plain`，除非是明确主操作。
 - `.page-right` 统一固定高度 `40px`，分页组件统一放到最右侧，用于稳定底部分页区域高度和表格高度计算。
-- 表格组件不在模板中直接写 `height="calc(...)"`；标准列表页优先用 `.list-table { flex: 1; min-height: 0 }` 承接剩余高度，特殊页确需固定表高时使用计算属性集中维护。
+- 表格组件不在模板中直接写 `height="calc(...)"`；标准列表页使用全局 `.list-table { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }` 承接剩余高度，特殊页确需固定表高时使用计算属性集中维护。
 - 既有 `el-table` 页面继续使用 `el-table`，不强制改成 `df-base-table`。
 - 分页组件必须保持在白色内容区内部；当页面采用 `content-container + list-table + page-right` 时，页面根容器建议 `overflow: hidden`，并确保 `.list-table` 可收缩。
 
-模板 B 落地经验：
-
-```scss
-.page-name {
-  overflow: hidden;
-
-  .list-table {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-}
-```
-
 说明：
 
-- 老页面如果仍继承 legacy `.list-table { min-height: 450px }`，分页可能被挤出 `.app-main` 白底内容区。
-- 出现“分页落到灰底区域”或“分页超出可视白底区”时，优先检查 `.list-table` 是否还被最小高度撑开。
-- 在未统一全局实现前，按页面根类局部覆盖 `.list-table` 为 `min-height: 0` 是推荐收口方式。
+- 出现“分页落到灰底区域”或“分页超出可视白底区”时，优先检查页面是否误覆写了全局 `.list-table` 高度或重新加回固定最小高度。
+- 页面局部样式不再重复定义标准 `.list-table` 高度，除非该页面确实需要专用布局。
 
 ## 推荐工具类
 

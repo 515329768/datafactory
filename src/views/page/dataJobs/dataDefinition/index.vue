@@ -8,15 +8,15 @@
           size="small"
           clearable
           @keyup.enter.native="searchHandle"
-          style="width: 200px"
+          style="width: 180px"
         ></el-input>
         <el-button
           type="primary"
-          :icon="ElIconSearch"
           size="small"
           @click="searchHandle"
           :disabled="disabledQuery"
         >
+          <el-icon><Search /></el-icon>
           搜索
         </el-button>
       </div>
@@ -28,7 +28,7 @@
         :data="tableList"
         v-loading="loading"
         tooltip-effect="light"
-        :height="tableHeight"
+        height="100%"
         style="width: 100%"
       >
         <el-table-column
@@ -119,7 +119,6 @@
 
 <script>
 import { getImageUrl } from '@/utils/images'
-import { Search as ElIconSearch } from '@element-plus/icons'
 import { searchDataDefinitionTable } from '@/api/dataDefinition/dataDefinition'
 export default {
   data() {
@@ -152,7 +151,6 @@ export default {
         sizes: [10, 20, 30, 50, 100],
         total: 0,
       },
-      ElIconSearch,
     }
   },
   name: 'dataDefinition',
@@ -160,9 +158,6 @@ export default {
     this.getTableData()
   },
   computed: {
-    tableHeight: function () {
-      return window.innerHeight - 218
-    },
     operateAuth: function () {
       return this.$store.state.permission.operateAuth['数据定义'] || []
     },
@@ -266,14 +261,6 @@ export default {
 <style lang="scss" scoped>
 .dataDefinitionIndex {
   overflow: hidden;
-
-  .list-table {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
 
   .textSpan {
     color: #00c2de;

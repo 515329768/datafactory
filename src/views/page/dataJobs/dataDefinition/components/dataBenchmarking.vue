@@ -55,51 +55,48 @@
     <div class="spaceLine mb-m"></div>
     <div class="card" v-loading="loading">
       <div class="header-title">数据项对标</div>
-      <div class="mb-m">
-        <el-select v-model="searchSelect" size="small">
-          <el-option label="全表" value="0"></el-option>
-          <el-option label="原始字段" value="1"></el-option>
-          <el-option label="标准库字段" value="2"></el-option>
-        </el-select>
-        <el-input
-          v-model="searchInput"
-          clearable
-          size="small"
-          placeholder="请输入"
-          style="width: 200px; margin: 0 10px"
-        ></el-input>
-        <el-button
-          :icon="ElIconSearch"
-          plain
-          size="small"
-          @click="handleSearch(searchInput)"
-          >搜索</el-button
-        >
-        <!-- <el-button plain size="small" @click="refreshOriginalTable">刷新字段</el-button> -->
-
-        <!-- 数据项字段自动映射方式 -->
-        <el-radio-group
-          v-if="!!standardObject.standardObjectId"
-          v-model="benchmarkingType"
-          size="small"
-          style="float: right"
-        >
-          <el-radio-button
-            label="1"
-            @click.native.prevent="benchmarkingClick('1')"
-            >探查推荐映射</el-radio-button
+      <div class="hand-box benchmarking-toolbar mb-m">
+        <div class="search-groups">
+          <el-select v-model="searchSelect" size="small" style="width: 140px">
+            <el-option label="全表" value="0"></el-option>
+            <el-option label="原始字段" value="1"></el-option>
+            <el-option label="标准库字段" value="2"></el-option>
+          </el-select>
+          <el-input
+            v-model="searchInput"
+            clearable
+            size="small"
+            placeholder="请输入"
+            style="width: 180px"
+          ></el-input>
+          <el-button
+            type="primary"
+            size="small"
+            @click="handleSearch(searchInput)"
           >
-          <el-radio-button
-            label="2"
-            @click.native.prevent="benchmarkingClick('2')"
-            >数据元映射</el-radio-button
-          >
-          <el-radio-button
-            label="3"
-            @click.native.prevent="benchmarkingClick('3')"
-            >同行映射</el-radio-button
-          >
-        </el-radio-group>
+            <el-icon><Search /></el-icon>
+            搜索
+          </el-button>
+        </div>
+        <div v-if="!!standardObject.standardObjectId" class="btn-groups">
+          <el-radio-group v-model="benchmarkingType" size="small">
+            <el-radio-button
+              label="1"
+              @click.native.prevent="benchmarkingClick('1')"
+              >探查推荐映射</el-radio-button
+            >
+            <el-radio-button
+              label="2"
+              @click.native.prevent="benchmarkingClick('2')"
+              >数据元映射</el-radio-button
+            >
+            <el-radio-button
+              label="3"
+              @click.native.prevent="benchmarkingClick('3')"
+              >同行映射</el-radio-button
+            >
+          </el-radio-group>
+        </div>
       </div>
 
       <el-table
@@ -343,7 +340,7 @@
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="text-align: right; margin-top: 10px"
+        class="page-right"
         :current-page="page.currentpage"
         :page-size="page.pagesize"
         :page-sizes="page.sizes"
@@ -626,7 +623,6 @@ import {
   Edit as ElIconEdit,
   Plus as ElIconPlus,
   Delete as ElIconDelete,
-  Search as ElIconSearch,
 } from '@element-plus/icons'
 import { mapState } from 'vuex'
 import cloneDeep from 'lodash/cloneDeep'
@@ -698,7 +694,6 @@ export default {
         dictionaryContent: '',
         objectFieldRelationMapping: [],
       },
-      ElIconSearch,
     }
   },
   components: {
@@ -1387,6 +1382,13 @@ export default {
 
 <style lang="scss" scoped>
 .benchmarking-tab {
+  .benchmarking-toolbar {
+    min-height: 32px;
+    height: auto;
+  }
+  :deep(.page-right) {
+    margin-top: 10px;
+  }
   .dialog-title {
     display: inline-block;
     font-size: 14px;

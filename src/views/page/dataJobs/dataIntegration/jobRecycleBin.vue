@@ -19,9 +19,10 @@
           placeholder="模糊检索(作业名称)"
           size="small"
           clearable
-          style="width: 165px"
+          style="width: 180px"
         ></el-input>
-        <el-button type="primary" :icon="ElIconSearch" size="small" @click="search">
+        <el-button type="primary" size="small" @click="search">
+          <el-icon><Search /></el-icon>
           搜索
         </el-button>
       </div>
@@ -39,7 +40,7 @@
         :data="jobList"
         row-key="jobId"
         tooltip-effect="light"
-        height="calc(100% - 104px)"
+        height="100%"
         v-loading="loading"
         style="width: 100%"
         @filter-change="filterChange"
@@ -160,7 +161,6 @@ import { getImageUrl } from '@/utils/images'
 import {
   RefreshRight as ElIconRefreshRight,
   Delete as ElIconDelete,
-  Search as ElIconSearch,
 } from '@element-plus/icons'
 import {
   recycleList,
@@ -193,7 +193,6 @@ export default {
       days: '',
       // 首次打开页面
       loadFlag: true,
-      ElIconSearch,
     }
   },
   components: {
@@ -403,6 +402,8 @@ export default {
 
 <style lang="scss" scoped>
 .job-recycle-bin {
+  overflow: hidden;
+
   :deep(.el-dialog__body) {
     padding: 0;
   }

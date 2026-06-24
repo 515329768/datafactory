@@ -8,6 +8,7 @@
 - [[Style Standards]] — 项目级前端控件样式规范（含设计规范→代码映射）
 - [[Layout Standards]] — 主框架布局说明：Layout/Sidebar/Topbar/TagsView/AppMain 组件结构、数据流、状态管理
 - [[Datawarehouse Module]] — 数据仓库模块：页面地图、布局结构、数据流、样式规范
+- [[DataJobs Module]] — 数据作业模块：页面地图、模板口径、搜索栏宽度、表格/分页规范
 - [[Components Standards]] — `df-` 前缀组件名称、Props、Events 及使用说明
 - [[Vue3 Script Standards]] — Vue 3 组件编写风格（Options/Composition/<script setup>）
 - [[Vue3 Migration Summary]] — Vue 2→3 迁移总结（全部完成）

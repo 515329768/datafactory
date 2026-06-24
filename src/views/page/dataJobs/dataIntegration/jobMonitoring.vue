@@ -59,22 +59,35 @@ export default {
   height: 100%;
   padding: 15px;
   background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
   :deep(.el-tabs) {
-    height: calc(100% - 30px);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     .el-tabs__item:not(.is-active) {
       color: #818590;
     }
+  }
+  :deep(.el-tabs__header) {
+    flex-shrink: 0;
   }
   :deep(.el-tabs__nav-wrap::after) {
     background-color: #e0e0e9;
   }
   :deep(.el-tabs__content) {
-    height: 100%;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 20px 10px 10px;
-    .el-tab-pane {
-      height: 100%;
-    }
+  }
+  :deep(.el-tab-pane) {
+    height: 100%;
+    display: flex;
+    min-height: 0;
   }
 }
 </style>

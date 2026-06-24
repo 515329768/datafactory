@@ -53,66 +53,63 @@
       </el-table>
     </div>
     <div class="header-title">数据项信息</div>
-    <div class="search-line mb-m">
-      <df-search
-        ref="simpleSearch"
-        placehodlerContent="输入数据项中文名/英文名关键词"
-        @search="searchHandle"
-      ></df-search>
-      <div>
-        <el-button
-          type="primary"
-          size="small"
-          @click="createTable"
-          :disabled="isCreate"
-          >新建表</el-button
-        >
-        <el-button plain size="small" @click="addVisible = true"
-          >添加公共数据项</el-button
-        >
-        <el-button plain size="small" @click="handleImportSource"
-          >导入原始数据项</el-button
-        >
-        <el-button
-          plain
-          size="small"
-          @click="handleAdd"
-          style="margin-right: 10px"
-          >新增数据项</el-button
-        >
-        <el-dropdown trigger="click" @command="handleCommand">
-          <el-button type="primary" size="small">
-            更多操作<el-icon class="el-icon--right"
-              ><el-icon-arrow-down
-            /></el-icon>
-          </el-button>
-          <template #dropdown><el-dropdown-menu>
-            <el-dropdown-item command="check">
-              <el-button size="small" type="text">已建表信息</el-button>
-            </el-dropdown-item>
-            <el-dropdown-item command="delete">
-              <el-button size="small" type="text">批量删除</el-button>
-            </el-dropdown-item>
-          </el-dropdown-menu></template>
-        </el-dropdown>
+    <div class="data-section">
+      <div class="hand-box search-line mb-m">
+        <df-search
+          ref="simpleSearch"
+          placehodlerContent="输入数据项中文名/英文名关键词"
+          @search="searchHandle"
+        ></df-search>
+        <div class="search-line-actions btn-groups">
+          <el-button
+            type="primary"
+            size="small"
+            @click="createTable"
+            :disabled="isCreate"
+            >新建表</el-button
+          >
+          <el-button plain size="small" @click="addVisible = true"
+            >添加公共数据项</el-button
+          >
+          <el-button plain size="small" @click="handleImportSource"
+            >导入原始数据项</el-button
+          >
+          <el-button plain size="small" @click="handleAdd">新增数据项</el-button>
+          <el-dropdown trigger="click" @command="handleCommand">
+            <el-button plain size="small">
+              更多操作<el-icon class="el-icon--right"
+                ><el-icon-arrow-down
+              /></el-icon>
+            </el-button>
+            <template #dropdown><el-dropdown-menu>
+              <el-dropdown-item command="check">
+                <el-button size="small" type="text">已建表信息</el-button>
+              </el-dropdown-item>
+              <el-dropdown-item command="delete">
+                <el-button size="small" type="text">批量删除</el-button>
+              </el-dropdown-item>
+            </el-dropdown-menu></template>
+          </el-dropdown>
+        </div>
       </div>
-    </div>
-    <el-table
-      class="table-lined"
-      ref="multipleTable"
-      border
-      :data="
-        objectFieldListFilter.slice(
-          (page.currentpage - 1) * page.pagesize,
-          page.currentpage * page.pagesize
-        )
-      "
-      @selection-change="handleSelectionChange"
-      :row-class-name="tableRowClassName"
-      tooltip-effect="light"
-      :height="scrollerHeight - 450"
-      style="width: 100%"
-    >
+      <div class="main-table-wrap">
+        <div class="table-body">
+          <el-table
+            class="table-lined"
+            ref="multipleTable"
+            border
+            :data="
+              objectFieldListFilter.slice(
+                (page.currentpage - 1) * page.pagesize,
+                page.currentpage * page.pagesize
+              )
+            "
+            @selection-change="handleSelectionChange"
+            :row-class-name="tableRowClassName"
+            tooltip-effect="light"
+            height="100%"
+            style="width: 100%"
+          >
       <el-table-column type="selection" align="center" fixed></el-table-column>
       <el-table-column
         prop="recno"
@@ -260,35 +257,40 @@
           <el-icon class="icon-op"><el-icon-delete /></el-icon>
         </template>
       </el-table-column>
-      <template #empty>
-        <el-empty
-          :image-size="250"
-          :image="getImageUrl('@/assets/image/nodata.png')"
-        ></el-empty>
-      </template>
-    </el-table>
-    <div class="base-table-checkbox">
-      <span style="padding-right: 20px"
-        >已选择{{ multipleSelectionLength }}条数据</span
-      >
-      <el-checkbox
-        v-model="checkAllTable"
-        :indeterminate="isIndeterminate"
-        @change="handleCheckAllChange"
-        >全选</el-checkbox
-      >
+        <template #empty>
+          <el-empty
+            :image-size="250"
+            :image="getImageUrl('@/assets/image/nodata.png')"
+          ></el-empty>
+        </template>
+          </el-table>
+        </div>
+        <div class="table-footer">
+          <div class="base-table-checkbox">
+            <span style="padding-right: 20px"
+              >已选择{{ multipleSelectionLength }}条数据</span
+            >
+            <el-checkbox
+              v-model="checkAllTable"
+              :indeterminate="isIndeterminate"
+              @change="handleCheckAllChange"
+              >全选</el-checkbox
+            >
+          </div>
+          <el-pagination
+            @size-change="handleSizeChange"
+            @current-change="handleCurrentChange"
+            class="page-right"
+            :current-page="page.currentpage"
+            :page-size="page.pagesize"
+            :page-sizes="page.sizes"
+            :total="page.total"
+            layout="total, sizes, prev, pager, next, jumper"
+          >
+          </el-pagination>
+        </div>
+      </div>
     </div>
-    <el-pagination
-      @size-change="handleSizeChange"
-      @current-change="handleCurrentChange"
-      style="text-align: right; margin-top: 10px"
-      :current-page="page.currentpage"
-      :page-size="page.pagesize"
-      :page-sizes="page.sizes"
-      :total="page.total"
-      layout="total, sizes, prev, pager, next, jumper"
-    >
-    </el-pagination>
 
     <!-- 已建表信息 -->
     <el-dialog
@@ -614,15 +616,16 @@
           ></el-option>
         </el-select>
         <div class="header-title">数据项信息预览</div>
-        <el-table
-          class="table-lined"
-          ref="addMultipleTable"
-          border
-          :data="publicDataFieldList"
-          height="calc(100vh - 420px)"
-          tooltip-effect="light"
-          style="width: 100%"
-        >
+        <div class="dialog-table-wrap dialog-table-wrap--tall">
+          <el-table
+            class="table-lined"
+            ref="addMultipleTable"
+            border
+            :data="publicDataFieldList"
+            height="100%"
+            tooltip-effect="light"
+            style="width: 100%"
+          >
           <el-table-column
             type="index"
             align="center"
@@ -706,7 +709,8 @@
               :image="getImageUrl('@/assets/image/nodata.png')"
             ></el-empty>
           </template>
-        </el-table>
+          </el-table>
+        </div>
       </div>
       <template #footer><span class="dialog-footer">
         <el-button @click="addVisible = false">取 消</el-button>
@@ -727,16 +731,17 @@
           @search="importSearchHandle"
           class="mb-m"
         ></df-search>
-        <el-table
-          class="table-lined mb-m"
-          ref="importMultipleTable"
-          border
-          :data="importSourceTableDataFilter"
-          @selection-change="handleSelectionChangeImport"
-          height="calc(100vh - 420px)"
-          tooltip-effect="light"
-          style="width: 100%"
-        >
+        <div class="dialog-table-wrap dialog-table-wrap--compact">
+          <el-table
+            class="table-lined mb-m"
+            ref="importMultipleTable"
+            border
+            :data="importSourceTableDataFilter"
+            @selection-change="handleSelectionChangeImport"
+            height="100%"
+            tooltip-effect="light"
+            style="width: 100%"
+          >
           <el-table-column
             type="selection"
             width="45"
@@ -785,7 +790,8 @@
             label="限定词"
             min-width="120px"
           ></el-table-column>
-        </el-table>
+          </el-table>
+        </div>
         <el-checkbox
           v-model="checkAll"
           :indeterminate="
@@ -1103,9 +1109,6 @@ export default {
         dataSourceName);
 
     },
-    scrollerHeight: function () {
-      return window.innerHeight;
-    }
   },
   watch: {
     dataLevel(val) {
@@ -2237,11 +2240,73 @@ export default {
 <style lang="scss" scoped>
 .item-tab {
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
 
   .search-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+  .search-line-actions {
+    flex-shrink: 0;
+  }
+  .data-section {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .main-table-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .table-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .table-footer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    margin-top: 12px;
+  }
+  .dialog-table-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .dialog-table-wrap--tall {
+    height: 420px;
+  }
+  .dialog-table-wrap--compact {
+    height: 320px;
+  }
+  .base-table-checkbox {
+    margin: 0;
+    float: none;
+    flex-shrink: 0;
+  }
+  :deep(.table-body .el-table),
+  :deep(.dialog-table-wrap .el-table) {
+    flex: 1;
+    min-height: 0;
+  }
+  :deep(.table-footer .page-right) {
+    width: auto;
+    margin-left: auto;
   }
   :deep(.source-table .el-table__empty-block){
     min-height: 40px;

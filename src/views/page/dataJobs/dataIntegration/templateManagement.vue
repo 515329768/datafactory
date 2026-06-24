@@ -19,9 +19,10 @@
           placeholder="模糊检索(模板名称)"
           size="small"
           clearable
-          style="width: 165px"
+          style="width: 180px"
         ></el-input>
-        <el-button type="primary" :icon="ElIconSearch" size="small" @click="search">
+        <el-button type="primary" size="small" @click="search">
+          <el-icon><Search /></el-icon>
           搜索
         </el-button>
       </div>
@@ -53,7 +54,7 @@
         :data="templateList"
         row-key="temId"
         tooltip-effect="light"
-        height="calc(100% - 104px)"
+        height="100%"
         v-loading="loading"
         style="width: 100%"
         @filter-change="filterChange"
@@ -149,7 +150,6 @@ import {
   DocumentCopy as ElIconDocumentCopy,
   Promotion as ElIconSPromotion,
   More as ElIconMore,
-  Search as ElIconSearch,
 } from '@element-plus/icons'
 import { getAllInfo } from '@/utils/auth'
 import {
@@ -182,7 +182,6 @@ export default {
         sizes: [10, 20, 30, 50, 100],
         total: 0,
       },
-      ElIconSearch,
     }
   },
   components: {
@@ -420,6 +419,8 @@ export default {
 
 <style lang="scss" scoped>
 .template-management {
+  overflow: hidden;
+
   :deep(.el-dropdown-menu__item) {
     text-align: center;
     .el-button--small {

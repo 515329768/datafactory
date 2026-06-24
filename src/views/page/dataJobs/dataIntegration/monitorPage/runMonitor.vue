@@ -117,12 +117,14 @@
           @keyup.enter.native="search"
           style="width: 265px; margin-right: 10px"
         ></el-input>
-        <el-button plain :icon="ElIconSearch" size="small" @click="search"
-          >搜索</el-button
-        >
-        <el-button plain :icon="ElIconRefresh" size="small" @click="resetSearch"
-          >重置</el-button
-        >
+        <el-button type="primary" size="small" @click="search">
+          <el-icon><Search /></el-icon>
+          搜索
+        </el-button>
+        <el-button plain size="small" @click="resetSearch">
+          <el-icon><Refresh /></el-icon>
+          重置
+        </el-button>
       </div>
     </div>
     <div class="report-table">
@@ -133,7 +135,7 @@
         :data="jobList"
         tooltip-effect="light"
         v-loading="loading"
-        height="calc(100% - 42px)"
+        height="100%"
         style="width: 100%"
       >
         <el-table-column
@@ -206,7 +208,7 @@
       <el-pagination
         @size-change="handleSizeChange"
         @current-change="handleCurrentChange"
-        style="text-align: center; margin-top: 10px"
+        class="page-right"
         :current-page="page.currentpage"
         :page-size="page.pagesize"
         :page-sizes="page.sizes"
@@ -218,17 +220,12 @@
 </template>
 
 <script>
-import {
-  Search as ElIconSearch,
-  Refresh as ElIconRefresh,
-} from '@element-plus/icons'
 import { formatDate } from '@/utils/index'
 import {
   getDisTypeList,
   getMonitorList,
   getRunningReportList,
 } from '@/api/dataIntegration/jobCanvas' // 引入api接口
-import { mix } from '@antv/util'
 export default {
   data() {
     return {
@@ -277,8 +274,6 @@ export default {
           value: '已终止',
         },
       ],
-      ElIconSearch,
-      ElIconRefresh,
     }
   },
   name: 'reportPage',
@@ -395,13 +390,18 @@ export default {
 
 <style lang="scss" scoped>
 .report-page {
-  height: 100%;
-  padding: 25px 25px 10px;
+  flex: 1;
+  min-height: 0;
+  padding: 20px;
   background-color: #ffffff;
-  border-radius: 10px;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   .report-info {
+    flex-shrink: 0;
     .report-box {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       .report-type-title {
         font-size: 16px;
         color: #333333;
@@ -422,7 +422,20 @@ export default {
     }
   }
   .report-table {
-    height: calc(100% - 190px);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    :deep(.el-table) {
+      flex: 1;
+      min-height: 0;
+    }
+    :deep(.page-right) {
+      flex-shrink: 0;
+      align-self: flex-end;
+      margin-top: 12px;
+    }
   }
 }
 </style>

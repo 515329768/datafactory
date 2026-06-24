@@ -16,7 +16,7 @@
           v-model="queryFieldType"
           size="small"
           placeholder="请选择"
-          style="width: 200px"
+          style="width: 100px"
           @keyup.enter.native="searchHandle"
         >
           <el-option
@@ -485,12 +485,12 @@
           <el-pagination
             @size-change="handleDataSizeChange"
             @current-change="handleDataCurrentChange"
-            style="text-align: right; margin: 10px 0"
+            class="page-right data-access-dialog-pagination"
             :current-page="currentDataPage"
             :page-size="pageDataSize"
             :page-sizes="pageSizes"
             :total="totalDataCount"
-            layout="total, sizes,prev, pager, next, jumper"
+            layout="total, sizes, prev, pager, next, jumper"
           ></el-pagination>
         </div>
 
@@ -1350,5 +1350,9 @@ export default {
 }
 .text-yellow {
   color: #f2ab46 !important;
+}
+
+.data-access-dialog-pagination {
+  margin-top: 10px;
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
-  <div class="instance-manage">
-    <div class="instance-manage-content">
-      <div class="search-bar mb-m">
+  <div class="content-container historical-instance-manage">
+    <div class="hand-box mb-m">
+      <div class="search-groups">
         <el-date-picker
           v-model="timeValue"
           type="daterange"
@@ -46,7 +46,6 @@
             :value="item.value"
           ></el-option>
         </el-select>
-
         <el-button
           type="primary"
           :icon="ElIconSearch"
@@ -56,6 +55,8 @@
           >搜索</el-button
         >
       </div>
+    </div>
+    <div class="list-table historical-instance-table-wrap">
       <el-table
         class="table-lined"
         ref="multipleTable"
@@ -66,7 +67,7 @@
         :span-method="objectSpanMethod"
         tooltip-effect="light"
         v-loading="loading"
-        height="calc(100% - 84px)"
+        height="100%"
         style="width: 100%"
       >
         <el-table-column align="center" label="数据读取" min-width="1560px">
@@ -222,16 +223,26 @@
           ></el-table-column>
           <el-table-column label="操作" width="120" align="center">
             <template #default="scope">
-              <el-icon :class="{ 'cursor-not-allow': disabledQuery }"
+              <el-icon
+                :class="{ 'cursor-not-allow': disabledQuery }"
                 title="详情"
-                @click="handleDetail(scope.row, 'batch')"><Document /></el-icon>
-              <el-icon :class="{ 'cursor-not-allow': disabledAdd }" v-if="!scope.row.runLoading"
+                @click="handleDetail(scope.row, 'batch')"
+                ><Document
+              /></el-icon>
+              <el-icon
+                :class="{ 'cursor-not-allow': disabledAdd }"
+                v-if="!scope.row.runLoading"
                 title="重跑"
-                @click="handleRun(scope.row)"><RefreshLeft /></el-icon>
+                @click="handleRun(scope.row)"
+                ><RefreshLeft
+              /></el-icon>
               <el-icon class="icon-op"><el-icon-loading /></el-icon>
-              <el-icon class="icon-op"
+              <el-icon
+                class="icon-op"
                 title="复制"
-                @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
+                @click="handleCopy(scope.row, scope.$index)"
+                ><DocumentCopy
+              /></el-icon>
             </template>
           </el-table-column>
         </el-table-column>
@@ -242,137 +253,147 @@
           ></el-empty>
         </template>
       </el-table>
-      <el-pagination
-        @size-change="handleSizeChange"
-        @current-change="handleCurrentChange"
-        style="text-align: right; margin-top: 10px"
-        :current-page="page.currentpage"
-        :page-size="page.pagesize"
-        :page-sizes="page.sizes"
-        :total="page.total"
-        layout="total, sizes, prev, pager, next, jumper"
-      ></el-pagination>
+    </div>
+    <el-pagination
+      @size-change="handleSizeChange"
+      @current-change="handleCurrentChange"
+      class="page-right"
+      :current-page="page.currentpage"
+      :page-size="page.pagesize"
+      :page-sizes="page.sizes"
+      :total="page.total"
+      layout="total, sizes, prev, pager, next, jumper"
+    ></el-pagination>
 
-      <!-- 详情 -->
-      <el-dialog
-        title="任务执结果详情"
-        v-model="detailVisible"
-        width="600px"
-        :close-on-click-modal="false"
-      >
-        <div class="detail-content">{{ detailMsg }}</div>
-      </el-dialog>
+    <!-- 详情 -->
+    <el-dialog
+      title="任务执结果详情"
+      v-model="detailVisible"
+      width="600px"
+      :close-on-click-modal="false"
+    >
+      <div class="detail-content">{{ detailMsg }}</div>
+    </el-dialog>
 
-      <!-- 分片总数弹出框 -->
+    <!-- 分片总数弹出框 -->
       <el-dialog
         title="分片任务执行情况"
         v-model="taskVisible"
         width="900px"
         :close-on-click-modal="false"
+    >
+      <el-table
+        class="table-lined"
+        ref="multipleTable"
+        border
+        :data="splitTableData"
+        :span-method="splitObjectSpanMethod"
+        height="calc(100vh - 300px)"
+        tooltip-effect="light"
+        style="width: 100%"
       >
-        <el-table
-          class="table-lined"
-          ref="multipleTable"
-          border
-          :data="splitTableData"
-          :span-method="splitObjectSpanMethod"
-          height="calc(100vh - 300px)"
-          tooltip-effect="light"
-          style="width: 100%"
-        >
-          <el-table-column align="center" label="数据读取">
-            <el-table-column
-              type="index"
-              :index="indexMethod"
-              show-overflow-tooltip
-              label="序号"
-              width="50px"
-            ></el-table-column>
-            <el-table-column
-              prop="nodeInstanceId"
-              show-overflow-tooltip
-              label="执行节点"
-              min-width="120px"
-            ></el-table-column>
-            <el-table-column
-              prop="startTime"
-              show-overflow-tooltip
-              label="开始时间"
-              min-width="160px"
-            ></el-table-column>
-            <el-table-column
-              prop="endTime"
-              show-overflow-tooltip
-              label="结束时间"
-              min-width="160px"
-            ></el-table-column>
-            <el-table-column
-              prop="intervalTime"
-              show-overflow-tooltip
-              label="耗时(秒)"
-              min-width="100px"
-              align="right"
-            ></el-table-column>
-            <el-table-column
-              prop="status"
-              show-overflow-tooltip
-              label="执行结果"
-              min-width="100px"
-            ></el-table-column>
-            <el-table-column
-              prop="incInfo"
-              show-overflow-tooltip
-              label="增量值范围"
-              min-width="260px"
-            ></el-table-column>
-            <el-table-column
-              prop="totalReadRecords"
-              show-overflow-tooltip
-              label="读总数(条)"
-              min-width="100px"
-              align="right"
-            ></el-table-column>
-          </el-table-column>
-          <el-table-column align="center" label="数据输出">
-            <el-table-column
-              prop="writeId"
-              show-overflow-tooltip
-              label="输出目标"
-              min-width="120px"
-            ></el-table-column>
+        <el-table-column align="center" label="数据读取">
+          <el-table-column
+            type="index"
+            :index="indexMethod"
+            show-overflow-tooltip
+            label="序号"
+            width="50px"
+          ></el-table-column>
+          <el-table-column
+            prop="nodeInstanceId"
+            show-overflow-tooltip
+            label="执行节点"
+            min-width="120px"
+          ></el-table-column>
+          <el-table-column
+            prop="startTime"
+            show-overflow-tooltip
+            label="开始时间"
+            min-width="160px"
+          ></el-table-column>
+          <el-table-column
+            prop="endTime"
+            show-overflow-tooltip
+            label="结束时间"
+            min-width="160px"
+          ></el-table-column>
+          <el-table-column
+            prop="intervalTime"
+            show-overflow-tooltip
+            label="耗时(秒)"
+            min-width="100px"
+            align="right"
+          ></el-table-column>
+          <el-table-column
+            prop="status"
+            show-overflow-tooltip
+            label="执行结果"
+            min-width="100px"
+          ></el-table-column>
+          <el-table-column
+            prop="incInfo"
+            show-overflow-tooltip
+            label="增量值范围"
+            min-width="260px"
+          ></el-table-column>
+          <el-table-column
+            prop="totalReadRecords"
+            show-overflow-tooltip
+            label="读总数(条)"
+            min-width="100px"
+            align="right"
+          ></el-table-column>
+        </el-table-column>
+        <el-table-column align="center" label="数据输出">
+          <el-table-column
+            prop="writeId"
+            show-overflow-tooltip
+            label="输出目标"
+            min-width="120px"
+          ></el-table-column>
 
-            <el-table-column
-              prop="writeReceivedRecords"
-              show-overflow-tooltip
-              label="写总数(条)"
-              min-width="100px"
-              align="right"
-            ></el-table-column>
-            <el-table-column
-              prop="writeFailedRecords"
-              show-overflow-tooltip
-              label="错误数(条)"
-              min-width="100px"
-              align="right"
-            ></el-table-column>
-            <el-table-column label="操作" width="120" align="center">
-              <template #default="scope">
-                <el-icon :class="{ 'cursor-not-allow': disabledQuery }"
-                  title="详情"
-                  @click="handleDetail(scope.row, 'split')"><Document /></el-icon>
-                <el-icon :class="{ 'cursor-not-allow': disabledAdd }" v-if="!scope.row.runLoading"
-                  title="重跑"
-                  @click="handleRun(scope.row)"><RefreshLeft /></el-icon>
-                <el-icon class="icon-op"><el-icon-loading /></el-icon>
-                <el-icon class="icon-op"
-                  title="复制"
-                  @click="handleCopy(scope.row, scope.$index)"><DocumentCopy /></el-icon>
-              </template>
-            </el-table-column>
+          <el-table-column
+            prop="writeReceivedRecords"
+            show-overflow-tooltip
+            label="写总数(条)"
+            min-width="100px"
+            align="right"
+          ></el-table-column>
+          <el-table-column
+            prop="writeFailedRecords"
+            show-overflow-tooltip
+            label="错误数(条)"
+            min-width="100px"
+            align="right"
+          ></el-table-column>
+          <el-table-column label="操作" width="120" align="center">
+            <template #default="scope">
+              <el-icon
+                :class="{ 'cursor-not-allow': disabledQuery }"
+                title="详情"
+                @click="handleDetail(scope.row, 'split')"
+                ><Document
+              /></el-icon>
+              <el-icon
+                :class="{ 'cursor-not-allow': disabledAdd }"
+                v-if="!scope.row.runLoading"
+                title="重跑"
+                @click="handleRun(scope.row)"
+                ><RefreshLeft
+              /></el-icon>
+              <el-icon class="icon-op"><el-icon-loading /></el-icon>
+              <el-icon
+                class="icon-op"
+                title="复制"
+                @click="handleCopy(scope.row, scope.$index)"
+                ><DocumentCopy
+              /></el-icon>
+            </template>
           </el-table-column>
-        </el-table>
-      </el-dialog>
-    </div>
+        </el-table-column>
+      </el-table>
+    </el-dialog>
   </div>
 </template>
 
@@ -768,23 +789,17 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.instance-manage {
-  width: 100%;
-  height: 100%;
-  padding: 15px;
-  background-color: #fff;
-  .search-bar {
-    .el-button {
-      margin-left: 10px;
-    }
-  }
-  .instance-manage-content {
-    width: 100%;
-    height: 100%;
-    padding: 15px;
-    background-color: #ffffff;
-  }
+.historical-instance-manage {
+  overflow: hidden;
 }
+
+.historical-instance-table-wrap {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
 .detail-content {
   height: calc(100vh - 320px);
   white-space: pre-wrap;

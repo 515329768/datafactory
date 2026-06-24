@@ -1,23 +1,6 @@
 <template>
   <div class="dataStandardDefinition" v-if="isActivated">
-    <el-tabs v-model="activeName" :before-leave="beforeLeaveHandle">
-      <el-tab-pane label="数据集定义" name="0">
-        <data-set ref="DataSetTab"></data-set>
-      </el-tab-pane>
-      <el-tab-pane name="1">
-        <template #label><span v-loading="dataItemLoading">数据项定义</span></template>
-        <data-item ref="DataItemTab"></data-item>
-      </el-tab-pane>
-      <el-tab-pane v-if="showBenchmarking" name="2">
-        <template #label><span v-loading="dataItemLoading">数据集对标</span></template>
-        <data-benchmarking
-          v-if="showBenchmarking"
-          ref="DataBenchmarkingTab"
-        ></data-benchmarking>
-      </el-tab-pane>
-    </el-tabs>
-
-    <div class="btnBox">
+    <div class="page-actions">
       <el-button plain size="small" @click="closeTab">取 消</el-button>
       <el-button type="primary" size="small" @click="saveResourceManageTable"
         >保 存</el-button
@@ -29,6 +12,28 @@
         :disabled="disabledAdd"
         >数据接入</el-button
       >
+    </div>
+    <div class="page-body">
+      <el-tabs v-model="activeName" :before-leave="beforeLeaveHandle">
+        <el-tab-pane label="数据集定义" name="0">
+          <data-set ref="DataSetTab"></data-set>
+        </el-tab-pane>
+        <el-tab-pane name="1">
+          <template #label
+            ><span v-loading="dataItemLoading">数据项定义</span></template
+          >
+          <data-item ref="DataItemTab"></data-item>
+        </el-tab-pane>
+        <el-tab-pane v-if="showBenchmarking" name="2">
+          <template #label
+            ><span v-loading="dataItemLoading">数据集对标</span></template
+          >
+          <data-benchmarking
+            v-if="showBenchmarking"
+            ref="DataBenchmarkingTab"
+          ></data-benchmarking>
+        </el-tab-pane>
+      </el-tabs>
     </div>
   </div>
 </template>
@@ -396,35 +401,39 @@ export default {
   color: #606266;
   padding: 15px;
   background-color: #fff;
-  .btnBox {
-    position: absolute;
-    top: 15px;
-    right: 15px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  .page-actions {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
   }
-  .standard-content {
-    height: calc(100% - 45px);
-    padding: 15px;
+  .page-body {
+    flex: 1;
+    min-height: 0;
     margin-top: 15px;
     background-color: #ffffff;
-    overflow: scroll;
-  }
-  .tab-container {
-    height: calc(100% - 40px);
-    margin-top: 15px;
-    overflow: scroll;
+    overflow: hidden;
   }
   :deep(.el-tabs__nav-wrap::after){
     background-color: #e0e0e9;
   }
 
   :deep(.el-tabs.el-tabs--top){
-    height: calc(100% - 15px);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
     .el-tabs__content {
-      height: calc(100% - 32px);
+      flex: 1;
+      min-height: 0;
       padding: 15px;
       margin-top: 15px;
       background-color: #ffffff;
-      overflow: scroll;
+      overflow: hidden;
     }
   }
 }

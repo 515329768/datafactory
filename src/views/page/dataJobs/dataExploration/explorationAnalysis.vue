@@ -805,26 +805,25 @@
               <span>数据字段探查</span>
             </div>
             <div class="field-search">
-              <div class="input-div">
+              <div class="input-div search-groups">
                 <el-input
                   class="el-input"
                   v-model="searchName"
                   placeholder="模糊检索(中文、英文、拼音)"
                   size="small"
                   clearable
+                  style="width: 220px"
                 ></el-input>
-                <el-button type="primary"
-                  size="small"
-                  
-                  @click="queryTableStructure"><el-icon><Search /></el-icon></el-button>
+                <el-button type="primary" size="small" @click="queryTableStructure">
+                  搜索
+                </el-button>
               </div>
-              <div class="operate-div">
+              <div class="operate-div btn-groups">
                 <el-dropdown
-                  style="margin-right: 10px"
                   trigger="click"
                   @command="detectTypeChange"
                 >
-                  <el-button type="primary" size="small">
+                  <el-button plain size="small">
                     探查
                     <el-icon class="el-icon--right"
                       ><el-icon-arrow-down
@@ -848,20 +847,21 @@
                   </el-dropdown-menu></template>
                 </el-dropdown>
                 <el-button
-                  type="primary"
-                  :icon="ElIconUpload"
+                  plain
                   size="small"
                   @click="importData"
-                  >导入对标信息</el-button
                 >
+                  <el-icon><Upload /></el-icon>
+                  导入对标信息
+                </el-button>
                 <el-button
-                  type="primary"
-                  :icon="ElIconRefresh"
+                  plain
                   size="small"
                   @click="refresh"
-                  style="margin-right: 10px"
-                  >同步</el-button
                 >
+                  <el-icon><Refresh /></el-icon>
+                  同步
+                </el-button>
               </div>
             </div>
             <div class="dialog-common">
@@ -1253,7 +1253,7 @@
               <el-pagination
                 @size-change="handleSizeChangeField"
                 @current-change="handleCurrentChangeField"
-                style="text-align: right; margin: 10px 0"
+                class="page-right"
                 :current-page="fieldPager.pageNo"
                 :page-size="fieldPager.limit"
                 :page-sizes="fieldPager.sizes"
@@ -1993,9 +1993,7 @@ import {
   ArrowDown as ElIconArrowDown,
   View as ElIconView,
   Download as ElIconDownload,
-  Document as ElIconDocument,
-  Upload as ElIconUpload,
-  Refresh as ElIconRefresh } from
+  Document as ElIconDocument } from
 '@element-plus/icons';
 import { _debounce } from '@/utils/index';
 import PinyinMatch from 'pinyin-match';
@@ -2397,9 +2395,7 @@ export default {
 
       benchmarkingDetail: false,
       datasetDetectInfo: {},
-      explorationLoading: false,
-      ElIconUpload,
-      ElIconRefresh
+      explorationLoading: false
     };
   },
   components: {
@@ -4063,8 +4059,12 @@ export default {
   font-size: 14px;
   padding: 15px;
   background-color: #fff;
-  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
   .exploration-header {
+    flex-shrink: 0;
     position: relative;
     height: 110px;
     padding: 40px 0 25px;
@@ -4108,6 +4108,7 @@ export default {
     }
   }
   .exploration-tab {
+    flex-shrink: 0;
     border-bottom: 1px solid #ddd;
     margin: 0px 25px 20px 25px;
     .tab-btn {
@@ -4130,7 +4131,8 @@ export default {
   }
   .exploration-wrapper {
     position: relative;
-    height: calc(100% - 175px);
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
     padding: 0px 25px;
   }
@@ -4161,42 +4163,39 @@ export default {
       line-height: 40px;
     }
     .field-search {
-      height: 50px;
+      min-height: 32px;
+      height: auto;
       display: flex;
       flex-direction: row;
       justify-content: space-between;
       align-items: center;
       background-color: #fff;
-      .input-div .el-input {
-        width: 220px;
-        line-height: 30px;
-        margin-left: 10px;
-        vertical-align: top;
-        input {
-          height: 30px;
-          line-height: 30px;
-          border-top-right-radius: 0;
-          border-bottom-right-radius: 0;
-          position: relative;
-          vertical-align: middle;
-        }
+      .input-div {
+        flex: 1;
+        min-width: 0;
       }
-      .operate-div .handle-btn {
-        border: 1px solid #00c2de;
-        margin-right: 10px;
-      }
-      .operate-div .handle-btn:active {
-        border: 1px solid #00c2de;
+      .operate-div {
+        flex-shrink: 0;
       }
     }
     .field-table {
       min-height: 278px;
       height: calc(100vh - 520px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
     .field-table,
     .sample-table {
       padding: 10px;
       background-color: #fff;
+    }
+    :deep(.field-table .el-table) {
+      flex: 1;
+      min-height: 0;
+    }
+    :deep(.field-table .page-right) {
+      margin-top: 10px;
     }
     .pr-select {
       padding-right: 12px;
@@ -4301,25 +4300,6 @@ export default {
         overflow: hidden;
       }
     }
-  }
-  .search-btn {
-    height: 30px;
-    border-radius: 2px;
-    border: 1px solid #00c2de;
-    color: #00c2de;
-    padding: 6px 21px;
-    &:hover {
-      @include transitionBg;
-    }
-  }
-  .el-icon-search {
-    width: 46px;
-    height: 32px;
-    padding: 0;
-    font-size: 20px;
-    line-height: 32px;
-    border-top-left-radius: 0 !important;
-    border-bottom-left-radius: 0 !important;
   }
   .el-icon-status-normal {
     background: url(@/assets/image/icon-status-normal.png) center center

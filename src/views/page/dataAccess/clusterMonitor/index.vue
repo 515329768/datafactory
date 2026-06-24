@@ -1,27 +1,28 @@
 <template>
-  <div class="cluster-monitor">
+  <div class="content-container cluster-monitor">
     <el-tabs v-model="activeName">
       <el-tab-pane label="综合" name="0"></el-tab-pane>
       <el-tab-pane label="配置" name="1"></el-tab-pane>
     </el-tabs>
 
-    <div class="tab-container" v-if="activeName == 0">
-      <div class="cluster-node">
-        <div class="header-title">集群节点</div>
-        <df-search
-          ref="simpleSearch"
-          placehodlerContent="请输入节点名称"
-          @search="searchHandle"
-          style="float: left"
-          class="mb-m"
-        ></df-search>
-        <div style="float: right">
+    <div class="cluster-pane" v-if="activeName == 0">
+      <div class="hand-box mb-m">
+        <div class="search-groups">
+          <df-search
+            ref="simpleSearch"
+            placehodlerContent="请输入节点名称"
+            @search="searchHandle"
+            input-width="220px"
+          ></df-search>
+        </div>
+        <div class="btn-groups">
           <el-button plain size="small" @click="handleStart">启用</el-button>
           <el-button plain size="small" @click="handleDelete">删除</el-button>
           <el-button plain size="small" @click="runModeSet">运行设置</el-button>
-
           <el-button plain size="small" @click="handleSet">参数设置</el-button>
         </div>
+      </div>
+      <div class="list-table cluster-list-table">
         <el-table
           class="table-lined"
           ref="multipleTable"
@@ -31,7 +32,7 @@
           v-loading="loading"
           @filter-change="filterChange"
           @selection-change="handleSelectionChange"
-          height="calc(100% - 116px)"
+          height="100%"
           @header-dragend="headerDragend"
           style="width: 100%"
         >
@@ -245,126 +246,129 @@
             ></el-empty>
           </template>
         </el-table>
-        <el-pagination
-          @size-change="handleSizeChange"
-          @current-change="handleCurrentChange"
-          style="text-align: right; margin-top: 10px"
-          :current-page="page.currentpage"
-          :page-size="page.pagesize"
-          :page-sizes="page.sizes"
-          :total="page.total"
-          layout="total, sizes, prev, pager, next, jumper"
-        >
-        </el-pagination>
       </div>
+      <el-pagination
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        class="page-right"
+        :current-page="page.currentpage"
+        :page-size="page.pagesize"
+        :page-sizes="page.sizes"
+        :total="page.total"
+        layout="total, sizes, prev, pager, next, jumper"
+      >
+      </el-pagination>
     </div>
 
     <div
-      class="tab-container tab-config"
+      class="cluster-pane cluster-config-pane"
       v-if="activeName == 1"
       v-loading="configLoading"
     >
-      <div style="text-align: right" class="mb-m">
-        <el-button type="primary" size="small" @click="setTaskConfig"
-          >保存</el-button
-        >
+      <div class="hand-box mb-m">
+        <div class="search-groups"></div>
+        <div class="btn-groups">
+          <el-button type="primary" size="small" @click="setTaskConfig">保存</el-button>
+        </div>
       </div>
-      <el-table
-        class="table-lined"
-        ref="multipleTable"
-        border
-        :data="configTableData"
-        tooltip-effect="light"
-        height="calc(100% - 42px)"
-        style="width: 100%"
-        @header-dragend="headerDragend"
-      >
-        <el-table-column
-          prop="paramsName"
-          show-overflow-tooltip
-          label="参数"
-          min-width="120px"
-        ></el-table-column>
-        <el-table-column
-          prop="paramValue"
-          show-overflow-tooltip
-          label="值"
-          width="300px"
+      <div class="list-table cluster-config-table-wrap">
+        <el-table
+          class="table-lined"
+          ref="multipleTable"
+          border
+          :data="configTableData"
+          tooltip-effect="light"
+          height="100%"
+          style="width: 100%"
+          @header-dragend="headerDragend"
         >
-          <template #default="scope">
-            <el-switch
-              v-if="scope.row.paramsKey == 'jvmSwitch'"
-              v-model="scope.row.paramValue"
-              active-color="#00c2de"
-              :active-value="true"
-              :inactive-value="false"
-              @change="jvmChange"
-            ></el-switch>
-            <el-select
-              v-if="scope.row.paramsKey == 'jvmRamMax'"
-              v-model="scope.row.paramValue"
-              :disabled="!configTableData[0].paramValue"
-              size="small"
-              placeholder="请选择"
-              style="width: 100%"
-            >
-              <el-option
-                v-for="item in options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-              ></el-option>
-            </el-select>
-            <el-input-number
-              v-if="
-                scope.row.paramsKey == 'byteSize' ||
-                scope.row.paramsKey == 'recordSize'
-              "
-              v-model="scope.row.paramValue"
-              :min="0"
-              controls-position="right"
-              size="small"
-              style="width: 100%"
-            ></el-input-number>
-            <!-- 通道数 -->
-            <el-input-number
-              v-if="scope.row.paramsKey == 'channelSize'"
-              v-model="scope.row.paramValue"
-              :min="1"
-              :max="32"
-              controls-position="right"
-              size="small"
-              style="width: 100%"
-            ></el-input-number>
-            <!-- 通道缓冲大小(MB) -->
-            <el-input-number
-              v-if="scope.row.paramsKey == 'channelByteSize'"
-              v-model="scope.row.paramValue"
-              :min="0"
-              :max="256"
-              controls-position="right"
-              size="small"
-              style="width: 100%"
-            ></el-input-number>
-            <!-- 通道缓冲记录数 -->
-            <el-input-number
-              v-if="scope.row.paramsKey == 'channelRecordSize'"
-              v-model="scope.row.paramValue"
-              :min="0"
-              :max="100000"
-              controls-position="right"
-              size="small"
-              style="width: 100%"
-            ></el-input-number>
-          </template>
-        </el-table-column>
-        <el-table-column
-          prop="paramsDes"
-          show-overflow-tooltip
-          label="描述"
-          min-width="180px"
-        ></el-table-column>
-      </el-table>
+          <el-table-column
+            prop="paramsName"
+            show-overflow-tooltip
+            label="参数"
+            min-width="120px"
+          ></el-table-column>
+          <el-table-column
+            prop="paramValue"
+            show-overflow-tooltip
+            label="值"
+            width="300px"
+          >
+            <template #default="scope">
+              <el-switch
+                v-if="scope.row.paramsKey == 'jvmSwitch'"
+                v-model="scope.row.paramValue"
+                active-color="#00c2de"
+                :active-value="true"
+                :inactive-value="false"
+                @change="jvmChange"
+              ></el-switch>
+              <el-select
+                v-if="scope.row.paramsKey == 'jvmRamMax'"
+                v-model="scope.row.paramValue"
+                :disabled="!configTableData[0].paramValue"
+                size="small"
+                placeholder="请选择"
+                style="width: 100%"
+              >
+                <el-option
+                  v-for="item in options"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                ></el-option>
+              </el-select>
+              <el-input-number
+                v-if="
+                  scope.row.paramsKey == 'byteSize' ||
+                  scope.row.paramsKey == 'recordSize'
+                "
+                v-model="scope.row.paramValue"
+                :min="0"
+                controls-position="right"
+                size="small"
+                style="width: 100%"
+              ></el-input-number>
+              <!-- 通道数 -->
+              <el-input-number
+                v-if="scope.row.paramsKey == 'channelSize'"
+                v-model="scope.row.paramValue"
+                :min="1"
+                :max="32"
+                controls-position="right"
+                size="small"
+                style="width: 100%"
+              ></el-input-number>
+              <!-- 通道缓冲大小(MB) -->
+              <el-input-number
+                v-if="scope.row.paramsKey == 'channelByteSize'"
+                v-model="scope.row.paramValue"
+                :min="0"
+                :max="256"
+                controls-position="right"
+                size="small"
+                style="width: 100%"
+              ></el-input-number>
+              <!-- 通道缓冲记录数 -->
+              <el-input-number
+                v-if="scope.row.paramsKey == 'channelRecordSize'"
+                v-model="scope.row.paramValue"
+                :min="0"
+                :max="100000"
+                controls-position="right"
+                size="small"
+                style="width: 100%"
+              ></el-input-number>
+            </template>
+          </el-table-column>
+          <el-table-column
+            prop="paramsDes"
+            show-overflow-tooltip
+            label="描述"
+            min-width="180px"
+          ></el-table-column>
+        </el-table>
+      </div>
     </div>
 
     <!-- 参数设置 -->
@@ -1145,92 +1149,74 @@ export default {
   width: 100%;
   height: 100%;
   color: #606266;
-  padding: 15px 20px;
-  background-color: #fff;
-  .tab-container {
-    width: 100%;
-    padding-top: 20px;
-    height: calc(100% - 32px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.cluster-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.cluster-list-table,
+.cluster-config-table-wrap {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cluster-config-pane {
+  .hand-box {
+    margin-bottom: 10px;
   }
-  .tab-config {
-    height: calc(100% - 52px);
-    margin-top: 20px;
-    padding: 10px 25px 25px;
-    background-color: #ffffff;
-    border-radius: 0;
+}
+
+.cluster-monitor :deep(.el-tabs) {
+  flex-shrink: 0;
+}
+
+.cluster-monitor :deep(.el-tabs__nav-wrap::after) {
+  background-color: #e0e0e9;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  margin-right: 10px;
+}
+
+.dot1 {
+  background-color: #00de7d;
+  box-shadow: 0px 0px 8px 3px rgba(0, 222, 125, 0.4);
+}
+
+.dot2 {
+  background-color: #ff5959;
+  box-shadow: 0px 0px 8px 3px rgba(255, 89, 89, 0.4);
+}
+
+.checkbox-line {
+  margin: 0 0 15px 120px;
+}
+
+:deep(.cluster-switch.el-switch.is-disabled) {
+  margin-left: 10px;
+  opacity: 1;
+
+  .el-switch__core {
+    cursor: pointer;
   }
-  .card-bar {
-    display: flex;
-    padding: 32px 0 20px 0;
-    .card-item {
-      display: flex;
-      flex-grow: 1;
-      height: 100px;
-      padding-top: 16px;
-      background-color: #ffffff;
-      box-shadow: inset 0px 2px 0px 0px #ffffff;
-      border-radius: 10px;
-      margin-right: 6px;
-      div {
-        color: #818590;
-      }
-      span {
-        font-size: 14px;
-        line-height: 22px;
-      }
-      p {
-        font-size: 28px;
-      }
-      &:hover {
-        cursor: pointer;
-        background-image: linear-gradient(0deg, #00c2de 0%, #0083de 100%);
-        background: url(@/assets/image/dataset-bg.png) center no-repeat;
-        background-size: 100% 100%;
-        box-shadow: none;
-        & > div {
-          color: #ffffff !important;
-        }
-      }
-    }
-  }
-  .cluster-node {
-    width: 100%;
-    height: 100%;
-    padding: 15px 20px;
-    background-color: #ffffff;
-    border-radius: 0;
-  }
-  .dot {
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    border: 1px solid #ffffff;
-    margin-right: 10px;
-  }
-  .dot1 {
-    background-color: #00de7d;
-    box-shadow: 0px 0px 8px 3px rgba(0, 222, 125, 0.4);
-  }
-  .dot2 {
-    background-color: #ff5959;
-    box-shadow: 0px 0px 8px 3px rgba(255, 89, 89, 0.4);
-  }
-  .checkbox-line {
-    margin: 0 0 15px 120px;
-  }
-  :deep(.el-tabs__nav-wrap::after){
-    background-color: #e0e0e9;
-  }
-  :deep(.cluster-switch.el-switch.is-disabled){
-    margin-left: 10px;
-    opacity: 1;
-    .el-switch__core {
-      cursor: pointer;
-    }
-  }
-  :deep(.el-input-number.is-controls-right .el-input__inner){
-    text-align: left;
-  }
+}
+
+:deep(.el-input-number.is-controls-right .el-input__inner) {
+  text-align: left;
 }
 </style>
